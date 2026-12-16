@@ -307,3 +307,61 @@ The executable cannot run until the matching libraries are present. At 18:09 Nin
 ### Technical details
 
 - `depot/cproc/bin/x86_64/qt6_webengine/2026-10-27-a.build/qt6/webengine/spec/x86_64/src/core/RelWithDebInfo/x86_64/args.gn` uses jumbo builds with a merge limit of eight. The Chromium VERSION file reports 122.0.6261.171.
+
+## Step 6: Compile a native host for an HTML application
+
+The research question changed from booting a browser to understanding which layers we could remove. I tried the smallest change that keeps a separate top-level window, keyboard focus and the existing view implementation.
+
+The local host linked without Falkon. It still has 22 DT_NEEDED entries including Qt Quick and QML. That distinction matters when assessing the result.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> ok, how would you do this in our repository / hacking / modifying all these components (you sohuld feel free to really hack and slash at anything you need to, this is purely prototype/research work, nothiing is sacred)
+
+**Assistant interpretation** — Try an HTML app without application QML, keeping the browser source build available.
+
+**Inferred user intent** — Identify the real porting work needed for an all-JS desktop.
+
+**Commit (code)** — `9a4e7fa` in sculpt-source
+
+### What I did
+
+- Created `repos/gems/experiments/html_window` and `html-pc.sculpt`. The native host reads /index.html from a ROM supplied via VFS and calls QWebEngineView::setHtml. JS handles click, input and resize.
+
+### Why
+
+- The existing deployment already wires a Gui session to wm. Each native window can use that path while Chromium handles DOM events.
+
+### What worked
+
+- `repos/gems/experiments/html_window/build` produced a 24 KiB stripped executable. Node 24.18.0 accepted the inline script with --check.
+
+### What didn't work
+
+- Initially copying the binary alone left `lab/src/html_window/local` unresolved. Registered the experiment under lab and linked the cproc API tree. The only missing dependency is now the building QtWebEngine.
+
+### What I learned
+
+- Application code has no QML. The current Widgets implementation still links Quick and QML. Chromium uses a Qt Ozone backend and Qt supplies the Genode platform plugin.
+
+### What was tricky to build
+
+- Keep the shared src, raw and pkg symlinks immutable. The prototype uses its own publisher, separate deployment and a NIC routed to black_hole.
+
+### What warrants a second pair of eyes
+
+- The code has been compiled only. Test whether a keyboard event updates 41 to 42. Do not infer a total memory footprint from the executable size.
+
+### What should be done in the future
+
+- Boot beside the working baseline. Compare startup and quota demand with two views before attempting an independent Chromium embedder.
+
+### Code review instructions
+
+- Review the new component and package runtime against `repos/gems/sculpt/deploy/falkon_web_browser`. Follow Qt's `qgenodeplatformwindow.cpp` and Chromium integration in `src/core/ozone`.
+
+### Technical details
+
+- `readelf -d depot/lab/bin/x86_64/html_window/local/html_window` shows Qt6WebEngineWidgets and Qt6WebEngineCore with no libFalkonPrivate. The lab uses linked Git worktrees and depot source snapshots.
