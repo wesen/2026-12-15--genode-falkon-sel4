@@ -249,3 +249,61 @@ I also booted a second copy of the loader test payload using 64-bit OVMF. Serial
 ### Technical details
 
 - `du -sh depot/*/bin` reported 45 MiB for cproc and 103 MiB for genodelabs at this stage. A .hash file records depot ingredients and cannot substitute for hashing the payload bytes.
+
+## Step 5: host tool completion and target linkage
+
+The local installation reported moc 6.8.3 and GN 6.8.3.qtwebengine.qt.io. At 16:54:42 UTC the driver started Falkon. It reached QtWebEngine at 18:06:49 with 112 of 113 target archives built.
+
+The executable cannot run until the matching libraries are present. At 18:09 Ninja reported step 2288 of 32085. I saw the Genode cross compiler producing Skia objects.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> (same as Step 1, continuing the source build)
+
+**Assistant interpretation** — Continue the full source build and verify the intermediate output.
+
+**Inferred user intent** — Make the experiment repeatable and document failed attempts.
+
+**Commit (code)** — `9797219` executed in sculpt-source, ticket update `c437c6c`
+
+### What I did
+
+- Launched `./tool/build-sculpt-qt 8` from tmux after `install/libexec/gn` appeared. Inspected Falkon's CMakeCache and dynamic section.
+
+### Why
+
+- The cross compiler and DT_NEEDED entries identify the target and runtime dependencies.
+
+### What worked
+
+- Falkon took 179 seconds to reach the next archive. Qt Base ran from 16:57:41 through 17:20:44. The Genode component, Declarative, Qt5Compat, SVG and WebChannel followed.
+
+### What didn't work
+
+- CMake warned about the missing Designer plugin dependency. Its configuration summary still enabled WebEngine Core, Widgets and Quick.
+
+### What I learned
+
+- `readelf -d` showed dependencies on libFalkonPrivate and libQt6WebEngineWidgets. The latter uses an ABI description at build time.
+
+### What was tricky to build
+
+- The CMake percentage includes unrelated targets. Chromium is a separate Ninja graph within that build.
+
+### What warrants a second pair of eyes
+
+- The QtWebEngine port sets GN target_os to freebsd. Verify the generated toolchain and platform changes.
+
+### What should be done in the future
+
+- Measure Ninja progress directly and inspect the final engine library.
+
+### Code review instructions
+
+- Read `depot/cproc/src/falkon_qt6/2026-10-27/used_apis` and `tool/depot/mk/build_bin_archive` alongside the target CMakeCache.
+
+### Technical details
+
+- `depot/cproc/bin/x86_64/qt6_webengine/2026-10-27-a.build/qt6/webengine/spec/x86_64/src/core/RelWithDebInfo/x86_64/args.gn` uses jumbo builds with a merge limit of eight. The Chromium VERSION file reports 122.0.6261.171.
