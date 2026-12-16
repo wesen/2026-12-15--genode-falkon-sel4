@@ -401,3 +401,69 @@ The first option is simple when the objective is a single interactive surface. A
 For the third option, the existing source identifies the interfaces that must be replaced. The generated GN configuration references `src/core/ozone/ozone_extra.gni`. Ozone is Chromium's platform interface for operations such as managing native windows and surfaces. The port supplies `ozone_platform_qt.cpp`, `platform_window_qt.cpp` and `surface_factory_qt.cpp`. The code above that layer also uses `content_browser_client_qt.cpp`, `browser_main_parts_qt.cpp` and `render_widget_host_view_qt.cpp`. Replacing just the final framebuffer copy would leave substantial dependencies on Qt.
 
 A minimal experiment would keep the existing Chromium port and try a single software-rendered view supplied by a new embedder. The acceptance test could use the same local document, the same Enter key and the same two strings. Even success there would leave downloads, authentication prompts, input methods, clipboard policy and accessibility to be addressed individually. Reusing Qt is a practical choice for studying HTML applications immediately. A direct port is justified when replacing that integration is itself the research question.
+
+## A storage failure visible only on the seL4 control
+
+The base-hw control answered the application question. It left us with a useful negative result on seL4. The same page could fail to appear even though the kernel had reached user space, the disk was present and the network had obtained a lease.
+
+![Sculpt marks the filesystem child red on the first seL4 control](../sources/screenshots/03-html-sel4-packaged-filesystem.png)
+
+*The red child is `ahci-0.3.fs`, the filesystem for partition three. The application label is visible. A label alone does not establish that the application has painted a window.*
+
+### Reading the evidence in the correct units
+
+Three quantities occurred together in the investigation. The target library file measured 237,620,128 bytes. The depot service requested 237,624,224 bytes of RAM. The difference is exactly 4,096 bytes. The request was consistent with loading that file plus a page of overhead. The log line itself identified the requesting service, without naming a file.
+
+A third quantity came from QEMU's `info blockstats`. It reported `rd_bytes=341193728` during one run. This counts cumulative bytes read through the emulated disk interface since guest startup. It includes reads of the kernel, early modules, filesystem metadata, libraries and any rereads. It gives no attribution by filename. The same disk can serve more bytes over time than its capacity. We used changes in this counter to distinguish continued loading from a period without I/O.
+
+The decisive message in the first run had yet another unit.
+
+```text
+child "ahci-0.3.fs" requests resources: ram_quota=0, cap_quota=4
+```
+
+A capability quota limits the number of capabilities a component can account for. A component may have enough memory for data and still be unable to obtain the references it needs to manage that data. The seL4 implementation in `repos/base-sel4/src/core/include/vm_space.h` can flush cached page mappings when resources run short. We saw repeated flush warnings, including while the system was making progress. The stronger signal was a pending resource request combined with an unchanged disk counter and the red component in Sculpt.
+
+| Initial filesystem capabilities | What we observed |
+|---:|---|
+| 400 | Three samples reported 217,437,184 bytes read. A request for four capabilities remained pending. |
+| 404 | The process reached network initialization. Reads later stopped at 470,066,176 bytes and another request for four appeared. |
+| 588 | A request for four appeared earlier in the load. Increasing the initial quota alone gave inconsistent results. |
+| 400 with request handling | The manager raised the allocation to 416 and then 456. The application painted and handled Enter. |
+
+The 588 value came from a stress test. We counted 46 filesystem mapping warnings in the 404 run and allowed an additional four capabilities per warning. There is no one-to-one relationship between a warning and a new capability. The experiment tested whether substantial initial headroom would remove the symptom. The result gave us a reason to inspect how requests were being handled.
+
+### Why the manager had to change
+
+Sculpt generates configuration for the components it manages. For a child declared directly in an option or a deployment, `Deploy::manage_resource_requests` consults a table of managed children. It checks the requested total against a configured ceiling and edits the corresponding option or deployment. A child without a capability ceiling has no allowance for an automatic increase through that mechanism.
+
+We found two cases. The `depot_rom` child already had a maximum RAM quota. It also needed a capability ceiling. We used a trial budget of 464, the original 200 plus one possible four-capability increase per 66 ROM declarations in the Falkon package. This is a bound for the experiment. It does not predict the exact number of capabilities used by a ROM session.
+
+The filesystem is different. Sculpt discovers a partition and generates its child from the storage model. Editing a static deployment node cannot update the generated value. The [change to the manager](https://github.com/wesen/genode-sculpt/commit/06ebda6b684e5a661346b8363a19d9f21ea6913c) stores the quota with the partition. It uses the existing runtime state's `wanted()` calculation, which returns the assigned amount plus the pending request when a request exists.
+
+```text
+for each partition of each known device
+    if the partition is the selected storage target
+        wanted = runtime information for its filesystem child
+                 .caps.wanted()
+        if current < wanted <= 2 × original budget
+            remember wanted on the partition
+            request regeneration of the runtime configuration
+```
+
+The upper bound permits one additional original budget for this prototype. It contains the observed increases without allowing unlimited growth. The manager regenerates the filesystem child using the stored value. There is no permanent increase to every filesystem's starting quota. Because the change is in the generator, both scenarios explicitly build `app/sculpt_manager`. Otherwise an image could still use the version from the release depot.
+
+The resulting log recorded the actual totals.
+
+```text
+ahci-0.3.fs raising filesystem caps from 400 to 416
+ahci-0.3.fs raising filesystem caps from 416 to 456
+```
+
+![The local HTML window appears on seL4](../sources/screenshots/04-html-sel4-packaged-41.png)
+
+![The seL4 control processes Enter](../sources/screenshots/05-html-sel4-packaged-42.png)
+
+*The seL4 control used the packaged engine and the locally compiled host. The backdrop finished painting between the captures. The counter and status text show the same transition as on base-hw.*
+
+The result gives us evidence for the combined change. The two services can now receive additional capabilities and the tested application started. It does not establish a universal minimum or prove that every earlier stall had a single cause. Warnings about mapping cache pressure and selector exhaustion still occurred. The observation also says nothing about performance on physical hardware.

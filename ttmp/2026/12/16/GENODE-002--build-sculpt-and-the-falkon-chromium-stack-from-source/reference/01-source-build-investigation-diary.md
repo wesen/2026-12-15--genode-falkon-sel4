@@ -551,3 +551,63 @@ The fixed changes moved the failure. I then traced how the manager handles resou
 ### Technical details
 
 - See local logs html-se404.log, html-se588.log, html-adapt.log and html-managed.log. The disk byte counter does not attribute reads to files.
+
+## Step 10: Exercise the selected filesystem on seL4
+
+The manager granted 416 and 456 total capabilities to ahci-0.3.fs. The same host that had run on base-hw painted a 640 by 480 document on seL4. The boot chain used the locally compiled loaders. This control still used the earlier packaged QtWebEngine.
+
+![seL4 HTML host before input](../sources/screenshots/04-html-sel4-packaged-41.png)
+
+![seL4 HTML host after input](../sources/screenshots/05-html-sel4-packaged-42.png)
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> this is like, raw sel4 now? what's different?
+
+**Assistant interpretation** — Explain what changed between kernels, and verify input on seL4.
+
+**Inferred user intent** — Separate the kernel, desktop and application dependencies.
+
+**Commit (code)** — `06ebda6` on sculpt-source
+
+### What I did
+
+- Built the modified manager and deployed the revised depot_rom management option. Logged the quota transitions. Ran `sendkey f12` followed later by `sendkey ret` and captured the guest framebuffer.
+
+### Why
+
+- The exact owner of a configuration value determines which code can change it.
+
+### What worked
+
+- The manager raised the filesystem quota in place. The guest rendered 41 and Ready. Enter produced 42 and Input received. I invoked open for both PNGs.
+
+### What didn't work
+
+- The seL4 log still contains mapping flush and selector warnings. A working window does not establish adequate performance.
+
+### What I learned
+
+- The seL4 kernel is running under KVM. Genode supplies the services, Sculpt supplies the desktop and the application uses QtWebEngine. The HTML host makes no direct seL4 calls.
+
+### What was tricky to build
+
+- A fixed quota failed reproducibly in several tests at different points. Runtime request processing uses the actual requested total.
+
+### What warrants a second pair of eyes
+
+- Only the selected filesystem is handled. The 800-cap upper bound is an experimental ceiling. Base-hw and seL4 must both be tested again with the source engine.
+
+### What should be done in the future
+
+- Build both source images and compare their packaged engine bytes to the locally compiled output.
+
+### Code review instructions
+
+- Read `repos/gems/src/app/sculpt_manager/main.cc` and `model/partition.h`, then follow storage.cc into runtime/file_system.cc. The two scenario files select this manager explicitly.
+
+### Technical details
+
+- Test image `html-managed.img`. The serial log records the application IP as 10.0.1.2. The DHCP uplink for Sculpt used 10.0.2.15.
