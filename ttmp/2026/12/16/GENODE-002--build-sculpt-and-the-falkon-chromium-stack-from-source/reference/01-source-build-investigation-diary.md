@@ -365,3 +365,63 @@ The local host linked without Falkon. It still has 22 DT_NEEDED entries includin
 ### Technical details
 
 - `readelf -d depot/lab/bin/x86_64/html_window/local/html_window` shows Qt6WebEngineWidgets and Qt6WebEngineCore with no libFalkonPrivate. The lab uses linked Git worktrees and depot source snapshots.
+
+## Step 7: Pin the code and enable the prototype network
+
+The project now has two private repositories under wesen. The project repository pins the source repository as genode. The working build remained in its original directory throughout the transfer.
+
+I corrected an earlier inventory mistake after a deeper scan found nested Git histories for seL4, Qt Base, Declarative, Qt5Compat and QtWebEngine. The latter has 96 commits ending at 31acd03df2.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> ok then create github repo, no need to fork on codeberg
+
+> so what's the current HTML experiment at? and also you are totally allowed to use the network, this is super super sandboxed qemu sel4 and all, it's all just a prototype. You can write that down in the 2026-12-15--xxx AGENTS.md to remember
+
+**Assistant interpretation** — Create private GitHub repositories and persist guest network authorization.
+
+**Inferred user intent** — Support repeatable research without moving running builds.
+
+**Commit (code)** — `00ea86b` and `4013596` in the project, `b7761b2` in genode-sculpt
+
+### What I did
+
+- Cloned the Codeberg release as a bare repository and imported `git bundle create build/checkouts/genode.bundle sculpt-26.10..sculpt-source`. Pushed both branches and the base tag. Added the genode submodule and AGENTS.md.
+
+### Why
+
+- GitHub's archived Genode mirror lacked sculpt-26.10. The original local checkout was shallow.
+
+### What worked
+
+- A fresh `git clone --recurse-submodules git@github.com:wesen/2026-12-15--genode-falkon-sel4.git` checked out 9a4e7fa with 15,876 reachable commits. Then I pushed the network route and advanced the pin.
+
+### What didn't work
+
+- A shallow path search missed real Git histories under the depot. The deeper inventory is local-only and ignored by Git.
+
+### What I learned
+
+- The root project needs a stable remote for each source commit it pins. It does not need a copy of each downloaded port.
+
+### What was tricky to build
+
+- A separate html-control worktree linked to the earlier packaged engine while the source depot continued building Chromium. I used the newly built disk loaders and local app in this control.
+
+### What warrants a second pair of eyes
+
+- Do not count the control as a source-engine pass. The user explicitly approved ordinary guest networking. The deployment now routes NIC to network.
+
+### What should be done in the future
+
+- Test keyboard input, capture the window and repeat the browser tests with the source engine.
+
+### Code review instructions
+
+- Compare `repos/gems/sculpt/deploy/html_window` at 9a4e7fa and b7761b2. The only change is the NIC route.
+
+### Technical details
+
+- The control ran `make -C build/x86_64 run/sculpt_image KERNEL=sel4 BOARD=pc SCULPT=html DEPOT=tar LOG=core` with the source boot directory, the 1024 MiB disk option and the pinned cross prefix. KVM reported enabled and seL4 reached user space.
