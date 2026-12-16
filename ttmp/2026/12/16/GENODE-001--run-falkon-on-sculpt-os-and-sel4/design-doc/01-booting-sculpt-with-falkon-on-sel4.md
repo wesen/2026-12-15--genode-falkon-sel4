@@ -57,6 +57,8 @@ The boot image holds Genode's initial components. The ext2 partition also holds 
 
 Two vCPUs accommodate the GUI affinity at CPU index 1. The 6 GiB test allocation gave init 5728 MiB in the guest and covers Falkon's declared 2 GiB quota plus platform services. These are test settings, not minimum requirements.
 
+> The following captures the initial experiment design. The [technical report](02-running-chromium-on-sel4-with-genode-sculpt-os-and-falkon.md) documents the resolution and completed tests.
+
 ## First unresolved boundary
 
 At 1024×768, a reported pitch of 4096 bytes gives a 3 MiB framebuffer. `Boot_fb::Mode::ram_quota()` adds 1 MiB. The PC discovery component writes the resulting 4 MiB into the live board option. Increasing the static option from 8 to 16 MiB left the warning in place. The source explains why that edit can be lost. It does not establish the necessary quota.

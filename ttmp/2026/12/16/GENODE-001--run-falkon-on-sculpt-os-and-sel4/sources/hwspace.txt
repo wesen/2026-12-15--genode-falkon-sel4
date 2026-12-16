@@ -1,0 +1,11 @@
+[init -> runtime -> discover] boot_fb RAM: 16M (mode requires 4M)
+[init -> runtime -> boot_fb] using boot framebuffer: 1024x768x32 @ 0xfd000000 type=1 pitch=4096 -> 1024x768
+[init -> runtime -> falkon_qt6-jemalloc] lwIP Nic interface down
+[init -> runtime -> falkon_qt6-jemalloc] lwIP Nic interface up address=10.0.1.2 netmask=255.255.255.0 gateway=10.0.1.1 nameserver=10.0.2.3
+[init -> runtime -> falkon_qt6-jemalloc] Falkon: Creating new profile directory
+[init -> runtime -> falkon_qt6-jemalloc] Cannot create directory //.local/share/falkon/QtWebEngine/Default. Error: FILE_ERROR_ACCESS_DENIED.
+[init -> runtime -> falkon_qt6-jemalloc] Falkon: 1 extensions loaded
+[init -> runtime -> falkon_qt6-jemalloc] Warning: __sys_statfs: statfs not implemented
+[init -> runtime -> falkon_qt6-jemalloc] Warning: AllocPagesWithAlignOffset(): making larger allocation for requested alignment. Original size: 536870912, new size: 1073737728
+[init -> runtime -> falkon_qt6-jemalloc] Warning: __sys_statfs: statfs not implemented
+[init -> runtime -> falkon_qt6-jemalloc] Warning: munmap: failed to lookup mmap region for address 0x44841b000

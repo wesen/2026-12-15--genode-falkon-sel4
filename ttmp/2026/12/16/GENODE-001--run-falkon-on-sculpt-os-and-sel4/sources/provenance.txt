@@ -1,0 +1,7 @@
+
+Based on Chromium version:                                      122.0.6261.171
+Patched with security patches up to Chromium version:           134.0.6998.89
+set(QT_REPO_MODULE_VERSION "6.8.3")
+c0cc72e9ad5fe323333946fd1006e0af87d26df3
+d114ab692748b97d1bf888b8675caf5dc3c8fec272675b61ef273ab5ecbce84b  ../sculpt-falkon-hw.img
+6b30698d23cc5701d1d36186113b8af81a0272b6ded43287a10aa00d7d776434  ../sculpt-falkon-sel4.img

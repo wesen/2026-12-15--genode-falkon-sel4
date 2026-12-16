@@ -324,3 +324,131 @@ I resumed both guests. A discovery change restored the seL4 desktop. The browser
 ![seL4 components](../sources/screenshots/02-sel4-components.png)
 
 ![Falkon on seL4](../sources/screenshots/03-sel4-start.png)
+
+## Step 6: Verify web content on both kernels
+
+With room for the recall service, both browsers opened. I required the right page body, visible URL and a separate DOM change before checking off the browsing tests.
+
+### Prompt Context
+
+**User prompt** — See Step 5 for the goal and screenshot request.
+
+**Assistant interpretation** — Exercise real sites and retain evidence.
+
+**Inferred user intent** — Make the result independently reviewable.
+
+**Commit (code)** — `c0cc72e` in Genode and `00fc751` in the ticket repository.
+
+### What I did
+
+- Loaded Example.org and Wikipedia on base-hw, then Genode.org and Wikipedia on seL4. Started `python3 -m http.server 8181 --bind 127.0.0.1 --directory scripts/03-web` from the ticket context in tmux (the actual directory argument was absolute). Used `http://10.0.2.2:8181/` from the guests. Captured QEMU framebuffers and converted the PPMs to PNG at native resolution.
+
+### Why
+
+- A start page is local. A network page can be static. Combining the two with a keyboard-triggered promise verifies input and repaint independently of remote page behavior.
+
+### What worked
+
+- Both monitors showed `Waiting for input` before `sendkey ret` and `JavaScript result = 42` afterward. Both GPTs passed `sgdisk --verify`. The test server returned HTTP 200 for each page request and was stopped after use.
+
+### What didn't work
+
+- On the first seL4 load, rapid `sendkey` delivery produced `https://genod/` and `ERR_NAME_NOT_RESOLVED`. Another address contained repeated characters. I slowed input, checked the rendered address and waited for the page body. The local server returned 404 for the optional favicon.
+
+### What I learned
+
+- Screenshot timing matters. The tab title changed before the old error page had repainted. The Genode.org screenshot records visible content while some resources were still loading.
+
+### What was tricky to build
+
+- The filtered seL4 capture contains 20 browser selector warnings. The terminal stream ran through `uniq`, so this is a retained line count only. There is no measured causal link to typing delays.
+
+### What warrants a second pair of eyes
+
+- Inspect missing glyphs on Wikipedia and profile errors in both serial excerpts. The prebuilt browser runs in single-process mode.
+
+### What should be done in the future
+
+- Keep source builds and performance experiments separate from the validated package test.
+
+### Code review instructions
+
+- From `sources` run `sha256sum -c screenshots.sha256`. Compare the two pairs below and the guest-specific files `hwspace.txt` and `selspace.txt`.
+
+### Technical details
+
+- All ten frames are 1024×768. The local monitor sockets were `hw.sock` and `falkon.sock` respectively.
+
+![Example.org on base-hw](../sources/screenshots/01-hw-example.png)
+
+![Wikipedia on base-hw](../sources/screenshots/04-hw-wikipedia.png)
+
+![Genode.org on seL4](../sources/screenshots/05-sel4-genode.png)
+
+![Wikipedia on seL4](../sources/screenshots/10-sel4-wikipedia.png)
+
+![base-hw before Enter](../sources/screenshots/06-hw-dom-before.png)
+
+![base-hw after Enter](../sources/screenshots/07-hw-dom-after.png)
+
+![seL4 before Enter](../sources/screenshots/08-sel4-dom-before.png)
+
+![seL4 after Enter](../sources/screenshots/09-sel4-dom-after.png)
+
+## Step 7: Publish the illustrated technical analysis
+
+I used the observed runs and pinned package sources to explain the browser port. The full article and ten captures are published together. The local ticket retains the patch, runtime excerpts and launcher commands.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> when ready,  write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+>  Commit and push the bsidian vault when done (go-go-parc vault).
+
+**Assistant interpretation** — Write and push a self-contained technical article.
+
+**Inferred user intent** — Explain the actual guest runs and their implications for the larger non-POSIX project.
+
+**Commit (code)** — `a95eae1542079fd66f559e450e2d530ea8033cfe` — Explain Chromium on Genode and seL4 with verified Falkon guest captures.
+
+### What I did
+
+- Read the matching QtWebEngine archive, Genode shared-memory plugin, compositor configuration and seL4 frame mapping path. Compared source behavior with filtered terminal history. Archived the 10 PNGs under `sources/screenshots`. Copied the full report and images into the dated Research folder.
+
+### Why
+
+- The code explains how a POSIX-shaped client can run on a microkernel. Pairing each mechanism with its observed evidence avoids treating a static source branch as a runtime trace.
+
+### What worked
+
+- `git push origin main` advanced `4e4810a` to `a95eae1`. `git ls-remote origin refs/heads/main` returned the full local commit hash. The staged change comprised 11 files. Unrelated untracked files in the vault were untouched.
+
+### What didn't work
+
+- No publication failure. The article documents remaining runtime warnings and the limits of the local build.
+- Local archival check: `git diff --cached --check` flagged `space before tab in indent` in the patch context. The leading space is a unified diff marker. I checked the source diff and reverse application separately and excluded only that indentation rule for this patch.
+
+### What I learned
+
+- The Qt source records a Chromium 122 baseline and a separate backport level. The alignment warning matches the allocator arithmetic, but physical residency was never measured.
+
+### What was tricky to build
+
+- Separate relative paths are necessary for the ticket and vault. Every copy was checked byte-for-byte. I stopped the local test server and both temporary guests after capturing the results.
+
+### What warrants a second pair of eyes
+
+- Keep the original guest logs separate from performance conclusions. The source metadata cannot certify a bit-identical rebuild.
+
+### What should be done in the future
+
+- Rebuild QtWebEngine from the downloaded source packages as a separate experiment. The present browser is prebuilt.
+
+### Code review instructions
+
+- Open the [technical report](../design-doc/02-running-chromium-on-sel4-with-genode-sculpt-os-and-falkon.md). Compare its body with the vault article after normalizing the image prefix. Check `git show --stat a95eae1` in the vault.
+
+### Technical details
+
+- Vault path `Research/2026/12/16/ARTICLE - Running Chromium on seL4 with Genode, Sculpt OS and Falkon.md`. Both raw disk images remain in the lab. The two guest sessions returned to their shells.
