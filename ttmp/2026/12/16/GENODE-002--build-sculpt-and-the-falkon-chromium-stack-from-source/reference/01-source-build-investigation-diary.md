@@ -133,3 +133,61 @@ I also tested the recovery path in a disposable depot before trusting it with Ch
 ### Technical details
 
 - `make -o wiped_build_dir -f tool/depot/mk/build_bin_archive vfs_pipe/2026-10-27 USER=cproc SPEC=x86_64 DEPOT_DIR="$PWD/build/probe" KEEP_BUILD_DIR=1 CROSS_DEV_PREFIX=/home/manuel/code/others/sculpt-lab/source/build/utils/usr/local/genode/tool/25.05/bin/genode-x86-`. The probe used its own bin directory.
+
+## Step 3: GRUB disk placement and serial checks
+
+The two kernel archives now contain local builds. I tested the PC boot path independently while the desktop and host Qt continued. The BIOS test used a 32 MiB temporary disk containing a minimal ext2 filesystem. No guest operating system ran in this check.
+
+The local loader printed SOURCE-GRUB-GPT3 on both TCG and KVM. This established that it read the intended filesystem and executed its configuration.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> (same as Step 1, continuing the source build)
+
+**Assistant interpretation** — Continue the full source build and verify the intermediate output.
+
+**Inferred user intent** — Make the experiment repeatable and document failed attempts.
+
+**Commit (code)** — `ee8fae1` in sculpt-source
+
+### What I did
+
+- Built GRUB for i386-pc. Created an ordinary GPT file using `sgdisk` and an 8 MiB FAT volume with `mformat`. Used `mke2fs -q -F -t ext2 -E offset=12582912 -d root probe.img 16384` for the test payload.
+
+### Why
+
+- The original port uses mounted loop devices to run grub-install. For a contiguous core image the two sector references are sufficient. Keeping this operation inside a file avoids privileged device access.
+
+### What worked
+
+- The 189 KiB core fit in the MiB-aligned BIOS partition. The generated Vera Mono font matched the distributed font at SHA-256 `01627dee20f310b878792fb119e53b9b9d67cd31e924ab444f2fcc3e46989b90`.
+
+### What didn't work
+
+- A 15-second serial-stdio probe timed out. On TCG with serial output redirected to a file GRUB reported `can't find command 'echo'`. Embedded the echo module and repeated on each accelerator.
+
+### What I learned
+
+- The configuration requires an explicit root. `(hd0,gpt3)/boot/grub` selects the partition populated by Genode.
+
+### What was tricky to build
+
+- Used the offsets in GRUB boot.h and diskboot.S. Verified that grub-mkimage set the sector count before moving the first continuation sector from 2 to 2049.
+
+### What warrants a second pair of eyes
+
+- The test covers the BIOS path. Both EFI builds must still finish. Firmware data and typefaces remain data inputs.
+
+### What should be done in the future
+
+- Check the final assembled images, including the Bender handoff and the real guest kernel.
+
+### Code review instructions
+
+- Review `tool/pack-sculpt-boot` and the optional image arguments in `tool/run/image/disk`. The assembly script halted on the still-incomplete manifest as expected.
+
+### Technical details
+
+- `qemu-system-x86_64 -machine q35,accel=kvm -cpu host -m 256 -nic none -display none -serial file:kvm.txt -monitor stdio -drive file=probe.img,format=raw,snapshot=on`. The test config directed terminal output to serial and echoed the marker.
