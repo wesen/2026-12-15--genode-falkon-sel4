@@ -1,0 +1,4 @@
+[submodule "genode"]
+	path = genode
+	url = git@github.com:wesen/genode-sculpt.git
+	branch = sculpt-source

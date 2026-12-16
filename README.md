@@ -6,4 +6,20 @@
 - [Investigation diary](ttmp/2026/12/16/GENODE-001--run-falkon-on-sculpt-os-and-sel4/reference/01-investigation-diary.md)
 - [Open work](ttmp/2026/12/16/GENODE-001--run-falkon-on-sculpt-os-and-sel4/tasks.md)
 
-This repository holds research notes. The local builds and Genode checkout live in `/home/manuel/code/others/sculpt-lab`. Use `docmgr status --summary-only` here to inspect the ticket.
+Run `docmgr status --summary-only` here to inspect both tickets.
+
+## Source build
+
+[GENODE-002](ttmp/2026/12/16/GENODE-002--build-sculpt-and-the-falkon-chromium-stack-from-source/index.md) follows the x86_64 source build for seL4 and base-hw. See the [investigation diary](ttmp/2026/12/16/GENODE-002--build-sculpt-and-the-falkon-chromium-stack-from-source/reference/01-source-build-investigation-diary.md), [package roots](ttmp/2026/12/16/GENODE-002--build-sculpt-and-the-falkon-chromium-stack-from-source/sources/roots) and [target archive list](ttmp/2026/12/16/GENODE-002--build-sculpt-and-the-falkon-chromium-stack-from-source/sources/closure).
+
+Clone with SSH access to both private repositories.
+
+```sh
+git clone --recurse-submodules git@github.com:wesen/2026-12-15--genode-falkon-sel4.git
+cd 2026-12-15--genode-falkon-sel4
+git submodule status
+```
+
+The [Genode submodule](genode) pins the source revision. The branch `sculpt-source` descends from the Codeberg tag `sculpt-26.10`. The earlier `sculpt-falkon` branch records the packaged-browser experiment. Push code changes to the Genode repository before committing a new submodule pointer here.
+
+The checkout includes the local changes and build scripts. The Genode cross toolchain, versioned depot sources, host Qt build, disk images and transient logs live outside Git. The GRUB, gnulib and Morbo revisions are pinned by [the boot preparation script](genode/tool/prepare-sculpt-boot). The optional [HTML host](genode/repos/gems/experiments/html_window) uses a separate Sculpt deployment.
