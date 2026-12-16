@@ -75,3 +75,61 @@ At 15:35 UTC the first thirteen non-Qt archives had completed and the Qt host so
 ### Technical details
 
 - `grep -vE "/(qt6_|falkon_qt6)" build/closure | xargs ./tool/depot/build -k -j6 CROSS_DEV_PREFIX=/home/manuel/code/others/sculpt-lab/source/build/utils/usr/local/genode/tool/25.05/bin/genode-x86-` selected 105 archives.
+
+## Step 2: host configuration and archive retries
+
+The Qt 6.8.3 configure step located a partially installed Clang package. The Clang-based translation parser is optional in this host build. Disabling its discovery let CMake generate the build and start compiling.
+
+I also tested the recovery path in a disposable depot before trusting it with Chromium objects. The bootloader experiment proceeded separately.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> (same as Step 1, continuing the source build)
+
+**Assistant interpretation** — Continue the full source build and verify the intermediate output.
+
+**Inferred user intent** — Make the experiment repeatable and document failed attempts.
+
+**Commit (code)** — `9797219` in sculpt-source
+
+### What I did
+
+- Ran `cmake -S contrib/qt6-host-*/src/lib/qt6 -B build/tool/qt6.8.3/25.05 -DCMAKE_DISABLE_FIND_PACKAGE_WrapLibClang=ON` followed by `./tool/tool_chain_qt6 build MAKE_JOBS=5`.
+
+### Why
+
+- ClangTargets.cmake reported missing `/usr/lib/llvm-15/lib/libclangBasic.a`. The cross compiler is independent of this host feature.
+
+### What worked
+
+- The second configuration reached compilation. A direct make retry of the pipe plugin preserved a marker and reported zero COMPILE steps.
+
+### What didn't work
+
+- `vfs_pipe/2026-10-22` gave `Error: source-archive hash file missing`. Corrected to 2026-10-27. A loop with a combined option string compiled plugin.o twice. Passing `-o wiped_build_dir` as two arguments worked.
+
+### What I learned
+
+- `KEEP_BUILD_DIR=1` only controls cleanup. The initial wipe is a separate make prerequisite.
+
+### What was tricky to build
+
+- The first GRUB bootstrap got HTTP 502 from Savannah. It removed its temporary clone. Reinitialized gnulib and fetched the same commit from coreutils/gnulib. Bootstrap completed.
+
+### What warrants a second pair of eyes
+
+- Bender directly addresses the BIOS data area. GCC 13 diagnosed array bounds. I retained the warnings and demoted only that diagnostic in Morbo. Review them before testing physical machines.
+
+### What should be done in the future
+
+- Test the loader in QEMU. Validate Qt target output after the local GN installation appears.
+
+### Code review instructions
+
+- Check the arrays in `tool/build-sculpt-qt` and compare `tool/prepare-sculpt-boot` with `tool/boot/README` and GRUB's source script.
+
+### Technical details
+
+- `make -o wiped_build_dir -f tool/depot/mk/build_bin_archive vfs_pipe/2026-10-27 USER=cproc SPEC=x86_64 DEPOT_DIR="$PWD/build/probe" KEEP_BUILD_DIR=1 CROSS_DEV_PREFIX=/home/manuel/code/others/sculpt-lab/source/build/utils/usr/local/genode/tool/25.05/bin/genode-x86-`. The probe used its own bin directory.
