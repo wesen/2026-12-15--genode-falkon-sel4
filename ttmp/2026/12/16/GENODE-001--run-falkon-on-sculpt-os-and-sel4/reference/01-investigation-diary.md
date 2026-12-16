@@ -1,0 +1,260 @@
+---
+Title: Investigation diary
+Ticket: GENODE-001
+Status: active
+Topics:
+    - genode
+DocType: reference
+Intent: long-term
+Owners: []
+RelatedFiles:
+    - Path: abs:///home/manuel/code/others/sculpt-lab/genode-26.10/repos/pc/src/app/pc_discover/boot_fb.h
+      Note: Framebuffer quota calculation
+    - Path: abs:///home/manuel/code/others/sculpt-lab/genode-26.10/repos/pc/src/app/pc_discover/main.cc
+      Note: Discovery rewrites the framebuffer quota
+    - Path: abs:///home/manuel/code/others/sculpt-lab/genode-26.10/tool/depot/mk/pgp.inc
+      Note: Parallel GPG verification change
+ExternalSources: []
+Summary: Investigation history and evidence for the KVM, depot, seL4 and Falkon experiments.
+LastUpdated: 2026-12-16T09:02:17.101371536-05:00
+WhatFor: ""
+WhenToUse: ""
+---
+
+# Investigation diary
+
+The first three entries reconstruct the December 16 experiments from observed commands and output. The fourth records the documentation handoff. No implementation commit was made in the Genode checkout.
+
+## Step 1: Establish a KVM baseline
+
+I wanted to see a working Chromium derivative on an existing microkernel before designing a new runtime. I first ran the official Sculpt image to separate host virtualization problems from changes to the OS.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> I want to build chromium from source and ultimately run it on baremetal without posix. How would you approach this?
+
+> are there microkernel ports of chromium already?
+
+> ok, so actually we should first try running and building sculpt os / falkon / sel4 running i guess on qemu or so?
+
+> how can i configure kvm?
+
+**Assistant interpretation** — Check available ports and boot an existing system.
+
+**Inferred user intent** — Establish a reference for a future native runtime.
+
+### What I did
+
+- Ran `v8src/v8/out/x64.release/d8 --jitless -e 'print(6*7)'` on Linux. Downloaded `sculpt-26-10.img` from Genode and tried TCG, then KVM. Captured the guest screen using the QEMU monitor.
+
+### Why
+
+- Genode has a documented Falkon deployment. Fuchsia provides a second relevant codebase, but the Sculpt demonstration targets seL4 directly.
+
+### What worked
+
+- V8 printed `42`. Both QEMU runs reached the stock desktop. The host monitor returned `kvm support: enabled`. The saved baseline is `sculpt-desktop.png` in the lab.
+
+### What didn't work
+
+- `ls -l /dev/kvm` returned `ls: cannot access '/dev/kvm': No such file or directory` inside the sandbox. On the host the device existed and the paused QEMU probe succeeded. No group or firmware change was needed.
+
+### What I learned
+
+- Device visibility depends on where the command runs. The original claim that the host lacked KVM was incorrect.
+
+### What was tricky to build
+
+- `/proc/misc` listed `232 kvm` even when the device was hidden. Running the same test on the host resolved the discrepancy.
+
+### What warrants a second pair of eyes
+
+- The official image is base-hw. Its successful boot says nothing yet about a seL4 build or browser rendering.
+
+### What should be done in the future
+
+- Keep the baseline image separate from custom disks.
+
+### Code review instructions
+
+- Compare `sculpt-desktop.png` with a fresh stock boot in a disposable snapshot. Inspect `info kvm` in the monitor.
+
+### Technical details
+
+- Intel Core i7-1165G7, QEMU 8.2.2, Q35, 4096 MiB, `-cpu host` and `-nic none` for the stock KVM run.
+
+## Step 2: Compile the seL4 base and resolve package dependencies
+
+I assembled a pinned Sculpt tree and used the upstream Falkon package. The seL4 base was unavailable in the public depot, so I compiled it locally. This stage produced the core and kernel independently of browser startup.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> /goal build genode with falkon chromium
+
+**Assistant interpretation** — Build a browser-equipped Genode image.
+
+**Inferred user intent** — Exercise the Chromium engine in an existing microkernel stack.
+
+### What I did
+
+- Used `git clone --depth 1 --branch sculpt-26.10 https://codeberg.org/genodelabs/genode.git genode-26.10`. Ran `./tool/create_builddir x86_64`, enabled the required repositories and disk image backend, then prepared `grub2` and `sel4` with `./tool/ports/prepare_port`. Unpacked mtools, e2tools and the Genode 25.05 Ubuntu toolchain locally. Installed future, ply, pyfdt and CMake below 4 in a local Python environment.
+
+### Why
+
+- Reusing signed Qt and Falkon packages keeps the initial result attributable to integration work. Rebuilding the missing base makes the seL4 test possible.
+
+### What worked
+
+- `genode-x86-gcc --version` reported GCC 14.2.0. The local `base-sel4-x86/2026-12-16` directory contained `core-sel4.a`, `sel4-pc`, `ld.lib.so` and `timer`. The browser dependency query returned 96 entries.
+
+### What didn't work
+
+- `git clone --depth 1 --branch 26.10 https://github.com/genodelabs/genode.git` failed with `fatal: Remote branch 26.10 not found in upstream origin`. The Codeberg tag worked.
+- `xargs ./tool/depot/download -j8 < build/archives` reported `Error: failed to download 'https://depot.genode.org/genodelabs/bin/x86_64/base-sel4-x86/2026-10-22.tar.xz'`. The depot directory returned HTTP 404.
+- `xargs ./tool/depot/download -j8 < build/hw-archives` reported `Error: could not verify 'genodelabs/pkg/bsd_audio/2026-10-22', signature does not match`. Serial verification of that cached package succeeded.
+- `./tool/depot/extract genodelabs/src/base-sel4-x86` failed at `_check_hash`. I ran `./tool/depot/extract genodelabs/src/base-sel4-x86 UPDATE_VERSIONS=1` to give the local revision its own identity. The reason for the hash difference remains unresolved.
+
+### What I learned
+
+- The GPG fallback shared one temporary dearmored keyring per publisher. Concurrent verification could remove another operation's keyring. Using a per-process suffix preserved verification and allowed parallel downloads.
+
+### What was tricky to build
+
+- Two API downloads failed transiently. HTTP HEAD returned 200 for both. Retrying missing archives through `tool/depot/mk/downloader -k -j6` completed the set. I checked completeness with `./tool/depot/dependencies cproc/pkg/x86_64/falkon_qt6-jemalloc/2026-10-27`.
+
+### What warrants a second pair of eyes
+
+- Review the local hash change and verify the exact inputs before relying on reproducibility. The upstream seL4 source revision was `cd6d3b8c25d49be2b100b0608cf0613483a6fffa` plus Genode patches.
+
+### What should be done in the future
+
+- Determine why the local source recipe differs from the published hash. Keep the local identity distinct.
+
+### Code review instructions
+
+- From `genode-26.10` inspect `git diff -- tool/depot/mk/pgp.inc repos/base-sel4/recipes/src/base-sel4-x86/hash`. Compare the port revision against `repos/base-sel4/ports/sel4.port`.
+
+### Technical details
+
+- Source checkout `04b91c7`. New recipe digest `7ca53b61e52f1cf68c1999f49108edc7b373bb08`. The browser and QtWebEngine source archives were fetched as dependencies. Their binaries came from the signed depot.
+
+## Step 3: Test the disk deployment and isolate the black screen
+
+I built two disks with the same deployment. seL4 reached Genode user space but the framebuffer did not produce a desktop. The comparison guest progressed as far as a Falkon extension log.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> guest can go onine, it's fine
+
+> it's fine, you can test bigger, it's all super mega sandboxed anyway, sel4 withiin qemu
+
+**Assistant interpretation** — Allow network access and broader browser tests.
+
+**Inferred user intent** — Check real browsing after verifying the display.
+
+### What I did
+
+- Selected `deploy: falkon_web_browser`, enabled the PC NIC, and moved the 576 MiB depot out of the boot module into the disk filesystem. Renamed the imported `sel4-pc` to the boot tool's expected `sel4`. Built with `./build-falkon.sh` and `./build-falkon.sh hw` from the lab.
+
+### Why
+
+- Embedding the full depot would exceed the requested 256 MiB Bender relocation window. The disk layout keeps the package set accessible through the existing Sculpt storage mechanism.
+
+### What worked
+
+- `sgdisk --verify ../sculpt-falkon-sel4.img` reported `No problems found.` The seL4 console reached `Booting all finished, dropped to user space` and detected AHCI. Base-hw logged `Falkon: 1 extensions loaded`.
+
+### What didn't work
+
+- `./run-falkon.sh -display none -monitor unix:falkon.sock,server=on,wait=off` produced a black display. The console repeated `Warning: flush page table entries - mapping cache full - PD: init -> runtime -> boot_fb out of RAM`. Reducing 1280×800 to 1024×768 did not clear the warning. Increasing the static framebuffer allocation to 16 MiB and adjusting other quotas still left the display black.
+- The base-hw comparison logged `Cannot create directory //.local/share/falkon/QtWebEngine/Default. Error: FILE_ERROR_ACCESS_DENIED.` and `Warning: __sys_statfs: statfs not implemented`. I did not establish their impact on rendering.
+
+### What I learned
+
+- `pc_discover` writes the active quota after display detection. The calculation ignores the static value. This is a testable hypothesis for why the edit had no visible effect.
+
+### What was tricky to build
+
+- At 1024×768 the console reported pitch 4096. The source computes `4096 × 768 + 1048576 = 4194304` bytes. The actual live value still needs measurement. A second change added two vCPUs for the GUI affinity, so the last run varied more than one input.
+
+### What warrants a second pair of eyes
+
+- Check profile permissions and guest networking separately. The package uses `--single-process` and `--no-sandbox`. QEMU isolation does not restore Chromium process separation.
+
+### What should be done in the future
+
+- Capture the live board option and the base-hw display. Verify rendering, JavaScript and network access independently. No browsing result has been established.
+
+### Code review instructions
+
+- Inspect `repos/pc/src/app/pc_discover/main.cc` around line 113 and `boot_fb.h` around line 41. Compare `tmux -L sculpt-lab capture-pane -pt quota -J -S -300` with the same command targeting `hw`.
+
+### Technical details
+
+- Final test disks measured about 689 MiB on seL4 and 626 MiB on base-hw. Q35, KVM, 6144 MiB, two vCPUs, E1000 user networking, disk snapshots. The launchers and dirty source tree remain in the lab.
+
+## Step 4: Pause implementation and establish the documentation repository
+
+I stopped changing the guests and collected their console state for the handoff. I created a separate Git repository for docmgr so the work remains reviewable without committing large binaries.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> commit at appropriate intervals and keep a detailed diary as you work (using the diary format from the skill) don't forget the diary
+
+> actually holkd on.
+
+> create a small repo to keep the docmgr ticket and design doc and the diary.
+
+> in ~/code/wesen/2026-12-15--xxx
+
+**Assistant interpretation** — Pause engineering and preserve a detailed record.
+
+**Inferred user intent** — Resume from evidence without conflating documentation with a completed port.
+
+### What I did
+
+- Initialized `main`, configured `.ttmp.yaml`, created GENODE-001 and added a design document and this diary. Used `docmgr task add`, `task check` and `doc relate` to record progress and link the lab.
+
+### Why
+
+- The date prefix identifies the requested repository. Docmgr used the actual work date for the ticket.
+
+### What worked
+
+- `docmgr status --summary-only` resolved the new repository's own root. The first checkpoint was `413ad01`, “Document the Sculpt and Falkon experiment in GENODE-001”.
+
+### What didn't work
+
+- No repository creation failure. The write boundary required approval outside the original workspace.
+
+### What I learned
+
+- Reading the already-running comparison console supplied stronger evidence than the existence of the disk alone.
+
+### What was tricky to build
+
+- The source directory and launchers are external. This documentation commit cannot reconstruct those uncommitted changes by itself.
+
+### What warrants a second pair of eyes
+
+- Keep the distinction between guest startup, extension loading and verified rendering in later updates.
+
+### What should be done in the future
+
+- On resumption, check guest state and the current source diff before starting new builds. Keep the implementation paused until requested.
+
+### Code review instructions
+
+- Run `docmgr doctor --ticket GENODE-001`, `docmgr task list --ticket GENODE-001` and `git status --short` from this repository.
+
+### Technical details
+
+- Lab root `/home/manuel/code/others/sculpt-lab`. The last inspected tmux sessions were `quota` and `hw` under server `sculpt-lab`. I issued no stop or restart during the documentation handoff.
