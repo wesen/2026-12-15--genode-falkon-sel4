@@ -256,3 +256,148 @@ The code generator in V8 needs a range of virtual addresses for machine code. In
 A maximum virtual code range is different from the amount of physical memory currently in use. A reservation constrains which addresses the allocator can subsequently use. Committing pages and mapping them consumes other resources. Likewise, the runtime package's 2 GiB RAM quota is a budget for the component. It is not a measurement of the cost of opening a tab. Interpreting these quantities as interchangeable would lead to incorrect conclusions about how many applications could run simultaneously.
 
 The patch history records separate changes for V8 stack limits, file locking, socket pools and shared memory. These changes remain relevant even if we remove every Qt widget. A port without a Unix kernel can retain a POSIX programming interface implemented by libraries and services. To remove that programming interface as well, one would have to replace the individual contracts used by Chromium and its dependencies. The shared-memory example gives a precise unit of work for that larger project.
+
+## From the power button to the first Genode component
+
+A source-built application does not tell us which program first executed after the firmware. In the original PC image, the Genode run tool copied a boot sector template and a checked-in Bender binary. To include the loaders in the source experiment, we traced the template to its build instructions and the binary to the revision identified in `tool/boot/README`.
+
+| Input | Selected revision | Function |
+|---|---|---|
+| [GRUB](https://github.com/alex-ab/grub/tree/c4cf2c1728b80a3bb37a4a68c38cc739d2894a8e) | `c4cf2c1` | Loads the boot configuration and Multiboot2 modules |
+| [gnulib](https://github.com/coreutils/gnulib/tree/9f48fb992a3d7e96610c4ce8be969cff2d61a01b) | `9f48fb9` | Supplies portability code used in building GRUB |
+| [Morbo](https://github.com/alex-ab/morbo/tree/77a69185981de373905ae7e9c4ae24cd5cb1ac99) | `77a6918` | Provides the Bender loader used by Genode |
+
+The Genode port selects a particular GRUB revision. When the original gnulib server returned HTTP 502, we fetched the same revision from a mirror and passed the directory to GRUB's bootstrap script. Using the commit recorded by GRUB kept the input fixed. We built i386-pc, i386-efi and x86_64-efi targets.
+
+Bender accesses the BIOS data area at fixed physical addresses. GCC 13's array bounds analysis rejected some of those accesses under the project's warnings-as-errors configuration. We allowed that diagnostic to remain a warning in the freestanding build and left the rest of the warning policy in place. The resulting binary is a 32-bit ELF executable. Its version string includes a dirty-tree suffix because of the change to the build flags. This test does not establish that every physical machine implements the firmware behavior that Bender expects.
+
+### Constructing a disk without a mounted filesystem
+
+The disk contains a GUID Partition Table, or GPT. The first partition holds the BIOS version of GRUB's core image. The second contains a FAT filesystem for the EFI loaders. The third is the ext2 volume that holds the boot modules and the runtime depot. The two boot mechanisms use different files to reach the same configuration.
+
+| Partition | Initial sector | Purpose |
+|---|---:|---|
+| 1 | 2,048 | Reserve one MiB for the contiguous BIOS core image |
+| 2 | 4,096 | Store the EFI filesystem and its two boot programs |
+| 3 | 24,576 in the assembled image | Store the Genode scenario and its files |
+
+All sector numbers here use 512-byte sectors. The observed BIOS core was about 189 KiB. The two EFI programs were 576 and 860 KiB. The layout reserves MiB-aligned space for each region. These figures explain why the images fit. They are specific to the module selection in this build.
+
+The original GRUB installation script mounts loop devices and runs the installer against them. For the fixed layout in this experiment, the [packing script](https://github.com/wesen/genode-sculpt/blob/sculpt-source/tool/pack-sculpt-boot) can write the required sectors directly to an ordinary file. The essential property is that the core image occupies consecutive sectors. This is also the limit of the implementation. It is not a general GRUB installer for an existing filesystem.
+
+The first-stage image contains the address of the first core sector at offset `0x5c`. At the end of the first core sector, GRUB stores a record describing where to continue reading. The record has a 64-bit starting sector, a 16-bit count and a 16-bit destination segment. The script checks the existing record and the size bound before updating the two starting sectors.
+
+```text
+boot.img at 0x5c                 2048
+core.img at byte 512 - 12        2049
+number of continuation sectors   ceil(core_bytes / 512) - 1
+```
+
+The script preserves the partition information in the protective MBR. It copies the generated FAT filesystem into the second region and leaves provision for the Genode run tool to replace the placeholder third partition. That replacement explains why inspecting the small template and inspecting the final disk give different third-partition offsets.
+
+An independent test used a small temporary ext2 volume and a GRUB configuration that selected a serial terminal and printed `SOURCE-GRUB-GPT3`. The first useful diagnostic came from GRUB itself. It reported that the `echo` command was missing. That was already evidence that the loader had found the intended configuration. Adding the echo module produced the marker under BIOS with both QEMU's software emulator and KVM. The x86-64 EFI image produced the same marker with OVMF. The 32-bit EFI image was built but not exercised.
+
+### Why the browser depot lives on disk
+
+The seL4 boot menu loads Bender with `phys_max=256M`. Its modules include the seL4 kernel and an ELF file containing the initial Genode system. Bender needs to place these modules in the permitted physical address range. Increasing guest RAM to six GiB leaves that early relocation constraint unchanged.
+
+The packaged QtWebEngine core library alone measured 237,620,128 bytes. The rest of the browser, the libraries for the desktop and the initial Genode modules must also be accounted for. Including the entire depot in the initial ELF would exceed the allowed range. The [Sculpt run script](https://github.com/wesen/genode-sculpt/blob/sculpt-source/repos/gems/run/sculpt.run) therefore assembles the depot, extracts its contents into the run directory's `depot` subdirectory and removes the initial `depot.tar` module when the scenario selects `depot_on_disk`.
+
+This changes when a library becomes available. The kernel can enter user space before the desktop can load the browser. The AHCI driver must expose the disk, the partition service must find the third partition, the filesystem component must serve ext2, and the ROM service must obtain files from that filesystem. A ROM session gives a component a read-only view of a named object. Here the service implements those views by reading and caching files.
+
+```mermaid
+flowchart TD
+    B["Firmware and GRUB"] --> M["Bender and boot modules"]
+    M --> K["seL4 and Genode core"]
+    K --> I["Initial components"]
+    I --> D["AHCI and partition discovery"]
+    D --> F["ahci-0.3.fs serves ext2"]
+    F --> R["depot and cached_fs_rom"]
+    R --> A["Application and shared libraries"]
+    I --> W["GUI services and window manager"]
+    A --> W
+```
+
+The third partition has a second function. The desktop needs writable state. In the earlier experiment, reducing the ext2 filesystem to the smallest size that would contain its existing files left too little space for the window layouter's state. We retained the tested 1,024 MiB volume and the `GENODE*` partition label. The control run directory measured about 660 MiB. This choice preserves space for runtime writes without loading a GiB into the boot module area.
+
+The other PC change concerns display memory. A single 1,024 by 768 buffer at four bytes per pixel occupies 3,145,728 bytes. That arithmetic excludes back buffers, mappings and service overhead. The earlier experiment found that PC discovery rewrote the configured framebuffer quota. Our change makes the generated quota at least the configured floor and explicitly builds `app/pc_discover` into the scenario. Editing only the static configuration would leave the runtime calculation in control.
+
+## Replacing Falkon with one HTML document
+
+Once the build separates interfaces from implementations, we can ask how much of the application is necessary to display a page. Our second application has one window and no tab model, address bar, history menu or browser toolbar. Its local input is a single HTML document with embedded CSS and JavaScript. The native code reads it from `/index.html` and hands it to a Qt web view.
+
+The [complete native host](https://github.com/wesen/genode-sculpt/blob/sculpt-source/repos/gems/experiments/html_window/src/app/html_window/main.cpp) includes error handling for a missing ROM file. Its central operation is short enough to examine directly.
+
+```cpp
+QWebEngineView window;
+window.setWindowTitle("HTML window");
+window.setHtml(QString::fromUtf8(html.readAll()));
+window.show();
+return app.exec();
+```
+
+The `QApplication` constructed earlier owns the event loop. The `QWebEngineView` has no parent widget, so it becomes a top-level window. Calling `setHtml` supplies a document to Chromium. The local file does not need a web server, DNS or an external stylesheet. The component's configuration exposes the file through a ROM entry in the virtual filesystem.
+
+The [deployment](https://github.com/wesen/genode-sculpt/blob/sculpt-source/repos/gems/sculpt/deploy/html_window) uses the same window manager as the browser. A separate package, `lab/pkg/html_window/local`, replaces the executable, removes `libFalkonPrivate.lib.so` and the Falkon theme, and supplies the new document. The initial prototype deliberately retained much of the known working Qt runtime configuration. Eliminating unused plugins requires an additional measurement. The package already runs without a Falkon binary.
+
+### The control experiment
+
+We first paired the compiled host with the earlier packaged engine. This isolated a question we could answer while our own Chromium build was still running. Does the host start, display HTML and deliver input to a JavaScript handler on a Genode desktop?
+
+![Base-hw control before input](../sources/screenshots/01-html-hw-packaged-41.png)
+
+*The packaged QtWebEngine control on base-hw. The window manager draws the border and title. The document draws the counter, number field, button and status line. The viewport reports its own size in CSS pixels.*
+
+The page initially contains the number 41. The input element contains 1. The script focuses it, installs a form submit handler and changes the status to Ready. We issued `sendkey ret` through the QEMU monitor. An ordinary form submission would navigate away from the current document. The handler prevents that default action, reads the numeric input and writes the sum to the output element.
+
+```js
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  count.value = String(Number(count.value) + input.valueAsNumber);
+  statusLabel.textContent = 'Input received';
+};
+```
+
+![Base-hw control after input](../sources/screenshots/02-html-hw-packaged-42.png)
+
+*The second framebuffer capture shows 42 and the updated status. Both captures came from QEMU's display. The host did not run the document in a Linux browser to produce the figures.*
+
+The changed text is evidence of more than successful HTML parsing. The guest had to deliver an input event, run a JavaScript callback, update a DOM node and present the result. It says little about JavaScript throughput, graphics acceleration or the ability to load a remote page. Keeping that distinction explicit makes a small test informative.
+
+### Where the key and the pixels go
+
+In Qt Base, the Genode platform plugin translates the operating system's window and input interfaces to Qt's platform abstraction. One concrete line in `qgenodeplatformwindow.cpp` maps `Input::KEY_ENTER` to `Qt::Key_Return`. The web view translates Qt events into events that Chromium's content layer can process. Blink implements form submission and asks V8 to run the registered JavaScript callback.
+
+For software painting, `QGenodeWindowSurface::flush` in `qgenodewindowsurface.cpp` constructs a `QImage` over the window framebuffer. It draws changed rectangles into that image and calls the platform window's `refresh` operation for each rectangle. This source path explains one way a Qt application presents pixels to Genode. The screenshots demonstrate the final visible change. They do not trace every internal compositor call.
+
+```mermaid
+sequenceDiagram
+    participant G as Genode input and GUI
+    participant Q as Qt platform and web view
+    participant B as Chromium and Blink
+    participant J as JavaScript in V8
+    G->>Q: Enter key for the focused window
+    Q->>B: Keyboard event
+    B->>J: Dispatch form submit
+    J->>B: Update output and status nodes
+    B->>Q: Present changed content
+    Q->>G: Refresh the window surface
+```
+
+### Which parts of Qt are still necessary?
+
+The stripped host occupies 24 KiB on disk. Its ELF dynamic section has 22 `DT_NEEDED` entries. Among them are Qt WebEngine Widgets, WebEngine Core, Quick, QML, Network, GUI and Core. The application contains no QML files of its own. Removing QML from the application language and removing the QML runtime from the target are distinct experiments. The direct dependency list gives us a way to detect the second change if we make it.
+
+There are three natural implementation choices for a desktop whose applications use JavaScript.
+
+| Choice | Window ownership | What must change |
+|---|---|---|
+| One full-screen page with draggable elements | One web view owns all application surfaces | Implement window placement, keyboard focus and app lifetime in JavaScript |
+| One native host per application | Sculpt manages top-level windows | Package each document, define its service routes and measure per-instance resource use |
+| A Qt-free Chromium embedder | A native component integrates Chromium directly with Genode | Replace Qt's content client, event integration, surface presentation and application callbacks |
+
+The first option is simple when the objective is a single interactive surface. A failure of the enclosing process affects every application on it. The second preserves Sculpt's independent window management. We tested one instance. The next informative measurement would start a second instance and record the additional RAM, capability consumption and time to the first paint. A shared library file can be cached while JavaScript heaps, backing buffers and per-instance state remain private. Measuring the size of the executable cannot answer that question.
+
+For the third option, the existing source identifies the interfaces that must be replaced. The generated GN configuration references `src/core/ozone/ozone_extra.gni`. Ozone is Chromium's platform interface for operations such as managing native windows and surfaces. The port supplies `ozone_platform_qt.cpp`, `platform_window_qt.cpp` and `surface_factory_qt.cpp`. The code above that layer also uses `content_browser_client_qt.cpp`, `browser_main_parts_qt.cpp` and `render_widget_host_view_qt.cpp`. Replacing just the final framebuffer copy would leave substantial dependencies on Qt.
+
+A minimal experiment would keep the existing Chromium port and try a single software-rendered view supplied by a new embedder. The acceptance test could use the same local document, the same Enter key and the same two strings. Even success there would leave downloads, authentication prompts, input methods, clipboard policy and accessibility to be addressed individually. Reusing Qt is a practical choice for studying HTML applications immediately. A direct port is justified when replacing that integration is itself the research question.
