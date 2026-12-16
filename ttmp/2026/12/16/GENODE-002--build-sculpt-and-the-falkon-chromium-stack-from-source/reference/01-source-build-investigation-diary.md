@@ -191,3 +191,61 @@ The local loader printed SOURCE-GRUB-GPT3 on both TCG and KVM. This established 
 ### Technical details
 
 - `qemu-system-x86_64 -machine q35,accel=kvm -cpu host -m 256 -nic none -display none -serial file:kvm.txt -monitor stdio -drive file=probe.img,format=raw,snapshot=on`. The test config directed terminal output to serial and echoed the marker.
+
+## Step 4: system archive reconciliation and EFI verification
+
+The first batch finished at approximately 16:32 UTC. Genode recorded 9,697 COMPILE lines and 105 distinct created paths. I checked output markers and dependency resolution independently.
+
+I also booted a second copy of the loader test payload using 64-bit OVMF. Serial output contained the same SOURCE-GRUB-GPT3 marker.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> (same as Step 1, continuing the source build)
+
+**Assistant interpretation** — Continue the full source build and verify the intermediate output.
+
+**Inferred user intent** — Make the experiment repeatable and document failed attempts.
+
+**Commit (code)** — `ee8fae1` tested without further code changes
+
+### What I did
+
+- Compared `grep created system-source.log` results against the filesystem and reran `xargs ./tool/depot/dependencies <build/roots`.
+
+### Why
+
+- A successful parallel build with keep-going enabled needs a completeness check.
+
+### What worked
+
+- The two bin trees contained 105 .hash files. Only the eight expected cproc browser and Qt paths remained unresolved.
+
+### What didn't work
+
+- The first EFI launch request timed out at automatic review. Retrying the same offline disk test succeeded.
+
+### What I learned
+
+- The 576 KiB and 860 KiB EFI files fit the new FAT volume. The latter ran with the host's 4M OVMF code and a private variables file.
+
+### What was tricky to build
+
+- Used `mcopy -i efi.img@@2097152 ../disk/boot/grub2/grub2_64.efi ::efi/boot/bootx64.efi` before expanding the disk and recreating partition three.
+
+### What warrants a second pair of eyes
+
+- Booting the 64-bit firmware establishes nothing about the 32-bit loader. The older BIOS test also only exercised GRUB.
+
+### What should be done in the future
+
+- Finish the local Qt tools. Then check target Qt and Chromium compilation and image contents.
+
+### Code review instructions
+
+- Inspect the three serial files `build/boot/test/{marker,kvm,efi}.txt`. Each contains the same string from the payload.
+
+### Technical details
+
+- `du -sh depot/*/bin` reported 45 MiB for cproc and 103 MiB for genodelabs at this stage. A .hash file records depot ingredients and cannot substitute for hashing the payload bytes.
