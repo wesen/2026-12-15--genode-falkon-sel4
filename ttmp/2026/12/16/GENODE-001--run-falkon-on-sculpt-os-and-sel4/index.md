@@ -17,7 +17,7 @@ WhenToUse: ""
 
 # Run Falkon on Sculpt OS and seL4
 
-**Paused after image assembly and guest startup.** The base-hw guest reached Falkon initialization. The seL4 guest started Genode but showed a black screen. Neither guest has a verified page-rendering result.
+**Both guests have opened Falkon.** Public site and interactive tests are underway.
 
 Read the [design](design-doc/01-booting-sculpt-with-falkon-on-sel4.md) for the system boundary and the [diary](reference/01-investigation-diary.md) for reproduction commands, failures and the handoff. Track work in [tasks](tasks.md) and [changelog](changelog.md).
 

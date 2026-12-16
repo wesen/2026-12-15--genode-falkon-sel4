@@ -258,3 +258,69 @@ I stopped changing the guests and collected their console state for the handoff.
 ### Technical details
 
 - Lab root `/home/manuel/code/others/sculpt-lab`. The last inspected tmux sessions were `quota` and `hw` under server `sculpt-lab`. I issued no stop or restart during the documentation handoff.
+
+## Step 5: Restore graphics and leave space for the window manager
+
+I resumed both guests. A discovery change restored the seL4 desktop. The browser window was still absent on base-hw until I fixed a separate storage failure.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> /goal continue building genode and sculpt and falkon and booting it and hitting real websites
+
+> did you use a prebuilt falkon?
+
+> continue
+
+> take screenshots for the diary and ultimate vualt report
+
+**Assistant interpretation** — Test the whole path and capture the actual displays.
+
+**Inferred user intent** — Verify working web content and preserve reproducible evidence.
+
+**Commit (code)** — `422e426` — Build Sculpt with a disk-backed Falkon depot and local seL4 kernel. `c0cc72e` — Preserve the configured framebuffer RAM floor during PC discovery. Both are on the local Genode branch `sculpt-falkon`.
+
+### What I did
+
+- Added `build: app/pc_discover` to the scenario and kept the larger of the configured and computed RAM quotas. Ran `./build-falkon.sh` and `./build-falkon.sh hw`. The browser and QtWebEngine are the signed prebuilt packages in Step 2.
+
+### Why
+
+- The static allocation had no effect until the discovery component honored it. Building the component through the run script avoids editing the published package.
+
+### What worked
+
+- `[init -> runtime -> discover] boot_fb RAM: 16M (mode requires 4M)` appeared at 1024×768. F12 toggled the seL4 desktop. The browser obtained 10.0.1.2 from DHCP with nameserver 10.0.2.3.
+
+### What didn't work
+
+- `tmux -L sculpt-lab capture-pane -pt discover -S -2000 -J` showed `rump: uid 0 on /: file system full` and `[init -> runtime -> recall_fs] Error: Uncaught exception of type 'File_system::Lookup_failed'`. On base-hw F12 and Alt-Tab showed the backdrop alone. An initial attempt to assemble this diary entry failed before writing with `SyntaxError: missing ) after argument list`. I split the formatting and writing steps.
+
+### What I learned
+
+- Image creation shrinks ext2 by default. The layouter depends on a writable recall service even when the browser profile uses RAM.
+
+### What was tricky to build
+
+- `RUN_OPT="--image-disk_size 1024"` kept free space in the filesystem. The 672 MiB tree takes 1008 MiB with the upstream staging factor of 1.5, which fits a 1 GiB partition. Separate build directories isolate each kernel's object files.
+
+### What warrants a second pair of eyes
+
+- The publication slot is date-based. Keep the kernel-specific copies and serialize builds. The browser still warns about fonts and profile access.
+
+### What should be done in the future
+
+- Test external HTTPS and a deterministic DOM change on each kernel.
+
+### Code review instructions
+
+- Inspect `git show c0cc72e` in the source tree. F12 maps to KEY_DASHBOARD. The two images below were captured from the seL4 monitor with QEMU screendump.
+
+### Technical details
+
+- Q35, KVM, 6144 MiB, two virtual CPUs, E1000, guest screenshots at native resolution.
+
+![seL4 components](../sources/screenshots/02-sel4-components.png)
+
+![Falkon on seL4](../sources/screenshots/03-sel4-start.png)
