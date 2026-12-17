@@ -1,0 +1,14 @@
+eblink01.log lines 924–926 in display order
+Component           RAM bytes        MiB   caps
+html_alpha         1181450240    1126.72    619
+html_beta          1181077504    1126.36    590
+App subtotal       2362527744    2253.08   1209
+depot_rom           153763840     146.64    185
+Selected total     2516291584    2399.72   1394
+pa03.log lines 1323–1325 in display order
+Component           RAM bytes        MiB   caps
+html_alpha          638214144     608.65    599
+html_beta           637857792     608.31    574
+App subtotal       1276071936    1216.96   1173
+depot_rom           154390528     147.24    337
+Selected total     1430462464    1364.20   1510

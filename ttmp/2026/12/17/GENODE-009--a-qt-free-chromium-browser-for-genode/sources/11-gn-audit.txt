@@ -1,0 +1,133 @@
+GENODE-009 / GENODE-006    Cross-graph browser dependency evidence
+
+A. Initial snapshot from web-gn-audit.log
+Snapshot 2026-12-17 17:04:53 EST
+Targets obj/genode_browser/libbrowser.a headless_lib_data.pak headless_lib_strings.pak
+Object members 13646 absent 5819 present 7827
+Generated files 38312 absent 13181
+Missing source inputs 0
+Pending generator and other actions 2452
+Overlapping time sample 7672 ratio of sum current / historical 1.646
+Historical worker seconds 75544 matched 3662 of 5819
+Earlier compiler dependencies 3542 pending objects with recorded generated includes
+Generated header paths in matched sample 14087
+Outstanding historical header paths 1205
+
+Selected rows by historical cost. All times are summed worker seconds.
+Seconds | prefix | pending | matches | current complete | current median seconds
+45152 third_party/blink 1261 1261 2 8.61
+6179 v8/v8_base_without_compiler 88 88 0 -
+3032 net/net 457 457 0 -
+2583 services/network 160 160 2 11.54
+1935 v8/v8_compiler 19 19 0 -
+1099 v8/v8_turboshaft 5 5 0 -
+320 content/browser 188 49 0 -
+0 third_party/vulkan-deps 186 0 0 -
+0 third_party/dawn 540 0 15 2.17
+0 headless/headless_non_renderer 101 0 0 -
+
+B. Source scan from web-gn-headers.log
+Snapshot 2026-12-17 17:12:26 EST
+Object members 13646 absent 5556 present 8090
+Earlier compiler dependencies 3290 pending objects with recorded generated includes
+Generated header paths in matched sample 14081
+Pending generated headers in matched sample 1205
+Object input groups 1092
+Unwritten sources without eager include data 328
+Source files and matching headers read 23052
+Direct generated includes 4169
+Unresolved quoted header paths 86
+UNRESOLVED third_party/libphonenumber/phonenumber_api.h 2 ../tree/components/autofill/core/browser/data_model/autofill_profile_comparator.cc
+ORDER? gen/content/common/buildflags.h 1 ('legacy-observation', 'obj/content/common/sandbox_support_linux/zygote_communication_linux.o') already exists False
+This reports all branches and compares stale observations. Check conditionals by hand.
+Quoted includes outside the selected producer closure 44
+
+C. Compiler-free GN trial from web-dawn-gn.log
+Private override and original source are distinct inodes
+Done. Made 19231 targets from 3117 files in 54329ms
+obj/third_party/blink/genode/document.ninja before 10376 after 10376 added 0 removed 0
+Removed by subtree Counter()
+Already built among removed 0
+Removed outside Dawn or SPIRV-Tools []
+obj/genode_browser/browser.ninja before 13642 after 12916 added 0 removed 726
+Removed by subtree Counter({'third_party/dawn/src/tint': 410, 'third_party/vulkan-deps/spirv-tools/src': 186, 'third_party/dawn/src/dawn': 130})
+Already built among removed 0
+Removed outside Dawn or SPIRV-Tools []
+obj/services/on_device_model/on_device_model_service.ninja compiler flags unchanged False
+obj/content/utility/utility.ninja compiler flags unchanged True
+obj/content/browser/browser.ninja compiler flags unchanged True
+obj/headless/headless_non_renderer.ninja compiler flags unchanged True
+obj/genode_browser/browser.ninja compiler flags unchanged True
+
+Repeat with the retained compare_dawn.py script, web-dawn-review.log
+Private override and original source are distinct inodes
+Done. Made 19231 targets from 3117 files in 55842ms
+obj/third_party/blink/genode/document.ninja before 10376 after 10376 added 0 removed 0
+Removed by subtree Counter()
+Already built among removed 0
+Removed outside Dawn or SPIRV-Tools []
+obj/genode_browser/browser.ninja before 13642 after 12916 added 0 removed 726
+Removed by subtree Counter({'third_party/dawn/src/tint': 410, 'third_party/vulkan-deps/spirv-tools/src': 186, 'third_party/dawn/src/dawn': 130})
+Already built among removed 0
+Removed outside Dawn or SPIRV-Tools []
+obj/services/on_device_model/on_device_model_service.ninja compiler flags unchanged False
+Options removed ['-DSK_CODEC_DECODES_JPEG', '-DSK_DEFAULT_TYPEFACE_IS_EMPTY', '-DSK_DISABLE_LEGACY_CREATE_CHARACTERIZATION', '-DSK_DISABLE_LEGACY_DEFAULT_TYPEFACE', '-DSK_DISABLE_LEGACY_FONTMGR_FACTORY', '-DSK_DISABLE_LEGACY_FONTMGR_REFDEFAULT', '-DSK_DISABLE_LEGACY_GL_BACKEND_SURFACE', '-DSK_DISABLE_LEGACY_GL_GRDIRECTCONTEXT_FACTORIES', '-DSK_DISABLE_LEGACY_GRAPHITE_IMAGE_FACTORIES', '-DSK_DISABLE_LEGACY_GRAPHITE_IMAGE_METHODS', '-DSK_DISABLE_LEGACY_GRDIRECTCONTEXT_BOOLS', '-DSK_DISABLE_LEGACY_GRDIRECTCONTEXT_FLUSH', '-DSK_DISABLE_LEGACY_IMAGE_COLORSPACE_METHODS', '-DSK_DISABLE_LEGACY_IMAGE_RELEASE_PROCS', '-DSK_DISABLE_LEGACY_IMAGE_SUBSET_METHODS', '-DSK_DISABLE_LEGACY_INIT_DECODERS', '-DSK_DISABLE_LEGACY_PNG_WRITEBUFFER', '-DSK_DISABLE_LEGACY_SKSURFACE_AS_IMAGE', '-DSK_DISABLE_LEGACY_SKSURFACE_DISPLAYLIST', '-DSK_DISABLE_LEGACY_SKSURFACE_FACTORIES', '-DSK_DISABLE_LEGACY_SKSURFACE_FLUSH', '-DSK_DISABLE_LEGACY_SKSURFACE_METHODS', '-DSK_DISABLE_LEGACY_VK_GRDIRECTCONTEXT_FACTORIES', '-DSK_DISABLE_LEGACY_VULKAN_BACKENDSEMAPHORE', '-DSK_ENABLE_SKSL', '-DSK_ENCODE_JPEG', '-DSK_ENCODE_PNG', '-DSK_ENCODE_WEBP', '-DSK_GANESH', '-DSK_GL', '-DSK_GPU_WORKAROUNDS_HEADER=\\"gpu/config/gpu_driver_bug_workaround_autogen.h\\"', '-DSK_GRAPHITE', '-DSK_SLUG_DISABLE_LEGACY_DESERIALIZE', '-DSK_UNTIL_CRBUG_1187654_IS_FIXED', '-DSK_USER_CONFIG_HEADER=\\"../../skia/config/SkUserConfig.h\\"', '-DSK_WIN_FONTMGR_NO_SIMULATIONS', '-DUSE_EGL', '-DWEBP_EXTERN=extern', '-I../tree/third_party/dawn/include', '-I../tree/third_party/libwebp/src/src', '-I../tree/third_party/skia', '-I../tree/third_party/wuffs/src/release/c', '-Igen/third_party/dawn/include', '-Igen/third_party/skia']
+Options added []
+obj/content/utility/utility.ninja compiler flags unchanged True
+obj/content/browser/browser.ninja compiler flags unchanged True
+obj/headless/headless_non_renderer.ninja compiler flags unchanged True
+obj/genode_browser/browser.ninja compiler flags unchanged True
+Finished web-dawn-review
+
+D. Joint header and GN verification from web-gn-verify.log
+third_party/libphonenumber 1 verified files, SHA-256 0d1b3222a9467fe2f6804b63006dae2dce29716c726f5be6b1408d2c39de2024
+third_party/libphonenumber/dist 86 verified files, SHA-256 dae7160eda74ae3cfdeabb99ee819998286f50cf6fe4cebb11ba895e7ba32a57
+Adding 2359 omitted source files to the browser graph
+Verified API header bytes 453 SHA-256 21400fc32a3c26da5b739669cca45fb7cfcd295681f4d7efc096fa640b6b11ab
+Chromium API and DEPS implementation are both present
+Done. Made 19231 targets from 3117 files in 65979ms
+Ordered obj/content/common/sandbox_support_linux/zygote_communication_linux.o via obj/content/common/buildflags.stamp to gen/content/common/buildflags.h
+Ordered Autofill via obj/third_party/libphonenumber/proto_gen.stamp to phonenumbers/phonenumber.pb.h
+Autofill include paths resolve the Chromium API, upstream library and protobuf output
+Finished web-gn-verify
+
+These checks cover source paths and generated Ninja edges.
+They make no claim about the result of a future compilation, link or boot.
+
+E. Independent transitive quoted include traversal from web-gn-transitive.log
+Explicit members 13642 pending objects 5316 matching manifests 1150
+Target dependency signatures 1150 source inputs before tracing 11534
+Source files visited 26393 active source edges 164588 conditional quoted includes omitted 3572
+Absent project paths 12 declared generated paths 3455
+UNRESOLVED media/base/codec.h 4 third_party/webrtc/media/base/media_channel.h
+UNRESOLVED media/base/media_channel.h 1 third_party/webrtc/pc/session_description.h
+UNRESOLVED media/base/media_config.h 1 third_party/webrtc/api/peer_connection_interface.h
+UNRESOLVED media/base/media_constants.h 4 third_party/webrtc/media/base/codec.h
+UNRESOLVED media/base/media_engine.h 1 third_party/webrtc/api/peer_connection_interface.h
+UNRESOLVED media/base/rid_description.h 2 third_party/webrtc/pc/media_session.h
+UNRESOLVED media/base/stream_params.h 3 third_party/webrtc/media/base/media_channel.h
+UNRESOLVED media/base/video_adapter.h 1 third_party/webrtc/media/base/adapted_video_track_source.h
+UNRESOLVED media/base/video_broadcaster.h 1 third_party/webrtc/media/base/adapted_video_track_source.h
+UNRESOLVED third_party/libphonenumber/phonenumber_api.h 2 components/autofill/core/browser/data_model/autofill_profile_comparator.cc
+UNRESOLVED third_party/zlib/zlib_crashpad.h 1 third_party/crashpad/crashpad/util/misc/zlib.cc
+UNRESOLVED ui/touch_selection//vector_icons/vector_icons.h 1 ui/touch_selection/touch_handle_drawable_aura.cc
+ORDER? content/common/buildflags.h 1 obj/content/common/sandbox_support_linux.ninja content/public/browser/child_process_host.h
+Conditional branches, external search roots and generated implementation files require separate checks.
+Finished web-gn-transitive
+
+Nine media/base headers are in the WebRTC include root.
+-I../tree/third_party/webrtc
+Resolved media/base/codec.h
+Resolved media/base/media_channel.h
+Resolved media/base/media_config.h
+Resolved media/base/media_constants.h
+Resolved media/base/media_engine.h
+Resolved media/base/rid_description.h
+Resolved media/base/stream_params.h
+Resolved media/base/video_adapter.h
+Resolved media/base/video_broadcaster.h
+Crashpad supplies its own zlib header.
+-I../tree/third_party/crashpad/crashpad
+Normalizing the repeated slash identifies the vector icon generation step.
+build obj/ui/touch_selection/vector_icons/touch_selection_vector_icons.stamp: stamp gen/ui/touch_selection/vector_icons/vector_icons.cc gen/ui/touch_selection/vector_icons/vector_icons.h
+The remaining source and order findings are the same two fixed in section D.

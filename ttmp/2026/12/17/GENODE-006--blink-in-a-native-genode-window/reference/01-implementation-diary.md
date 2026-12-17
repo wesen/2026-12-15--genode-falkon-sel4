@@ -238,3 +238,150 @@ In the changed image each window used about 608 MiB at the largest observed samp
 ### Technical details
 
 - The guest was seL4 with one virtual processor, 8 GiB assigned, 1024 × 768 display and two 464 × 480 documents. The aligned executable was `890b9c3d4e036319e8be3a823e4c105a77985e4689d67b7d28b4f9572a079576`. [ELF and image checks](../sources/aligned-disk.txt) cover 33 ELF files. [Serial evidence](../sources/aligned-guest.txt) includes eight ordered input and exit records.
+
+## Step 5: Repair the missing protocol dependencies and compare simultaneous resource samples
+
+I traced two failures in the independent GN graph from generated files to their declarative inputs. Both failing targets now compile and the main job continued into the network stack. The figures for Alpha and Beta still belong to the earlier diagnostic executable.
+
+For the requested comparison I took the last complete state report before the first counter closed. The maximum RAM charge and capability count for different components can occur at different times. The new table avoids combining unrelated samples.
+
+### Prompt Context
+
+**User prompt (verbatim)** — “what's our current memory stats, like, like this: [Image #1] (also explain what the columns are)”
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Carry the full-source compilation forward and compare the direct costs of two visible clients with the earlier screenshot.
+
+**Inferred user intent** — Separate actual memory and capability consumption from quotas and shared executable costs.
+
+**Commit (code)** — Genode `dfd8e7ec0f65a637cf18f6d8daf651fbc61b44de`, `0b6466ea0daedfc06b45503507bb279816b173b3` and `adf2393d259ea5ea171d60a5f922105197addd91`.
+
+### What I did
+
+- Restored the mobile field conditions in `cc/mojom/render_frame_metadata.mojom` and made generation of the sync messages a public prerequisite of desktop FIDO. Reconfigured the source overlay with `--browser`. Compiled the failing objects in isolation and resumed `third_party/blink/genode:document`.
+
+### Why
+
+- Generated serializers and desktop C++ accessors must use the same platform guards. A transitively included protobuf also needs a generation edge before compilation.
+
+### What worked
+
+- `blink03.log` includes `[20/20] CXX obj/cc/mojom/mojom/mojom_jumbo_1.o` and the matching traits. `blink04.log` built `enrollment_handler.o` and `enclave_authenticator.o`. [Two-window readings](../sources/duo-memory.txt) identify whole reports in the original logs.
+
+### What didn't work
+
+- `blink02.log` failed on `bottom_controls_height` and associated fields absent from desktop traits. `blink03.log` then reported `components/sync/protocol/webauthn_credential_specifics.pb.h: No such file or directory`. Editing generated output would not survive regeneration.
+
+### What I learned
+
+- After alignment both windows used 1,216.96 MiB together. Adding the 147.24 MiB ROM server gave 1,364.20 MiB for the three children. The previous sum was 2,399.72 MiB. Neither is the OS total.
+
+### What was tricky to build
+
+- Disk free space fell below 3 GiB. I tested a byte-verified Zstandard archive of the generated Qt debug file but kept the original for existing debugger symlinks. A reflink probe failed. Two generated, unstripped build and install copies compared equal with `cmp`, so the two names now hard-link the same 4,985,275,576-byte inode. I removed only the temporary compression probe. Free space returned to 9.0 GiB.
+
+### What warrants a second pair of eyes
+
+- An in-place change to either hard-linked generated library will affect both names. Split them before making independent in-place changes. They are build products under `qt6_webengine/2026-10-27-a.build/qt6/webengine/spec/x86_64/{lib,install/qt/lib}/libQt6WebEngineCore.lib.so`. The stripped library and the sources did not change.
+
+### What should be done in the future
+
+- Verify both full archives, resources and object provenance before replacing the diagnostic results. Repeat the native input sequence.
+
+### Code review instructions
+
+- Run `python3 scripts/09-memory.py duo sources/pa03.log --through 'blink closing'` and repeat with `eblink01.log`. Compare the lines with the [allocator investigation](../sources/06-allocation-analysis.md).
+
+### Technical details
+
+- Both windows use 464 × 480 pixels on seL4. Each MiB is 1,048,576 bytes. `depot_rom` appears once per report. The unstripped library SHA-256 is `336ac1ac807d2ad04c990daa993379077648fb1f8b329920a86c97aafc3902d8`.
+
+
+## Step 6: Remove an unused Linux GPU dependency from the Genode browser graph
+
+The native document and the networked browser share the same Chromium build directory. I measured the work remaining after the first successful desktop navigation. The browser listed hundreds of Dawn and SPIRV-Tools objects even though `use_dawn`, `skia_use_dawn` and `enable_vulkan` were false. The cause was a dependency of the on-device model service included by Chromium Content.
+
+I tested a change to a single GN condition in a private overlay. Regenerating that graph removed 726 browser object inputs and kept all 10,376 local-document inputs. None of the 726 objects had been built when I measured them. The comparison establishes a reduction in scheduled work. The amount of CPU time and final executable space saved depends on the later compile and link.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Check the build bottlenecks of the independent Chromium source graph without disrupting the cross-compilers already running.
+
+**Inferred user intent** — Reproduce the graphical services and networked Chromium browser from the selected sources with no Qt runtime or host browser.
+
+**Commit (code)** — `da0f654b859db1683d61bfbdf5250099bb3b089e` narrows the dependency. `d383ea60da83fc141143a51d89a20f599423c684` restores the phone API header and orders Content flags. See `repos/gems/experiments/blink/patches/services/on_device_model/BUILD.gn.patch` in genode-sculpt and [the GN comparison](../../GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/11-gn-audit/compare_dawn.py).
+
+### What I did
+
+- Read `build/blink/out/build.ninja`, the two toolchain manifests and their GN-generated submanifests. Traversed dependencies from `obj/genode_browser/libbrowser.a`, `headless_lib_strings.pak` and `headless_lib_data.pak`. Counted distinct required objects, collected the generated output paths and checked the existence of source inputs.
+- Copied the earlier build's `.ninja_deps` to a temporary directory. A minimal `ninja -t deps obj/mojo/public/cpp/base/base/big_buffer.o` check there recovered 95 inputs including generated build flags. I used the same tool on previous objects whose names occur in the pending graph. The dependency reader never ran in an active build directory.
+- Traced the unexpected modules from `content/utility/BUILD.gn` to `services/on_device_model/BUILD.gn`. Compared its platform test with `services/on_device_model/pre_sandbox_init.cc` and `build/build_config.h`. A file identity check confirmed that a private override had its own inode while the surrounding source paths could use read-only inputs.
+- Generated the alternative graph using the current `args.gn`, `repos/gems/experiments/blink/gn/engine.gn`, the existing GN executable and the project Python interpreter. Compared the explicit objects on both archive edges. Checked the compiler options for the model service and its main consumers. Tested the candidate with `patch --batch --fuzz=0` against the pinned file.
+
+### Why
+
+The most direct alternative was to build every dependency selected by the existing GN rules. This would compile Dawn Native, Tint and SPIRV-Tools for a Linux-specific driver initialization path. The pinned Genode compiler identifies the target as FreeBSD with `__GENODE__`, so the source does not select this Linux code. The patch uses GN's existing `is_bsd` variable to give the rule the same scope as the C++ implementation. The model service itself, Content, Viz, Skia, Mojo, the DevTools protocol and native surface capture remain in the graph.
+
+### What worked
+
+- The initial snapshot on 2026-12-17 at 17:04:53 EST found 13,646 distinct target objects in the transitive closure of the three targets, including 5,819 absent files. The archive's direct object list contained 13,642 entries. The other four objects are build dependencies outside that explicit archive input list.
+- The earlier compiler reported 14,087 distinct generated header paths for 3,542 pending object names. The new graph declared every path. Of those headers, 1,205 had yet to be written. No source input named on an edge was missing.
+- Of the 5,819 pending object names, 3,662 had an earlier duration. The summed worker times for matched names were 45,152 seconds for 1,261 Blink objects, 9,213 seconds for 112 V8 base, compiler and Turboshaft objects, 3,032 seconds for 457 `net/net` objects and 2,583 seconds for 160 `services/network` objects. These sums come from a different configuration and include overlapping work. They cannot be read as the remaining wall-clock time.
+- The private GN run made 19,231 targets from 3,117 files in 54.329 seconds. The browser archive went from 13,642 to 12,916 direct members. The difference consisted of 410 Tint objects, 186 SPIRV-Tools objects and 130 Dawn objects. The local document archive contained precisely the same 10,376 objects on both sides. The browser gained no new object inputs.
+
+### What didn't work
+
+- Counting the objects shared with the earlier build underestimated the cost of `content/browser`. The previous configuration had `jumbo_build_excluded=["browser"]`. Its 1,064 individual browser objects had a combined 27,790.9 recorded worker seconds. The current target instead declares 135 generated jumbo files for the grouped sources. Their names cannot be paired directly with those earlier object names.
+- A GN platform name by itself did not tell me which branch the C++ compiler would select. The feature switches for Dawn and Vulkan already said false. Neither controlled this dependency.
+
+### What I learned
+
+`build/config/BUILDCONFIG.gn:322–326` sets `is_linux` for Linux, FreeBSD and OpenBSD and separately defines `is_bsd`. The guest compiler command contains `-D__FreeBSD__=12 -D__GENODE__`. The definitions in `build/build_config.h:78–98` select the FreeBSD and Genode branch for this cross toolchain. All of the Dawn imports and driver operations in `services/on_device_model/pre_sandbox_init.cc:17–22,77–98` require the C++ Linux or ChromeOS branch. The GN rule previously imported the same dependencies whenever `is_linux || is_chromeos` was true. The more precise test is `(is_linux && !is_bsd) || is_chromeos`.
+
+This change removes a dependency specific to the model service. Other components continue to use Dawn interfaces. The test saw 15 already compiled Dawn objects before the change and none appeared in the removal set.
+
+The direct source check read 23,052 implementation files and matching headers. Its 86 unresolved quoted include paths and 44 references to generators outside the active closure include disabled platform branches and headers whose real source copies will be found later on the include path. I checked likely candidates individually. The two actionable findings came from different data.
+
+1. `content/common/zygote/zygote_communication_linux.cc:21` includes `content/public/browser/child_process_host.h`. Line 17 of that public header unconditionally includes `content/common/buildflags.h`. The archived compiler dependency identified this header. The current build declared its producer elsewhere, but `sandbox_support_linux.inputdeps.stamp` had no path to it. Adding `":buildflags"` to this target's private dependencies orders the build correctly. Pre-generating a header manually would only affect one build directory.
+2. `components/autofill/core/browser/data_model/autofill_profile_comparator.cc:23` includes `third_party/libphonenumber/phonenumber_api.h`. Chromium ships this wrapper outside the external dependency's `dist` checkout. The private overlay now restores that single 453-byte file from the Chromium `122.0.6261.171` source archive, using the same sorted filename and byte-digest scheme as the other additions. Its own SHA-256 is `21400fc32a3c26da5b739669cca45fb7cfcd295681f4d7efc096fa640b6b11ab`. The archive's `BUILD.gn` matches the port's file byte for byte. Copying a different upstream phone number implementation would have missed the Chromium wrapper.
+
+Sections B and D of [the GN evidence](../../GENODE-009--a-qt-free-chromium-browser-for-genode/sources/11-gn-audit.txt) distinguish header discovery, generator ordering and compilation. This pass checks declared inputs and direct includes without invoking a C++ compiler. Missing headers included transitively through unrelated headers and declarations hidden by conditional compilation still require the full compiler run.
+
+### What was tricky to build
+
+A private test of a new file below `tree/services` must first give that directory real private parents. The source overlay normally points this entire subtree at the prepared Chromium sources. I created a temporary sibling overlay and linked the unchanged children of the root, `services` and `services/on_device_model` into it. Only the selected build file was written there. I used GN's normal root and toolchain files and left every earlier Ninja output intact.
+
+### What warrants a second pair of eyes
+
+- The guard in `services/on_device_model/BUILD.gn` must match the implementation in `pre_sandbox_init.cc`. Check both on an update to Chromium. Removing an entire service would also have affected Mojo-facing APIs.
+- The comparison checks the declared archive members and compiler options. It does not check the final link or guest boot. Only `obj/services/on_device_model/on_device_model_service.ninja` changed compiler options among the five sampled rules. `content/utility`, `content/browser`, `headless/headless_non_renderer` and `genode_browser` retained theirs.
+- Some generated files in a Ninja output directory can survive an earlier configuration. A test that asks only whether the file currently exists can overlook missing dependencies. Check generated inputs against the reachable producers in the current manifests.
+
+### What should be done in the future
+
+- Regenerate the shared source graph at the next build restart and verify the model service, both archives and the two resource packs. Keep the earlier diagnostic guest separate from the source-complete result.
+- Repeat the valid and expired certificate cases, graphical input, scrolling and local service exchange with the newly linked browser before drawing runtime conclusions.
+
+### Code review instructions
+
+1. Read the platform guards above. Review the small overlay in `repos/gems/experiments/blink/patches/services/on_device_model/BUILD.gn.patch`. The existing `configure.py --browser` applies it to a private copy.
+2. From the Genode source root with a prepared browser graph, run the comparison below in tmux. The script generates whichever case is missing from the current graph. The private output is removed at exit. It does not compile Chromium.
+3. Compare the baseline graph inventory in section A and both GN runs in section C of [the measurement record](../../GENODE-009--a-qt-free-chromium-browser-for-genode/sources/11-gn-audit.txt). Read [the include check](../../GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/11-gn-audit/audit_direct.py) before interpreting a warning from its unpreprocessed source scan.
+
+### Technical details
+
+```sh
+cd /home/manuel/code/others/sculpt-lab/source
+ticket=/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode
+legacy=depot/cproc/bin/x86_64/qt6_webengine/2026-10-27-a.build/qt6/webengine/spec/x86_64/src/core/RelWithDebInfo/x86_64
+export PYTHONDONTWRITEBYTECODE=1
+build/venv/bin/python3 -uB "$ticket/scripts/11-gn-audit/compare_dawn.py"
+build/venv/bin/python3 -uB "$ticket/scripts/11-gn-audit/audit_direct.py" \
+    build/blink/out "$legacy" build/headless-lab
+build/venv/bin/python3 -uB "$ticket/scripts/11-gn-audit/verify_dependencies.py"
+```
+
+The second command needs the historical dependency file and Ninja timing log. The old graph supplies observations only. Its compiler flags, object files and libraries are absent from the new browser edge. The pending counts depend on the time of observation.
