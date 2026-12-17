@@ -374,3 +374,62 @@ The one-vCPU seL4 run displayed both documents, switched focus and confirmed bot
 ### Technical details
 
 - Final seL4 disk `634ce016…`. Original input images use sel4-default. The measured second cycle uses sel4-final. All lab VMs were stopped via the monitor. The published PDFs are cloud deliveries, with device sync unverified.
+
+## Step 7: Measure the dependency on Qt and follow the large allocation into libc
+
+I reopened the evidence from the completed two-window run for a publication follow-up. Two different questions mattered. Can the retained Chromium checkout supply a different embedder? What does the guest actually allocate before the first input arrives? I added a read-only audit and kept short excerpts of the failure cases so a reader can check both questions without booting the VM.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> so how can we do it without qt?
+
+> write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+> Commit and push the bsidian vault when done (go-go-parc vault).
+
+**Assistant interpretation** — Use the completed two-client run as a baseline and test the assumptions behind a Qt-free design before publishing it.
+
+**Inferred user intent** — Distinguish the cost and responsibilities of Qt from those of Chromium and Genode.
+
+**Commit (code)** — Genode `fbd6d925b86900954e22a923b847aeef0bde3afd` is unchanged. The audit and evidence are in this diary commit.
+
+### What I did
+
+- Ran the two lifecycle checks on the complete final logs and again on the tracked excerpts. Replayed both frame sequences. Probed Ninja 1.11.1, readelf and objdump, then ran `scripts/05-audit-qt.py` from the source checkout in tmux. Collected the selected diagnostic lines with Python splitlines numbering and removed terminal colors.
+
+### Why
+
+- The GN setting `use_qt=false` alone cannot answer whether the binaries need Qt. A source inventory alone cannot answer whether an executable can build.
+
+### What worked
+
+- The two final sessions passed both checks. The host lists 14 Qt libraries among 22 direct dependencies. The core lists 10 among 17. All 39 named source inputs below `headless/` were present in this graph. The compiled pool initialization passes the same 512 MiB value for both size and alignment.
+
+### What didn't work
+
+- Both Ninja dry runs returned 1. Content Shell first needed `cc/test/animation_test_common.cc` and lacks 19 of 32 named shell sources. Headless first needed `components/policy/resources/policy_templates.py`. I had initially looked under the lab publisher for the engine. Its real publisher is `cproc`.
+
+### What I learned
+
+- `TOOLKIT_QT` follows `is_qtwebengine`. The allocator's Genode trim path skips both releases. The anonymous mmap implementation uses the configured alignment and clears the requested range. A port that keeps PartitionAlloc can retain this cost.
+
+### What was tricky to build
+
+- GN can describe a target that the archive cannot build. The inventory only follows named source paths in the selected subtree. The allocation evidence shows the compiled call and matching warnings, without a runtime stack trace or a per-allocation PD delta.
+
+### What warrants a second pair of eyes
+
+- Check the ABI argument registers in `partition_address_space.o` and the distinction between configured alignment and requested pool alignment. Do not infer private resident memory from PD samples.
+
+### What should be done in the future
+
+- Regenerate a separate graph for a Genode Headless target, restore its missing inputs at matching revisions and measure allocation deltas independently of the UI change.
+
+### Code review instructions
+
+- Review `sources/qt-audit.txt` against `scripts/05-audit-qt.py`. Compare `sources/startup-and-exit.txt` with the successful parent records. The local build and serial logs are not required for replay of the tracked frame tests.
+
+### Technical details
+
+- `0x20000000 + 0x20000000 - 0x1000 = 1073737728`. The generated allocator header has `GLUE_CORE_POOLS=1`. Both diagnostics were read from the existing source build. No shell was compiled in this step.

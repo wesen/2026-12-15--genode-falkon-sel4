@@ -1,0 +1,30 @@
+Local serial recording duo2-hw.log
+457 [init -> runtime -> html_beta] duo exit "beta" 0
+458 [init -> runtime -> html_beta] Warning: 48 dangling allocations at allocator destruction time
+459 Error: illegal READ at address 0x40023e380 by pager_object: pd='init -> runtime -> html_beta' thread='ep' ip=0x4c6a8
+460 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1268994048 caps=214
+Local serial recording duo3-hw.log
+371 [init -> runtime -> html_alpha] Warning: AllocPagesWithAlignOffset(): making larger allocation for requested alignment. Original size: 536870912, new size: 1073737728
+372 [init -> runtime -> html_beta] Warning: AllocPagesWithAlignOffset(): making larger allocation for requested alignment. Original size: 536870912, new size: 1073737728
+449 [init -> runtime] Warning: depot_rom failed to return session RAM quota (5334)
+479 [init -> runtime] Warning: depot_rom failed to return session RAM quota (6K)
+Local serial recording duo3-sel4.log
+620 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+621 Error: _alloc_and_map failed, seL4_*_Page*_Map()
+Local serial recording duo4-sel4.log
+665 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+666 Error: _alloc_and_map failed, seL4_*_Page*_Map()
+Local serial recording duo5-sel4.log
+1215 [init -> runtime -> html_alpha] Warning: 21 dangling allocations at allocator destruction time
+1216 Error: illegal READ at address 0x400eab4e8 by pager_object: pd='init -> runtime -> html_alpha' thread='pthread.9' ip=0xb9a3c
+1217 Error: illegal READ at address 0x400262540 by pager_object: pd='init -> runtime -> html_alpha' thread='signal handler' ip=0xb600c
+1218 Error: illegal READ at address 0x400278488 by pager_object: pd='init -> runtime -> html_alpha' thread='pthread.14' ip=0x85abf
+1227 [init -> runtime -> html_beta] duo loaded "beta" true
+1228 [init -> runtime] child "prepare" exited with exit value 0
+1330 [init -> runtime] child "html_beta" exited with exit value 0
+Local serial recording duo6-sel4.log
+1285 [init -> runtime -> html_alpha] Warning: AllocPagesWithAlignOffset(): making larger allocation for requested alignment. Original size: 536870912, new size: 1073737728
+1286 [init -> runtime -> html_beta] Warning: AllocPagesWithAlignOffset(): making larger allocation for requested alignment. Original size: 536870912, new size: 1073737728
+1431 Warning: invalid signal-context capability
+1432 [init -> runtime] Warning: depot_rom failed to return session RAM quota (5334)
+1470 [init -> runtime] Warning: depot_rom failed to return session RAM quota (6K)

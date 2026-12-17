@@ -23,3 +23,7 @@ Verified both clients and parent exits on seL4 with one vCPU. Recorded failed tr
 ## 2026-12-17
 
 Ticket closed
+
+## 2026-12-17
+
+Replayed both kernels and added a read-only dependency, shell input and allocator audit for the project report.

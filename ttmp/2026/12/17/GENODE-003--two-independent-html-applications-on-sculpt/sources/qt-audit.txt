@@ -1,0 +1,35 @@
+html_window direct NEEDED 22 Qt names 14
+libQt6Core.lib.so libQt6Gui.lib.so libQt6Network.lib.so libQt6OpenGL.lib.so libQt6PrintSupport.lib.so libQt6Qml.lib.so libQt6QmlMeta.lib.so libQt6QmlModels.lib.so libQt6QmlWorkerScript.lib.so libQt6Quick.lib.so libQt6WebChannel.lib.so libQt6WebEngineCore.lib.so libQt6WebEngineWidgets.lib.so libQt6Widgets.lib.so
+libQt6WebEngineCore.lib.so direct NEEDED 17 Qt names 10
+libQt6Core.lib.so libQt6Gui.lib.so libQt6Network.lib.so libQt6OpenGL.lib.so libQt6Qml.lib.so libQt6QmlMeta.lib.so libQt6QmlModels.lib.so libQt6QmlWorkerScript.lib.so libQt6Quick.lib.so libQt6WebChannel.lib.so
+objects tokens 6036 unique 6036 under obj/QtWebEngineCore/ 163
+archives tokens 1152 unique 1152 under obj/QtWebEngineCore/ 0
+is_qtwebengine=true
+is_component_build=false
+target_os="freebsd"
+use_qt=false
+use_glib=false
+use_ozone=true
+ozone_platform_headless=false
+ozone_platform_external=true
+ozone_platform="qt"
+ozone_platform_x11=false
+ninja 1.11.1
+content_shell dry run 1
+ninja: error: '../../../../../../../../../../../../../../../genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/cc/test/animation_test_common.cc', needed by 'gen/cc/test_support_jumbo_1.cc', missing and no known rule to make it
+content/shell/ source inputs 32 missing 19
+examples content/shell/browser/shell.cc, content/shell/browser/shell_browser_context.cc, content/shell/browser/shell_browser_main_parts.cc, content/shell/browser/shell_content_browser_client.cc
+headless/ source inputs 0 missing 0
+headless_shell dry run 1
+ninja: error: '../../../../../../../../../../../../../../../genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/components/policy/resources/policy_templates.py', needed by 'gen/chrome/app/policy/policy_templates.json', missing and no known rule to make it
+content/shell/ source inputs 0 missing 0
+headless/ source inputs 39 missing 0
+#define BUILDFLAG_INTERNAL_GLUE_CORE_POOLS() (1)
+#define BUILDFLAG_INTERNAL_ENABLE_POINTER_COMPRESSION() (0)
+PartitionAddressSpace::Init, selected instructions and relocation
+41: be 00 00 00 20        mov    $0x20000000,%esi
+48: R_X86_64_PLTOFF64 partition_alloc::AllocPages(unsigned long, unsigned long, partition_alloc::PageAccessibilityConfiguration, partition_alloc::PageTag, int)
+50: bf 00 00 00 20        mov    $0x20000000,%edi
+71: 48 05 00 00 00 10     add    $0x10000000,%rax
+93: b9 00 00 00 10        mov    $0x10000000,%ecx
+ab: b9 00 00 00 10        mov    $0x10000000,%ecx
