@@ -14,7 +14,7 @@ boot=$PWD/build/boot/disk
 cross=$PWD/build/utils/usr/local/genode/tool/25.05/bin/genode-x86-
 RUN_OPT="--image-disk_size 1024 --image-grub2-dir $boot --image-bender $boot/boot/bender" \
     make -C build/x86_64 run/sculpt_image KERNEL=sel4 BOARD=pc SCULPT=blink DEPOT=tar LOG=core CROSS_DEV_PREFIX="$cross"
-image=../blink-early-sel4.img
+image=${1:-../blink-early-sel4.img}
 cp --sparse=always build/x86_64/var/run/sculpt_image.img "$image"
 sgdisk --change-name='3:GENODE*' "$image"
 sgdisk -v "$image"

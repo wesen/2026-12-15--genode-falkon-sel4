@@ -182,3 +182,59 @@ The first independent build accumulated 21 failed actions. Three underlying prob
 ### Technical details
 
 - Local logs are `sources/blink01.log`, `sources/blinkjs01.log`, `sources/blinkjs02.log` and `sources/blink02.log`. The overlay applies exact zero-context patches to immutable inputs and rejects `-DTOOLKIT_QT` or `QtWebEngineCore` in the generated controller rule.
+
+## Step 4: Align the core pools and repeat the complete counter test
+
+The location of the RAM increase mattered. Releasing an initial reservation and then allocating an almost 1 GiB dataspace for a 512 MiB pool pair was expensive enough to restrict how many graphical processes the guest could run. I tested a targeted mapping change in a separate link and kept the old binary as the control.
+
+In the changed image each window used about 608 MiB at the largest observed sample. I reproduced the final pair of frames pixel for pixel and saw Alpha respond after closing Beta. The instrumented trace and the earlier-object provenance both matter for interpreting this result.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Keep graphical services independent and make their resource use practical on the shared guest.
+
+**Inferred user intent** — Fit a real web client alongside the local graphical and non-graphical services without sacrificing the test of live JavaScript objects.
+
+**Commit (code)** — `2459c928bc5c10c58f527d6b1e7465a46af65cd9` in genode-sculpt.
+
+### What I did
+
+- Read the control's RAM transitions and Chromium's core-pool path with the platform investigation. Probed `MAP_ALIGNED` and `std::countr_zero` with both actual toolchains. Added one private Chromium source patch. Kept the capacity, allocator checks and fallback. Built two replacement objects with their respective graph flags and selected the earlier one for a one-object diagnostic relink.
+
+### Why
+
+- The native libc already supports aligned mappings. A component-wide alignment policy would have reduced address-space choices for unrelated small allocations. Side-by-side runs using the same deployment let us isolate the practical effect of the targeted change.
+
+### What worked
+
+- Both compile probes passed. Disassembly of both objects and of the unstripped guest binary showed `0x1d001002`. The guest emitted no pool fallback warning. Each counter reached its expected total and sent the same identity checks. The two application frames at totals 50 and 110, then 64 after exit, matched the corresponding control captures exactly.
+
+### What didn't work
+
+- An initial check for a named symbol in the stripped output could not locate the function. I used the unstripped target at `local.build/app/blink_window/blink_window` and updated the relink script. Each process still reports an independent unmap warning. The initial screenshots differ, so the comparison is specific to stable application states.
+
+### What I learned
+
+- The change explains almost 512 MiB of a measured drop of about 518 MiB per child. The residual cannot be attributed to alignment from sampling alone. Sampled maximum charged RAM and in-use JS heap have different meanings.
+
+### What was tricky to build
+
+- Keeping GN's private source tree and the prepared port untouched required an explicit include path. The earlier archive would have supplied the old function again if the new object had appeared too late on the link line. The executable disassembly checks that choice.
+
+### What warrants a second pair of eyes
+
+- Review the Genode-only conditional, the scope of the anonymous inaccessible allocation and the memory figures in [the investigation](../sources/06-allocation-analysis.md). The clean and early compiler configurations have different defines.
+
+### What should be done in the future
+
+- Reconfigure the full GN build with this patch, audit the inputs and boot it independently. Keep the separate unmap issue open until the address and requested length can be attributed.
+
+### Code review instructions
+
+- Run `scripts/06-allocator.py --probe` and then without `--probe`. Follow the relink, disk preparation and boot commands from the diagnostic in a separate output. Use `scripts/08-replay.py` with a new capture prefix. Check the serial log with `scripts/05-check.py`.
+
+### Technical details
+
+- The guest was seL4 with one virtual processor, 8 GiB assigned, 1024 × 768 display and two 464 × 480 documents. The aligned executable was `890b9c3d4e036319e8be3a823e4c105a77985e4689d67b7d28b4f9572a079576`. [ELF and image checks](../sources/aligned-disk.txt) cover 33 ELF files. [Serial evidence](../sources/aligned-guest.txt) includes eight ordered input and exit records.

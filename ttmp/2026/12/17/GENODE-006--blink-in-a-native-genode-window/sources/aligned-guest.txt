@@ -1,0 +1,51 @@
+alpha maximum sampled bytes and associated caps 638214144 599
+alpha final nonzero sample 638214144 599
+beta maximum sampled bytes and associated caps 637857792 574
+beta final nonzero sample 637857792 574
+mapping cache flushes 74
+Booting all finished, dropped to user space
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> ahci-0.part] GPT Partition 3: LBA 24576 (2097152 blocks) type: '0fc63daf-8483-4772-8e79-3d69d8477de4' name: 'GENODE*'
+[init -> runtime -> html_beta] blink starting beta 464x480
+[init -> runtime -> html_alpha] blink starting alpha 464x480
+[init -> runtime -> html_beta] blink Blink ICU ready
+[init -> runtime -> html_alpha] blink Blink ICU ready
+[init -> runtime -> html_beta] blink Blink resources ready
+[init -> runtime -> html_alpha] blink Blink resources ready
+[init -> runtime -> html_beta] blink Blink controller and V8 initialized
+[init -> runtime -> html_beta] blink Blink installing HTML
+[init -> runtime -> html_alpha] blink Blink controller and V8 initialized
+[init -> runtime -> html_alpha] blink Blink installing HTML
+[init -> runtime -> html_beta] blink Blink main world bound
+[init -> runtime -> html_alpha] blink Blink main world bound
+[init -> runtime -> html_beta] blink Blink retained the application model and DOM element
+[init -> runtime -> html_beta] blink start Beta count=100 amount=10
+[init -> runtime -> html_beta] blink Blink inline HTML parsed
+[init -> runtime -> html_beta] blink Blink model and DOM identity verified
+[init -> runtime -> html_beta] blink ready Beta count=100 amount=10
+[init -> runtime -> html_beta] blink Blink state callback ran in the original main world
+[init -> runtime -> html_beta] blink Blink first frame, paint ops 86
+[init -> runtime -> html_beta] blink first frame beta
+[init -> runtime -> html_alpha] blink Blink retained the application model and DOM element
+[init -> runtime -> html_alpha] blink start Alpha count=41 amount=1
+[init -> runtime -> html_alpha] blink Blink inline HTML parsed
+[init -> runtime -> html_alpha] blink Blink model and DOM identity verified
+[init -> runtime -> html_alpha] blink ready Alpha count=41 amount=1
+[init -> runtime -> html_alpha] blink Blink state callback ran in the original main world
+[init -> runtime -> html_alpha] blink Blink first frame, paint ops 86
+[init -> runtime -> html_alpha] blink first frame alpha
+[init -> runtime -> html_alpha] blink Blink model and DOM identity verified
+[init -> runtime -> html_alpha] blink submit Alpha count=42 amount=1
+[init -> runtime -> html_alpha] blink Blink model and DOM identity verified
+[init -> runtime -> html_alpha] blink submit Alpha count=43 amount=1
+[init -> runtime -> html_alpha] blink Blink model and DOM identity verified
+[init -> runtime -> html_alpha] blink submit Alpha count=50 amount=7
+[init -> runtime -> html_beta] blink Blink model and DOM identity verified
+[init -> runtime -> html_beta] blink submit Beta count=110 amount=10
+[init -> runtime -> html_beta] blink closing beta
+[init -> runtime -> leitzentrale -> manager] duo html_beta exited=0
+[init -> runtime -> html_alpha] blink Blink model and DOM identity verified
+[init -> runtime -> html_alpha] blink submit Alpha count=57 amount=7
+[init -> runtime -> html_alpha] blink Blink model and DOM identity verified
+[init -> runtime -> html_alpha] blink submit Alpha count=64 amount=7
+PASS two independent documents, native callback identity, input and survival

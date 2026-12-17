@@ -7,10 +7,31 @@ import time
 
 cli = argparse.ArgumentParser(description=__doc__)
 cli.add_argument("guest", help="second argument passed to 03-boot.sh")
-cli.add_argument("actions", nargs="+", help="HMP command, wait:SECONDS or shot:NAME")
+cli.add_argument("actions", nargs="+", help="HMP command, text:ASCII, wait:SECONDS or shot:NAME")
+cli.add_argument("--frames", type=Path, default=Path(__file__).resolve().parents[1] / "sources/screenshots")
 args = cli.parse_args()
 area = Path.cwd() / ".."
-dest = Path(__file__).resolve().parents[1] / "sources/screenshots"
+dest = args.frames.resolve()
+
+# The Sculpt profile includes the en_us map. Hold each key for 20 ms as in
+# GENODE-004/scripts/03-capture.py. Use HMP's default 100 ms between starts.
+plain = dict(zip("0123456789-=[];'/.,\\` ", "0 1 2 3 4 5 6 7 8 9 minus equal bracket_left bracket_right semicolon apostrophe slash dot comma backslash grave_accent spc".split(),strict=True))
+shifted = dict(zip(")!@#$%^&*(_+{}:\"?><|~", list(plain.values())[:-1],strict=True))
+def keyname(char):
+    if char.isascii() and char.isalpha():
+        return "shift-" + char.lower() if char.isupper() else char
+    if char in shifted:
+        return "shift-" + shifted[char]
+    return plain[char]
+
+def expand(actions):
+    for action in actions:
+        if action.startswith("text:"):
+            for char in action[5:]:
+                yield f"sendkey {keyname(char)} 20"
+                yield "wait:0.1"
+        else:
+            yield action
 
 def complete(s):
     reply = bytearray()
@@ -24,7 +45,7 @@ def complete(s):
 with socket.socket(socket.AF_UNIX) as s:
     s.connect(str(area / f"{args.guest}.sock"))
     complete(s)
-    for action in args.actions:
+    for action in expand(args.actions):
         if action.startswith("wait:"):
             time.sleep(float(action.split(":", 1)[1]))
             continue
