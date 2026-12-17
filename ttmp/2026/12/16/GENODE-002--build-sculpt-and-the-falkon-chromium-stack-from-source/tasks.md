@@ -5,5 +5,5 @@
 - [x] Prepare host tools including Qt and GN <!-- t:u8kv -->
 - [x] Compile all target binaries from source including QtWebEngine and Falkon <!-- t:51pe -->
 - [x] Assemble and audit bootable images <!-- t:bylr -->
-- [ ] Verify the browser against public pages and the DOM fixture <!-- t:qs0r -->
+- [x] Verify the browser against public pages and the DOM fixture <!-- t:qs0r -->
 - [ ] Write and push the illustrated go-go-parc report <!-- t:qs42 -->

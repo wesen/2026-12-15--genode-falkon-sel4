@@ -677,3 +677,70 @@ The base-hw browser loaded both HTTPS test sites and completed the JavaScript fi
 ### Technical details
 
 - GN started under the QtWebEngine build at 18:06 UTC. The 37 GiB figure is the retained build directory after packaging, not a peak-disk measurement.
+
+## Step 12: Exercise the source-built browser on both kernels
+
+Both Falkon snapshots reached genode.org and www.wikipedia.org. The controlled page changed only after a guest input event. A separate HTML window trial on seL4 required a second boot.
+
+![Genode on seL4](../sources/screenshots/12-source-sel4-genode.png)
+
+![Wikipedia on seL4](../sources/screenshots/13-source-sel4-wikipedia.png)
+
+![Awaiting input](../sources/screenshots/14-source-sel4-dom-before.png)
+
+![After Enter](../sources/screenshots/15-source-sel4-dom-42.png)
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> /goal build the entire thing from source, commit at appropriate intervals and keep a detailed diary as you work (using the diary format from the skill). at the end,  write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+> Commit and push the bsidian vault when done (go-go-parc vault).
+
+> ok no ned to open screenshots anymore unless asked
+
+**Assistant interpretation** — Keep the visual evidence in the repository without opening a desktop viewer.
+
+**Inferred user intent** — Demonstrate which code actually runs and which browser functions work.
+
+**Commit (code)** — Genode `5ed3453`, evidence in this commit.
+
+### What I did
+
+- Booted each source profile under KVM with user networking and disk snapshots. Sent F12 and Ctrl+L through HMP. Served the GENODE-001 fixture on loopback port 8181 and recorded both successful GETs.
+
+### Why
+
+- A remote document checks connectivity. The known page additionally tests keyboard focus, asynchronous JS and painting.
+
+### What worked
+
+- The result was 42 on each kernel. The base-hw standalone host matched the packaged engine pixel for pixel in states 41 and 42.
+
+### What didn't work
+
+- Wikipedia showed missing glyphs. The first standalone seL4 run stayed at 440849408 bytes read and 7014 read operations across three observations. I started an independent snapshot and stopped the stalled one.
+
+### What I learned
+
+- The URL, title and page pixels updated separately. A title test alone would have passed over a blank window.
+
+### What was tricky to build
+
+- I paced the seL4 key sequence with 1.6 seconds between keys to allow the address bar to process input. I checked the actual field before interpreting the result.
+
+### What warrants a second pair of eyes
+
+- Check the font coverage and serial warnings for VFS, profile storage and mapping cache pressure.
+
+### What should be done in the future
+
+- Compare the retry's disk counters and capture the standalone window separately.
+
+### Code review instructions
+
+- Compare frames 06–09 with 12–15. Use `compare -metric AE` on 01 versus 10 and 02 versus 11.
+
+### Technical details
+
+- Recorded 113 src, 101 api, 16 pkg and 13 raw inputs in `sources/source-archives` plus the build configuration. The server and Falkon test VMs are stopped.

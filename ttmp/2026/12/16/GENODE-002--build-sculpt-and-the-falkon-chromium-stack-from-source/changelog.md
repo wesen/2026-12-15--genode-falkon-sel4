@@ -19,3 +19,7 @@ Compiled QtWebEngine and all 113 required archives. Archived SHA-256 fingerprint
 ## 2026-12-17
 
 Verified 176 Falkon and 174 HTML binary files per guest profile on seL4 and base-hw. Matched manifests between kernels.
+
+## 2026-12-17
+
+Verified public HTTPS pages and keyboard-driven asynchronous DOM updates in both source-built Falkon guests.

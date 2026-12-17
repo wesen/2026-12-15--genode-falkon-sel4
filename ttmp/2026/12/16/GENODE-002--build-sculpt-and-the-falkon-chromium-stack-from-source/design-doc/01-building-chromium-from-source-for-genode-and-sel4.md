@@ -467,3 +467,100 @@ ahci-0.3.fs raising filesystem caps from 416 to 456
 *The seL4 control used the packaged engine and the locally compiled host. The backdrop finished painting between the captures. The counter and status text show the same transition as on base-hw.*
 
 The result gives us evidence for the combined change. The two services can now receive additional capabilities and the tested application started. It does not establish a universal minimum or prove that every earlier stall had a single cause. Warnings about mapping cache pressure and selector exhaustion still occurred. The observation also says nothing about performance on physical hardware.
+
+## Proving which engine was on the disk
+
+The build started the QtWebEngine target at 18:06:49 UTC on December 16. The binary archive marker was written at 06:03:35 UTC on December 17. The interval was 11 hours, 56 minutes and 46 seconds. It includes CMake configuration, generation, native tools, target compilation, final linking, installation and packaging. The retained WebEngine build directory occupied about 37 GiB. This is a measurement after the build, not a peak space requirement.
+
+Ninja reached `[32085/32085] touch QtWebEngineCore.stamp`. CMake subsequently linked and installed the Qt libraries and plugins. Only after those steps did the depot tool record `created cproc/bin/x86_64/qt6_webengine/2026-10-27-a`. Dependency resolution then returned the same 113 binary paths recorded before the first compilation.
+
+The package version was deliberately held constant throughout the experiment. We therefore needed another observation to tell the products apart. The two copies of `libQt6WebEngineCore.lib.so` differ by 199,784 bytes in length and have distinct SHA-256 digests.
+
+| Engine | Bytes | SHA-256 |
+|---|---:|---|
+| CPROC packaged control | 237,620,128 | `9eba99666b6cc466f64830ee7919dca4af61af64e6ad081ec2750868235b866a` |
+| Local source build | 237,819,912 | `4979cc94052b95db56e14b2859b65ec3436c8ddb3c56667e3dc9e7eda2432eff` |
+
+Different digests establish that the files differ. The cause could include compiler flags, code generation, paths, timestamps or a combination of inputs. Identifying that cause requires a separate reproducibility experiment. Here the difference gives us a way to detect accidental reuse.
+
+### Reading the finished image
+
+A hash taken in the output directory is insufficient to establish what a guest will load. The run tool selects packages, copies files and builds a filesystem. An error in any of those steps could select the wrong library. The [readback checker](https://github.com/wesen/genode-sculpt/blob/sculpt-source/tool/check-sculpt-image) starts at the other end of the process.
+
+1. Read partition three's start and length from the image's GPT.
+2. Copy that exact sector range into a temporary file and use `debugfs` to extract the on-disk depot.
+3. Require the browser engine and the selected application. For the HTML profile also compare the application document with the local ROM input.
+4. Enumerate the actual binary files under each publisher's `bin/x86_64` directory. Compute checksums on that extracted tree and verify them against the local build tree.
+5. Read `/boot/bender` from the disk separately and compare it byte for byte with the locally built loader.
+
+The first test of the checker used the earlier HTML control disk. It reported 169 mismatches among 174 files, including the packaged WebEngine core. This negative test matters. A script that accidentally hashed the local tree twice would report success on either disk.
+
+| Profile | seL4 files matched | base-hw files matched | Cross-kernel comparison |
+|---|---:|---:|---|
+| Falkon | 176 of 176 | 176 of 176 | Identical binary-depot manifests |
+| HTML window | 174 of 174 | 174 of 174 | Identical binary-depot manifests |
+
+The source archive count, local output count and disk file count measure different things. A single source archive can produce several files. The build recorded 272 files across its 113 target outputs. Some belong to the initial boot system, some are selected for only one kernel and some remain outside a given runtime package. The disk table counts only the files below the binary depot directories. The two complete disk images for a profile differ because their boot modules differ.
+
+The [evidence directory](https://github.com/wesen/2026-12-15--genode-falkon-sel4/tree/main/ttmp/2026/12/16/GENODE-002--build-sculpt-and-the-falkon-chromium-stack-from-source/sources) contains `target.sha256`, `falkon-disk-files.sha256`, `html-disk-files.sha256` and `images.sha256`. Each pair of per-profile manifests compared equal, so we retained one manifest per profile. The full-image checksums identify the four particular image files used in these tests.
+
+### Repeating the small application test
+
+The source build on base-hw produced both expected frames. We compared decoded pixels against the earlier base-hw controls using ImageMagick's absolute error count.
+
+```sh
+compare -metric AE 01-html-hw-packaged-41.png 10-source-html-hw-41.png null:
+compare -metric AE 02-html-hw-packaged-42.png 11-source-html-hw-42.png null:
+```
+
+Both commands returned zero differing pixels. This is a comparison of two states of one small document at a fixed viewport size. It gives a more exact result than visually comparing the windows. It leaves differences in other web features, other screen sizes, font sets and timing unmeasured.
+
+![Source-built WebEngine in the base-hw HTML application](../sources/screenshots/11-source-html-hw-42.png)
+
+## Testing the browser through the guest keyboard
+
+### Public pages
+
+Each Falkon guest started with a fresh disk snapshot. We sent F12 through the QEMU monitor to leave Sculpt's control view, then Ctrl+L, the address and Enter. The browser connected through the guest's network configuration and QEMU user networking. The first page was [Genode](https://genode.org/). It exercises the browser on a document with navigation, stylesheets, text and images. The second page was [Wikipedia](https://www.wikipedia.org/). Its multilingual links expose a property of the guest that the first page scarcely tests.
+
+![Genode home page in Falkon on base-hw](../sources/screenshots/06-source-hw-genode.png)
+
+![Genode home page in Falkon on seL4](../sources/screenshots/12-source-sel4-genode.png)
+
+![Wikipedia portal on base-hw](../sources/screenshots/07-source-hw-wikipedia.png)
+
+![Wikipedia portal on seL4](../sources/screenshots/13-source-sel4-wikipedia.png)
+
+Both guests painted the globe and the search field. Some language names contain rectangles where characters should appear. This is consistent with missing glyphs in the available fonts. A useful follow-up would repeat the same document with a font known to cover the affected characters. The images also show that success at the document level can coexist with missing individual resources.
+
+On seL4 we observed a sequence of distinct states. The address field first contained the new URL while the old document remained visible. The title then changed to Wikipedia over a white content area. Finally the portal appeared. An automated test that looks only at the title would have declared success before any useful content appeared.
+
+### An observable JavaScript result
+
+A public page can change between runs. It can also display useful content with scripting disabled. The [controlled document](https://github.com/wesen/2026-12-15--genode-falkon-sel4/blob/main/ttmp/2026/12/16/GENODE-001--run-falkon-on-sculpt-os-and-sel4/scripts/03-web/index.html) therefore has a button with autofocus, an output element initially containing “Waiting for input” and the following handler.
+
+```js
+document.querySelector('button').onclick = async () => {
+  const value = await Promise.resolve(6 * 7)
+  document.querySelector('output').textContent = 'JavaScript result = ' + value
+}
+```
+
+We served this file on the host loopback interface at port 8181. The guest visited `http://10.0.2.2:8181/` through QEMU. The server's successful GET provides a network observation. The first capture establishes the initial DOM state. Pressing Enter activates the focused button. Execution resumes after the promise settles, changes the output text and causes the new text to be painted. The second frame establishes the visible result. The arithmetic alone would tell us very little about integration.
+
+![The controlled page awaiting input on base-hw](../sources/screenshots/08-source-hw-dom-before.png)
+
+![Falkon on base-hw after the promise continuation updated the document](../sources/screenshots/09-source-hw-dom-42.png)
+
+
+![The same initial document on seL4](../sources/screenshots/14-source-sel4-dom-before.png)
+
+![The visible result of the Enter key on seL4](../sources/screenshots/15-source-sel4-dom-42.png)
+
+### Interpreting the serial console
+
+The successful runs still reported unresolved symbols. For each such diagnostic the first question is the binding of the undefined symbol in the ELF file. We used `readelf -Ws` on the local WebEngine core. The Zstandard decompression trace hooks, the OpenSSL memory hooks and `__gcov_flush` appeared as weak undefined references. The loader reported their absence and execution continued through both HTTPS pages. This observation applies to those hooks and the paths exercised here. An unresolved required function merits a separate investigation.
+
+The browser also reported trouble with its profile directory under `//.local/share/falkon/QtWebEngine/Default`. The libc diagnostics included an unimplemented `statfs` and an unsuccessful lookup for a region passed to `munmap`. On seL4, mapping cache flushes continued during navigation, including messages about exhausted selectors. A rendered page provides little evidence about long-term memory use or persistence. Snapshot mode discards disk writes at exit, so persistence would require a separate experiment.
+
+This is a research configuration. The browser flags include `--single-process`, `--no-sandbox` and `--disable-gpu-compositing`. With this configuration, the seL4 boundary around a Genode component does not separate individual websites within that component. We used public pages and a local fixture, with no accounts or credentials.
