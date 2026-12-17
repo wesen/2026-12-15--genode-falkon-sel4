@@ -1,0 +1,12 @@
+desk03.log lines 2980–2987 in display order
+Component           RAM bytes        MiB   caps
+browser             766750720     731.23   1009
+panel               663867392     633.11    994
+js_store             34766848      33.16    394
+js_console           34603008      33.00    385
+js_monitor           35696640      34.04    399
+js_notices           34603008      33.00    384
+js_bus                 942080       0.90     93
+App subtotal       1571229696    1498.44   3658
+depot_rom           409915392     390.93    365
+Selected total     1981145088    1889.37   4023

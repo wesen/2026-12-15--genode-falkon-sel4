@@ -193,3 +193,59 @@ The guest experiment changed both volatile state and persistent state. The edito
 ### Technical details
 
 - The disk SHA-256 for `desk-cap.img` is `0d00ca9b3e6ea25b2f5789d1a0d1c89cd1ff97a568f89fd44784a7e538217da1`. The closed overlay was copied before boot. The full JSON file digest is `84b99e23551986e3c0c1cf88015b3dcd75efe60eb15a8820ce30bc3d1e8afc4e`. See [startup](../sources/ram-start.txt), [the Genode page](../sources/ram-genode.txt) and [after restart](../sources/ram-restarted.txt) for the respective simultaneous RAM and capability samples.
+
+## Step 4: Exercise the controlled account, network recovery and Amazon search
+
+I used three QEMU runs to separate application behavior from public-site variability. The first verified a local test account. The second reached the Amazon home page and stalled after typing. The third rendered a results page and a product page in the Qt-free Web component and sent a proposal to Folio.
+
+All three are seL4 runs of the single-process browser built from our earlier Chromium objects. They carry the Qt-configured compilation ABI and run without Qt libraries. The trusted panel and four V8 services are separate Genode components. These measurements do not qualify the independent GN graph or the separate renderer.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Show what happens to application state during a public browsing session, a local sign-in and a link outage.
+
+**Inferred user intent** — Prove each integration point and preserve the stage reached without any credential data.
+
+**Commit (code)** — Source 3d10fcc with the diagnostic heap probes and the 70c179b PS/2 change for desk05. The replay was introduced in 8328bb3.
+
+### What I did
+
+- Used the GENODE-009 test origin and QEMU monitor to exercise the form, reload and fetch under desk03. Used `set_link e1000.0 off`, saved a local Folio note, then restored the link. Tested the public Amazon and Wikipedia entries and an expired certificate independently.
+
+### Why
+
+- An HTTP response, a new document, a visible frame, input and a saved record are separate observations.
+
+### What worked
+
+- [Reply 8](../sources/screenshots/stream-live.png) advanced to [9](../sources/screenshots/stream-ping-one.png) and [10](../sources/screenshots/stream-ping-two.png). The [visitor](../sources/screenshots/stream-login.png) remained active [after reload](../sources/screenshots/stream-reload.png). The [network request failed](../sources/screenshots/stream-down.png) while the [local write succeeded](../sources/screenshots/stream-offline-saved.png). [Connectivity returned](../sources/screenshots/stream-recovered.png) and the [cleared state survived reload](../sources/screenshots/stream-clear-reload.png). The browser [refused the expired certificate](../sources/screenshots/badcert-refused.png).
+
+### What didn't work
+
+- The first Amazon visit returned [Continue shopping](../sources/screenshots/amazon-settled.png). The 128 MiB mapping-cache run still showed a [spinner after search](../sources/screenshots/catalog-postsearch.png). The 256 MiB test needed a browser restart after the connection watchdog expired. The latter run also changed scheduling and timing. No single-variable causal claim follows.
+
+### What I learned
+
+- The 256 MiB run showed [a populated landing page](../sources/screenshots/heap-ps2-storefront.png), [suggestions](../sources/screenshots/heap-results-committed.png), [results 1–16](../sources/screenshots/heap-search-first-link.png) and [product content](../sources/screenshots/heap-product-2.png). The [later frame](../sources/screenshots/desk-resume.png) contains the missing thumbnails. An incomplete frame can precede the correct display by minutes.
+
+### What was tricky to build
+
+- A committed address appeared before the old results pixels were replaced. I waited for the product photograph and text before pressing Ctrl+D. Web reported `web_browser offered page bytes=336`. The [review dialog](../sources/screenshots/folio-reviewed.png) shows the host and path. Rapid keystrokes subsequently produced repeated characters, so I cancelled that draft.
+
+### What warrants a second pair of eyes
+
+- Do not equate an offer with an acknowledged write. Confirm the service revision. The earlier Genode page has its own disk and cold boot proof. No personal sign-in or checkout occurred.
+
+### What should be done in the future
+
+- Retest interaction latency and repeated offers under resource pressure with loading diagnostics. Keep Amazon login unverified.
+
+### Code review instructions
+
+- Run `python3 scripts/02-events.py sources/desk02.log sources/desk02cold.log sources/desk03.log` from this ticket. Compare [the recorded checkpoints](../sources/desktop-events.txt) with the screenshots. The public Wikipedia [article](../sources/screenshots/microkernel-settled.png) also [scrolled](../sources/screenshots/microkernel-wheel2.png).
+
+### Technical details
+
+- The controlled endpoint is http://10.0.2.2:35041/ in the guest. The host binds to loopback. Its form sets a disposable indicator, accepts no credentials and cannot authenticate an Amazon account. The ordered serial replay checks the network transition and a 197-byte local write.

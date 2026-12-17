@@ -1,0 +1,12 @@
+catalog01.log lines 2354–2361 in display order
+Component           RAM bytes        MiB   caps
+browser             777773056     741.74   1032
+panel               656789504     626.36    894
+js_store             34758656      33.15    392
+js_console           34603008      33.00    385
+js_monitor           34611200      33.01    386
+js_notices           34603008      33.00    384
+js_bus                 925696       0.88     89
+App subtotal       1574064128    1501.14   3562
+depot_rom           409923584     390.93    367
+Selected total     1983987712    1892.08   3929

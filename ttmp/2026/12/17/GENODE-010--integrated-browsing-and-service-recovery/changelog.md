@@ -15,3 +15,7 @@ Measured a 1920 by 1080 framebuffer and compiled the Chromium metadata API probe
 ## 2026-12-17
 
 Verified a public page offer, recovery of an unsaved note through browser replacement, independent disk readback, a cold boot, and an offline save with the earlier-object browser.
+
+## 2026-12-17
+
+Verified controlled visitor state, an offline write, a public search, product display and a 336-byte proposal. Confirmation of this particular product and any real account remain separate checks.
