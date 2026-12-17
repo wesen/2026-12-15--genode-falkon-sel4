@@ -1,0 +1,29 @@
+Offline evidence for the seL4 service image
+Image input build/js-services/x86_64/var/run/sculpt_image.img
+debugfs 1.47.0 (5-Feb-2023)
+debugfs 1.47.0 (5-Feb-2023)
+Filesystem volume name:   GENODE
+Last mounted on:          <not available>
+Base image SHA-256 b7e80736b9e87ce7269df408ee2fcbd32ac373555cad0e96f58417044da119f6
+js_service 7f430de10b1a975dced348323b1f327969f2501f2067395a95f85034acd686cb NEEDED ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+Verified staged files 42 ELF audits 14
+
+Storage overlay input build/js-services/second.qcow2
+Before cold boot, debugfs rdump extracted the exact fixture. Host ownership warnings omitted.
+No errors were found on the image.
+Filesystem volume name:   GENODE
+Verified persisted fixture recall/js_store/recall/collection.json 18cab90acd89cd3744d4b1bbf250fe588f74c0cca53415bc1c42fc8239a232e0
+After cold boot, debugfs cat verified the bytes at the known path.
+No errors were found on the image.
+17/16592 = 0.10% allocated, 70.59% fragmented, 0.00% compressed clusters
+Image end offset: 1507328
+debugfs 1.47.0 (5-Feb-2023)
+debugfs 1.47.0 (5-Feb-2023)
+Filesystem volume name:   GENODE
+Last mounted on:          <not available>
+Verified persisted fixture /recall/js_store/recall/collection.json 199 bytes 18cab90acd89cd3744d4b1bbf250fe588f74c0cca53415bc1c42fc8239a232e0
+
+Identical unexpanded graph captures, compared using sha256sum
+00f60aded8582af02ba782d5351a0c9e588197ccd8478f294daeb25599569d53  first-exited.png
+00f60aded8582af02ba782d5351a0c9e588197ccd8478f294daeb25599569d53  services-running.png
+00f60aded8582af02ba782d5351a0c9e588197ccd8478f294daeb25599569d53  cold-graph.png

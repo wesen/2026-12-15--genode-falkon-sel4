@@ -36,15 +36,13 @@ with TemporaryDirectory(dir=area) as tmpdir:
             f"skip={start*512}", f"count={length*512}", "status=none"], check=True)
     print(output("debugfs", "-R", "stats", volume).split("Filesystem UUID:")[0].strip())
     if saved:
-        sp.run(["debugfs", "-R", f"rdump /recall {tmp}", volume], check=True)
-        records = list((tmp/"recall").rglob("collection.json"))
-        if len(records) != 1 or "js_store" not in records[0].parts:
-            raise RuntimeError("Expected a single collection inside js_store")
-        record = json.loads(records[0].read_text())
+        path = "/recall/js_store/recall/collection.json"
+        data = sp.check_output(["debugfs","-R","cat " + path,volume])
+        record = json.loads(data)
         assert record == {"revision":2, "ack":{"generation":"guest-fixture","seq":2},
             "items":[{"url":"https://example.org/reference?a=7&b=9",
                       "title":"V8 & Sculpt <field guide> π","note":"Desk “one”\n<note> & 'two' λ"}]}
-        print("Verified persisted fixture", records[0].relative_to(tmp), digest(records[0]))
+        print("Verified persisted fixture", path, len(data), "bytes", hashlib.sha256(data).hexdigest())
     else:
         print("Base image SHA-256", digest(image))
         sp.run(["debugfs", "-R", f"rdump /depot {tmp}", volume], check=True)
@@ -74,5 +72,13 @@ with TemporaryDirectory(dir=area) as tmpdir:
             raw = tmp/f"depot/lab/raw/js_{role}/local"
             assert (raw/"role").read_text() == role
             assert (raw/"service.js").stat().st_size
-            assert ("recall -> /" in (raw/"service.config").read_text()) == (role == "store")
+            config = (raw/"service.config").read_text()
+            assert ("recall -> /" in config) == (role == "store")
+            for label in ("role", "service.js"):
+                assert re.search(rf"\+ rom {re.escape(label)}\s*\| binary: no", config)
+            original = Path("repos/gems/experiments/js_services/raw")
+            expected = (original/f"{role}.js").read_bytes()
+            if role in ("store", "console"):
+                expected = (original/"protocol.js").read_bytes() + expected
+            assert (raw/"service.js").read_bytes() == expected
         print("Verified staged files", count, "ELF audits", elfs)

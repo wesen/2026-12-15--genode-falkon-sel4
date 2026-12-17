@@ -44,6 +44,9 @@ with socket.socket(socket.AF_UNIX) as s:
             continue
         s.sendall((action + "\n").encode())
         if action == "quit":
+            while s.recv(4096):
+                pass
             break
         reply = complete(s)
-        print(reply.split(b"\r\n")[-2].decode(errors="replace"))
+        for line in reply.split(b"\r\n")[1:-1]:
+            print(line.decode(errors="replace"))

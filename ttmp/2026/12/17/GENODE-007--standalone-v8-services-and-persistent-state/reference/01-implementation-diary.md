@@ -7,12 +7,20 @@ Topics:
 DocType: reference
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/17/GENODE-007--standalone-v8-services-and-persistent-state/scripts/05-readback.py
+      Note: Actual guest disk audit
+    - Path: repo://ttmp/2026/12/17/GENODE-007--standalone-v8-services-and-persistent-state/scripts/06-check.py
+      Note: Live and cold serial invariants
+    - Path: repo://ttmp/2026/12/17/GENODE-007--standalone-v8-services-and-persistent-state/sources/screenshots/store-live.png
+      Note: Store disk topology after restart
+    - Path: repo://ttmp/2026/12/17/GENODE-007--standalone-v8-services-and-persistent-state/sources/serial-evidence.txt
+      Note: Guest IPC, resource accounting, restarts and cold boot
 ExternalSources: []
-Summary: "Investigation, implementation and validation history."
+Summary: Investigation, implementation and validation history.
 LastUpdated: 2026-12-17T13:55:30.353337641-05:00
-WhatFor: "Build one reusable standalone V8 host with role-specific routes"
-WhenToUse: "When investigating a change or repeating an experiment."
+WhatFor: Build one reusable standalone V8 host with role-specific routes
+WhenToUse: When investigating a change or repeating an experiment.
 ---
 
 # Implementation diary
@@ -136,3 +144,145 @@ The first host-only tests exercised each JavaScript role directly. An acknowledg
 ### Technical details
 
 The store keeps the most recent generation and sequence in the same file as the items and revision. Only the current editor has a live request slot. This automates retransmission of the last saved command after writer replacement. The design does not keep a historical deduplication table. The broker hands the consumer a complete current snapshot, and a matching acknowledgment allows exactly one next user command.
+
+## Step 3: Diagnose five parser failures after a successful disk audit
+
+The second image assembled after selecting the bundled mtools and passed the initial on-disk checks. I started it on one virtual CPU with 8192 MiB of RAM in a fresh qcow2 overlay. Every service exited during startup. The error lines were exactly one line past the last source statement in each file.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See [GENODE-005 Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Isolate the defect on the real guest, then validate the correction with the same application binary.
+
+**Inferred user intent** — Enable later desktop clients to use source-backed JavaScript with predictable memory and file semantics.
+
+**Commit (code)** — `81819bdc37d1ece4f38b05ecca9afe22182504ce` reserved complete service acknowledgments. Research commit `675a975` added the qualification harness.
+
+### What I did
+
+- Ran `"$ticket/scripts/01-build.sh"`, `"$ticket/scripts/02-boot.sh" first first` and `python3 "$ticket/scripts/05-readback.py" build/js-services/x86_64/var/run/sculpt_image.img`. The first boot here used the original 8192 MiB script.
+- Compared the five reported lines with `nl -ba` on the actual packaged scripts. For each source I ran `vm.runInNewContext(text + "\0")` under Node and compared the exception location with the guest's V8 result.
+- Set both `role` and `service.js` to `binary: no` in `raw/service.config`. Extended the disk checker to inspect those flags and compare the complete role script against its original inputs. Reassembled the disk and booted it as `second second`.
+- Reduced the service-only guest to 2048 MiB, corresponding to the original q35 low-memory bank. The larger guest consumed about 5.7 GiB of resident host memory by 92 seconds in the first boot despite a total nominal service allocation of 320 MiB. The larger browser experiment has separate memory requirements.
+
+### Why
+
+- `repos/os/src/lib/vfs/rom_file_system.h:48–55,132` defaults to a binary file. Its extent is the full ROM dataspace. Only text mode stops the file at the first NUL. The old counter passed a C string to V8. The new explicit-length V8 call faithfully exposed padding as source bytes. Changing the two text ROMs at the VFS boundary also makes the role string exact.
+
+### What worked
+
+- The first disk digest was `fd5ac670cb1f69f9d6c2ff298eca81530579b410ba0baad73ccf9a31fc39c450`. Its readback matched 42 staged files and checked 14 ELF files. The corrected disk digest was `b7e80736b9e87ce7269df408ee2fcbd32ac373555cad0e96f58417044da119f6`. The service ELF stayed at `7f430de10b1a975dced348323b1f327969f2501f2067395a95f85034acd686cb`.
+- The Node probe reported `Invalid or unexpected token` on lines 66, 57, 15, 9 and 90 in store, console, notices, monitor and probe respectively. All five locations matched the seL4 failure.
+
+### What didn't work
+
+- The failed boot's first relevant messages were `[init -> runtime -> js_store] Error: service.js line 66`, `Error: __cxa_guard_abort called`, `Error: service script` and `child "js_store" exited with exit value 1`. Every other role also exited with value 1. The [Sculpt graph captured after exit](../sources/screenshots/first-exited.png) still showed the names. A node in the graph does not establish successful script execution.
+
+### What I learned
+
+- Byte-correct disk contents and byte-correct application input are separate assertions. The VFS mapping sits between those observations.
+- The session teardown warning contained `label="recall_fs -> /recall/js_store/recall/"`, giving us a concrete path to check after a successful save.
+
+### What was tricky to build
+
+- Each script ended with a newline, so even the smallest monitor script made V8 report an apparently nonexistent line. Adding exactly one zero byte reproduced it without modifying the compiler or runtime.
+
+### What warrants a second pair of eyes
+
+- Check all subsequent graphical packages for explicit text-mode ROM settings. Preserve binary mode for fonts, ICU and other resources that can contain embedded zeroes.
+
+### What should be done in the future
+
+- Follow the corrected boot through actual acknowledgments, observer replacement, store replacement and cold boot. Keep a structured guest log separate from the host model check.
+
+### Code review instructions
+
+- Read the two VFS configuration lines and the `NewFromUtf8` call. Run [05-readback.py](../scripts/05-readback.py) against the build image before a new deployment. The final checks require both text-mode flags.
+
+### Technical details
+
+The diagnostic experiment altered the host's evaluation input only. The old overlay and base remained separate from the corrected disk. The first guest's serial log also showed the platform's existing `minherit: minherit not implemented` warning, page-table cache flushes and the preparation shell's unknown descriptors. None explained the exact parser locations.
+
+## Step 4: Verify IPC, replace three processes and cold boot the saved collection
+
+With the corrected text ROMs, all five services started on the seL4 guest. The editor observed an empty collection, sent one save and a replay, read the saved title from a separate console, then requested a Unicode note change. Two complete files of 166 and 199 bytes reached the store. The observer published the second revision.
+
+I used the actual Sculpt Components view to replace the observer, store and monitor. The original console and editor remained at version 0. A separate QEMU process subsequently read the 199-byte file without issuing another write. The pre-boot and post-boot SHA-256 digests matched.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See [GENODE-005 Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Verify that each role is a separate process and its state follows the intended lifetime.
+
+**Inferred user intent** — Make it possible to replace the visible app and supporting services while retaining the user's saved collection.
+
+**Commit (code)** — `432e01ac10c730d394e329bfc1e25637b84b1f47` exposes V8 service scripts and role names as text ROMs. This is the tested source configuration.
+
+### What I did
+
+- Ran `"$ticket/scripts/01-build.sh"` as `svc-image3` and `python3 "$ticket/scripts/05-readback.py" build/js-services/x86_64/var/run/sculpt_image.img` as `svc-readback3`. All 42 staged file comparisons and 14 ELF audits passed. The binary remained the same as in the failed guest.
+- Booted with `"$ticket/scripts/02-boot.sh" second second`, using a fresh qcow2 overlay, q35, one KVM CPU, 2048 MiB and a 1024 by 768 display. Boot identified Genode sculpt-26.10-2-gc0cc72e and GPT partition 3, `GENODE*`. Each role reported standalone V8 12.2.281.28.
+- Used [03-monitor.py](../scripts/03-monitor.py) with the mouse motions in the [reproduction playbook](../playbook/01-reproduce-the-v8-service-demonstration-on-sel4.md). Captured the numbered stages of the replacement and the subsequent cold boot in `sources/screenshots/`.
+- Stopped the running guest, read the closed overlay with `python3 "$ticket/scripts/05-readback.py" build/js-services/second.qcow2`, then ran `"$ticket/scripts/02-boot.sh" second cold`. Repeated the disk read after closing the second process. The checker extracts the record directly from the guest filesystem.
+- Ran `python3 "$ticket/scripts/06-check.py" second cold` and retained [the normalized evidence](../sources/serial-evidence.txt). The script strips terminal colors, joins split resource messages and retains the relevant guest and service lines. Raw logs remain under the ticket's ignored `sources/*.log` paths.
+
+### Why
+
+- A reader may attach before any writer, and a Report may be delivered more than once. The test explicitly repeats the first command and leaves the last edit attached during store replacement. The restored acknowledgment allows the new store to answer that edit without committing again.
+- The graphical manager has the authority to replace deployed children. Using its existing controls kept model-write capabilities out of application scripts.
+- An offline file check establishes the storage path and exact bytes. A second boot establishes that the same service can parse and use those bytes independently of the original process.
+
+### What worked
+
+- The live fixture reported `PASS save replay console isolation edit exact Unicode notification revision=2`. The title contained Greek text, angle brackets and an ampersand. The note included a newline, curved quotation marks, apostrophes and a lambda. Both the editor and the offline file checker compared the complete values.
+- The first evaluation assigned `globalThis.remember = items[0].title`. The next expression read that same global and found `typeof fetch` and `typeof require` both equal to `undefined`. The third used `edit(items[0].url, note)` to propose the change. The probe sent the resulting operation through its own Report session. This establishes the tested API surface and state retention.
+- The [observer restart control](../sources/screenshots/observer-restart.png) led to `PASS observer initial revision=2 Collection restored`. The store transitioned from a [running process](../sources/screenshots/store-before.png) to a [new allocation](../sources/screenshots/store-replaced.png) and [restored service](../sources/screenshots/store-live.png). The new store reported `restore revision=2 items=1` then `replay revision=2 items=1`. The original editor verified both deliveries. Replacing the [monitor](../sources/screenshots/monitor-live.png) confirmed version 1 for store and notifier with editor and console still version 0.
+- The second QEMU process emitted `PASS restored revision=2 title and note exact`. It made no save or edit submissions. [The console panel](../sources/screenshots/cold-console.png) shows the freshly deployed console. The [disk verification](../sources/readback.txt) records the exact file name, length and digest.
+
+### What didn't work
+
+- The first `python3 "$ticket/scripts/05-readback.py" build/js-services/second.qcow2` failed with `Failed to get shared "write" lock`. Sending `quit` and closing the monitor socket immediately was insufficient. I changed [03-monitor.py](../scripts/03-monitor.py) to drain the socket to EOF after sending `quit`. The next image check passed with locking enabled.
+- The first offline extraction used `debugfs -R "rdump /recall …"`. It found the expected path and exact JSON but emitted `Operation not permitted while changing ownership` when preserving guest metadata. The final checker reads the confirmed path with `debugfs -R "cat /recall/js_store/recall/collection.json"` and verifies the resulting bytes. This avoids host ownership changes.
+- The live serial trace contained 33 page-table mapping-cache flushes, eight `minherit` warnings and 17 unknown-file-descriptor diagnostics from the preparation shell. The cold trace had six, five and 17 respectively. Both preparation shell instances exited with value 0. No application exited during the positive tests. The existing single-CPU driver-affinity warnings also remain.
+- A capture 1.2 seconds after switching the selected process caught a partially animated graph. I used a settled capture for that operation and checked the highlighted restart control before each press. The exact timing depends on the current host load.
+
+### What I learned
+
+- The unexpanded [failed graph](../sources/screenshots/first-exited.png), [working graph](../sources/screenshots/services-running.png) and [cold graph](../sources/screenshots/cold-graph.png) all hashed to `00f60aded8582af02ba782d5351a0c9e588197ccd8478f294daeb25599569d53`. Identical pixels can coexist with entirely different guest process outcomes. Keep the serial checks with the images.
+- The parent reports point-in-time PD usage. `repos/gems/src/app/sculpt_manager/graph.cc` displays assigned resources minus available resources, including additional accounting costs. The store before replacement showed 33.670 MiB and 475 caps in the UI while the service monitor sampled 33.15625 MiB and 394 caps using the PD's `used` fields.
+
+### What was tricky to build
+
+- During startup, the monitor can see a replacement with version 1 and state `incomplete` before its V8 program runs. The probe records a sample when the set of names, versions or statuses changes. It does not save an exhaustive time series or a bound on transient memory use. The checks use explicit script-level confirmation as well as version changes.
+- The editor receives both the restored report and the acknowledgment of the retained request. Those are two deliveries of revision 2. The log contains exactly two committed writes across the entire first boot, with none during replay or the cold boot.
+
+### What warrants a second pair of eyes
+
+- This trial demonstrates persistence for completed write, close, rename and readback operations followed by a later VM restart. It does not characterize a power loss during replacement. The current deduplication rule covers a single active editor and the most recent generation. A second editor needs its own request and acknowledgment slots.
+- The expression context deliberately supports local evaluation. It has no native filesystem or networking callback. A computation that does not terminate can still stall that console process. Keep arbitrary web content outside the service broker.
+
+### What should be done in the future
+
+- Use the protocol table in the [playbook](../playbook/01-reproduce-the-v8-service-demonstration-on-sel4.md) to replace only the test editor with the trusted graphical child named `panel`. Capture its end-to-end frame changes independently. Publish the milestone analysis with the status and limitations above.
+
+### Code review instructions
+
+- Start at `repos/gems/sculpt/option/js_services` to verify all permitted label pairs. Compare `raw/probe.js`, `raw/store.js` and `raw/console.js` with the chronological [guest log extract](../sources/serial-evidence.txt). Follow `Main::receive` through file replacement and `Reporter::generate`. Repeat the checks in the playbook with an unused disk name.
+
+### Technical details
+
+Each role had 67,108,864 assigned bytes and 1024 assigned capabilities. The following values came from the service monitor's PD samples. The notifier and store rows use version 1 after their replacement. The monitor row uses version 0 while the store was being replaced. The editor and console stayed at version 0. The samples span several updates and should not be added to infer one simultaneous total.
+
+| Process | Used bytes | Used MiB | Used capabilities |
+| --- | ---: | ---: | ---: |
+| js_console | 34,611,200 | 33.008 | 387 |
+| js_store | 34,758,656 | 33.148 | 392 |
+| js_notices | 34,594,816 | 32.992 | 382 |
+| js_monitor | 34,603,008 | 33.000 | 384 |
+| panel fixture | 34,611,200 | 33.008 | 389 |
+
+The earlier native seL4 counter sample was 36.14 MiB and 418 capabilities. The present services omit the counter's GUI, font and layout code but have different IPC and storage behavior. The difference cannot be attributed to any one change.
+
+After both QEMU processes had exited, I made only the two generated service-build image copies sparse. `fallocate --dig-holes` on a 16,384-byte zero-file probe reduced its reported block count from 32 to zero with the same SHA-256. The private image copies then reclaimed 1,915,895,808 bytes in total. Both passed `sha256sum -c` against their own earlier digests. The tested base, overlays, previous experiment images and V8 build directory were unchanged.

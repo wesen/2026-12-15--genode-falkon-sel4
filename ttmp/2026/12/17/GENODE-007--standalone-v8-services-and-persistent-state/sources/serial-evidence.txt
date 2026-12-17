@@ -1,0 +1,74 @@
+second PASS
+Booting all finished, dropped to user space
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> ahci-0.part] GPT Partition 3: LBA 24576 (2097152 blocks) type: '0fc63daf-8483-4772-8e79-3d69d8477de4' name: 'GENODE*'
+[init -> runtime -> panel] Warning: minherit: minherit not implemented
+[init -> runtime -> js_store] Warning: minherit: minherit not implemented
+[init -> runtime -> panel] standalone V8 12.2.281.28 role=probe
+[init -> runtime -> js_console] Warning: minherit: minherit not implemented
+[init -> runtime -> js_monitor] Warning: minherit: minherit not implemented
+[init -> runtime -> js_notices] Warning: minherit: minherit not implemented
+[init -> runtime -> js_store] standalone V8 12.2.281.28 role=store
+[init -> runtime -> js_console] standalone V8 12.2.281.28 role=console
+[init -> runtime -> js_notices] standalone V8 12.2.281.28 role=notices
+[init -> runtime -> js_monitor] standalone V8 12.2.281.28 role=monitor
+[init -> runtime -> js_store] restore revision=0 items=0
+[init -> runtime -> js_notices] notice revision=0 Ready to save
+[init -> runtime -> panel] submit save
+[init -> runtime -> panel] resources js_console:0:running:32002048/67108864:316/1024 js_monitor:0:running:32002048/67108864:316/1024 js_notices:0:running:31748096/67108864:254/1024 js_store:0:running:32002048/67108864:317/1024 panel:0:running:32083968/67108864:336/1024
+[init -> runtime -> js_store] committed bytes=166
+[init -> runtime -> js_store] save revision=1 items=1
+[init -> runtime -> panel] submit save
+[init -> runtime -> js_notices] notice revision=1 Saved to collection
+[init -> runtime -> js_store] replay revision=1 items=1
+[init -> runtime -> panel] evaluate 1
+[init -> runtime -> js_console] evaluated seq=1
+[init -> runtime -> panel] evaluate 2
+[init -> runtime -> js_console] evaluated seq=2
+[init -> runtime -> panel] evaluate 3
+[init -> runtime -> js_console] evaluated seq=3
+[init -> runtime -> panel] submit edit
+[init -> runtime -> js_store] committed bytes=199
+[init -> runtime -> js_store] edit revision=2 items=1
+[init -> runtime -> js_notices] notice revision=2 Note updated
+[init -> runtime -> panel] PASS save replay console isolation edit exact Unicode notification revision=2
+[init -> runtime -> panel] resources js_notices:1:incomplete:0/67108864:1/1024 js_console:0:running:34611200/67108864:387/1024 js_monitor:0:running:34603008/67108864:384/1024 js_store:0:running:34766848/67108864:394/1024 panel:0:running:34611200/67108864:389/1024
+[init -> runtime -> js_notices] Warning: minherit: minherit not implemented
+[init -> runtime -> js_notices] standalone V8 12.2.281.28 role=notices
+[init -> runtime -> js_notices] notice revision=2 Collection restored
+[init -> runtime -> panel] PASS observer initial revision=2 Collection restored
+[init -> runtime -> panel] resources js_store:1:incomplete:0/67108864:1/1024 js_notices:1:running:34594816/67108864:382/1024 js_console:0:running:34611200/67108864:387/1024 js_monitor:0:running:34603008/67108864:384/1024 panel:0:running:34611200/67108864:389/1024
+[init -> runtime -> js_store] Warning: minherit: minherit not implemented
+[init -> runtime -> js_store] standalone V8 12.2.281.28 role=store
+[init -> runtime -> js_store] restore revision=2 items=1
+[init -> runtime -> panel] PASS retained revision=2 across publisher replacement
+[init -> runtime -> js_store] replay revision=2 items=1
+[init -> runtime -> panel] PASS retained revision=2 across publisher replacement
+[init -> runtime -> js_monitor] Warning: minherit: minherit not implemented
+[init -> runtime -> js_monitor] standalone V8 12.2.281.28 role=monitor
+[init -> runtime -> panel] resources js_monitor:1:incomplete:14520320/67108864:142/1024 js_store:1:running:34758656/67108864:392/1024 js_notices:1:running:34594816/67108864:382/1024 js_console:0:running:34611200/67108864:387/1024 panel:0:running:34611200/67108864:389/1024
+Mapping cache flushes: 33
+Unimplemented minherit warnings: 8
+Preparation fcntl diagnostics: 17
+cold PASS
+Booting all finished, dropped to user space
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> ahci-0.part] GPT Partition 3: LBA 24576 (2097152 blocks) type: '0fc63daf-8483-4772-8e79-3d69d8477de4' name: 'GENODE*'
+[init -> runtime -> js_monitor] Warning: minherit: minherit not implemented
+[init -> runtime -> panel] Warning: minherit: minherit not implemented
+[init -> runtime -> js_notices] Warning: minherit: minherit not implemented
+[init -> runtime -> js_store] Warning: minherit: minherit not implemented
+[init -> runtime -> js_console] Warning: minherit: minherit not implemented
+[init -> runtime -> js_monitor] standalone V8 12.2.281.28 role=monitor
+[init -> runtime -> panel] standalone V8 12.2.281.28 role=probe
+[init -> runtime -> js_console] standalone V8 12.2.281.28 role=console
+[init -> runtime -> js_notices] standalone V8 12.2.281.28 role=notices
+[init -> runtime -> js_store] standalone V8 12.2.281.28 role=store
+[init -> runtime -> panel] resources js_console:0:running:34299904/67108864:373/1024 js_monitor:0:running:34586624/67108864:380/1024 js_notices:0:running:34279424/67108864:368/1024 js_store:0:running:34000896/67108864:364/1024 panel:0:running:34586624/67108864:380/1024
+[init -> runtime -> js_store] restore revision=2 items=1
+[init -> runtime -> panel] PASS restored revision=2 title and note exact
+[init -> runtime -> js_notices] notice revision=2 Collection restored
+[init -> runtime -> panel] PASS observer initial revision=2 Collection restored
+Mapping cache flushes: 6
+Unimplemented minherit warnings: 5
+Preparation fcntl diagnostics: 17

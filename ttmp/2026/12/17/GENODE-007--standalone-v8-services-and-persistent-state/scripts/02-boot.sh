@@ -17,7 +17,7 @@ fi
 sha256sum "$base"
 cd "$area"
 tmux -L sculpt-lab new-session -d -s "$name" \
-    "set -o pipefail; qemu-system-x86_64 -machine q35,accel=kvm -cpu host -smp 1 -m 8192 \
+    "set -o pipefail; qemu-system-x86_64 -machine q35,accel=kvm -cpu host -smp 1 -m 2048 \
     -vga none -device VGA,xres=1024,yres=768 -drive file='$disk',format=qcow2 \
     -nic user,model=e1000 -display none -serial stdio \
     -monitor unix:$name.sock,server=on,wait=off 2>&1 | tee '$ticket/sources/$name.log'"

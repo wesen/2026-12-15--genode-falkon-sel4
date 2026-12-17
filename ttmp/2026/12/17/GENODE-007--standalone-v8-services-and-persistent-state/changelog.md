@@ -15,3 +15,12 @@ Built the standalone JavaScript host and role-specific Sculpt packages from the 
 ### Related Files
 
 - /home/manuel/code/others/sculpt-lab/source/repos/gems/experiments/js_services/build — Build and role packaging
+
+## 2026-12-17
+
+Verified separate seL4 V8 instances, duplicate command suppression, console state, Unicode edit, notices, monitored replacement of three workers and cold restore on the same qcow2 overlay (source 432e01a).
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/17/GENODE-007--standalone-v8-services-and-persistent-state/scripts/05-readback.py — Offline binary and collection audit
+- /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/17/GENODE-007--standalone-v8-services-and-persistent-state/sources/serial-evidence.txt — Normalized live and cold boot checks
