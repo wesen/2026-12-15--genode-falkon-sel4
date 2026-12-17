@@ -2,7 +2,7 @@
 
 ## TODO
 - [x] Write and deliver the roadmap and intern guide to reMarkable <!-- t:omcm -->
-- [ ] Create milestone tickets and connect each implementation design <!-- t:znah -->
+- [x] Create milestone tickets and connect each implementation design <!-- t:znah -->
 - [ ] GENODE-006 Verify the Blink graphical component on seL4 <!-- t:h3i3 -->
 - [ ] GENODE-007 Verify independent services and their persisted state <!-- t:tifv -->
 - [ ] GENODE-008 Deliver the desktop and review its guest captures <!-- t:23j3 -->

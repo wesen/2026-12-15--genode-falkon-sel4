@@ -21,10 +21,10 @@ Start with the [intern guide](design-doc/01-building-a-qt-free-chromium-desktop-
 
 ## Roadmap
 
-1. GENODE-006 brings up a Qt-free Blink frame and a shared document context.
-2. GENODE-007 builds separate V8 components with routed state and persistent storage.
-3. GENODE-008 turns the services into a clean, functional desktop.
-4. GENODE-009 implements the independent networked Chromium browser.
-5. GENODE-010 checks the integrated experience and reports public site and controlled sign-in results independently.
+1. [GENODE-006](../GENODE-006--blink-in-a-native-genode-window/index.md) brings up a Qt-free Blink frame and a shared document context.
+2. [GENODE-007](../GENODE-007--standalone-v8-services-and-persistent-state/index.md) builds separate V8 components with routed state and persistent storage.
+3. [GENODE-008](../GENODE-008--the-javascript-desktop-on-sculpt/index.md) turns the services into a clean, functional desktop.
+4. [GENODE-009](../GENODE-009--a-qt-free-chromium-browser-for-genode/index.md) implements the independent networked Chromium browser.
+5. [GENODE-010](../GENODE-010--integrated-browsing-and-service-recovery/index.md) checks the integrated experience and reports public site and controlled sign-in results independently.
 
 The previous standalone V8 demonstration is GENODE-004. Its Gumbo and litehtml renderer is useful for comparisons. The new target requires actual Chromium rendering.
