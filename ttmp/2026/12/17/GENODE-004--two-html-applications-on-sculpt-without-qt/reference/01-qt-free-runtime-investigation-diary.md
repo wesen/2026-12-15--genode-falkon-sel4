@@ -608,3 +608,64 @@ See Step 1 for the original request.
 ### Technical details
 
 - The first client digest begins `272f222be267beed`. The clean client's digest begins `fdbc0cd9b629b4b9`. The new disk digest begins `9e4b24e8a8b72499`. The pointer to the private source repository was advanced only after `git ls-remote github refs/heads/sculpt-source` returned the expected full revision.
+
+## Step 11: Publish the full reports, deliver the revised guide and replay an exported tree
+
+The two research articles are now in both the ticket and go-go-parc, with ten embedded captures in the vault. The revised reMarkable bundle includes the amended intern guide followed by the implementation chapter. It has a distinct title so existing annotations on the first guide remain undisturbed.
+
+I checked the archived research tree independently of the prepared lab. This is a repeatable evidence check for anyone who has the private repository and standard command-line tools.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**Assistant interpretation** — Build and verify a Qt-free version of the two HTML clients on Sculpt, with a guide before implementation.
+
+**Inferred user intent** — Keep HTML and real JavaScript responsible for the two independent applications and make the runtime dependencies auditable.
+
+**Commit (code)** — Research `0a2534d33961a44604c22af4a7dd210037db0fdb` contains the clean build experiment and offline replay. `47495a5e786cb56404c62ba0d86bdc5bdd30cd90` contains both complete articles. Vault [e5cd65b](https://github.com/go-go-golems/go-go-parc/commit/e5cd65bc59349c15c07d357d137c8ab9646e12ea) publishes them with the captures. The remote source revision remains `e0f1fc43202885fb2348217676490a0f2725f8fd`.
+
+### What I did
+
+- Wrote the two complete technical chapters and extended the intern materials with the actual procedure, the allocation fault, the corrected Headless survey, the clean build, the limits of the platform and tests. The primary evidence is the local code, four ordinary native short runs, an additional clean short run, two edited form runs and two long sequences. Consulted the V8 build, embedding and JIT-less documentation, the Blink project description, Qt WebEngine overview and Genode session references linked in the chapters.
+- Checked YAML parsing and encoded filename round trips before validating the Markdown. Verified 168 linked project and source paths across the seven ticket documents at the first pass. Parsed the two flowcharts in the engine chapter and the sequence and flow diagrams in the application chapter using Mermaid.
+- Staged only the two new Markdown files and ten new images in go-go-parc. Ran `git diff --cached --check` and checked the staged path set before committing. Confirmed the GitHub branch names and commit IDs with `git ls-remote` after the pushes.
+
+### Why
+
+- The article about the native desktop explains the visible behavior and the role of the host. The engine article addresses an independent question about using Chromium sources without a toolkit build. Keeping both complete avoids making a vault reader retrieve the ticket to follow either argument.
+
+### What worked
+
+- The vault copy of [the application study](https://github.com/go-go-golems/go-go-parc/blob/main/Research/2026/12/17/ARTICLE%20-%20Running%20HTML%20applications%20on%20seL4%20with%20V8%20and%20litehtml.md) is 53,335 bytes with seven figures. [The engine study](https://github.com/go-go-golems/go-go-parc/blob/main/Research/2026/12/17/ARTICLE%20-%20Building%20standalone%20V8%20for%20Genode%20without%20compiling%20Qt.md) is 80,349 bytes with three. After normalizing relative image and sibling names the article bodies matched their ticket originals exactly. All assets matched the corresponding guest files. The ticket has 60 PNGs across its experiments.
+- The upload dry run selected only the intended guide and companion. The live command returned `OK: uploaded GENODE-004 Revised guide and standalone V8 results.pdf -> /ai/2026/12/17/GENODE-004`. This records cloud delivery. Physical synchronization was not observed.
+- Ran `bash scripts/14-replay.sh` locally, then exported the GENODE-004 tree and GENODE-003 frame checker with `git archive 47495a5` into a new ignored directory. The replay there reproduced `sources/replay.txt` byte for byte. The doctor report for GENODE-004 passed.
+
+### What didn't work
+
+- Docmgr initially reported two GENODE-004 indexes while checking the last task. The exported Git tree beneath the ignored replay directory contained a second index. I verified it against the original commit and moved only that temporary copy outside the ticket tree. Docmgr then found the intended ticket, all seven tasks were checked, the ticket closed as complete and the doctor passed. For any new exported replay, extract outside the docmgr root.
+- The first staged evidence check detected one extra blank line at the end of `scripts/11-check-edits.py`. I removed it and reran the check before committing. No earlier PDF or historical vault note was replaced. The two pre-existing untracked paths under the November vault directory were left alone.
+
+### What I learned
+
+- A clean replay distinguishes the evidence stored in Git from larger local logs and disks. It can check recorded outcomes and relationships between digests. It cannot substitute for a new live boot when changing the implementation or its dependencies.
+
+### What was tricky to build
+
+- The ticket and vault use different document metadata and relative filenames. I verified the two article bodies after inverting just the link changes and then compared all ten binary captures. I checked that each sibling article link resolved in the new location.
+
+### What warrants a second pair of eyes
+
+- Review the bounded scope of the V8 snapshot comparison and the independent Blink dry run. The first distinguishes two functional binaries with different data. The latter is a graph-level result only. Neither demonstrates a general browser port or the elimination of libc.
+
+### What should be done in the future
+
+- If retaining Blink becomes a requirement, establish a compiling core target and then a host capable of presenting a real Blink frame. Reuse the existing tests for script state and desktop behavior. A run on physical hardware and porting away from libc are separate projects.
+
+### Code review instructions
+
+- Read the [ticket lab](../README.md) and run the replay from that directory. Check `git ls-tree HEAD genode` against `e0f1fc4` and compare the published vault files under `Research/2026/12/17` with the linked ticket studies.
+
+### Technical details
+
+- The two reports contain 7,706 and 10,609 whitespace-delimited body words. Article metadata, relative link targets and image filenames differ across repositories. The measurements, full text and captured image bytes agree. The reports and their assets were pushed to `go-go-golems/go-go-parc` on `main`.

@@ -1,7 +1,7 @@
 ---
 Title: Two HTML applications on Sculpt without Qt
 Ticket: GENODE-004
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -16,7 +16,7 @@ RelatedFiles:
       Note: Complete replay
 ExternalSources: []
 Summary: Two Genode counters with standalone V8, native presentation, independent builds and verified input traces.
-LastUpdated: 2026-12-17T10:17:14.635330352-05:00
+LastUpdated: 2026-12-17T12:39:32.50222459-05:00
 WhatFor: Follow the implementation and reproduce or replay the measurements.
 WhenToUse: Evaluating the Qt-free native profile on x86-64 Sculpt.
 ---

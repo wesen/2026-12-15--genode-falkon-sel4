@@ -6,7 +6,7 @@
 - [Investigation diary](ttmp/2026/12/16/GENODE-001--run-falkon-on-sculpt-os-and-sel4/reference/01-investigation-diary.md)
 - [Open work](ttmp/2026/12/16/GENODE-001--run-falkon-on-sculpt-os-and-sel4/tasks.md)
 
-Run `docmgr status --summary-only` here to inspect both tickets.
+Run `docmgr status --summary-only` here to inspect the project tickets.
 
 ## Source build
 
@@ -27,3 +27,17 @@ The checkout includes the local changes and build scripts. The Genode cross tool
 [Building Chromium from source for Genode and seL4](https://github.com/go-go-golems/go-go-parc/blob/main/Research/2026/12/17/ARTICLE%20-%20Building%20Chromium%20from%20source%20for%20Genode%20and%20seL4.md) covers the build, disk verification and guest tests. See the [project copy](ttmp/2026/12/16/GENODE-002--build-sculpt-and-the-falkon-chromium-stack-from-source/design-doc/01-building-chromium-from-source-for-genode-and-sel4.md) and [screenshots](ttmp/2026/12/16/GENODE-002--build-sculpt-and-the-falkon-chromium-stack-from-source/sources/screenshots).
 
 [GENODE-003](ttmp/2026/12/17/GENODE-003--two-independent-html-applications-on-sculpt/index.md) runs two HTML counters in separate Sculpt components. Read the [intern guide](ttmp/2026/12/17/GENODE-003--two-independent-html-applications-on-sculpt/design-doc/01-two-html-applications-on-sculpt-from-source-to-input-and-memory.md) and [tested results](ttmp/2026/12/17/GENODE-003--two-independent-html-applications-on-sculpt/reference/02-lab-results-and-corrections-to-the-two-window-design.md) together.
+
+## Two HTML applications without Qt
+
+[GENODE-004](ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/README.md) runs the original page programs with a separately compiled V8, Gumbo, litehtml and native GUI sessions. The [implementation](genode/repos/gems/experiments/native_html) uses Genode libc and a small form host. The earlier Qt WebEngine profile is still available. Only the earlier profile supplies a full browser rendering stack.
+
+- Read the [intern guide](ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/design-doc/01-building-a-qt-free-html-runtime-on-genode-and-sel4.md) and [implementation chapter](ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/reference/02-from-the-first-allocator-fault-to-a-standalone-genode-v8-build.md) together for deployment, build commands and known limits.
+- Inspect the [diary](ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/reference/01-qt-free-runtime-investigation-diary.md), [seL4 capture](ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/screenshots/sel4-final-04-ret.png), [independent startup snapshot comparison](ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/clean-comparison.txt) and [Blink core dry run](ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/blink-core-dry-run.txt).
+- The two full vault reports are [Running HTML applications on seL4 with V8 and litehtml](https://github.com/go-go-golems/go-go-parc/blob/main/Research/2026/12/17/ARTICLE%20-%20Running%20HTML%20applications%20on%20seL4%20with%20V8%20and%20litehtml.md) and [Building standalone V8 for Genode without compiling Qt](https://github.com/go-go-golems/go-go-parc/blob/main/Research/2026/12/17/ARTICLE%20-%20Building%20standalone%20V8%20for%20Genode%20without%20compiling%20Qt.md).
+
+Replay the committed measurements with Bash, Python 3, ImageMagick and GNU coreutils.
+
+```sh
+bash ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/scripts/14-replay.sh
+```

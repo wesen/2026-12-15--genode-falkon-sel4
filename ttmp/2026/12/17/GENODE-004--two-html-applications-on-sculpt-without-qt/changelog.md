@@ -31,3 +31,7 @@ Complete the independent application build and compare its V8 startup data. Veri
 ## 2026-12-17
 
 Add the two complete research reports and tested lab procedure. The combined updated guide and implementation chapter were delivered separately as GENODE-004 Revised guide and standalone V8 results.pdf under /ai/2026/12/17/GENODE-004.
+
+## 2026-12-17
+
+Complete the native desktop and independent engine experiments. Publish both full reports and ten captures in go-go-golems/go-go-parc at e5cd65b, verify the remote revision and replay the committed measurements from an exported tree.
