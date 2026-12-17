@@ -1,0 +1,35 @@
+[init -> mojo_peer] [34mWarning: minherit: minherit not implemented[0m
+[init -> mojo_peer] Mojo peer accepted invitation and extracted three pipes
+[init -> mojo_peer] Mojo ipcz tx seq=0 bytes=48 caps=0
+[init -> mojo_broker] [34mWarning: minherit: minherit not implemented[0m
+[init -> mojo_broker] Mojo broker allocated 131072 bytes mode=2
+[init -> mojo_broker] Mojo broker sent invitation with three message pipes
+[init -> mojo_broker] Mojo broker allocated 4096 bytes mode=1
+[init -> mojo_broker] Mojo broker allocated 4096 bytes mode=1
+[init -> mojo_broker] Mojo ipcz tx seq=0 bytes=152 caps=1
+[init -> mojo_broker] Mojo ipcz tx seq=1 bytes=264 caps=2
+[init -> mojo_peer] Mojo ipcz tx seq=1 bytes=56 caps=0
+[init -> mojo_peer] Mojo ipcz tx seq=2 bytes=80 caps=0
+[init -> mojo_broker] Mojo ipcz tx seq=2 bytes=56 caps=0
+[init -> mojo_peer] Mojo peer verified sealed page and updated writable page
+[init -> mojo_peer] Mojo ipcz tx seq=3 bytes=80 caps=0
+[init -> mojo_peer] Mojo ipcz tx seq=4 bytes=80 caps=0
+[init -> mojo_broker] Mojo ipcz tx seq=3 bytes=56 caps=0
+[init -> mojo_broker] Mojo ipcz tx seq=4 bytes=56 caps=0
+[init -> mojo_peer] Mojo ipcz tx seq=5 bytes=240 caps=2
+[init -> mojo_peer] Mojo ipcz tx seq=6 bytes=56 caps=0
+[init -> mojo_peer] Mojo ipcz tx seq=7 bytes=48 caps=0
+[init -> mojo_broker] Mojo broker verified returned handles and peer mutation
+[init -> mojo_peer] Mojo ipcz tx seq=8 bytes=48 caps=0
+[init -> mojo_broker] Mojo observed remote pipe close (FAILED_PRECONDITION)
+[init -> mojo_broker] Mojo ipcz tx seq=5 bytes=56 caps=0
+[init -> mojo_broker] Mojo ipcz tx seq=6 bytes=80 caps=0
+[init -> mojo_peer] Mojo ipcz tx seq=9 bytes=56 caps=0
+[init -> mojo_peer] Mojo observed remote pipe close (FAILED_PRECONDITION)
+[init -> mojo_broker] Mojo session disconnect closed the third pipe
+[init -> mojo_broker] Mojo broker node shut down, allocated=139264 packets=7 replies=10
+[init -> mojo_peer] Mojo peer node shut down, transport test passed
+[init] child "mojo_peer" exited with exit value 0
+Mojo boot and probe took 42908 ms
+Run script execution successful.
+RESULT=0

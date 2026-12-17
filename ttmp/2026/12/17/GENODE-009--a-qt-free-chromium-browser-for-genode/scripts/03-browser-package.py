@@ -15,11 +15,14 @@ def needed(path):
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--depot", type=Path, help="also verify the staged local publisher")
+parser.add_argument("--app", type=Path, default=Path("repos/gems/experiments/web_browser"),
+                    help="browser source directory corresponding to the checked package")
 opts = parser.parse_args()
-app = Path("repos/gems/experiments/web_browser")
+app = opts.app
 runtime = app / "pkg/runtime"
 config = app / "raw/web_browser.config"
-run("bash", "-n", app / "build")
+for script in ("build", "stage", "publisher"):
+    run("bash", "-n", app / script)
 run("tool/hid", "check", runtime)
 run("tool/hid", "check", config)
 print(run("tool/hid", "subnodes", "runtime | + requires", runtime))

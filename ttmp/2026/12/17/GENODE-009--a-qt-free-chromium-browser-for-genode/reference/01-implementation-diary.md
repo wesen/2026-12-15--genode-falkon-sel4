@@ -22,14 +22,34 @@ RelatedFiles:
       Note: RAM profile, shared memory and network VFS
     - Path: abs:///home/manuel/code/others/sculpt-lab/source/repos/gems/experiments/web_browser/src/app/web_browser/main.cc
       Note: Guest GUI session and framebuffer transfer
+    - Path: abs:///home/manuel/code/others/sculpt-lab/source/repos/gems/experiments/web_browser/stage
+      Note: Validate the Genode loader and deploy the program and Headless packs
+    - Path: abs:///home/manuel/code/others/sculpt-lab/source/repos/gems/sculpt/deploy/web_browser
+      Note: Standalone GUI, clock and NIC routes for the browser component
+    - Path: abs:///home/manuel/code/others/sculpt-lab/source/repos/gems/sculpt/web-browser-pc.sculpt
+      Note: PC preset for the standalone browser
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/01-browser-syntax.py
       Note: GN target compiler probe
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/02-browser-start-host.py
       Note: Offline host-only start document test
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/03-browser-package.py
       Note: Runtime HID and dynamic dependency checks
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/04-headless-objects.py
+      Note: Compare stock and custom Headless object closures
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/05-check-deploy.sh
+      Note: Check the browser-to-Sculpt routing
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/06-diagnostic/run.sh
+      Note: Reproduce a private browser from the captured ABI
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/07-check-browser.py
+      Note: Check ordered Content navigations and frame generations
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/browser-early.txt
+      Note: Private diagnostic object and resource inventory
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/browser-graph.txt
       Note: First full GN inventory and effective flags
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/browser-object-comparison.txt
+      Note: GN input comparison
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/deployment-checks.txt
+      Note: Resolved network, clock and GUI path
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/start-host.png
       Note: Host layout at 960 by 580, no guest execution claim
 ExternalSources: []
@@ -359,3 +379,238 @@ python3 "$ticket/scripts/03-browser-package.py" --depot build/headless-lab/depot
 ### Technical details
 
 - `sources/web-start-controls.log` and `sources/web-runtime.log` contain the local raw results. The repeatable tests above provide the durable evidence. The provider of `vfs_qtwebengine_shm.lib.so` is `cproc/src/vfs_qtwebengine_shm/2026-10-22`. The ROM files originate from `genodelabs/raw/ttf-bitstream-vera-minimal/2019-02-25` and the checked-in browser sources, plus the shared GN build output.
+
+## Step 5: Compare the stock link, deploy the browser and verify network routes
+
+I compared the actual GN inputs of the proposed browser with Chromium's stock Headless executable. I then gave the browser its own Sculpt PC preset. This combination permits two independent reviews before the first guest run. An engineer can identify which renderer and network objects the browser includes and trace every requested service into the operating system.
+
+The standalone PC preset is `SCULPT=web-browser`. Its deploy file is `repos/gems/sculpt/deploy/web_browser`. The runtime child is named `browser`, which matches the existing native monitoring policy. The package remains `lab/pkg/web_browser/local` and the binary remains `web_browser`. The distinction matters for both serial log filters and the contents of a packaged image.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See Step 1 and the linked project request.
+
+**Assistant interpretation** — Provide an independently bootable web browser with a route to public sites and a reproducible check of its Genode service connections.
+
+**Inferred user intent** — Inspect the browser separately from the local document and state service, then show them together in a later deployment.
+
+**Commit (code)** — `5032d6a8b12b7039c3c93334fa765eb196947d7b`, “Route an independent browser through Sculpt networking and send complete wheel phases”.
+
+### What I did
+
+- Added [04-headless-objects.py](../scripts/04-headless-objects.py) to expand the stock link's static archives from their generated GN rules. It checks that the only stock-only file is `headless_shell_main.o` and that the two browser-only files are `browser.o` and `toolbar.o`.
+- Added `repos/gems/sculpt/web-browser-pc.sculpt` and the corresponding deploy preset. It reuses the PC board, Sculpt infrastructure, managed components, recall filesystem, window manager, standard backdrop and PC clock options.
+- Added [05-check-deploy.sh](../scripts/05-check-deploy.sh) and [roots](../sources/roots). The check invokes the same HID schemas as `repos/gems/run/sculpt.run`, follows the selected option names, verifies the browser routes and asks `tool/depot/dependencies` to resolve the stock PC packages.
+- Fixed the wheel path in `gn/browser.cc`. `content/common/input/mouse_wheel_event_queue.cc` requires a scroll phase or a momentum phase. Direct injection skips Aura's native phase handler. Each discrete mouse-wheel movement now carries a beginning followed by a zero-delta, nonblocking end, matching Chromium's direct-input sequence in `content/browser/devtools/protocol/input_handler.cc`.
+
+### Why
+
+- Looking for Qt libraries in the end product alone would miss accidental omissions of the browser engine. Comparing object paths in a single GN configuration tests the planned engine selection. The independent ELF check verifies dynamic library requirements after linking.
+- A new network service was unnecessary. The existing Sculpt `network` child provides a NIC session and accepts uplinks from `pc_nic`. The same path previously connected Falkon to the QEMU network. Its configuration can be checked before browser launch.
+- A local application needs no network route merely because the standalone browser has one. The browser's preset names exactly four services. The desktop's recall filesystem serves window placement outside the browser component.
+
+### What worked
+
+- [The object comparison](../sources/browser-object-comparison.txt) expanded 4,298 direct objects and 1,227 static archives to 13,641 distinct stock inputs. The new browser had 13,642. They shared all 13,640 engine objects. The stock external flags are `-lnss3 -lexpat`, matching the two extra libraries in `target.mk`. These counts describe the private graph at this checkpoint. Static linkers may omit unreferenced archive members.
+- [The deployment check](../sources/deployment-checks.txt) accepted all seven option schemas, the deployment schema and `pkg_runtime.hsd`. Every stock PC package root resolved. The source-package resolver accepted the browser package in a private metadata tree.
+- The corrected wheel event and updated browser source passed the isolated syntax check. Actual wheel direction, focus, selection and scroll completion still require a guest test.
+
+### What didn't work
+
+- `tool/depot/dependencies DEPOT_DIR="$meta" lab/pkg/x86_64/web_browser/local` on the metadata-only tree reported `Error: incomplete or missing archives:` followed by `lab/bin/x86_64/web_browser/local`. That is the single unresolved binary package at this checkpoint. The full binary closure must be generated after linking. The unbuilt package is not represented by an empty directory.
+- Requesting both Headless resource packs and ICU data from the isolated graph would have taken 3,652 actions, including 209 C++ compiles, 52 C compiles and two links. I stopped at the dry run because the active common graph performs that work.
+
+### What I learned
+
+The complete network route has three distinct address scopes. QEMU supplies user networking to the emulated E1000. The board starts `pc_nic` with an uplink labeled `nic`. The Sculpt NIC router assigns the uplink to its upstream domain and the browser's ordinary NIC to the default domain. The default domain uses gateway `10.0.1.1/24`, advertises leases from `10.0.1.2` through `10.0.1.200` and imports DNS from the uplink. The browser's lwIP VFS obtains its own lease and publishes resolver information under `/socket`. These values describe the checked-in configuration. The actual DHCP lease remains to be measured for this guest.
+
+### What was tricky to build
+
+- The component name and executable name play different roles. The former affects routing, monitoring and serial output. The latter determines which ROM module is loaded. I updated the route test when the component acquired the shorter name `browser`, leaving file and package paths unchanged.
+- Direct input can bypass platform-specific preprocessing. The browser's event handler must preserve the phase convention before handing wheel events to `RenderWidgetHost::ForwardWheelEvent`. A default-initialized wheel event carries no phase.
+
+### What warrants a second pair of eyes
+
+- Confirm that the eventual image contains exactly the expected browser raw files and executable. A depot directory check cannot ensure that every individual ROM is present in the boot image. Check the runtime labels and requested rights of the actual child after the guest starts.
+- Compare the current single-process deployment to [the isolation analysis](../sources/04-isolation-analysis.md). An individual Genode component around Chromium does not provide site or renderer isolation.
+
+### What should be done in the future
+
+1. Stage the linked browser, resolve `sources/roots` including `lab/pkg/x86_64/web_browser/local`, and run the image builder with `SCULPT=web-browser`.
+2. Launch the image under QEMU with user networking and the E1000 model. Confirm the PC NIC, the router's uplink and the application's DHCP lease in sequence. Record the actual nameserver and clock behavior.
+3. Verify the local test panel with pointer, Tab, ordinary input and wheel events. Navigate to a controlled page, then a public HTTPS origin. Check the committed URL, visible body and a successful Back action.
+4. Interrupt and restore the guest uplink, then use an uncached request to establish recovery. Keep public browsing free of sign-ins and personal information.
+
+### Code review instructions
+
+```sh
+python3 "$ticket/scripts/04-headless-objects.py" build/headless-lab/out
+"$ticket/scripts/05-check-deploy.sh"
+tool/hid subnodes 'deploy | + child browser | + connect' repos/gems/sculpt/deploy/web_browser
+```
+
+### Technical details
+
+| Browser requirement | Destination | Runtime responsibility |
+| --- | --- | --- |
+| `gui` | `wm` | Decorated top-level GUI view and input queue |
+| `nic` | `network` | NIC session provided by the Sculpt NIC router |
+| `rtc` | `system_clock` | Wall-clock source used by libc, including certificate validity checks |
+| `rm` | parent | Region management for the component's address space |
+
+The routing definitions are in `repos/gems/sculpt/option/board-pc`, `option/sculpt`, `option/window_manager` and `network/default`. The source-only and architecture-specific package results are in `sources/web-metadata.log`.
+
+
+## Step 6: Measure a short path to a diagnostic Content executable
+
+The first complete Qt-free graph was already building. I examined whether we could test the Genode side of the browser earlier using the object files from the previous Chromium build. This is a separate experiment with a different C++ ABI. Its results can inform the guest deployment, VFS, display and input work. They cannot establish that the clean build compiles or works without the toolkit define.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See Step 1 and the linked project request.
+
+**Assistant interpretation** — Obtain evidence about the new Content host while the common GN graph is still running. Keep both experiments reproducible.
+
+**Inferred user intent** — Test a substantial browser workload alongside the local JavaScript applications and distinguish which parts of Chromium actually need Qt.
+
+**Commit (code)** — `734ea30aadafd7b0a44e48c2f84f2a1cd091a137`, “Validate and package Headless binaries and resource packs together”. The diagnostic scripts and evidence are kept with this ticket.
+
+### What I did
+
+- Compared the old `headless_shell.ninja` link with the published response files `QtWebEngineCore_objects.rsp` and `QtWebEngineCore_archives.rsp`. Expanded GNU thin archives using the corresponding Ninja rules, deduplicated the objects and read recorded compilation durations from `.ninja_log`.
+- Captured the old `headless_browser_impl.o` compiler invocation using `ninja -t commands -s`. Removed the dependency-output arguments and the three unused Headless switches for preferences, policy and command-line automation. Kept the ABI-related flags of the recorded objects, including `TOOLKIT_QT`. The additional objects are built one at a time at niceness 19 under `build/headless-lab/early`.
+- Generated Ozone constructors using the two existing platform generators with just `headless` as a platform. Generated the browser protocol dispatchers in the private GN tree. Used the recorded host `protoc` and Chromium's `tools/protoc_wrapper/protoc_wrapper.py` to produce the one missing origin-trial interface in the private directory.
+- Repacked the two Headless resource packs using the exact input lists from `toolchain.ninja` and Chromium's `tools/grit/pak_util.py repack`. The staged package uses the matching ICU database.
+- Split the package installation step into `publisher` and `stage` under `repos/gems/experiments/web_browser`. Both the standard build and the diagnostic can now validate the native executable and copy the corresponding resources into distinct private depots.
+
+### Why
+
+A complete earlier Headless build would require 984 additional objects. That list includes 188 sync objects, 122 password manager objects and 30 policy objects. Neither sync nor password management is a goal of this public-browsing experiment. A direct response file permits a smaller set of additions, guided by the actual unresolved symbols. It also avoids copying almost 15 GB of existing object files. Running a second GN build on top of the previous object directory would invalidate its recorded inputs.
+
+A second alternative was to combine the new objects from the clean GN graph with the old archives. Although 11,345 names matched, that would combine incompatible virtual method layouts. The diagnostic never combines those objects.
+
+### What worked
+
+| Measurement | Result |
+| --- | ---: |
+| Recorded Headless direct link inputs | 5,786 |
+| Recorded Headless distinct objects after expansion | 13,706 |
+| Objects that also occur in the older browser | 12,722 |
+| Bytes of matching objects | 14,959,654,360 |
+| Initial direct response file inputs from the old build | 4,348 .o files and 1,104 .a files |
+| Initial private source list | 47 translation units |
+| Identified dependency additions before the first link | 22 translation units |
+| Recorded component compile durations | 828 observations, median 5.16 seconds |
+
+- The compiler accepted both application translation units and the generated Ozone constructors. Their early success does not prove the final link.
+- Each pack used seven resources. The data pack was 1,233,757 bytes, the strings pack was 9,865,950 bytes and the matching ICU database was 10,717,680 bytes.
+- The installer rejected a host executable with `Expected the Genode loader in web_browser` and the preceding Qt application with `Unexpected Qt dependency in web_browser`.
+- Reading the recorded commands left the captured `.ninja_log` unchanged at 8,766,314 bytes, with modification time `2026-12-17 00:59:42.406035512 -0500`.
+
+### What didn't work
+
+- The first syntax probe using only generated headers from the new graph reached `content/public/browser/render_frame_host.h:23:10: fatal error: content/public/common/extra_mojo_js_features.mojom.h: No such file or directory`. I generated the missing Mojo interfaces in the private GN output. An initial follow-up probe ran from `build/headless-lab/out` and looked for `build/headless-lab/out/build/headless-lab/browser.commands`. That probe needs the Genode source root as its current directory.
+- The first diagnostic pass reached `content/public/browser/web_contents_user_data.h:61:28: error: invalid new-expression of abstract class type ‘headless::HeadlessPrintManager’`. The recorded build enables print preview. Its `components/printing/common/print.mojom` adds a pure virtual `MetafileReadyForPrinting` method. I added that method to a private copy of the existing Headless manager. It follows the neighboring unsupported preview calls and reports `kUnexpectedPrintManagerCall` through Mojo. The clean graph disables both printing and preview.
+
+### What I learned
+
+The same Chromium source resolves ICU data through two different path keys. `base/i18n/icu_util.cc` selects `DIR_QT_LIBRARY_DATA` in the recorded configuration. The new configuration uses `DIR_ASSETS`. The diagnostic adds the first key to its private copy of the browser entry point. The public program uses `/assets` for both Headless resource packs and ICU.
+
+### What was tricky to build
+
+The old graph has 112 missing Headless objects. Most of the generated objects implement interfaces or features that are unnecessary when preferences, policy and command-line automation are disabled. I selected actual source files using the recorded graph and compared their undefined symbols with the present object set. For the generated Ozone platform table I deliberately excluded the prior constructors and platform list. Reusing them would select a different UI backend before a page could be created.
+
+### What warrants a second pair of eyes
+
+- Verify the actual link and its dynamic dependencies. An executable with no Qt shared library can still use code compiled for the Qt ABI. Report the two properties separately.
+- Inspect the recorded and clean `gen/net/net_buildflags.h`. Both select `CHROME_ROOT_STORE_ONLY=1`. A compiled-in trust store alone does not establish the guest's clock, DNS or HTTPS behavior.
+
+### What should be done in the future
+
+Complete the diagnostic link and resolve the guest package. Record first paint, typed text, pointer input, scrolling and a public HTTPS load separately. Repeat the successful cases against the clean graph.
+
+### Code review instructions
+
+From the Genode source root, first prepare the private graph as shown in Step 2. Review [the diagnostic runner](../scripts/06-diagnostic/run.sh) and the files it calls. This runner requires the specific earlier build identified by the path in `compile.py`. Run the following in a dedicated tmux session and retain the terminal output under `sources/`.
+
+```sh
+diagnostic="$ticket/scripts/06-diagnostic"
+"$diagnostic/run.sh" > "$ticket/sources/web-early-repeat.log" 2>&1
+```
+
+### Technical details
+
+- The recorded objects stay in place. The response file is passed to GNU ld inside the Genode program linker's existing group. The linker can resolve references into thin archives without copying their members.
+- The first matrix and resource logs are `sources/web-matrix.log`, `sources/web-early-flags.log`, `sources/web-early-plan.log` and `sources/web-early-paks.log`. The first compiler output is in `sources/web-early-build.log`. These logs are local and ignored by Git.
+
+
+## Step 7: Resolve the platform implementations required by Chromium Content
+
+The corrected preview method compiled, along with all 22 dependency additions. A complete link of this first object selection reported 30 undefined references to 24 distinct symbols. The failures identify the code that an embedder must supply when an earlier Chromium build expected its UI toolkit to implement parts of Content and Viz.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See Step 1 and the linked project request.
+
+**Assistant interpretation** — Identify which of Chromium's own implementations can provide the window tree, rendering devices, input, accessibility and resources without the previous application's UI.
+
+**Inferred user intent** — Test the actual independent browser on seL4 as soon as a meaningful build is available.
+
+**Commit (code)** — The diagnostic is pinned to `734ea30aadafd7b0a44e48c2f84f2a1cd091a137`. The ongoing integration work can change the live application without affecting this link.
+
+### What I did
+
+1. Captured our own Genode program, package metadata, GN entry files and font configuration with `git archive` at the recorded commit. The private tree occupies 180 KiB. It does not contain Chromium or the existing compiled objects.
+2. Used the successful `GENODE-006` aligned allocator object, compiled with the recorded flags. Verified that `SystemAllocPagesInternal` contains the x86-64 immediate `0x1d001002` for the aligned Genode mapping. The response file puts this object before `liballocator_core.a`. See [the allocator analysis](../../GENODE-006--blink-in-a-native-genode-window/sources/06-allocation-analysis.md).
+3. Compiled the actual additional Aura window and render widget implementations, plus the native keyboard event, desktop clipboard, font and pointer sources in the clean graph. Compared the generated aggregate source lists with the distinct object list. Selected only missing dependencies that take part in this browser's execution.
+4. Captured five additional GN compile recipes with `ninja -t commands -s`. Two direct Content objects must be replaced explicitly. Three other objects are previous thin archive members. Placing the new definitions before the older archives lets GNU ld satisfy their references without selecting the older members.
+5. Used Chromium's own `build/config/merge_for_jumbo.py` to regenerate the two affected aggregate translation units with their original source lists. Each has exactly one changed include. The other three replacement translation units are ordinary single-source compilations.
+
+### Why
+
+The simpler alternative was to clear `TOOLKIT_QT` for the five files. That would change the layout and virtual functions of public C++ classes used by the rest of the program. I instead selected the native implementation bodies in private source copies while retaining the previous definitions of the public classes. The clean GN build selects these bodies using its own build settings.
+
+### What worked
+
+- The first batch compiled 46 of 47 translation units in 1,382.41 seconds. A second pass completed 26 additional or changed units in 325.19 seconds. This included the updated incognito browser entry point and the manager that rejects unsupported preview IPCs.
+- The first linker invocation used a 1,192,191-byte response file. It reached the platform references with no Qt host object in that file. This intermediate file was not a runnable program.
+- The unchanged host screenshot matched the earlier preview byte for byte. In the offline host test, the six Tab stops reached the search field, its button, Wikipedia, Amazon, Genode and the local test in that order. The [measurement log](../sources/browser-early.txt) includes content coordinates. Add the window's page origin, including the 60-pixel native toolbar, before using these as guest pointer locations.
+- The serial event checker accepted a synthetic ordered navigation, network failure and recovery. It rejected a stale surface, an omitted final frame and reversed event order. This checks the test code only.
+
+### What didn't work
+
+- The first link in `sources/web-early-extras.log` reported `undefined reference to content::CreateWebContentsView(...)`, `ui::ResourceBundle::GetNativeImageNamed(int)` and two Qt-specific output-device factories, among others. [The grouped references](../sources/browser-early.txt) identify each affected subsystem.
+- The initial font list compile reported `content/common/font_list_fontconfig.cc:5:10: fatal error: fontconfig/fontconfig.h: No such file or directory`. The GN rule includes `third_party/fontconfig/src`. Adding that exact path resolved the header and the compile succeeded.
+- I initially resolved paths in the recorded generated aggregate file relative to its directory. The script raised `FileNotFoundError` for a path ending in `depot/cproc/bin/genode-26.10`. Resolving the include strings relative to the original compiler working directory restored all seven Content and eight Viz includes.
+
+### What I learned
+
+The software display route is selected in `components/viz/service/display_embedder/output_surface_provider_impl.cc`. In the Qt branch, a browser-specific function supplies the surface. Chromium's own branch constructs `SoftwareOutputSurface` with the output device chosen for the platform. The Headless case returns a memory-backed `SoftwareOutputDevice`. The application reads Chromium's resulting surface with `CopyFromSurface`, so it can use the native branch.
+
+### What was tricky to build
+
+The accessibility macro in the recorded `ui/base/buildflags.h` selected a platform accessibility implementation that the old browser supplied. Chromium also has its own Blink tree implementation. Selecting the Blink definitions in `ax_inspect_factory.cc` and `browser_accessibility_manager.cc` leaves the other generated interfaces intact. Similarly, Viz has two references to the earlier application's output device factory and one additional method that belongs to the earlier ABI. The diagnostic retains the method and changes just the two factory call sites.
+
+### What warrants a second pair of eyes
+
+Review `native_sources.py`, `compile.py` and `link.py` together. The ABI settings, exclusions of direct objects and order of archive extraction have to agree. The checked-in browser has no dependency on this diagnostic mechanism. Its GN build still needs its own qualification.
+
+### What should be done in the future
+
+Use the current linker output to determine any additional direct dependencies. Stage the frozen application separately from the live package. Once the browser commits a navigation, verify its origin and a matching frame generation. Inspect the screenshot for the actual document and for the result of any input.
+
+### Code review instructions
+
+The [runner](../scripts/06-diagnostic/run.sh) requires `build/blink-link/allocation/earlier.o` from `GENODE-006/scripts/06-allocator.py` in addition to the inputs from Step 6. It captures compiler commands, stages the private application and calls the same package checker used by the ordinary program. From the Genode source root the package and trace checks can be repeated separately.
+
+```sh
+early=build/headless-lab/early
+python3 "$ticket/scripts/03-browser-package.py" \
+  --app "$early/snapshot/repos/gems/experiments/web_browser" \
+  --depot "$early/browser-depot"
+python3 "$ticket/scripts/07-check-browser.py" "$guest_serial" file://
+```
+
+### Technical details
+
+The trace checker counts primary-frame navigation records. A successful origin must have a committed navigation and a 960 × 580 surface bearing that generation number. A generation-zero surface can precede the first navigation. It does not establish a successful document load. For a deliberate network interruption, an argument of the form `error:ORIGIN` requires a nonzero network result for that origin. The checker never inspects form contents.

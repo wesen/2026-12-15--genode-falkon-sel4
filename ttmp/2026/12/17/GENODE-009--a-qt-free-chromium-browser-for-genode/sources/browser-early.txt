@@ -1,0 +1,97 @@
+Chromium Headless diagnostic with recorded ABI. Different from the primary no-Qt graph.
+
+Input graph inventory. Durations come from the recorded Ninja log.
+legacy stock 5786 explicit 13706 expanded
+new stock 5525 explicit 13641 expanded
+stock Qt object set 14622 bytes 15371207680 times 14622 sum seconds 312679 median 3.95
+legacy headless present 12722 bytes 14959654360 times 12722 sum seconds 135851 median 4.11
+missing 984 bytes 0 times 0 sum seconds 0 median 0
+existing but unused 0 bytes 0 times 0 sum seconds 0 median 0
+obj/content/browser/ 1112 bytes 526247816 times 1112 sum seconds 28101 median 13.89
+obj/ui/ozone/ 11 bytes 1321528 times 11 sum seconds 61 median 5.87
+obj/components/policy/ 0 bytes 0 times 0 sum seconds 0 median 0
+obj/components/sync/ 0 bytes 0 times 0 sum seconds 0 median 0
+obj/headless/ 0 bytes 0 times 0 sum seconds 0 median 0
+obj/net/ 833 bytes 166192032 times 833 sum seconds 5729 median 5.59
+obj/components/ 828 bytes 299820712 times 828 sum seconds 6436 median 5.16
+private matching output names (flags still incompatible) 11345
+
+Captured .ninja_log size and date before and after reading the compiler command
+8766314 2026-12-17 00:59:42.406035512 -0500
+8766314 2026-12-17 00:59:42.406035512 -0500
+
+Initial linker input selection
+Stock direct inputs 5786 read-only inputs Counter({'.o': 4348, '.a': 1104}) absent 331
+Read-only files not counting thin archive members 5262823746 bytes
+Allocator earlier.o   a1:	b9 02 10 00 1d       	mov    $0x1d001002,%ecx
+First object build/blink-link/allocation/earlier.o 33481cf7f6d443e4c9ed3d98eedd1c3d5e616685059e3c8408cc932515f3007a
+
+Packs from the recorded Chromium inputs
+Repacking headless_lib_data.pak 7 resource files
+Repacking headless_lib_strings.pak 7 resource files
+icudtl.dat 10717680 7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9
+headless_lib_data.pak 1233757 c1a1611d9e8b725c83e28e1697a6a19a0387d7b57c61cc93de66f8f4a06b0ad0
+headless_lib_strings.pak 9865950 f636dd11a954e29eb581cf15d53534e009e5ab52b91f7c987b22f3c1d9a658b8
+
+First batch before implementing the extra print-preview method
+Translation units 47 successful 46 seconds 1382.41
+Result headless/lib/browser/headless_web_contents_impl.cc 1 101.60s
+content/public/browser/web_contents_user_data.h:61:28: error: invalid new-expression of abstract class type ‘headless::HeadlessPrintManager’
+gen/components/printing/common/print.mojom.h:447:16: note:     ‘virtual void printing::mojom::PrintManagerHost::MetafileReadyForPrinting(printing::mojom::DidPreviewDocumentParamsPtr, int32_t)’
+
+Guard tests using the actual resource packs
+/bin/true
+Expected the Genode loader in web_browser
+depot/lab/bin/x86_64/html_window/local/html_window
+Unexpected Qt dependency in web_browser
+
+Second compiler pass after adding the preview IPC method and ICU key
+Additional and rebuilt units 26 successful 26 seconds 325.19
+First link. Missing references grouped by function name, overloads combined.
+      1 content::AXInspectFactory::CreateFormatter
+      1 content::AXInspectFactory::CreatePlatformFormatter
+      1 content::AXInspectFactory::CreatePlatformRecorder
+      1 content::BrowserAccessibilityManager::Create
+      1 content::CreateWebContentsView
+      1 content::GetFontList_SlowBlocking
+      5 content::NativeWebKeyboardEvent::NativeWebKeyboardEvent
+      4 content::NativeWebKeyboardEvent::~NativeWebKeyboardEvent
+      1 crash_reporter::SetCrashReporterClient
+      1 headless::HeadlessCrashReporterClient::HeadlessCrashReporterClient
+      1 ui::Clipboard::Create
+      1 ui::GetAvailableHoverTypes
+      1 ui::GetAvailablePointerTypes
+      1 ui::GetPrimaryHoverType
+      1 ui::GetPrimaryPointerType
+      1 ui::GetTouchScreensAvailability
+      1 ui::MaxTouchPoints
+      1 ui::ResourceBundle::GetNativeImageNamed
+      1 ui::ResourceBundle::LoadCommonResources
+      1 ui::ResourceBundle::LoadLocaleResources
+      1 ui::ResourceBundle::LocaleDataPakExists
+      1 viz::OutputSurfaceProviderImpl::CreateSoftwareOutputSurface
+      1 viz::SkiaOutputSurfaceImplOnGpu::CreateOutputDevice
+
+Private native platform recipes and .ninja_log checks
+8766314 2026-12-17 00:59:42.406035512 -0500
+8766314 2026-12-17 00:59:42.406035512 -0500
+obj/content/browser/browser/browser_accessibility_manager.o 265
+obj/content/public/browser/browser_sources/browser_sources_jumbo_1.o 212
+obj/components/viz/service/service/service_jumbo_7.o 216
+obj/components/viz/service/service/skia_output_surface_impl_on_gpu.o 216
+obj/ui/base/base/resource_bundle.o 188
+Finished web-early-platformflags
+
+Host-only keyboard focus order, start page and offline navigation checks
+Host browser 138.0.7204.168
+Host Chrome only, document size [960, 580]
+Links ['https://en.wikipedia.org/wiki/Microkernel', 'https://www.amazon.com/', 'https://genode.org/']
+Tab 1 content coordinates 281 273 INPUT
+Tab 2 content coordinates 514 273 BUTTON
+Tab 3 content coordinates 191 450 A
+Tab 4 content coordinates 480 450 A
+Tab 5 content coordinates 769 450 A
+Tab 6 content coordinates 846 546 SUMMARY
+Local probe shows undefined and counts six typed characters after scrolling.
+Search submission intercepted locally. No requests sent to external destinations.
+Finished web-start-focus

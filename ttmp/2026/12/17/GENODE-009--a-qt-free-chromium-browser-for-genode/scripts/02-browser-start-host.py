@@ -24,10 +24,16 @@ def check(page, document, image):
     print("Links", page.locator("a").evaluate_all("(links) => links.map(link => link.href)"))
     assert not blocked
     page.screenshot(path=image)
-    page.keyboard.press("Tab")
     query = page.get_by_role("searchbox")
-    assert query.evaluate("(node) => node === document.activeElement")
-    page.get_by_text("Local browser test").click()
+    summary = page.get_by_text("Local browser test")
+    controls = [query, page.get_by_role("button"), *page.get_by_role("link").all(), summary]
+    for index, field in enumerate(controls, 1):
+        page.keyboard.press("Tab")
+        assert field.evaluate("(node) => node === document.activeElement")
+        rect = field.bounding_box()
+        x, y = (round(rect[axis] + rect[size] / 2) for axis, size in (("x", "width"), ("y", "height")))
+        print("Tab", index, "content coordinates", x, y, field.evaluate("(node) => node.tagName"))
+    summary.click()
     assert page.locator("#binding").inner_text() == "undefined"
     page.mouse.wheel(0, 580)
     field = page.get_by_label("Type a test word")

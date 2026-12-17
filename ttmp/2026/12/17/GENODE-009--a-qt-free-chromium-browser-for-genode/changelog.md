@@ -19,3 +19,7 @@ Operation: `headless-graph`
 Embedded Headless Content in a native GUI, commit 689210c7f4dc7502e8790b88d9e5998bad063e25. The Genode wrapper compiled, eight browser units passed isolated syntax checks, and offline host layout plus package checks passed.
 
 Operation: `headless-native-interface`
+
+## 2026-12-17
+
+Ran real Chromium Mojo invitations in two seL4 components. Verified shared memory, independent endpoints and disconnect. Recorded the first Headless Content link and the platform source investigation.
