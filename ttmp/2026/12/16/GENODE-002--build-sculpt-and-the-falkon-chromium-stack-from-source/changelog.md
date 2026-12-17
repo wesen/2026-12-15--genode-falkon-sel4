@@ -23,3 +23,11 @@ Verified 176 Falkon and 174 HTML binary files per guest profile on seL4 and base
 ## 2026-12-17
 
 Verified public HTTPS pages and keyboard-driven asynchronous DOM updates in both source-built Falkon guests.
+
+## 2026-12-17
+
+The standalone HTML application passed on a second seL4 boot. Published the technical report and 17 images in go-go-parc 3443bb3.
+
+## 2026-12-17
+
+Ticket closed

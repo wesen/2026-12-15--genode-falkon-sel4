@@ -31,6 +31,8 @@ The experiment began with a question about running Chromium on hardware without 
 
 The earlier article [[Running Chromium on seL4 with Genode, Sculpt OS and Falkon]] describes bringing up the packaged browser. Here we ask a more precise question. Can we account for the code in the running guest, starting from the source of the first boot program and ending at the JavaScript event handler?
 
+We compiled all 113 target archives in the selected dependency graph. QtWebEngine took just under twelve hours. We read the resulting files back from four disk images and checked their contents against the local build. On both kernels, Falkon loaded two public HTTPS sites and ran an asynchronous JavaScript handler in response to keyboard input. The smaller HTML application removes Falkon's interface while retaining QtWebEngine. The remaining Qt dependencies are measurable in its executable.
+
 ## What counts as building the browser?
 
 It helps to identify four different programs that can all be described informally as “the browser.”
@@ -123,7 +125,7 @@ for every selected binary archive
     hash the payload files
 ```
 
-This is a summary of the audit procedure. Genode performs the graph traversal. Our [image script](https://github.com/wesen/genode-sculpt/blob/sculpt-source/tool/build-sculpt-source) calls it, compares paths and computes file checksums. A depot `.hash` file records ingredient information. Some downloaded ingredients have no local hash sidecar, so a short or empty-looking marker cannot establish the identity of a library. Hashing the payload answers a different question. It lets us check whether those bytes changed during image assembly.
+This is a summary of the audit procedure. Genode performs the graph traversal. Our [image script](https://github.com/wesen/genode-sculpt/blob/5ed3453f2353758fdf5d9695eaa2aacb3e7f5d9f/tool/build-sculpt-source) calls it, compares paths and computes file checksums. A depot `.hash` file records ingredient information. Some downloaded ingredients have no local hash sidecar, so a short or empty-looking marker cannot establish the identity of a library. Hashing the payload answers a different question. It lets us check whether those bytes changed during image assembly.
 
 The HTML host is a separate experiment under the local publisher `lab`. Its extra binary stays outside the 113-archive Falkon count. The same distinction applies to the boot programs and the scenario-specific components explicitly built by the run script.
 
@@ -160,7 +162,7 @@ grep -vE '/(qt6_|falkon_qt6)' build/closure |
 
 The `-k` option lets other targets proceed after a failure. We therefore counted distinct successful archive names, inspected the resulting archive directories and ran the dependency check again. At approximately 16:32 UTC all 105 names were present. The log had 9,697 lines containing the build system's COMPILE marker. That count describes log events. It excludes work done by nested build tools that print their own output.
 
-The [Qt driver](https://github.com/wesen/genode-sculpt/blob/sculpt-source/tool/build-sculpt-qt) invoked Genode's existing `build_bin_archive` makefile once for each remaining archive. Here is the sequence taken from the build log on December 16. The elapsed times measure the interval to the next invocation, including archive packaging.
+The [Qt driver](https://github.com/wesen/genode-sculpt/blob/5ed3453f2353758fdf5d9695eaa2aacb3e7f5d9f/tool/build-sculpt-qt) invoked Genode's existing `build_bin_archive` makefile once for each remaining archive. Here is the sequence taken from the build log on December 16. The elapsed times measure the interval to the next invocation, including archive packaging.
 
 | Start in UTC | Target | Interval to next start |
 |---|---|---|
@@ -283,7 +285,7 @@ The disk contains a GUID Partition Table, or GPT. The first partition holds the 
 
 All sector numbers here use 512-byte sectors. The observed BIOS core was about 189 KiB. The two EFI programs were 576 and 860 KiB. The layout reserves MiB-aligned space for each region. These figures explain why the images fit. They are specific to the module selection in this build.
 
-The original GRUB installation script mounts loop devices and runs the installer against them. For the fixed layout in this experiment, the [packing script](https://github.com/wesen/genode-sculpt/blob/sculpt-source/tool/pack-sculpt-boot) can write the required sectors directly to an ordinary file. The essential property is that the core image occupies consecutive sectors. This is also the limit of the implementation. It is not a general GRUB installer for an existing filesystem.
+The original GRUB installation script mounts loop devices and runs the installer against them. For the fixed layout in this experiment, the [packing script](https://github.com/wesen/genode-sculpt/blob/5ed3453f2353758fdf5d9695eaa2aacb3e7f5d9f/tool/pack-sculpt-boot) can write the required sectors directly to an ordinary file. The essential property is that the core image occupies consecutive sectors. This is also the limit of the implementation. It is not a general GRUB installer for an existing filesystem.
 
 The first-stage image contains the address of the first core sector at offset `0x5c`. At the end of the first core sector, GRUB stores a record describing where to continue reading. The record has a 64-bit starting sector, a 16-bit count and a 16-bit destination segment. The script checks the existing record and the size bound before updating the two starting sectors.
 
@@ -301,7 +303,7 @@ An independent test used a small temporary ext2 volume and a GRUB configuration 
 
 The seL4 boot menu loads Bender with `phys_max=256M`. Its modules include the seL4 kernel and an ELF file containing the initial Genode system. Bender needs to place these modules in the permitted physical address range. Increasing guest RAM to six GiB leaves that early relocation constraint unchanged.
 
-The packaged QtWebEngine core library alone measured 237,620,128 bytes. The rest of the browser, the libraries for the desktop and the initial Genode modules must also be accounted for. Including the entire depot in the initial ELF would exceed the allowed range. The [Sculpt run script](https://github.com/wesen/genode-sculpt/blob/sculpt-source/repos/gems/run/sculpt.run) therefore assembles the depot, extracts its contents into the run directory's `depot` subdirectory and removes the initial `depot.tar` module when the scenario selects `depot_on_disk`.
+The packaged QtWebEngine core library alone measured 237,620,128 bytes. The rest of the browser, the libraries for the desktop and the initial Genode modules must also be accounted for. Including the entire depot in the initial ELF would exceed the allowed range. The [Sculpt run script](https://github.com/wesen/genode-sculpt/blob/5ed3453f2353758fdf5d9695eaa2aacb3e7f5d9f/repos/gems/run/sculpt.run) therefore assembles the depot, extracts its contents into the run directory's `depot` subdirectory and removes the initial `depot.tar` module when the scenario selects `depot_on_disk`.
 
 This changes when a library becomes available. The kernel can enter user space before the desktop can load the browser. The AHCI driver must expose the disk, the partition service must find the third partition, the filesystem component must serve ext2, and the ROM service must obtain files from that filesystem. A ROM session gives a component a read-only view of a named object. Here the service implements those views by reading and caching files.
 
@@ -326,7 +328,7 @@ The other PC change concerns display memory. A single 1,024 by 768 buffer at fou
 
 Once the build separates interfaces from implementations, we can ask how much of the application is necessary to display a page. Our second application has one window and no tab model, address bar, history menu or browser toolbar. Its local input is a single HTML document with embedded CSS and JavaScript. The native code reads it from `/index.html` and hands it to a Qt web view.
 
-The [complete native host](https://github.com/wesen/genode-sculpt/blob/sculpt-source/repos/gems/experiments/html_window/src/app/html_window/main.cpp) includes error handling for a missing ROM file. Its central operation is short enough to examine directly.
+The [complete native host](https://github.com/wesen/genode-sculpt/blob/5ed3453f2353758fdf5d9695eaa2aacb3e7f5d9f/repos/gems/experiments/html_window/src/app/html_window/main.cpp) includes error handling for a missing ROM file. Its central operation is short enough to examine directly.
 
 ```cpp
 QWebEngineView window;
@@ -338,7 +340,7 @@ return app.exec();
 
 The `QApplication` constructed earlier owns the event loop. The `QWebEngineView` has no parent widget, so it becomes a top-level window. Calling `setHtml` supplies a document to Chromium. The local file does not need a web server, DNS or an external stylesheet. The component's configuration exposes the file through a ROM entry in the virtual filesystem.
 
-The [deployment](https://github.com/wesen/genode-sculpt/blob/sculpt-source/repos/gems/sculpt/deploy/html_window) uses the same window manager as the browser. A separate package, `lab/pkg/html_window/local`, replaces the executable, removes `libFalkonPrivate.lib.so` and the Falkon theme, and supplies the new document. The initial prototype deliberately retained much of the known working Qt runtime configuration. Eliminating unused plugins requires an additional measurement. The package already runs without a Falkon binary.
+The [deployment](https://github.com/wesen/genode-sculpt/blob/5ed3453f2353758fdf5d9695eaa2aacb3e7f5d9f/repos/gems/sculpt/deploy/html_window) uses the same window manager as the browser. A separate package, `lab/pkg/html_window/local`, replaces the executable, removes `libFalkonPrivate.lib.so` and the Falkon theme, and supplies the new document. The initial prototype deliberately retained much of the known working Qt runtime configuration. Eliminating unused plugins requires an additional measurement. The package already runs without a Falkon binary.
 
 ### The control experiment
 
@@ -402,7 +404,7 @@ For the third option, the existing source identifies the interfaces that must be
 
 A minimal experiment would keep the existing Chromium port and try a single software-rendered view supplied by a new embedder. The acceptance test could use the same local document, the same Enter key and the same two strings. Even success there would leave downloads, authentication prompts, input methods, clipboard policy and accessibility to be addressed individually. Reusing Qt is a practical choice for studying HTML applications immediately. A direct port is justified when replacing that integration is itself the research question.
 
-## A storage failure visible only on the seL4 control
+## Investigating a storage failure on seL4
 
 The base-hw control answered the application question. It left us with a useful negative result on seL4. The same page could fail to appear even though the kernel had reached user space, the disk was present and the network had obtained a lease.
 
@@ -470,7 +472,7 @@ The result gives us evidence for the combined change. The two services can now r
 
 ## Proving which engine was on the disk
 
-The build started the QtWebEngine target at 18:06:49 UTC on December 16. The binary archive marker was written at 06:03:35 UTC on December 17. The interval was 11 hours, 56 minutes and 46 seconds. It includes CMake configuration, generation, native tools, target compilation, final linking, installation and packaging. The retained WebEngine build directory occupied about 37 GiB. This is a measurement after the build, not a peak space requirement.
+The build started the QtWebEngine target at 18:06:49 UTC on December 16. The binary archive marker was written at 06:03:35 UTC on December 17. The interval was 11 hours, 56 minutes and 46 seconds. It includes CMake configuration, generation, native tools, target compilation, final linking, installation and packaging. The retained WebEngine build directory occupied about 37 GiB. This is a measurement after the build. Peak usage may have been higher.
 
 Ninja reached `[32085/32085] touch QtWebEngineCore.stamp`. CMake subsequently linked and installed the Qt libraries and plugins. Only after those steps did the depot tool record `created cproc/bin/x86_64/qt6_webengine/2026-10-27-a`. Dependency resolution then returned the same 113 binary paths recorded before the first compilation.
 
@@ -485,7 +487,7 @@ Different digests establish that the files differ. The cause could include compi
 
 ### Reading the finished image
 
-A hash taken in the output directory is insufficient to establish what a guest will load. The run tool selects packages, copies files and builds a filesystem. An error in any of those steps could select the wrong library. The [readback checker](https://github.com/wesen/genode-sculpt/blob/sculpt-source/tool/check-sculpt-image) starts at the other end of the process.
+A hash taken in the output directory is insufficient to establish what a guest will load. The run tool selects packages, copies files and builds a filesystem. An error in any of those steps could select the wrong library. The [readback checker](https://github.com/wesen/genode-sculpt/blob/5ed3453f2353758fdf5d9695eaa2aacb3e7f5d9f/tool/check-sculpt-image) starts at the other end of the process.
 
 1. Read partition three's start and length from the image's GPT.
 2. Copy that exact sector range into a temporary file and use `debugfs` to extract the on-disk depot.
@@ -514,6 +516,8 @@ compare -metric AE 02-html-hw-packaged-42.png 11-source-html-hw-42.png null:
 ```
 
 Both commands returned zero differing pixels. This is a comparison of two states of one small document at a fixed viewport size. It gives a more exact result than visually comparing the windows. It leaves differences in other web features, other screen sizes, font sets and timing unmeasured.
+
+![Source-built WebEngine before input on base-hw](../sources/screenshots/10-source-html-hw-41.png)
 
 ![Source-built WebEngine in the base-hw HTML application](../sources/screenshots/11-source-html-hw-42.png)
 
@@ -564,3 +568,95 @@ The successful runs still reported unresolved symbols. For each such diagnostic 
 The browser also reported trouble with its profile directory under `//.local/share/falkon/QtWebEngine/Default`. The libc diagnostics included an unimplemented `statfs` and an unsuccessful lookup for a region passed to `munmap`. On seL4, mapping cache flushes continued during navigation, including messages about exhausted selectors. A rendered page provides little evidence about long-term memory use or persistence. Snapshot mode discards disk writes at exit, so persistence would require a separate experiment.
 
 This is a research configuration. The browser flags include `--single-process`, `--no-sandbox` and `--disable-gpu-compositing`. With this configuration, the seL4 boundary around a Genode component does not separate individual websites within that component. We used public pages and a local fixture, with no accounts or credentials.
+
+## The standalone application on seL4
+
+The first source-built HTML guest displayed the desktop without the application. Three monitor samples showed 440,849,408 bytes read in 7,014 operations. The flush counter advanced from 33 to 36. Disk activity alone was therefore a poor indicator of progress. We stopped that snapshot. The available log does not establish why reads stopped.
+
+A fresh snapshot of the same image passed that point. The application acquired a network address. The filesystem requested four additional capabilities and the manager raised its quota from 400 to 440. Cumulative reads reached 621,949,952 bytes. A blank window appeared, followed by the HTML document with a value of 41. Enter changed the value to 42 and the status to “Input received.”
+
+![Source-built HTML window ready on seL4](../sources/screenshots/16-source-html-sel4-41.png)
+
+![Source-built HTML window after form submission on seL4](../sources/screenshots/17-source-html-sel4-42.png)
+
+Both source-built frames matched the corresponding base-hw frames with zero differing pixels across the full 1024 × 768 display. Comparing the seL4 packaged control with the seL4 source run gave a more instructive result. The initial frames differed at 474,110 pixels. The control had a black desktop background. Restricting the comparison to the 640 × 480 document at display coordinates (150, 130) yielded zero different pixels. The final frames matched across the entire display.
+
+This distinction matters when testing a component inside a desktop. The framebuffer includes other components' output. A comparison of the whole display measures their behavior too. The retry establishes that the application works on this kernel. The first boot remains a counterexample to any claim of repeatable startup.
+
+## Reconstructing the experiment
+
+These instructions cover a Linux x86_64 build host and Sculpt 26.10 for the virtual PC used here. The [project repository](https://github.com/wesen/2026-12-15--genode-falkon-sel4) pins the [Genode checkout](https://github.com/wesen/genode-sculpt/tree/5ed3453) as a submodule. Both repositories require access. The commands below consolidate the recorded build steps. We reused verified input trees from the earlier experiment. We have not replayed the entire download sequence from an empty machine.
+
+### Establishing the build directories
+
+```sh
+git clone --recurse-submodules git@github.com:wesen/2026-12-15--genode-falkon-sel4.git
+cd 2026-12-15--genode-falkon-sel4/genode
+inputs=../ttmp/2026/12/16/GENODE-002--build-sculpt-and-the-falkon-chromium-stack-from-source/sources
+mkdir -p build
+cp "$inputs/roots" "$inputs/closure" build/
+./tool/create_builddir x86_64
+./tool/create_builddir x86_64 BUILD_DIR=build/hw
+for dir in build/x86_64 build/hw; do
+    sed "1cGENODE_DIR := $PWD" "$inputs/build.conf" > "$dir/etc/build.conf"
+done
+```
+
+The scripts expect the Genode 25.05 x86 toolchain under `build/utils/usr/local/genode/tool/25.05`. We used the Ubuntu distribution of that toolchain. The host also needs the ordinary Genode development tools. Important additions for this build included CMake below version 4, Ninja, Node.js 24.18, Python with future, ply, pyfdt and html5lib, Bison, Flex, NASM, gperf and SCons. Image construction and inspection used mtools, e2tools, gdisk and debugfs. Make these available on the host search path before running the build.
+
+### Resolving inputs without importing target binaries
+
+The inventory includes 113 source archives, 101 API archives, 16 package descriptions and 13 raw archives. One source archive is local. The seL4 recipe records the version `2026-12-16` and its content hash in the submodule. Prepare it locally and fetch the other entries by exact path. The lower-level downloader verifies archives without recursively following package dependencies into the binary depot.
+
+```sh
+./tool/ports/prepare_port sel4
+./tool/depot/extract genodelabs/src/base-sel4-x86
+grep -v '^genodelabs/src/base-sel4-x86/' "$inputs/source-archives" |
+    xargs ./tool/depot/mk/downloader
+```
+
+Check the publisher keys and download locations configured in the checkout. Inspect both publishers' binary directories before proceeding. The Qt driver skips an archive when its output directory and hash already exist. Starting with a populated binary depot would therefore invalidate the experiment.
+
+### Compiling and assembling the images
+
+```sh
+./tool/prepare-sculpt-boot
+./tool/build-sculpt-grub
+./tool/tool_chain_qt6 build MAKE_JOBS=5
+cross="$PWD/build/utils/usr/local/genode/tool/25.05/bin/genode-x86-"
+grep -vE '/(qt6_|falkon_qt6)' build/closure |
+    xargs ./tool/depot/build -k -j6 CROSS_DEV_PREFIX="$cross"
+./tool/build-sculpt-qt 8
+./tool/build-sculpt-source
+./tool/build-sculpt-source build html
+```
+
+The host Qt configuration issue described earlier occurred during the third command. Apply the cache correction there if the same issue occurs. The job counts record how the work was scheduled on this host. The final two commands each generate two images and run the readback checks. The image names are relative to the directory above the Genode checkout.
+
+### Running one guest
+
+```sh
+qemu-system-x86_64 -machine q35,accel=kvm -cpu host -smp 2 -m 6144 \
+    -vga none -device VGA,xres=1024,yres=768 \
+    -drive file=../source-sel4.img,format=raw,snapshot=on \
+    -nic user,model=e1000 -serial stdio -display none \
+    -monitor unix:sculpt.sock,server=on,wait=off
+```
+
+This reproduces the headless test configuration. With the monitor connected through `socat - UNIX-CONNECT:sculpt.sock`, use `sendkey f12` to switch from the control view and `screendump guest.ppm` to capture the framebuffer. Use `info blockstats` to distinguish an increase in bytes read from a change in the flush counter alone. The other images are `source-hw.img`, `source-html-sel4.img` and `source-html-hw.img`. The [investigation diary](https://github.com/wesen/2026-12-15--genode-falkon-sel4/blob/main/ttmp/2026/12/16/GENODE-002--build-sculpt-and-the-falkon-chromium-stack-from-source/reference/01-source-build-investigation-diary.md) records failed attempts and intermediate checks.
+
+## What to measure next
+
+The smallest useful extension is to start two copies of `html_window` under separate Genode component names. Give each its own HTML ROM, an independent counter and its own GUI session. Keep the native window manager for this test. It already implements focus and window placement, so the experiment can isolate the cost and behavior of the applications.
+
+A second view inside one process would be easier to implement. It would answer a different question about sharing one WebEngine instance. Two components let us measure how much private RAM and how many capabilities the second application consumes. Record resource use before launch, after each first paint and after closing one application. Then direct keyboard input to the remaining window and verify that its counter still responds. Cold boots should be measured separately from launches with the engine already present in the depot ROM service.
+
+The first priority is to make the cold launch repeatable. Record the sequence of pending requests, grants and completed disk operations together. A request followed by a quota change and a subsequent read is useful evidence. A repeated warning alone cannot identify which service is blocking the application.
+
+### Later
+
+- **Qt removal.** A direct Chromium embedder needs replacements for event dispatch, surfaces, input and application integration. The two-window test establishes a baseline for evaluating that work.
+- **A desktop written in HTML.** Window management needs a way to control geometry, focus and lifetime across components. The local counter document has no such authority.
+- **Physical hardware.** These images exercise QEMU's PC devices. A hardware trial needs separate evidence for firmware, display, storage and networking.
+
+The build answers the original question at the level of a working system. A Chromium-based application can run on a Genode desktop over seL4 with no Linux guest. The browser still calls a substantial set of POSIX interfaces. An HTML document can own the visible application interface, while the Qt platform code and Genode services continue to supply the mechanisms that put that document on the screen.

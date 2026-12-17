@@ -1,7 +1,7 @@
 ---
 Title: Build Sculpt and the Falkon Chromium stack from source
 Ticket: GENODE-002
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: ""
-LastUpdated: 2026-12-16T10:30:50.812041164-05:00
+Summary: Source builds and guest tests for Falkon and a standalone HTML window on two kernels.
+LastUpdated: 2026-12-17T01:35:56.459496106-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -23,12 +23,14 @@ Rebuild the x86_64 Sculpt system and Falkon with QtWebEngine from source for seL
 
 ## Key Links
 
-- **Related Files**: See frontmatter RelatedFiles field
-- **External Sources**: See frontmatter ExternalSources field
+- [Technical report](design-doc/01-building-chromium-from-source-for-genode-and-sel4.md)
+- [Image checksums](sources/images.sha256)
+- [Guest screenshots](sources/screenshots/)
+- [Source and data inputs](sources/source-archives)
 
 ## Status
 
-Current status: **active**
+The source build and guest tests are complete. The standalone seL4 application required a second boot.
 
 ## Topics
 

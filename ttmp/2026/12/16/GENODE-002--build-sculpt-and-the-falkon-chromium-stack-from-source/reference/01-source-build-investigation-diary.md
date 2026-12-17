@@ -744,3 +744,64 @@ Both Falkon snapshots reached genode.org and www.wikipedia.org. The controlled p
 ### Technical details
 
 - Recorded 113 src, 101 api, 16 pkg and 13 raw inputs in `sources/source-archives` plus the build configuration. The server and Falkon test VMs are stopped.
+
+## Step 13: Verify the HTML retry and publish the illustrated report
+
+The second seL4 snapshot rendered the HTML window. I saved the initial and final frames and checked their pixels. The [vault report](https://github.com/go-go-golems/go-go-parc/blob/main/Research/2026/12/17/ARTICLE%20-%20Building%20Chromium%20from%20source%20for%20Genode%20and%20seL4.md) contains all 17 captures.
+
+![Ready](../sources/screenshots/16-source-html-sel4-41.png)
+
+![Input received](../sources/screenshots/17-source-html-sel4-42.png)
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> /goal build the entire thing from source, commit at appropriate intervals and keep a detailed diary as you work (using the diary format from the skill). at the end,  write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+> Commit and push the bsidian vault when done (go-go-parc vault).
+
+**Assistant interpretation** — Publish an illustrated source-build analysis with reproducible evidence.
+
+**Inferred user intent** — Distinguish the working prototype from remaining portability and reliability problems.
+
+**Commit (code)** — Genode `5ed3453`, browser evidence `9a65edf` and vault `3443bb3`.
+
+### What I did
+
+- Retried the same disk under KVM. Recorded the capability grant from 400 to 440 and 621949952 cumulative bytes read. Sent Enter after the page displayed Ready, captured the result and stopped the VM.
+
+### Why
+
+- The previous attempt stopped making read progress. A fresh snapshot tested the same bytes without carrying over writes.
+
+### What worked
+
+- The HTML document changed from 41 to 42. Both frames matched the base-hw source captures. All four image hashes passed. The vault remote main matched `3443bb3646630c045ecc6869826d6247d984fb71`.
+
+### What didn't work
+
+- The earlier packaged seL4 frame had a black desktop. The full initial frame comparison reported 474110 differing pixels. The first source boot stall remains unexplained.
+
+### What I learned
+
+- Cropping the two initial frames to the application yielded zero differing pixels. The final full displays also matched.
+
+### What was tricky to build
+
+- I checked the actual document rectangle separately from the surrounding background. The README link initially hit a printf format error on URL escapes. I replaced the incomplete line and checked the final URL.
+
+### What warrants a second pair of eyes
+
+- The replay instructions consolidate a build that reused source inputs. A fresh machine download and startup reliability still need independent testing.
+
+### What should be done in the future
+
+- Trace pending requests and grants across cold boots, then try two independent HTML components.
+
+### Code review instructions
+
+- Compare captures 04 and 16 with `compare -metric AE` and the crop `[640x480+150+130]`. Compare 05 and 17 without cropping. Check the article's source links against the pinned submodule.
+
+### Technical details
+
+- Verified 17 PNG copies byte for byte, ran docmgr doctor and checked the remote submodule revision. Kept the local docmgr recovery journal out of Git.
