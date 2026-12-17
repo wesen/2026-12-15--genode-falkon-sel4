@@ -1,0 +1,28 @@
+174 [init -> runtime -> html_beta] native V8 12.2.281.28
+175 [init -> runtime -> html_alpha] native V8 12.2.281.28
+176 [init -> runtime -> html_alpha] Warning: disabling flag --expose_wasm due to conflicting flags
+177 [init -> runtime -> html_alpha] Warning: Libc RNG not configured
+178 [init -> runtime -> html_beta] Warning: disabling flag --expose_wasm due to conflicting flags
+179 [init -> runtime -> html_beta] Warning: Libc RNG not configured
+180 [init -> runtime -> html_alpha] Warning: minherit: minherit not implemented
+181 [init -> runtime -> html_beta] Warning: minherit: minherit not implemented
+182 [init -> runtime -> html_beta] native beta count=100 amount=10 status=Ready
+183 [init -> runtime -> html_alpha] native alpha count=41 amount=1 status=Ready
+184 [init -> runtime -> html_alpha] native loaded alpha
+185 [init -> runtime -> html_beta] native loaded beta
+230 [init -> runtime -> html_beta] native beta count=100 amount=1 status=Ready
+234 [init -> runtime -> html_beta] native beta count=100 amount= status=Ready
+235 [init -> runtime -> html_beta] native beta count=100 amount= status=Ready
+239 [init -> runtime -> html_beta] native beta count=100 amount=7 status=Ready
+243 [init -> runtime -> html_beta] native beta count=107 amount=7 status=Input received
+307 [init -> runtime -> html_alpha] native alpha count=42 amount=1 status=Input received
+311 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=35811328 caps=61
+312 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=35811328 caps=61
+313 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=53395456 caps=123
+314 [init -> runtime -> html_alpha] native closing alpha
+315 [init -> runtime] child "html_alpha" exited with exit value 0
+322 [init -> runtime -> html_beta] native beta count=114 amount=7 status=Input received
+326 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=35811328 caps=61
+328 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=53395456 caps=109
+329 [init -> runtime -> html_beta] native closing beta
+330 [init -> runtime] child "html_beta" exited with exit value 0

@@ -1,2 +1,4 @@
 sources/*.log
 sources/*.ppm
+sources/local/
+sources/screenshots/*.ppm

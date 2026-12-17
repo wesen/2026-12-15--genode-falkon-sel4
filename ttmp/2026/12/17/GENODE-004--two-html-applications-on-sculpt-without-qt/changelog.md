@@ -11,3 +11,7 @@ Recorded the Headless input survey and uploaded the native V8 and litehtml inter
 ## 2026-12-17
 
 Cross-linked V8 and litehtml without Qt. Verified the initial disk inventories and recorded the first seL4 guest fault in V8 OS::Allocate.
+
+## 2026-12-17
+
+Validated the patched V8 host on seL4 and base-hw, including two input orders, blank submission, a new amount and a pointer click. Began a separate GN build of V8 from Chromium sources.

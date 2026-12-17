@@ -1,0 +1,24 @@
+176 [init -> runtime -> html_beta] native V8 12.2.281.28
+177 [init -> runtime -> html_alpha] native V8 12.2.281.28
+178 [init -> runtime -> html_beta] Warning: disabling flag --expose_wasm due to conflicting flags
+179 [init -> runtime -> html_alpha] Warning: disabling flag --expose_wasm due to conflicting flags
+180 [init -> runtime -> html_beta] Warning: Libc RNG not configured
+181 [init -> runtime -> html_alpha] Warning: Libc RNG not configured
+182 [init -> runtime -> html_alpha] Warning: minherit: minherit not implemented
+183 [init -> runtime -> html_beta] Warning: minherit: minherit not implemented
+184 [init -> runtime -> html_beta] native beta count=100 amount=10 status=Ready
+185 [init -> runtime -> html_beta] native loaded beta
+186 [init -> runtime -> html_alpha] native alpha count=41 amount=1 status=Ready
+187 [init -> runtime -> html_alpha] native loaded alpha
+235 [init -> runtime -> html_beta] native beta count=110 amount=10 status=Input received
+239 [init -> runtime -> html_alpha] native alpha count=42 amount=1 status=Input received
+240 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=35811328 caps=61
+241 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=35811328 caps=61
+242 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=53395456 caps=123
+243 [init -> runtime -> html_beta] native closing beta
+244 [init -> runtime] child "html_beta" exited with exit value 0
+251 [init -> runtime -> html_alpha] native alpha count=43 amount=1 status=Input received
+256 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=35811328 caps=61
+257 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=53395456 caps=109
+258 [init -> runtime -> html_alpha] native closing alpha
+259 [init -> runtime] child "html_alpha" exited with exit value 0

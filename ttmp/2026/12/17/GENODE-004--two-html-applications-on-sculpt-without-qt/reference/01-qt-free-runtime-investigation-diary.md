@@ -186,3 +186,61 @@ See Step 1 for the original request.
 ### Technical details
 
 - First seL4 boot used KVM, q35, a single virtual CPU and 8192 MiB. The first application executable had digest `67e8d3c9fd51ea18476b26e50290dc635541828826367330a146f9fe6336b37e`.
+
+## Step 4: Recover V8 startup and exercise both independent windows
+
+The patched V8 allocator reached the application script in both guests. The first complete run used selected objects from the GENODE-002 target build. Neither disk contained a Qt runtime. I kept this run under `sources/reused-v8` so a later rebuild of the engine cannot change its evidence.
+
+The keyboard trials began in opposite windows. A separate base-hw trial exercised a blank amount, a new amount and a real pointer click. After Alpha closed, Beta still added the edited amount.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**Assistant interpretation** — Build and verify a Qt-free version of the two HTML clients on Sculpt, with a guide before implementation.
+
+**Inferred user intent** — Keep HTML and real JavaScript responsible for the two independent applications and make the runtime dependencies auditable.
+
+**Commit (code)** — Genode `998a75b6e3de6d38d456fa4c24c0517a32e01060`. Ticket scripts 03 through 05 and guest captures accompany this entry.
+
+### What I did
+
+- Recompiled `platform-posix.cc` with the cross toolchain and placed its object before the thin platform archive. A link map search found the replacement and no original platform object. I enabled `--single-threaded --jitless`, built both images with `./tool/build-sculpt-source build native` and ran each in its own tmux session using `scripts/01-boot-native.sh`.
+- Recorded eight 1024 by 768 screenshots per guest with `scripts/03-capture.py`. Ran `scripts/04-check-native.py` on each complete serial log and again on the numbered excerpts from `scripts/05-events.py`. The two reports matched byte for byte.
+
+### Why
+
+- The original aligned allocation could release more than the requested prefix on Genode. This build asks libc for alignment, retains whole allocations until full free and clears decommitted bytes in place. The scope is a single-threaded interpreter for trusted local documents. This code makes no claim about an unrestricted JavaScript workload.
+
+### What worked
+
+- On one seL4 vCPU, Alpha went from 41 to 42, Beta from 100 to 110, Alpha exited, then Beta reached 120 before exiting. On two base-hw vCPUs, Beta went first and the surviving Alpha reached 43. The parent recorded exit value 0 for both children in each run. The first changes involved 1,448 Alpha pixels and 1,982 Beta pixels. The inactive rectangle had zero changed pixels on every submission.
+- In a third boot I cleared Beta with two Backspaces. Enter kept 100 and Ready. Enter after 7 gave 107. With the pointer over Alpha's Add button, `mouse_button 1` and `mouse_button 0` produced 42. Closing Alpha and pressing Enter in Beta gave 114. See `sources/reused-v8/edited-events.txt` and the [post-click frame](../sources/reused-v8/screenshots/click-alpha-01-frame.png).
+
+### What didn't work
+
+- On startup the serial console printed `Warning: Libc RNG not configured`, `Warning: minherit: minherit not implemented` and `Warning: disabling flag --expose_wasm due to conflicting flags`. No illegal access or pager exception recurred. The unconfigured RNG uses the timestamp fallback in `repos/libports/src/lib/libc/getrandom.cc` even though the VFS already exports an entropy-backed device.
+
+### What I learned
+
+- The last manager samples before the first close on seL4 charged each client 37,310,464 bytes (35.58 MiB) and 416 capabilities. The base-hw clients each used 35,811,328 bytes (34.15 MiB) and 61 capabilities. The 2 GiB configured ceiling is a separate quantity. The old WebEngine applications also differed in layout, graphics, service and JavaScript configurations, so these figures cannot isolate a Qt overhead.
+
+### What was tricky to build
+
+- Sculpt's pointer filter applies acceleration to relative PS/2 movement. The sequence `mouse_move -10 4`, `mouse_move -96 23`, `mouse_move 16 -16` put the pointer near (419,402) inside the left Add rectangle. I inspected each frame before sending the press. A held key can repeat. The 20 ms hold from GENODE-003 and a 1.2 second observation interval yielded one change per Enter in all recorded traces.
+
+### What warrants a second pair of eyes
+
+- Review the mapping changes, in particular the resident tail until full release and the absence of ordinary page protection on this Genode port. The component closes a V8 context and isolate before sending its exit request. Only the parent's record proves that the process exited.
+
+### What should be done in the future
+
+- Configure libc's RNG, then try building V8 from the extracted Chromium sources without using the previous WebEngine objects. The runtime already excludes Qt. This additional check addresses build provenance.
+
+### Code review instructions
+
+- Read `sources/reused-v8/disks.txt`, compare `sel4-events.txt` and `hw-events.txt` there, and replay each with `python3 scripts/04-check-native.py sel4 sources/reused-v8/sel4-events.txt --frames sources/reused-v8/screenshots`, substituting hw for the control. Inspect the visible values in frames 01, 04 and 07 independently.
+
+### Technical details
+
+- The two readbacks each checked 28 ELF files, all depot paths and 32 binary-archive files. The native executable digest was `07b37d64d8d81a1f5a46c0047dda9f80eac0aea229c6ab5df82ad8358c0f1041`. The four direct libraries were `ld.lib.so`, `libc.lib.so`, `libm.lib.so` and `stdcxx.lib.so`.
