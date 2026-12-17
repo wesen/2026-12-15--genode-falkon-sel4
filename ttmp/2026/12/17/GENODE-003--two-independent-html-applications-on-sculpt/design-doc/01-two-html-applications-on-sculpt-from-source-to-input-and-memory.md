@@ -35,6 +35,8 @@ The design below was delivered before implementation. The next section records t
 
 ### Read this first when using the implemented version
 
+Use the [lab results](../reference/02-lab-results-and-corrections-to-the-two-window-design.md) for the recorded runs. In particular, use one vCPU and 8192 MiB for seL4 and two vCPUs for base-hw. The original proposal used two for both.
+
 The implementation at `fbd6d92` changes three details of the initial plan. Keep this list beside the API reference below. The original experiments and their failures are recorded in diary steps 3 through 5.
 
 - The display positions come from the `duo_wm` option and the generated `lab/pkg/duo_layouter/local` package. The Qt host requests only the view size. The installer inserts two matching rules before the generic assignment. See `repos/gems/experiments/html_window/build`.

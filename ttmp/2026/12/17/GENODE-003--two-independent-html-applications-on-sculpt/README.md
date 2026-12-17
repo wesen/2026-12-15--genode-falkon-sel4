@@ -15,6 +15,8 @@ bash "$ticket/scripts/01-boot-duo.sh" hw
 socat - UNIX-CONNECT:../duo-hw.sock
 ```
 
+The launcher selects two vCPUs for base-hw and one for seL4 at 8192 MiB. The final seL4 run used an explicit 20 ms key hold, for example `sendkey ret 20`, `sendkey meta_l-tab 20` and `sendkey ctrl-q 20`. The first focus cycle with default holds had one extra addition. See the [implementation results](reference/02-lab-results-and-corrections-to-the-two-window-design.md) before interpreting the traces.
+
 Replace `hw` with `sel4` in the last two commands for the other kernel. The monitor socket and guest-relative screendumps live one level above the checkout. The launch script records the serial stream in this ticket under `sources/duo-hw.log` or `sources/duo-sel4.log`. It replaces that local run's log on the next launch. The tracked event excerpts and frames are separate.
 
 ### Keyboard trace
@@ -41,6 +43,8 @@ Run these commands in the ticket directory. Python 3 and ImageMagick's `compare`
 ```sh
 python3 scripts/03-check-lifecycle.py sources/hw-events.txt
 python3 scripts/04-check-frames.py hw
+python3 scripts/03-check-lifecycle.py sources/sel4-events.txt
+python3 scripts/04-check-frames.py sel4
 ```
 
 The event files retain the original line numbers from the guest stream. The checker prints positions within its input file. It requires a successful load for each role before an application returns, then a matching manager exit before the next close. The complete local serial log supplies stronger negative evidence about the absence of faults than an excerpt.

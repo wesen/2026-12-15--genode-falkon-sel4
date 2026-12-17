@@ -313,3 +313,64 @@ The final base-hw guest completed a full focus cycle and two successful parent-c
 ### Technical details
 
 - The control and updated WebEngine core hash are the same, beginning 4979cc94. The new host begins 48b3274c. The final disks are identified by `sources/disk-checks.txt`. The first and second seL4 development VMs were interrupted for revisions before final input validation.
+## Step 6: Measure the successful seL4 run and record the failed configurations
+
+The one-vCPU seL4 run displayed both documents, switched focus and confirmed both exits. The first keyboard cycle included an extra addition. I preserved it and ran the sequence again with explicit key holds. The same image had failed in three other trials.
+
+![Both initial documents](../sources/screenshots/sel4-default-01-ready.png)
+
+![Only Beta responded in the smaller guest](../sources/screenshots/sel4-final-6g-beta-enter.png)
+
+![Both documents after the second cycle](../sources/screenshots/sel4-final-05-return.png)
+
+![Alpha continued after Beta exited](../sources/screenshots/sel4-final-07-survivor.png)
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-design-and-deliver-the-intern-guide).
+
+**Assistant interpretation** — Implement the two-component experiment proposed after GENODE-002 and keep the design and evidence together.
+
+**Inferred user intent** — Teach a new contributor how to reproduce and assess the lab.
+
+**Commit (code)** — Genode `fbd6d92`, base-hw evidence `09c4a1a`. Launcher change and final evidence in this checkpoint.
+
+### What I did
+
+- Tested the same disk with two CPUs and 8192 MiB twice, two CPUs and 6144 MiB once, then one CPU and 8192 MiB. The ticket launcher now uses the successful settings. Checked screenshots and supervisor messages on each side of both closes.
+
+### Why
+
+- Varying memory and virtual CPU count separately tested two controls without a new build. These individual samples establish feasibility only.
+
+### What worked
+
+- The one-vCPU run loaded Alpha and Beta. With `sendkey ret 20`, Beta reached 120, Alpha reached 44 and Alpha survived to reach 45 after Beta closed. Runtime init confirmed both exits with zero status. The second focus cycle passed the pixel checks. `OK: uploaded GENODE-003 Lab results and implementation corrections.pdf -> /ai/2026/12/17/GENODE-003`.
+
+### What didn't work
+
+- The second two-vCPU 8192 MiB test repeated `_alloc_and_map failed, seL4_*_Page*_Map()` at 330851328 bytes read. In the smaller guest Alpha reported `21 dangling allocations at allocator destruction time` and `illegal READ at address 0x400eab4e8`. Beta still incremented from 100 to 110 and exited. In the successful guest one plain `sendkey ret` changed Alpha from 41 to 43. A 20 ms hold produced one update in each subsequent trial. This does not identify the cause.
+
+### What I learned
+
+- On seL4 the last pre-close PD samples showed 1256673280 bytes and 761 capabilities for Alpha and 1256824832 bytes and 798 capabilities for Beta. These differ from the nominal 2 GiB grants.
+
+### What was tricky to build
+
+- The starting focus differed between boots. Preserving the default trace and reusing its last frame as the explicit-hold baseline allowed a repeat test without claiming a fresh boot.
+
+### What warrants a second pair of eyes
+
+- Serial warnings included `invalid signal-context capability` and `depot_rom failed to return session RAM quota (6K)`. A zero exit does not prove complete reclamation or resolve the earlier boot problems.
+
+### What should be done in the future
+
+- Investigate the failed mapping with guest kernel instrumentation. Recheck the first Enter anomaly under a controlled input trace.
+
+### Code review instructions
+
+- Replay the commands in README.md. The lifecycle checker passed on the complete local log and the curated event excerpt. Compare the client rectangles and read the numbers in frames 01–08.
+
+### Technical details
+
+- Final seL4 disk `634ce016…`. Original input images use sel4-default. The measured second cycle uses sel4-final. All lab VMs were stopped via the monitor. The published PDFs are cloud deliveries, with device sync unverified.

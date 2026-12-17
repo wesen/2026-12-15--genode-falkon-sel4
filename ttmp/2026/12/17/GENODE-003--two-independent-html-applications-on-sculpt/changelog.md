@@ -15,3 +15,11 @@ Pinned the dual deployment and PD measurements. Verified the seL4 disk against t
 ## 2026-12-17
 
 Verified side-by-side input and both runtime exits on base-hw. Recorded seL4 mapping failure and started a fresh snapshot.
+
+## 2026-12-17
+
+Verified both clients and parent exits on seL4 with one vCPU. Recorded failed trials, replayed both kernels and delivered the reMarkable results companion.
+
+## 2026-12-17
+
+Ticket closed

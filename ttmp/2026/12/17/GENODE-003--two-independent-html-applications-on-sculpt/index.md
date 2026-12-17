@@ -1,7 +1,7 @@
 ---
 Title: Two independent HTML applications on Sculpt
 Ticket: GENODE-003
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -10,7 +10,7 @@ Owners: []
 RelatedFiles: []
 ExternalSources: []
 Summary: ""
-LastUpdated: 2026-12-17T07:47:03.355153588-05:00
+LastUpdated: 2026-12-17T08:25:27.266066117-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -22,5 +22,7 @@ WhenToUse: ""
 Run two independent instances of the HTML application on Sculpt and measure resource usage, input routing and lifecycle behavior.
 
 - [Intern guide](design-doc/01-two-html-applications-on-sculpt-from-source-to-input-and-memory.md)
+- [Results and implementation corrections](reference/02-lab-results-and-corrections-to-the-two-window-design.md)
+- [Reproduction and checks](README.md)
 - [Detailed diary](reference/01-two-window-investigation-diary.md)
 - [Tasks](tasks.md)
