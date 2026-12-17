@@ -21,6 +21,7 @@ WhenToUse: ""
 
 Run two independent instances of the HTML application on Sculpt and measure resource usage, input routing and lifecycle behavior.
 
+- [Illustrated project report and proposed Qt-free port](design-doc/02-two-html-windows-on-sel4-and-the-path-to-chromium-without-qt.md)
 - [Intern guide](design-doc/01-two-html-applications-on-sculpt-from-source-to-input-and-memory.md)
 - [Results and implementation corrections](reference/02-lab-results-and-corrections-to-the-two-window-design.md)
 - [Reproduction and checks](README.md)
