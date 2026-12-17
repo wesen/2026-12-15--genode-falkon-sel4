@@ -1,0 +1,114 @@
+GENODE-009 browser source graph, first dry run
+These measurements precede the implementation of the interactive UI.
+The archive hashes identify these particular downloads. The sorted file manifest hashes remain stable when Gitiles varies the gzip or tar timestamps.
+
+dc27b46018d4c3233be47b78152ad9429b2e56c7726f7a60418113177ded48dd  policy-resources.tar.gz
+7b8718f1a4038393935ecfb4a78940f4cf47a1e90fa696915a6b594846850e52  invalidation.tar.gz
+823457cc8653e04142378e4a7038cf2bd25ea94850bb3c9ff60b095e030a9eac  sync.tar.gz
+00ccc79481b802880857a3cc2dbec0ac545002a3c7ef8dcca4dd6914fd41a760  translate.tar.gz
+2e2caf8c672fed0b733caae7afc8d2f1c888201b080d278f3d060819630805fb  omnibox-common.tar.gz
+85338785a180764c8c9a34cde3280fcc4a656fcf461105a0cc52c6c01dee91b6  libphonenumber.tar.gz
+components/invalidation 68 verified files, SHA-256 4beca51a48be3581753edcb4f055cb1da758c861a42633170de172baded3cc98
+components/omnibox/common 4 verified files, SHA-256 078c9434fccf5601cf48d91ae68d338203594c9ae806f4f048ae27c557df3e1b
+components/policy/resources 1320 verified files, SHA-256 44e1fc82227129559f1eab457b2492c9f4b152b80af1d2ec70075c26d7450b37
+components/sync 713 verified files, SHA-256 be37e7924dce64df78296414ec5d5a6f81206f56dd58e4cf4c876c8380354751
+components/translate 197 verified files, SHA-256 f1fbd6619e383e964d6c601ba9b77f1ad799a1415781675a269b7ca27de44e3d
+third_party/libphonenumber/dist 86 verified files, SHA-256 dae7160eda74ae3cfdeabb99ee819998286f50cf6fe4cebb11ba895e7ba32a57
+Adding 2358 omitted source files to the browser graph
+Done. Made 19229 targets from 3116 files in 54806ms
+Inputs 98247 tree 30418 missing 0
+Qt paths []
+[29935/29935] AR obj/genode_browser/libbrowser.a
+
+Effective GN arguments (root path normalized)
+custom_toolchain = "//genode:target"
+host_toolchain = "//genode:host"
+v8_snapshot_toolchain = host_toolchain
+target_cpu = "x64"
+target_os = "freebsd"
+is_clang = false
+is_gcc = true
+is_debug = false
+is_component_build = false
+is_shared = true
+symbol_level = 0
+v8_symbol_level = 0
+dcheck_always_on = false
+use_sysroot = false
+use_custom_libcxx = false
+use_gold = false
+use_lld = false
+use_partition_alloc_as_malloc = false
+use_allocator_shim = false
+enable_backup_ref_ptr_support = false
+use_thin_lto = false
+enable_rust = false
+treat_warnings_as_errors = false
+use_jumbo_build = true
+jumbo_file_merge_limit = 8
+init_stack_vars = false
+use_perfetto_client_library = false
+use_glib = false
+use_udev = false
+v8_use_external_startup_data = false
+v8_enable_gdbjit = false
+v8_enable_i18n_support = true
+v8_enable_pointer_compression = false
+v8_enable_sandbox = false
+genode_root = "<GENODE_ROOT>"
+use_qt = false
+use_gtk = false
+use_gio = false
+use_ozone = true
+ozone_auto_platforms = false
+ozone_platform_headless = true
+ozone_platform_x11 = false
+ozone_platform = "headless"
+use_xkbcommon = false
+enable_screen_ai_service = false
+enable_nacl = false
+enable_reporting = false
+enable_supervised_users = false
+use_dawn = false
+skia_use_dawn = false
+angle_enable_swiftshader = false
+dawn_use_swiftshader = false
+enable_vulkan = false
+build_with_tflite_lib = false
+use_cups = false
+use_alsa = false
+use_pulseaudio = false
+use_kerberos = false
+use_bundled_fontconfig = true
+use_system_freetype = false
+use_system_libjpeg = false
+use_system_libpng = false
+use_system_harfbuzz = false
+use_vaapi = false
+is_cfi = false
+chrome_pgo_phase = 0
+dawn_enable_vulkan = false
+enable_chromium_prelude = false
+use_viz_debugger = false
+enable_swiftshader = false
+enable_swiftshader_vulkan = false
+devtools_fast_bundle = false
+devtools_skip_typecheck = false
+genode_chromium = true
+headless_use_policy = false
+headless_use_prefs = false
+headless_enable_commands = false
+headless_use_embedded_resources = false
+enable_printing = false
+enable_print_preview = false
+enable_pdf = false
+use_dbus = false
+use_bluez = false
+use_libpci = false
+use_sndio = false
+rtc_use_pipewire = false
+use_v8_context_snapshot = false
+use_static_angle = true
+use_system_libevent = false
+icu_use_data_file = true
+blink_symbol_level = 0

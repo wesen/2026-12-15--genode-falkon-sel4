@@ -1,0 +1,11 @@
+ 0x0000000000000001 (NEEDED)             Shared library: [expat.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld.lib.so] program interpreter
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [nss3.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [stdcxx.lib.so]
+blink_window NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+Checked 33 ELF files and all depot paths for Qt
+37 ../blink-early-sel4.img.sha256
+f129a13a9f819184b0f60de450b67110480dacc272556cd980a95e720878f8bc  depot/lab/bin/x86_64/blink_window/local/blink_window
+fbc50f212e83ab08aab232af81c1ce05f94de8e7a26bed802c16e252f60e5a92  ../blink-early-sel4.img

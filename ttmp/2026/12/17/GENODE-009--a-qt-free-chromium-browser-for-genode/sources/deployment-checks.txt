@@ -1,0 +1,21 @@
+Option accepted repos/gems/sculpt/option/board-pc
+Option accepted repos/gems/sculpt/option/sculpt
+Option accepted repos/gems/sculpt/option/managed
+Option accepted repos/gems/sculpt/option/recall_fs
+Option accepted repos/gems/sculpt/option/window_manager
+Option accepted repos/gems/sculpt/option/sticks_blue_backdrop
+Option accepted repos/gems/sculpt/option/system_clock
+deploy | + child browser | : pkg -> lab/pkg/web_browser/local
+runtime | : binary -> web_browser
+runtime | : config -> web_browser.config
+deploy | + child browser | + connect | + gui | + child | : name -> wm
+deploy | + child browser | + connect | + rtc | + child | : name -> system_clock
+deploy | + child browser | + connect | + nic | + child | : name -> network
+option | + child nic | : binary -> pc_nic
+option | + child nic | : enabled -> yes
+option | + child nic | + connect | + uplink | + child | : name -> network
+option | + child network | : binary -> nic_router
+config | + domain default | + dhcp-server | : dns_config_from -> uplink
+config | + vfs | + dir socket | + lwip | : dhcp -> yes
+config | + libc | : socket -> /socket
+Base PC packages resolved. This check does not require the browser binary.

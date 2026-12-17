@@ -74,3 +74,111 @@ The new graph generated successfully and began compiling target objects. At this
 ### Technical details
 
 - Eight logical CPUs and 30 GiB of initial available memory informed the first trial of six workers, leaving two scheduling slots for the service experiment. Debug info is disabled at the end of the compiler command because the source preset still emits -g2. The first trial uses -O1 for consistency with the working host generator. Check elapsed time from Ninja's log.
+
+## Step 2: Bring two real Blink documents to a seL4 framebuffer
+
+I wanted early runtime evidence while the independent graph compiled. The previous source-built Chromium archive has a complete set of controller objects and the matching flags. I isolated this experiment in `build/blink-link` and labelled its artifacts diagnostic. The previous configuration defined `TOOLKIT_QT`, so even a clean disk audit of this image cannot establish that the new graph builds independently.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Test whether a document's own main world can retain ordinary JS and DOM references through a native callback and receive real Genode input.
+
+**Inferred user intent** — Keep Chromium's renderer and V8 in the graphical process while letting each instance have an independent Genode lifetime.
+
+**Commit (code)** — `fed7679692fe8114113c41c68043654fb1da3edb` supplies the native window and document. `702d361056151feaf0eca48ed1a15d4b6bace65d` supplies the package, two HTML programs, image audit and generator fixes.
+
+### What I did
+
+- Used `scripts/01-earlier-objects.py` with the compiler flags from the existing controller rule and a thin archive. Ran the Genode linker with an explicit list of Chromium inputs. Packaged the application via `02-pack-diagnostic.sh`, checked the partition and booted `../blink-early-sel4.img` with `03-boot.sh` in `tmux -L sculpt-lab`. Background sessions were `early01`, `early02`, `epack01` and `eblink01`. The paired investigation in [renderer notes](../sources/03-renderer-work.md) explains the controller and context callbacks.
+
+### Why
+
+- Testing the ABI and lifecycle before GN finishes can expose a guest-only problem early. The source-only qualification remains separate. I kept both sets of libraries, flags and generated headers separate.
+
+### What worked
+
+- After excluding the Qt factory tables and regenerating a headless platform list plus Chromium's headless native pixmap factory, the executable linked. `readelf -d` reports expat, loader, libc, libm, nss3 and stdcxx. The ext2 comparison matched 37 installed files and scanned 33 ELF files. The seL4 boot reached real Blink main-world installation twice. Each HTML form painted 86 operations and reported strict model and element identity.
+
+### What didn't work
+
+- The first link lacked `ui::PlatformObject<gfx::ClientNativePixmapFactory>::Create()` and `ui::kPlatformNames`. Supplying the Qt platform table would bring its Qt factories with it. The first dependency resolution lacked `lab/bin/x86_64/blink_window/local` because I had only compiled the GUI translation unit. Re-resolving after linking added expat and nss3 and replaced the native_html leaf in GENODE-004's closure.
+
+### What I learned
+
+- The empty document path used by the inspector overlay is sufficient to run the HTML and the process-side callback against the same live context. The guest's initial RAM pressure was unexpectedly high. Both processes reported `AllocPagesWithAlignOffset` expanding 536,870,912 bytes to 1,073,737,728 bytes.
+
+### What was tricky to build
+
+- Individually submitted HMP mouse deltas are accelerated. The first two clicks missed the intended target. A Tab operation selected the button and Enter submitted. A further correction reached the button. QEMU accepted the click before the updated framebuffer appeared. The serial and screenshot times have to be checked separately.
+
+### What warrants a second pair of eyes
+
+- Verify the input flag order, lifecycle calls and that all retained handles are cleared when a document goes away. Inspect `genode.identity`, the client-side WeakSet and the callback inside `blink_state`. Neither equality of the title nor successful JSON roundtripping establishes object identity.
+
+### What should be done in the future
+
+- Confirm the same run with the independent Qt-free GN graph. Trace the large allocation in the actual target before setting a final display quota. The document is trusted local HTML. It must never load a website with its native interface installed.
+
+### Code review instructions
+
+- Compare `sources/diagnostic-disk.txt` to `scripts/02-pack-diagnostic.sh`. Run `python3 scripts/05-check.py sources/eblink01.log` and compare to `sources/diagnostic-guest.txt`. The private raw log remains ignored. The public evidence contains the ordered operations and resource samples.
+
+### Technical details
+
+- QEMU used q35/KVM, 1 CPU, 8,192 MiB RAM, e1000 and 1024×768. Sending F12 from the Components graph revealed [the initial frame](../sources/screenshots/diagnostic-initial.png). Alpha went 41 → 42 → 43. Shift-Tab, Ctrl-A, 7 and Enter gave 50. Beta's Enter gave [110 alongside 50](../sources/screenshots/diagnostic-both.png). Ctrl-Q closed only Beta. The first frame after sending quit still showed the old pixels. Waiting for `html_beta exited=0` and two more Alpha submissions produced [64](../sources/screenshots/diagnostic-surviving.png). The highest observed samples were 1,181,450,240 bytes / 619 capabilities for Alpha and 1,181,077,504 / 590 for Beta. The log records 123 mapping cache flushes.
+
+## Step 3: Repair Chromium's WebUI generators and add the browser to the graph
+
+The first independent build accumulated 21 failed actions. Three underlying problems were visible. The source-root checks resolved a symlink into the unmodified depot, the depot omitted HTML Minifier and the GL target tried to stage a host-style shared object while static ANGLE was selected.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Restore the stock generators and complete the cross toolchain graph without depending on earlier WebEngine objects.
+
+**Inferred user intent** — Use one reproducible Chromium revision and one private cross-build for the local document and the separate browser.
+
+**Commit (code)** — `702d361056151feaf0eca48ed1a15d4b6bace65d` in `repos/gems/experiments/blink`.
+
+### What I did
+
+- Stopped our first Ninja after 8,003 reported actions. Compared the failed Lit root, Node lookup and GLES link commands with `tools/typescript/validate_tsconfig.py`, `tools/polymer/html_minifier.js`, `third_party/node/update_npm_deps`, `ui/gl/BUILD.gn` and `ui/gl/init/BUILD.gn`. Mirrored tool scripts in the private overlay, used Chromium's npm lock and patches, and selected only the static GL dependencies for this target.
+
+### Why
+
+- The shared Chromium sources are a read-only input. A Python import computes its source root from the path of the imported file. Node resolves the requiring file before a relative require. Both must see the same private tree as GN.
+
+### What worked
+
+- `npm ci --ignore-scripts --no-bin-links --no-audit --no-fund` installed 233 packages. The four applicable upstream patches applied with zero fuzz. The probe printed `<p>ok</p> 5.3.3`. `configure.py --browser` verified the six omitted source groups, added 2,358 files and generated 19,231 GN targets from 3,117 files. All three incremental probes then passed, including `gen/headless/lib/browser/protocol/protocol.h`, Lit TypeScript and the application-management CSS wrapper.
+
+### What didn't work
+
+- The original published `chromium-nodejs` object named in `node_modules.tar.gz.sha1` returned HTTP 404. The product lock and source-controlled patch set remained available. The previous dynamic GLES link failed with `cannot find -lm` in the freestanding toolchain.
+
+### What I learned
+
+- Static ANGLE already gets its library inputs through `ui/gl/init`. The failing step was an additional pair of dynamic data dependencies. The patch only suppresses them under `use_static_angle` in the private overlay.
+
+### What was tricky to build
+
+- The new root needs both private real directories and linked input subtrees. Adding a deeper patch may turn a previous link into a private directory. Every file write must stay below the private root.
+
+### What warrants a second pair of eyes
+
+- Inspect the four npm patch paths and the use of the lockfile as a stamp. Check the ABI of the document and the browser in the two GN environments. A generated header alone cannot prove successful compilation.
+
+### What should be done in the future
+
+- Continue `blink02` in tmux. It has 13,153 remaining actions in its first invocation after the three probes. The following Ninja call requests the separate Headless browser and its data packs. Keep GENODE-006 open until the new image itself has run.
+
+### Code review instructions
+
+- Check `scripts/01-earlier-objects.py` for the diagnostic-only build. Contrast it with the production commands in `repos/gems/experiments/blink/build`. The target scripts never consume the earlier diagnostic archive.
+
+### Technical details
+
+- Local logs are `sources/blink01.log`, `sources/blinkjs01.log`, `sources/blinkjs02.log` and `sources/blink02.log`. The overlay applies exact zero-context patches to immutable inputs and rejects `-DTOOLKIT_QT` or `QtWebEngineCore` in the generated controller rule.

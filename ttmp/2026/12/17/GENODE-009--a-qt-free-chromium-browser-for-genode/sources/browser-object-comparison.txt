@@ -1,0 +1,7 @@
+Stock Headless direct objects 4298 archives 1227
+Distinct objects after expansion, stock 13641 browser 13642
+Shared objects 13640
+Stock only obj/headless/headless_shell/headless_shell_main.o
+Browser only obj/genode_browser/browser/browser.o obj/genode_browser/browser/toolbar.o
+Stock external library flags libs = -lnss3 -lexpat
+Checks GN inputs only. A static linker may extract a subset of archive members.
