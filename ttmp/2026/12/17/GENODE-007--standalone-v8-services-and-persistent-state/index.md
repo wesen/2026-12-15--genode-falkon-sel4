@@ -1,7 +1,7 @@
 ---
 Title: Standalone V8 services and persistent state
 Ticket: GENODE-007
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,10 +9,10 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "Standalone V8 services and persistent state"
-LastUpdated: 2026-12-17T13:55:29.713847576-05:00
-WhatFor: "Build one reusable standalone V8 host with role-specific routes"
-WhenToUse: "Follow this milestone through implementation and validation."
+Summary: Standalone V8 services and persistent state
+LastUpdated: 2026-12-17T14:52:19.941030105-05:00
+WhatFor: Build one reusable standalone V8 host with role-specific routes
+WhenToUse: Follow this milestone through implementation and validation.
 ---
 
 # Standalone V8 services and persistent state

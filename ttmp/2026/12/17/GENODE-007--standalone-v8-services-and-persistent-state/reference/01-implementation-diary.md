@@ -286,3 +286,57 @@ Each role had 67,108,864 assigned bytes and 1024 assigned capabilities. The foll
 The earlier native seL4 counter sample was 36.14 MiB and 418 capabilities. The present services omit the counter's GUI, font and layout code but have different IPC and storage behavior. The difference cannot be attributed to any one change.
 
 After both QEMU processes had exited, I made only the two generated service-build image copies sparse. `fallocate --dig-holes` on a 16,384-byte zero-file probe reduced its reported block count from 32 to zero with the same SHA-256. The private image copies then reclaimed 1,915,895,808 bytes in total. Both passed `sha256sum -c` against their own earlier digests. The tested base, overlays, previous experiment images and V8 build directory were unchanged.
+
+## Step 5: Verify the accounting and publish the service study
+
+The live and cold runs answered different questions. I wrote the article around one command so the reader can follow the exact bytes through the store and the changing component versions. I also checked whether the screenshot alone would distinguish the successful guest from the broken one.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Publish an evidence-based technical chapter at the boundary where the standalone service tier can be used by a graphical client.
+
+**Inferred user intent** — Make the procedure repeatable, with the actual deployment and original guest frames in the account.
+
+**Commit (code)** — `432e01ac10c730d394e329bfc1e25637b84b1f47` fixes the textual ROM declarations. `071b0d215a1cbcb2e335b8cbefdede28ffccbc78` stores the verified evidence and analysis script. Vault `4cfbbd383a156b60dd754179cce541758fba191d` publishes the report and six figures.
+
+### What I did
+
+- Compared the reports with `Sandbox::Child::report_state`, the graph implementation, `Attached_rom_dataspace` and the VFS. Read the original manuals recorded in `sources/technical-references.md`. Added the complete second design document and rendered its body with vault-relative links in `Research/2026/12/17/ARTICLE - Running independent JavaScript services on seL4 with Genode and V8.md`.
+
+### Why
+
+- The availability of a role, a current publication, an earlier cached value and a read from the disk are distinct observations. Each requires evidence from its owner.
+
+### What worked
+
+- `python3 scripts/06-check.py second cold` reproduced the checked trace, and `python3 scripts/08-measure.py` reproduced the CSV exactly. The five running rows total 152.43359375 MiB and 1,539 capabilities in the first live observation. On cold boot the first running group totals 163.796875 MiB and 1,865 capabilities. Both Mermaid diagrams parsed. A script verified pinned Git objects, JSON examples, relative paths, equality of body and six PNGs, then checked the remote SHA after push.
+
+### What didn't work
+
+- Three unexpanded screenshots had the same digest despite a failed start, a working run and a cold restore. The data also rule out treating the graph's assigned-minus-available figure as the sampled used field.
+
+### What I learned
+
+- The transient replacement screenshot measures startup. It does not describe the steady cost of a store. The zero-submit check on cold startup is as important as the exact disk digest.
+
+### What was tricky to build
+
+- One trace splits long log lines across two Genode LOG messages. The checker rejoins the continuation before reading the five fields, and the analysis groups by sample before adding them.
+
+### What warrants a second pair of eyes
+
+- Inspect the time at which the monitor publishes a new group. It reports a lifecycle transition, so the table cannot establish a peak or a startup time. Check the no-change replay condition in `Main::receive`.
+
+### What should be done in the future
+
+- Use the same role-labelled sessions from the graphical application. Keep arbitrary web content outside the console evaluation route.
+
+### Code review instructions
+
+- Start at sections 6 to 9 of [the article](../design-doc/02-running-independent-javascript-services-on-sel4-with-genode-and-v8.md). Compare `sources/readback.txt`, `sources/serial-evidence.txt` and the image captions before looking at the reporting scripts.
+
+### Technical details
+
+- The cold overlay contains 199 bytes at `/recall/js_store/recall/collection.json`. Its digest begins `18cab90acd89cd37`. The byte-identical unexpanded screenshots have SHA-256 starting `00f60aded8582af0`. Publication used `git push origin main` from go-go-parc and a separate `git ls-remote origin refs/heads/main` check.

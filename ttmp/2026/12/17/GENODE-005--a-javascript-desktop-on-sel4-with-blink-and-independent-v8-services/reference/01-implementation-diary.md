@@ -90,3 +90,57 @@ The first build constraint appeared in the host filesystem. I recovered space fr
 ### Technical details
 
 - Sessions `jsdisk` and `jsdisk2` used `tmux -L sculpt-lab`. The command paired `sha256sum` before `fallocate --dig-holes` with `sha256sum -c -` after it. The active workspace uses the private github remote on sculpt-source. The research repository uses origin/main.
+
+## Step 2: Deliver the guide and complete the independent service milestone
+
+The roadmap now has a design and implementation workspace for each of GENODE-006 through GENODE-010. The standalone services were the first to finish guest qualification while the independent Blink build progressed. The delivery receipt below belongs to the original roadmap.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Keep the guide, the working ticket tree, the implementation and the reports traceable as their milestones finish.
+
+**Inferred user intent** — Allow a new intern to start from a system-level account and follow it into running code, observed output and measured limits.
+
+**Commit (code)** — `7d0c7a1` and `0583825` record the roadmap and milestone documents. Source `432e01ac10c730d394e329bfc1e25637b84b1f47` and evidence `071b0d215a1cbcb2e335b8cbefdede28ffccbc78` establish the service result.
+
+### What I did
+
+- Uploaded the original roadmap PDF through remarquee, created all five implementation tickets with design documents and diaries, then used concurrent source investigations for the browser, embedding and services. Checked and published the service report in go-go-parc commit `4cfbbd383a156b60dd754179cce541758fba191d`.
+
+### Why
+
+- The service lifecycle tests can run independently of a full engine compilation. They also define a precise interface for the graphical panel.
+
+### What worked
+
+- The five instances completed the save, retry, local evaluation and edit. Three individual replacements and a cold boot recovered the expected collection. The first report has six guest images and two parsed diagrams, with exact links to tested source.
+
+### What didn't work
+
+- Binary ROM defaults passed zero padding to V8. A visually unchanged Sculpt graph concealed the initial failure. The service ticket records the fix, source trace and replay.
+
+### What I learned
+
+- Use an injected fixture client to establish a protocol before introducing a GUI. The first graphical client is replacing a measured participant in the existing topology.
+
+### What was tricky to build
+
+- Kept the code, research and vault commits separate. Verified the private source branch before pinning the submodule. Checked the vault against the ticket and each figure before publishing.
+
+### What warrants a second pair of eyes
+
+- Do not infer an available browser or working retail site from a saved example URL. This milestone executed only the local test client.
+
+### What should be done in the future
+
+- Qualify the source-independent Blink build separately from the diagnostic object link. Complete the interactive editor, browser and combined workload, with a report at each boundary.
+
+### Code review instructions
+
+- Read [the service report](../../GENODE-007--standalone-v8-services-and-persistent-state/design-doc/02-running-independent-javascript-services-on-sel4-with-genode-and-v8.md) and compare it to the linked tests before changing the protocol.
+
+### Technical details
+
+- The upload tool reported `OK: uploaded GENODE-005 - Building a Qt-free Chromium desktop for Genode.pdf -> /ai/2026/12/17/GENODE-005`. This is a cloud receipt. Physical tablet synchronization was not observed. The verified article file is `Research/2026/12/17/ARTICLE - Running independent JavaScript services on seL4 with Genode and V8.md`.

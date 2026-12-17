@@ -24,3 +24,7 @@ Verified separate seL4 V8 instances, duplicate command suppression, console stat
 
 - /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/17/GENODE-007--standalone-v8-services-and-persistent-state/scripts/05-readback.py — Offline binary and collection audit
 - /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/17/GENODE-007--standalone-v8-services-and-persistent-state/sources/serial-evidence.txt — Normalized live and cold boot checks
+
+## 2026-12-17
+
+Verified all live and cold checks, published the measured service architecture and six original frames in go-go-parc 4cfbbd3.
