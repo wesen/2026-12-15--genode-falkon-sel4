@@ -36,9 +36,15 @@ content/browser/renderer_host/input/touch_selection_controller_client_aura.cc
 content/browser/renderer_host/render_widget_host_view_event_handler.cc
 content/browser/web_contents/aura/gesture_nav_simple.cc
 content/common/cursors/webcursor_aura.cc
-ui/base/dragdrop/os_exchange_data_provider_factory.cc
+gen/native/ui/base/dragdrop/os_exchange_data_provider_factory.cc
 gen/native/content/browser/accessibility/browser_accessibility_manager.cc
 gen/native/gen/content/public/browser/browser_sources_jumbo_1.cc
 gen/native/gen/components/viz/service/service_jumbo_7.cc
 gen/native/components/viz/service/display_embedder/skia_output_surface_impl_on_gpu.cc
 gen/native/ui/base/resource/resource_bundle.cc
+components/crash/core/app/url_constants.cc
+ui/aura_extra/window_position_in_root_monitor.cc
+ui/touch_selection/touch_selection_magnifier_aura.cc
+gen/ui/touch_selection/vector_icons/vector_icons.cc
+ui/touch_selection/touch_handle_drawable_aura.cc
+gen/native/content/browser/accessibility/browser_accessibility.cc

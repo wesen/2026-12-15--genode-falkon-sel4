@@ -1,0 +1,7 @@
+QEMU host header accepted, paths restricted, only same-origin empty forms accepted.
+Host Chrome 138.0.7204.168
+No input fields, keyboard sign-in, redirect and signed-in reload verified at 960 by 580.
+Host browser offline mode caused a visible failure. Reconnection yielded a fresh reply.
+Three empty form POSTs returned 303 to /. Logout survived reload. A fresh profile started signed out.
+c1188236b64a1d638806c8bc012b9d723ea720dcebd760245ce06c13879ded8b  fixture-host.png
+4d0564645f98f27e58e39ff69d7370121b9d87e7ecca26a611a69c9c397e53e4  fixture-signed-in-host.png

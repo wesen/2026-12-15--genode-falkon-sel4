@@ -42,6 +42,12 @@ RelatedFiles:
       Note: Reproduce a private browser from the captured ABI
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/07-check-browser.py
       Note: Check ordered Content navigations and frame generations
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/08-local-origin/README.txt
+      Note: Guest and host test procedure
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/08-local-origin/check.py
+      Note: Host Chrome checks with a fresh profile and network interruption
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/08-local-origin/fixture.py
+      Note: Loopback-only public fixture for form POST, redirect and temporary state
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/browser-early.txt
       Note: Private diagnostic object and resource inventory
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/browser-graph.txt
@@ -50,6 +56,12 @@ RelatedFiles:
       Note: GN input comparison
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/deployment-checks.txt
       Note: Resolved network, clock and GUI path
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/fixture-host-checks.txt
+      Note: Host fixture output and screenshot hashes
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/fixture-host.png
+      Note: Host preview of the signed-out fixture
+    - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/fixture-signed-in-host.png
+      Note: Host preview of the synthetic signed-in fixture
     - Path: repo://ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode/sources/start-host.png
       Note: Host layout at 960 by 580, no guest execution claim
 ExternalSources: []
@@ -614,3 +626,63 @@ python3 "$ticket/scripts/07-check-browser.py" "$guest_serial" file://
 ### Technical details
 
 The trace checker counts primary-frame navigation records. A successful origin must have a committed navigation and a 960 × 580 surface bearing that generation number. A generation-zero surface can precede the first navigation. It does not establish a successful document load. For a deliberate network interruption, an argument of the form `error:ORIGIN` requires a nonzero network result for that origin. The checker never inspects form contents.
+
+## Step 8: Test a fixed sign-in flow without a real account
+
+I added a controlled HTTP origin in [scripts/08-local-origin](../scripts/08-local-origin/README.txt). A browser can submit an empty form, follow a redirect, retain a transient cookie across reload, sign out and request a fresh network response. The test uses one public label, Demo visitor. There is no real identity, account access, password field or private session data.
+
+### Prompt Context
+
+**User prompt (verbatim)** — “can we showcase something substantial in terms of web browsing, like say, amazon.com working well with login and all”
+
+**Assistant interpretation** — Establish how a browser handles form submission, redirects, temporary profile state and recovery in a controlled experiment. Keep public-site qualification separate.
+
+**Inferred user intent** — Show what a user could actually do in a graphical Chromium component alongside the other JavaScript services.
+
+**Commit (code)** — The previous diagnostic and platform investigation are recorded in `368ed75`. The new test origin is under this ticket's `scripts/08-local-origin`.
+
+### What I did
+
+- Implemented a loopback-only `ThreadingHTTPServer`. The OS chooses a port unless one is specified. The server prints the loopback URL and the QEMU user-network URL using the `10.0.2.2` host alias.
+- Added a synthetic sign-in card, a separately activated network request and a JavaScript check for the presence of the Genode binding. The page loads its script and stylesheet from the same origin. It uses a content security policy and sends `Cache-Control: no-store`.
+- Used a native HTML form with no named fields. The two supported POSTs have empty bodies. The server accepts them only from the same origin and returns a 303 redirect to `/`. A fixed, public, HTTP-only session marker changes the rendered label. The sign-out operation clears it. It grants no privileges.
+- Ran the host browser test twice. Captured both states and checked the resulting image files byte for byte. Preserved the [host test output and SHA-256 values](../sources/fixture-host-checks.txt).
+
+### Why
+
+A local DOM counter exercises JavaScript and event delivery. It cannot exercise the form POST, HTTP redirect, Set-Cookie processing, navigation and subsequent HTTP request as a connected sequence. A public sign-in would add a real identity and depend on external service behavior. The controlled loopback origin provides a repeatable sequence without personal information. A distinct public HTTPS test is still required.
+
+### What worked
+
+- A fresh sandboxed Chrome 138.0.7204.168 context rendered the signed-out page at 960 × 580. Tab and Enter activated the sign-in button, and the response redirected to the signed-in document. Reload retained the temporary marker.
+- The host browser's offline mode produced a visible failed request. Restoring connectivity produced a larger server response number. Sign-out survived a reload. After another sign-in, a new temporary browser context started signed out.
+- The checker observed three empty form submissions, all returning 303 with `Location: /`. It verified the absence of input, select and textarea elements. It rejected a form request with no Origin header and a form containing a body during the HTTP checks.
+- The two host-only images are [signed out](../sources/fixture-host.png) and [signed in](../sources/fixture-signed-in-host.png). They show the page without the guest toolbar or Sculpt desktop.
+
+### What didn't work
+
+The first minimal socket probe reported `PermissionError: [Errno 1] Operation not permitted` in the workspace sandbox. The approved loopback-only probe bound and immediately closed an OS-selected port. The actual browser tests ran in the project tmux server.
+
+### What I learned
+
+The reply number provides an observable result independent of the document title and the browser's loading indicator. A higher number after reconnect means the origin received a fresh GET. The server keeps only that counter. It does not log request contents, addresses or cookies.
+
+### What was tricky to build
+
+A generated page can visually claim that sign-in succeeded even if no HTTP request occurred. Here the server alone renders the sign-in status. JavaScript only reports the binding status and drives the separate `/ping` request. The host test observes the actual POST status, follows the redirect, checks the body after reload and then opens a fresh browser context.
+
+### What warrants a second pair of eyes
+
+A controlled HTTP origin checks browser behavior. It makes no statement about HTTPS trust, access to any account or process isolation. The host browser's offline mode does not exercise the guest NIC. Record the real network path and guest interruption separately.
+
+### What should be done in the future
+
+Run the fixture from the Genode guest with its own temporary profile. Capture the sequence after boot, after sign-in, after reload, during a failed request, after recovery and after logout. Confirm the behavior of a fresh guest profile.
+
+### Code review instructions
+
+Follow [the run instructions](../scripts/08-local-origin/README.txt) in a project tmux session. The guest fixture needs Python's standard library. The host check also needs Playwright and a sandboxed Chrome installation.
+
+### Technical details
+
+The guest page submits only to `/sign-in` and `/logout`. The GET routes are `/`, `/style.css`, `/check.js` and `/ping`. There is no file-server route. QEMU's host alias is accepted only on the exact bound port. The host checker confines its page requests to the loopback fixture and uses a temporary profile.

@@ -1,0 +1,7 @@
+Got framebuffer info in multiboot2. Current video mode is at physical address=fd000000 pitch=7680 resolution=1920x1080@32 type=1
+[init -> runtime -> discover] boot_fb RAM: 16M (mode requires 9124K)
+[init -> runtime -> boot_fb] using boot framebuffer: 1920x1080x32 @ 0xfd000000 type=1 pitch=7680 -> 1920x1080
+wide-probe.png PNG 1920x1080 1920x1080+0+0 8-bit sRGB 234913B 0.000u 0:00.000
+Using additional generated headers for syntax only /home/manuel/code/others/sculpt-lab/source/depot/cproc/bin/x86_64/qt6_webengine/2026-10-27-a.build/qt6/webengine/spec/x86_64/src/core/RelWithDebInfo/x86_64/gen
+Syntax probe scripts/01-offer-check.cc
+Syntax OK scripts/01-offer-check.cc

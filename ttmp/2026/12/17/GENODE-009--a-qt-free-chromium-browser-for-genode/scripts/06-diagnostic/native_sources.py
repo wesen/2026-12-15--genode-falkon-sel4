@@ -1,6 +1,5 @@
-"""Select Chromium's own native implementations in five private compilation units."""
+"""Select the native branches for the captured Chromium ABI."""
 from compile import early, legacy, native_flags, private_change, src, workgen
-from pathlib import Path
 import subprocess
 import sys
 
@@ -14,6 +13,7 @@ def select(name, conditional, native_condition, count=1):
 # graph. Keep every public header and object layout unchanged.
 ax = "#if !BUILDFLAG(HAS_PLATFORM_ACCESSIBILITY_SUPPORT)"
 for name in ("content/public/browser/ax_inspect_factory.cc",
+             "content/browser/accessibility/browser_accessibility.cc",
              "content/browser/accessibility/browser_accessibility_manager.cc"):
     select(name, ax, ax + " || defined(__GENODE__)")
 
@@ -22,6 +22,8 @@ for name in ("content/public/browser/ax_inspect_factory.cc",
 select("ui/base/resource/resource_bundle.cc",
        "#if !BUILDFLAG(IS_ANDROID) && !defined(TOOLKIT_QT)",
        "#if !BUILDFLAG(IS_ANDROID)", 2)
+select("ui/base/dragdrop/os_exchange_data_provider_factory.cc",
+       "#if !defined(TOOLKIT_QT)", "#if !defined(TOOLKIT_QT) || defined(__GENODE__)")
 
 # Select the software surface and the ordinary offscreen GL/Vulkan paths.
 # The final Qt-specific function definition is part of the old ABI and stays.
@@ -66,3 +68,16 @@ for path in native_flags:
                     "--outputs", output, "--file-list", listing], check=True)
     assert output.read_text().count("#include") == len(inputs)
     print(output.name, len(inputs), "includes. Changed", replacements[0])
+
+# The GN action orders itself after a full libbase.a build. Its Python tool
+# needs just the three recorded icon paths and its two adjacent templates.
+icon_dir = "ui/touch_selection/vector_icons"
+icon_out = workgen / icon_dir
+icon_out.mkdir(parents=True, exist_ok=True)
+listing = icon_out / "icons.list"
+icons = [src/icon_dir/f"text_selection_handle_{part}.icon" for part in ("center", "left", "right")]
+listing.write_text(" ".join(map(str, icons)))
+subprocess.run([sys.executable, "-B", src/"components/vector_icons/aggregate_vector_icons.py",
+                "--working_directory", src/icon_dir, "--file_list", listing,
+                "--output_cc", icon_out/"vector_icons.cc", "--output_h", icon_out/"vector_icons.h"],
+                cwd=early, check=True)

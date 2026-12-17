@@ -55,6 +55,57 @@ Use a separate table in the report for public Amazon. Record each of landing, se
 
 Use the prior QEMU monitor script and a dedicated disk overlay. Keep plaintext interaction logs limited to public input. Save full-frame PNG captures with meaningful action names. Include selected images, a timing table, component resource samples, the exact browser revision, archive verification and the failure observations in the ticket and the full vault article. Review headings and links, inspect each included capture, commit the article and its assets together and verify the pushed revision. Keep unreached items open in the parent roadmap.
 
+## Integration decisions after the first guest measurements
+
+### Supported input and display
+
+The domain of this experiment is one manually selected public HTTP or HTTPS main-frame address, a display title and an optional plain-text note. The document must have committed successfully and painted. The browser must be showing that document when the operator acts. The native code removes query and fragment before publishing and declines URLs containing credentials. Paths and titles can also contain personal data. This demonstration uses only known public pages. A query-dependent search result can therefore be viewed but its stored URL does not reconstruct the search. Local start pages, failed navigations, remote HTML, cookies, script state and form contents never belong in the record.
+
+The first full-screen Folio run used all 1024 × 768 pixels. Putting an Internet browser over that surface would hide the collection at the time of review. With the same boot disk, a QEMU VGA request for 1920 × 1080 produced an actual 32-bit boot framebuffer with 7,680 bytes per row. The layout uses three 32-pixel horizontal gaps, a 1,024-pixel browser and an 800-pixel Folio surface. These widths add to 1,920, retain the original width of a full guest for the browser and keep both applications visible. The vertical coordinates reserve 20 pixels above each surface for the observed title decoration and 34 pixels of outer space on each side. Both surfaces therefore have 992 pixels in height, beginning at y = 54. Use the standard window manager with initial assignments in its layouter. The single-panel image still uses direct focus.
+
+### Deliver a proposal without granting write authority
+
+A second writer connected to `js_store` would require another request slot and independent replay bookkeeping. The existing trusted editor already handles ordering, note edits, duplicate URLs, size checks, acknowledgements and durable commits. Keep this single writer. The browser can only supply the current proposal. The user can browse without activating the route. A proposal arriving while the user edits a note or types a command must not change focus or submit anything.
+
+```text
+Chromium WebContents                   Folio main world                 js_store
+  committed address and title                                           |
+  operator chooses Save                |                                 |
+  sanitize --> Report offer ---------> ROM offer                         |
+                                       parse as untrusted data           |
+                                       show Review action               |
+                                       operator checks address and title |
+                                       operator chooses Save page        |
+                                       Report request -----------------> validate
+                                       |                                 persist
+                                       ROM state <---------------------- revision
+```
+
+Use the browser's trusted toolbar and the Ctrl+D accelerator. Read `WebContents::GetLastCommittedURL()` and `GetTitle()` at the command, canonicalize with `GURL::ReplaceComponents`, then serialize with `base::WriteJson`. A cross-compiler syntax probe accepted these operations on the port. The single-process diagnostic puts Content and browser control code in one protection domain. For this reason the receiving editor treats the entire offer as untrusted and presents the address before confirming. The ROM route, the review screen and the independent editor remain necessary even when testing a separate renderer.
+
+The native interface delivers the fixed session label and the bounded payload as separate V8 strings. A payload cannot select the label. The local JS code parses one value, reads only the two documented fields, validates and canonicalizes the address again and renders all strings as text. Input outside the accepted public address policy never becomes an executable action. An offer must fit the existing 4,096-byte Report including the terminator. The complete request must independently fit that same limit after adding its acknowledgement identity and note.
+
+```text
+on offer data
+    parse the proposal and check both fields
+    expose a Review action, leaving open documents and drafts intact
+on Review
+    snapshot the selected proposal into the existing add form
+on user confirmation
+    send the same request used by a locally entered page
+    display the revision published by the store
+```
+
+Sculpt's `report_rom` can coalesce consecutive updates. A direct event queue would add a second transport semantics for a latest-value preview. Treat only the newest unreviewed proposal as available, preserve any open review as a snapshot, and never count receipt as success. Save is successful when the state ROM acknowledges the matching request. The first test must include a title containing markup, a discarded review, query and fragment removal, and a replacement while editing.
+
+### Files and evidence
+
+- `repos/gems/experiments/web_browser/gn/{browser.cc,toolbar.cc,browser_api.h}` own navigation, command handling and the native boundary.
+- `repos/gems/experiments/blink/{renderer/document.cc,src/app/blink_window/main.cc}` supply the trusted label and the ROM value to the original document context.
+- `repos/gems/experiments/workspace/{library.tsx,services.ts,test.mjs}` implement review, submission and the local visual test.
+- `repos/gems/sculpt/option/js_services` is the report policy. The desktop deployment must give only the browser a NIC and only the store access to the collection directory.
+- The [controlled loopback origin](../../GENODE-009--a-qt-free-chromium-browser-for-genode/scripts/08-local-origin/README.txt) supplies a public, fixed demo visitor for POST, redirect, refresh, logout and connectivity checks. Its success says nothing about Amazon account acceptance.
+
 ## Later
 
 - Broad site compatibility needs a maintained suite and ongoing engine updates.
