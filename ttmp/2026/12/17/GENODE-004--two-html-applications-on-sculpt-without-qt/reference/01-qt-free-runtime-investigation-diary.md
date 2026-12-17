@@ -7,7 +7,11 @@ Topics:
 DocType: reference
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/scripts/02-page.mjs
+      Note: Host-side execution of the packaged scripts
+    - Path: repo://ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/first-sel4-failure.txt
+      Note: Original fault and binary identities
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-17T10:17:14.965033601-05:00
@@ -74,3 +78,111 @@ I created the ticket and compared the existing browser graph with the two actual
 ### Technical details
 
 - The guide is 3,863 whitespace-delimited words with frontmatter. The upload receipt verifies delivery to the cloud. Physical tablet synchronization was not tested.
+
+## Step 2: Cross-link the retained V8 engine without Qt
+
+I isolated the target inputs and built a minimal Genode application against V8. I then started the complete client build. A successful link says nothing about whether the guest can start V8, execute the script or draw. The disk and guest checks remain separate.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**Assistant interpretation** — Build and verify a Qt-free version of the two HTML clients on Sculpt, with a guide before implementation.
+
+**Inferred user intent** — Keep HTML and real JavaScript responsible for the two independent applications and make the runtime dependencies auditable.
+
+**Commit (code)** — Guide commit `ca0f827`. Guest changes are still under test.
+
+### What I did
+
+- Created `repos/gems/experiments/native_html` with an x86-64 depot build, imported litehtml and its Gumbo parser, and selected target object and archive paths for V8, ICU, zlib and Abseil. Started the application via `Libc::Component::construct`. Ran `./repos/gems/experiments/native_html/build` in tmux.
+
+### Why
+
+- The Linux tools used when generating the snapshot cannot run in the guest. The paths need to point at the target object group in the retained build. The port's original ABI and C++ runtime have to agree across the boundary.
+
+### What worked
+
+- The probe linked and `readelf -d depot/lab/bin/x86_64/native_html/local/native_html` listed only ld.lib.so, libc.lib.so, libm.lib.so and stdcxx.lib.so. The response file has 308 paths. After sharing role generation, both old documents passed cmp against the installed Qt demo.
+
+### What didn't work
+
+- The second invocation compiled every dependency again despite KEEP_BUILD_DIR. `tool/depot/mk/build_bin_archive` depends on `wiped_build_dir`. I changed subsequent invocations to run make in the retained application tree when the declared APIs are unchanged.
+
+### What I learned
+
+- The depot front end's keep flag retains output on completion. Its initial rule still recreates the build directory. Incremental builds need the generated build Makefile.
+
+### What was tricky to build
+
+- Genode expects a .cc suffix. The build maps litehtml's .cpp files into the private build directory with symlinks and uses its bundled Gumbo .c files directly.
+
+### What warrants a second pair of eyes
+
+- Verify the C++ preprocessor choices against the target GN file and ensure the final executable is the current build, not the minimal probe.
+
+### What should be done in the future
+
+- Finish the full client link, prepare the images and record evidence from the guest.
+
+### Code review instructions
+
+- Inspect `native_html/build`, `src/app/native_html/target.mk` and the common `html_window/counters.inc`. Repeat `readelf -d` after the final link.
+
+### Technical details
+
+- The initial link used the existing source-built V8 and a fresh Genode build of litehtml. No prebuilt Qt library was linked. The diagnostic map is in `build/native-objects/native.map`.
+
+## Step 3: Test the full host and isolate a V8 mapping fault on seL4
+
+The two native components reached V8 startup under seL4. Both stopped in the same memory allocation routine before producing the Ready state. I recorded the fault address with the original disk identity, then changed the private V8 platform build so it could use Genode's actual mapping semantics.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**Assistant interpretation** — Build and verify a Qt-free version of the two HTML clients on Sculpt, with a guide before implementation.
+
+**Inferred user intent** — Keep HTML and real JavaScript responsible for the two independent applications and make the runtime dependencies auditable.
+
+**Commit (code)** — `77ca6fc` links the native host. `1167657` deploys it and verifies the extracted depot. The V8 source patch is a separate change.
+
+### What I did
+
+- Implemented a litehtml document container, supplied the requested page operations from host.js and connected input, framebuffer and lifecycle code. Built with `./tool/build-sculpt-source build native`. Compared the script bytes and exercised the two programs with `node scripts/02-page.mjs` from the worktree using the ticket's absolute script path. Read back both disks. Booted the seL4 image and captured fault evidence.
+
+### Why
+
+- Dependency names alone cannot demonstrate successful browser execution. The guests, not the host runtime, have Genode libc and the embedded V8 snapshot.
+
+### What worked
+
+- Both generated programs produced the expected results in the host unit test, including an edited amount of 7, a blank field and button activation. Both original disk inventories matched. The stricter audit reported 28 ELF files and rejected a synthetic libQt6Core.lib.so. Each guest client reached `native V8 12.2.281.28`.
+
+### What didn't work
+
+- During compilation `native_html/build` failed with `error: use of deleted function ‘void Genode::print(Output&, char*)’`. I used a const pointer for the exception message. At runtime both children reported `munmap: failed to lookup mmap region for address 0x405e00000` and `exception 3` at `ip=0x28d8b9e`. See `sources/first-sel4-failure.txt`. The new platform build has yet to pass guest testing.
+
+### What I learned
+
+- `addr2line -Cfie <unstripped-native_html> 0x28d8b9e` identified `v8::base::OS::Allocate`. The link map placed its start at 0x28d8a60. Disassembly showed int3 at 0x28d8b9d followed by ud2. The routine rounds and unmaps partial ranges. Genode's anonymous munmap expects an original start address and frees that allocation.
+
+### What was tricky to build
+
+- This failure is in the standalone V8 platform, separate from the earlier Chromium PartitionAlloc message. Rebuilt one object via `ninja -t commands obj/v8/v8_libbase/platform-posix.o` in the original GN directory, substituting a private patched source and output. The exploratory build disables JIT and retains the 2 MiB libc alignment.
+
+### What warrants a second pair of eyes
+
+- Check that the old platform object does not also enter the link. Tail release retains backing until full free. Confirm that V8 executes the original inline script in the actual guest.
+
+### What should be done in the future
+
+- Rerun on both kernels and check the event sequence, visible values, input edits and the parent records.
+
+### Code review instructions
+
+- Compare `repos/libports/src/lib/libc/file_operations.cc` with V8's `src/base/platform/platform-posix.cc`. Review the old disk hashes before interpreting instruction addresses from another link.
+
+### Technical details
+
+- First seL4 boot used KVM, q35, a single virtual CPU and 8192 MiB. The first application executable had digest `67e8d3c9fd51ea18476b26e50290dc635541828826367330a146f9fe6336b37e`.
