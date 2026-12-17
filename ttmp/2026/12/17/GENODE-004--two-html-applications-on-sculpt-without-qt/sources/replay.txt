@@ -1,0 +1,9 @@
+sources/reused-v8 sel4 events, exits, sampled resources and eight frames passed
+sources/reused-v8 hw events, exits, sampled resources and eight frames passed
+sources/reused-v8 edited form, mouse and 90 submissions passed
+sources sel4 events, exits, sampled resources and eight frames passed
+sources hw events, exits, sampled resources and eight frames passed
+sources edited form, mouse and 90 submissions passed
+Clean seL4 trace, all paired frame digests and three long-run frames passed
+The two ordinary disk records and clean disk record match their build digests
+Only native_html differs among the 32 binary entries

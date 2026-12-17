@@ -1,0 +1,15 @@
+obj 770 objects, 1 differ build/native-v8/out/obj/v8/v8_snapshot/v8_snapshot_jumbo_1.o
+host/obj 848 objects, 0 differ
+build/native-v8/gn/gn identical True
+build/native-v8/out/host/mksnapshot identical True
+build/native-v8/out/gen/v8/embedded.S identical True
+build/native-v8/out/icudtl.dat identical True
+depot/lab/bin/x86_64/native_html/local/native_html startup data at 14071984 length 328147
+Verified debug CRC at 16294156
+build/native-clean/depot/lab/bin/x86_64/native_html/local/native_html startup data at 14071984 length 328147
+Verified debug CRC at 16294156
+Different snapshot bytes 11014
+Identical outside the snapshot and debuglink checksum True
+Identical mksnapshot commands. Seed 314159265
+Repeat snapshot length 328147 same as ordinary False same as clean False
+Repeat embedded assembly identical True

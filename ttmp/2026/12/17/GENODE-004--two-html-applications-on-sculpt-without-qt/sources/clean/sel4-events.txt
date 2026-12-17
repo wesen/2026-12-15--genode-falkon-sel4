@@ -1,0 +1,36 @@
+255 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> report -> log_terminal out of CAP
+363 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> leitzentrale -> nitpicker out of CAP
+364 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci out of CAP
+382 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+388 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of CAP
+405 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+414 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+415 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+432 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+433 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+437 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+438 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+439 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+440 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+441 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+442 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+446 [init -> runtime -> html_beta] native V8 12.2.281.28
+450 [init -> runtime -> html_beta] Warning: minherit: minherit not implemented
+451 [init -> runtime -> html_beta] native beta count=100 amount=10 status=Ready
+452 [init -> runtime -> html_beta] native loaded beta
+453 [init -> runtime -> html_alpha] native V8 12.2.281.28
+454 [init -> runtime -> html_alpha] Warning: minherit: minherit not implemented
+455 [init -> runtime -> html_alpha] native alpha count=41 amount=1 status=Ready
+456 [init -> runtime -> html_alpha] native loaded alpha
+544 [init -> runtime -> html_alpha] native alpha count=42 amount=1 status=Input received
+548 [init -> runtime -> html_beta] native beta count=110 amount=10 status=Input received
+549 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+550 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+551 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=40546304 caps=165
+552 [init -> runtime -> html_alpha] native closing alpha
+553 [init -> runtime] child "html_alpha" exited with exit value 0
+566 [init -> runtime -> html_beta] native beta count=120 amount=10 status=Input received
+567 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+569 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=40546304 caps=151
+570 [init -> runtime -> html_beta] native closing beta
+571 [init -> runtime] child "html_beta" exited with exit value 0

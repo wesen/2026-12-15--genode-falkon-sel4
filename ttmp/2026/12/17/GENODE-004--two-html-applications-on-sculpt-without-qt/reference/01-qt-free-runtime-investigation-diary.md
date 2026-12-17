@@ -542,3 +542,63 @@ See Step 1 for the original request.
 ### Technical details
 
 - The pointer sequence in this run used `mouse_move -10 4`, `mouse_move -96 23` and `mouse_move 16 -16`. The observed pointer tip was near (394,408). I compared the frames using `convert … -depth 8 rgb:-` and grouped differing triplets by their position in 1024-pixel rows. The three retained series frames and the five edited snapshots with earlier equivalents support comparisons without the full capture stream.
+
+## Step 10: Locate the snapshot differences and boot the clean application independently
+
+I completed the separate application build without the previous GN, Qt or WebEngine build products. Its executable had the same file length as the ordinary build but a different SHA-256. I compared the object files, generated startup data and debug-file checksums, then assembled a separate seL4 disk with the clean executable.
+
+This experiment identifies a specific source of binary variation and tests the affected executable. The working images remain separate. I have not established a bit-reproducible build.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**Assistant interpretation** — Build and verify a Qt-free version of the two HTML clients on Sculpt, with a guide before implementation.
+
+**Inferred user intent** — Keep HTML and real JavaScript responsible for the two independent applications and make the runtime dependencies auditable.
+
+**Commit (code)** — Genode `e0f1fc43202885fb2348217676490a0f2725f8fd`, pinned by project `d5ff759eb7f763a09931a0939fd3d02fd1378f3e`. Scripts 07, 12 and 13 and the new receipts follow in the project.
+
+### What I did
+
+- Used `scripts/07-clean-build.sh` to construct a directory containing the Genode tools and base repository, application sources, exactly ten cproc API directories, pinned external sources and layouter data. No host Qt SDK or cproc binary output was present. Compiled the Linux GN tool in 200 actions and the V8 archive in 2,115. The Genode application compiled and linked independently.
+- Checked the original and clean programs with `scripts/13-compare-v8.py`. Compared both Ninja object sets, the GN and snapshot tools and the generated assembly. Decoded each `snapshot.cc` byte array and checked its complete value against that executable's `blob_data` section. Verified the GNU debuglink CRC against the associated debug file. Repeated the snapshot generator in a scratch directory.
+- Probed the actual `cmd_arg_first` and `depot_dir` Tcl procedures. They returned the requested alternate path. I used `--depot-dir` in `scripts/12-clean-image.sh` to assemble a third disk with the clean lab packages, booted it from `build/native-clean-guest` and repeated the Alpha-first sequence.
+
+### Why
+
+- A new tree tests missing host prerequisites. A digest mismatch requires inspecting the two products before claiming reproducibility. Loading the independently linked application tests the altered startup data under Genode.
+
+### What worked
+
+- The [fresh audit](../sources/clean-audit.txt) passed. All 848 host objects matched, as did 769 of 770 target objects. Only `v8_snapshot_jumbo_1.o` differed. Each client's snapshot occupied 328,147 bytes at file offset 14,071,984. Exactly 11,014 positions differed in the two arrays. The remaining executable bytes matched except for the four verified debug checksum bytes at 16,294,156.
+- The extracted [fresh disk](../sources/clean-disk.txt) changed only the client among 32 binary entries. Both clients ran, each used 37,896,192 bytes and 418 capabilities before closing, and both parent exit codes were zero. All eight [clean frames](../sources/clean/screenshots) matched the ordinary seL4 frame digests.
+
+### What didn't work
+
+- The clean-build setup originally copied `raw/index.html` directly into `html_window`. After linking, packaging stopped with `sed: can't read repos/gems/experiments/html_window/raw/index.html: No such file or directory`. I checked that the misplaced file matched the original, corrected the script and installed the two shared files at their correct relative paths. Rerunning in the same clean directory completed packaging and the checks. Both Ninja invocations reported no work to do on the retry.
+- A repeat with the same snapshot generator and seed 314159265, writing to separate output files, produced a third distinct byte array of the same length. The generated assembly was identical. The [comparison](../sources/clean-comparison.txt) records the observation. I have not isolated a cause inside the serializer.
+
+### What I learned
+
+- The first V8 build gave a distinct archive digest even though the cross compiler produced an identical platform member. Comparing just GN versions or ELF lengths would have missed this. Execution and exact file identity must be reported individually.
+
+### What was tricky to build
+
+- The Genode image checker resolves paths relative to its own directory. The alternate staging area contains a copy of the same checker, a link to the prepared boot inputs and a depot selecting the clean local packages. Its publisher's writable index and image directories are private. The original clients, disks and compiler inputs remained available for a direct comparison.
+
+### What warrants a second pair of eyes
+
+- Review the positive checks in `scripts/13-compare-v8.py`. It verifies that the skipped data really is the binary's startup array and that each CRC matches its corresponding debug file. It zeroes only the two regions in memory for the comparison. It never edits an ELF file.
+
+### What should be done in the future
+
+- If exact repeatability becomes a goal, instrument the startup serializer before modifying its output. Review memory pressure separately from script correctness. Repeating the clean procedure from an empty operating system installation would test preparation of the compiler and source archives.
+
+### Code review instructions
+
+- Read `sources/standalone-build.txt`, run the clean event and frame checks through `scripts/04-check-native.py` and compare `sources/clean-binaries.sha256` with `sources/native-binaries.sha256`. See the ticket README for the full command sequence.
+
+### Technical details
+
+- The first client digest begins `272f222be267beed`. The clean client's digest begins `fdbc0cd9b629b4b9`. The new disk digest begins `9e4b24e8a8b72499`. The pointer to the private source repository was advanced only after `git ls-remote github refs/heads/sculpt-source` returned the expected full revision.

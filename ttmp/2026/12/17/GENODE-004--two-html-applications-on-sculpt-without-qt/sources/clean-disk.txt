@@ -1,0 +1,5 @@
+native_html NEEDED ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+Checked 28 ELF files and all depot paths for Qt
+32 /home/manuel/code/others/sculpt-lab/source/build/source-native-sel4.img.sha256
+fdbc0cd9b629b4b98549452f54dbf6f99390778d27b3e41c7ef3246cdd7c04c5  depot/lab/bin/x86_64/native_html/local/native_html
+9e4b24e8a8b72499b96d540464fd9d31ca4d3643b0fb4adfa3afbc5e219c1483  /home/manuel/code/others/sculpt-lab/source/build/source-native-sel4.img

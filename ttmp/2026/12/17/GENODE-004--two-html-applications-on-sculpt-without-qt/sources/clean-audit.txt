@@ -1,0 +1,22 @@
+alpha [ '464 × 480', '42', '1', 'Input received' ]
+beta [ '464 × 480', '110', '10', 'Input received' ]
+Edited amount, empty field, button activation and independent state passed.
+build/native-v8/gn/gn 32 lines checked
+  NEEDED libgcc_s.so.1 libc.so.6 ld-linux-x86-64.so.2
+depot/lab/bin/x86_64/native_html/local/native_html 21 lines checked
+  NEEDED ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+Ninja inputs 6521 lines checked
+Ninja commands 2115 lines checked
+Ninja compiler dependencies 271669 lines checked
+Monolithic archive 770 lines checked
+Target platform member matches 6c66c28210cb49ad1b5e8be397e5744563edc821204a67ebdc8a06121e369455
+  v8_enable_lite_mode True
+  v8_enable_webassembly False
+  v8_enable_i18n_support True
+  v8_enable_pointer_compression False
+  v8_enable_sandbox False
+Genode linker map 167799 lines checked
+50b731da9cff07ddfd5b86af7394ad2ef9fb9f2532a376f9da01335370ab2b96 4431248 build/native-v8/gn/gn
+d249578c9e45f968e2e94d5683da6d142d9a371b2e24a5a70e3ff5369869ef26 53281518 build/native-v8/out/obj/v8/libv8_monolith.a
+7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9 10717680 build/native-v8/out/icudtl.dat
+fdbc0cd9b629b4b98549452f54dbf6f99390778d27b3e41c7ef3246cdd7c04c5 16296280 depot/lab/bin/x86_64/native_html/local/native_html

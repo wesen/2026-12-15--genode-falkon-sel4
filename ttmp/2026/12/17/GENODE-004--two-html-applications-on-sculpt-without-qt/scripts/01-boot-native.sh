@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run from the Genode checkout after ./tool/build-sculpt-source build native.
+# Run from the Genode checkout after ./tool/build-sculpt-source "$ticket/sources" native.
 set -euo pipefail
 kernel=$1
 case "$kernel" in hw) cpus=2 ;; sel4) cpus=1 ;; *) exit 1 ;; esac

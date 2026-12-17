@@ -23,3 +23,7 @@ Correct the Headless input inventory to 257 missing files after decoding six she
 ## 2026-12-17
 
 Pin the private Genode branch at e0f1fc4. Verify the standalone V8 archive, both disk inventories, sixteen matching PNG frames, the pointer test and ninety consecutive submissions on seL4.
+
+## 2026-12-17
+
+Complete the independent application build and compare its V8 startup data. Verify a third disk containing the clean executable on seL4 and match all eight frames. The generator produced distinct startup bytes with the same seed.
