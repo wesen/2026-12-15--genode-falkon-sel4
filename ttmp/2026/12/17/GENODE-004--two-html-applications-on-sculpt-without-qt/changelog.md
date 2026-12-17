@@ -15,3 +15,7 @@ Cross-linked V8 and litehtml without Qt. Verified the initial disk inventories a
 ## 2026-12-17
 
 Validated the patched V8 host on seL4 and base-hw, including two input orders, blank submission, a new amount and a pointer click. Began a separate GN build of V8 from Chromium sources.
+
+## 2026-12-17
+
+Correct the Headless input inventory to 257 missing files after decoding six shell-quoted names. Record 90 consecutive Beta additions and the two parent exits.

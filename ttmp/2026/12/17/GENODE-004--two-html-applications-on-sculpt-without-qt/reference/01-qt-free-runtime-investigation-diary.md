@@ -303,3 +303,67 @@ See Step 1 for the original request.
 ### Technical details
 
 - The private V8 target build consumes the cproc C library API from 2026-10-27 and C++ library API from 2026-09-28. GN uses the freebsd OS label with Genode cross-compiler flags, headers and the Genode-specific V8 platform implementation. The label selects BSD conditionals in Chromium.
+
+## Step 6: Exercise repeated submissions and correct the Headless comparison
+
+A longer seL4 run crossed the first change in the width of Beta's decimal output. I also found and corrected a six-file overcount in the initial Headless investigation while preparing the requested vault reports. These are separate measurements. One describes a running Genode component, the other describes an old Chromium build graph.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**User prompt (verbatim)**
+
+> don't forget to write vault reports.
+
+> are you removing the render stack of chromium?
+
+**Assistant interpretation** — Preserve the working runtime evidence in the vault and identify precisely what replaced the Chromium renderer.
+
+**Inferred user intent** — Distinguish a JavaScript engine port from a browser port and make each test independently reproducible.
+
+**Commit (code)** — Measured guest built at Genode `998a75b`. Build-graph investigation at `ea37318`. This research commit contains the serial and inventory checks.
+
+### What I did
+
+- Booted the original working native seL4 disk again. Beta had the brighter title. Sent one Enter per frame using `scripts/03-capture.py`, 90 times. Closed Beta, submitted Alpha once and closed Alpha. Used `scripts/08-check-series.py` on the full log and on a reduced log made with `scripts/05-events.py --series` (the log path precedes the option). Compared the reports with `cmp`.
+- Recomputed the old Headless inventory using `python3 scripts/09-headless-inputs.py` from the Genode root, resolving every path relative to the original GN build directory.
+
+### Why
+
+- The threshold 1,000 is the first four-digit value reached from 100 using steps of 10. That gives exactly (1000 − 100) / 10 = 90 inputs. A larger width tests layout as well as the sequence of V8 updates. The desktop manager's samples also let us look for an increase in the charge to the active component.
+- An inventory of missing browser inputs can affect a choice of renderer. It should be checked against individual files, including names containing shell punctuation.
+
+### What worked
+
+- The trace contained all 90 consecutive values and the parent confirmed both exits. In 15 samples per client, Alpha remained at 37,310,464 bytes and 416 capabilities. Beta rose from the same baseline to 37,597,184 bytes and 421 capabilities. The difference was 286,720 bytes or 280 KiB. [The last submission](../sources/reused-v8/screenshots/reuse-series-90-ret.png) showed 1,000 without clipping. The surviving Alpha displayed 42.
+- After shell decoding, 28,936 of the 29,193 Headless source paths existed. The 257 missing paths comprised 233 sync, 22 invalidation, one policy and one omnibox file. The [corrected inventory](../sources/headless-inputs.txt) contains every name.
+
+### What didn't work
+
+- The original `ninja -t inputs headless_shell` comparison included a final apostrophe in six filenames containing @. The uncorrected total of 263 in Step 1 and the first delivered PDF is too high. A direct file lookup of each decoded path succeeded. I amended the design guide and retained the original raw count for the history.
+- A first Mermaid label probe using Node alone returned `DOMPurify.addHook is not a function`. Using the installed jsdom to provide a document before importing Mermaid let the same labelled flowchart parse.
+
+### What I learned
+
+- A growing charge is compatible with heap growth, caches or retained backing. One series of manager samples cannot locate an allocation or prove a leak. The native renderer uses litehtml and a local paint implementation. It omits Blink, Chromium compositing and Qt. The original WebEngine deployment remains separate.
+
+### What was tricky to build
+
+- The serial and screen records answer different questions. Comparing the two empty-input frames byte for byte showed that Enter left the visible document unchanged. Comparing the Beta rectangles before and after the Alpha pointer press yielded zero changed pixels. The independent runtime record then confirmed each component's lifetime.
+
+### What warrants a second pair of eyes
+
+- Review `scripts/09-headless-inputs.py`, particularly the use of `shlex.split` before extracting the portion below the Chromium source root. Review `scripts/08-check-series.py` to see the exact sample window. The samples do not include startup or the sibling's post-exit state.
+
+### What should be done in the future
+
+- Publish the revised guide and results together so the corrected inventory is available on the tablet. Complete the source build and repeat the same test on the final executable. Describe the rendering substitution explicitly in both reports.
+
+### Code review instructions
+
+- From the ticket directory run `python3 scripts/08-check-series.py sources/reused-v8/series-events.txt`. Inspect the 89th, 90th and 92nd frames. Compare the rendered values to the verified arithmetic rather than relying on their presence alone.
+
+### Technical details
+
+- The 90 inputs and the three later actions used the same 20 ms holds and 1.2 s settling interval as the shorter trace. The original captures remain in the ignored `sources/local/reuse-series` directory. Three representative frames, all measured client samples, and the event records are versioned.
