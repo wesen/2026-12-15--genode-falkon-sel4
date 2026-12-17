@@ -1,0 +1,10 @@
+244640 /tmp/genode-four-survey-present
+  29193 build/headless-inputs
+    263 build/headless-missing
+  29456 total
+    233 components/sync
+     22 components/invalidation
+      3 third_party/node
+      3 third_party/devtools-frontend
+      1 components/policy
+      1 components/omnibox
