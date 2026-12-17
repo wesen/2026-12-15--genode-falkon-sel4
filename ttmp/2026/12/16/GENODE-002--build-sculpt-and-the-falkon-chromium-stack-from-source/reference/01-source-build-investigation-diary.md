@@ -611,3 +611,69 @@ The manager granted 416 and 456 total capabilities to ahci-0.3.fs. The same host
 ### Technical details
 
 - Test image `html-managed.img`. The serial log records the application IP as 10.0.1.2. The DHCP uplink for Sculpt used 10.0.2.15.
+
+## Step 11: Complete Chromium and audit all four disks
+
+The first QtWebEngine build reached 32085/32085. The archive marker was written at 06:03:35 UTC on December 17, 11 h 56 min 46 s after launch. The output core measured 237819912 bytes. Both profiles include these bytes on both kernels.
+
+The base-hw browser loaded both HTTPS test sites and completed the JavaScript fixture. The screenshots record the first source-engine browser run.
+
+![Genode.org on base-hw](../sources/screenshots/06-source-hw-genode.png)
+
+![Wikipedia on base-hw](../sources/screenshots/07-source-hw-wikipedia.png)
+
+![DOM fixture ready](../sources/screenshots/08-source-hw-dom-before.png)
+
+![DOM fixture result](../sources/screenshots/09-source-hw-dom-42.png)
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> is this with our own built qtwebengine?
+
+**Assistant interpretation** — Prove which implementation actually reached the image.
+
+**Inferred user intent** — Avoid confusing a source-built host or a package version with a locally compiled browser engine.
+
+**Commit (code)** — `5ed3453` in genode-sculpt
+
+### What I did
+
+- Ran `./tool/build-sculpt-source`, direct `./tool/check-sculpt-image ../source-sel4.img` and its hw equivalent, then `./tool/build-sculpt-source build html` with integrated readback.
+
+### Why
+
+- The packaged and rebuilt archive versions are identical. Their byte hashes differ.
+
+### What worked
+
+- The source-only build resolved 113 paths and hashed 272 files. Both Falkon disks matched 176 binary files, both HTML disks matched 174. The two manifests in each pair compared equal. Bender matched the locally generated binary.
+
+### What didn't work
+
+- The old HTML control produced 169 mismatches in the negative check. The new browser shows missing Wikipedia glyphs and logs warnings about profile directories, memory mappings and symbols.
+
+### What I learned
+
+- The locally built library SHA-256 starts 4979cc94 versus 9eba9966 for the earlier package. The target .build directory retained about 37 GiB.
+
+### What was tricky to build
+
+- The manifest covers binary files under the disk depot. The boot ELF, raw data and package files are different categories of input.
+
+### What warrants a second pair of eyes
+
+- `readelf -Ws` classified ZSTD_trace_decompress_begin/end, __gcov_flush and OPENSSL_memory hooks as undefined weak symbols. Observed page loads continued.
+
+### What should be done in the future
+
+- Complete the other guest and HTML host checks.
+
+### Code review instructions
+
+- Review `tool/check-sculpt-image`, the four manifests in sources and `src-fixture.log`. The request for / returned 200, the optional favicon returned 404.
+
+### Technical details
+
+- GN started under the QtWebEngine build at 18:06 UTC. The 37 GiB figure is the retained build directory after packaging, not a peak-disk measurement.
