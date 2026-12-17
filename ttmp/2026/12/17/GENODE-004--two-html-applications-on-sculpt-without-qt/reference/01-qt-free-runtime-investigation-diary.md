@@ -367,3 +367,61 @@ See Step 1 for the original request.
 ### Technical details
 
 - The 90 inputs and the three later actions used the same 20 ms holds and 1.2 s settling interval as the shorter trace. The original captures remain in the ignored `sources/local/reuse-series` directory. Three representative frames, all measured client samples, and the event records are versioned.
+
+## Step 7: Separate retaining Blink from running the counter application
+
+The question about removing Chromium's rendering code led to a narrower experiment. Can the same source distribution generate a Qt-free build graph for Blink core? The existing WebEngine build had already compiled Blink with its own configuration. That cannot answer the question for a different configuration. I kept the new graph independent from both running counters and the V8 build.
+
+The second part of this step moved the native client from the earlier WebEngine object list to the newly defined standalone V8 target. The application link and guest tests for this revision are pending at this checkpoint.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**Assistant interpretation** — Build and verify a Qt-free version of the two HTML clients on Sculpt, with a guide before implementation.
+
+**Inferred user intent** — Keep HTML and real JavaScript responsible for the two independent applications and make the runtime dependencies auditable.
+
+**Commit (code)** — Genode `ea373182347bc3dcaf054478f33d3a828de11032` and `e0f1fc43202885fb2348217676490a0f2725f8fd`. The graph probe and its receipts live here in GENODE-004.
+
+### What I did
+
+- Used a private GN root for `//third_party/blink/renderer/core:core`. Imported the Chromium dotfile, selected headless Ozone, removed the V8-only lite and monolithic overrides, and retained the Genode target toolchain. Ran `scripts/10-blink-core.py` again from a fresh probe directory with the host Node executable.
+- Switched `target.mk` to `libv8_monolith.a` and deleted the old one-off platform compiler. Configured the libc RNG path, kept the existing VFS random device and dropped the redundant runtime jitless flag. Extended the disk inspector to catch QML files and Qt prefixes after file-name separators.
+
+### Why
+
+- The old Headless shell inventory covers services that a lower-level layout library might never need. Computing the direct graph answers a narrower dependency question. Separating the two source trees keeps changes to a possible future renderer out of the tested client.
+
+### What worked
+
+- GN generated 19,584 targets from 3,182 files. Ninja planned 20,051 actions ending with `libblink_core.a`. I decoded 66,449 named inputs, including 19,704 paths below the probe source root. Each of those source paths existed. The generated core rule contained neither `-DTOOLKIT_QT` nor `QtWebEngineCore`. The [dry run](../sources/blink-core-dry-run.txt) records the terminal actions.
+- `bash -n tool/check-sculpt-image` passed. The new regular expression caught all eight Qt-related samples including `example.qml` and `vfs_qtwebengine_shm.lib.so` and passed four controls.
+
+### What didn't work
+
+- The [earlier attempts](../sources/blink-core-obstacles.txt) encountered a missing Linux Screen AI resource group, Rust QR bindings, Dawn's Vulkan dependency, a missing dependency edge for `visual_debugger.h` and the DevTools esbuild executable. The first generated inventory was short by 282 source paths, comprising 280 SwiftShader inputs and two host programs.
+
+### What I learned
+
+- The 257 absent paths for the older browser shell do not prevent generating this particular graph. A zero count from `ninja -t inputs` only tests named sources. Headers discovered by compiling, generated file contents, linker requirements, compositor output and renderer startup remain untested.
+
+### What was tricky to build
+
+- I disabled the SwiftShader targets and fast DevTools bundle, supplied the existing host Node path, removed the test-only Linux Screen AI data dependency and made the QR generator's Rust selection depend on `enable_rust`. The last two edits apply only to the probe's private files. Disabling a runtime service alone had left GN resolving the test dependency.
+
+### What warrants a second pair of eyes
+
+- Check the effect of importing `//.gn` before selecting the target and the two GN edits in `scripts/10-blink-core.py`. Inspect the distinction between the GN target count and Ninja's execution plan. Calling a successfully generated graph a working Blink port would be inaccurate.
+
+### What should be done in the future
+
+- Test a compiled Blink target and a native embedder in a separate experiment. For the present ticket finish both builds of V8, check the selected platform object and repeat the original GUI traces with the independent build.
+
+### Code review instructions
+
+- From the Genode root locate `build/native-v8/gn/gn` and run `python3 "$ticket/scripts/10-blink-core.py" /home/manuel/.nvm/versions/node/v24.18.0/bin/node` with `ticket` pointing to GENODE-004. Inspect `build/blink-core-audit/out/obj/third_party/blink/renderer/core/core.ninja` and compare the counts with the saved output.
+
+### Technical details
+
+- The probe stops at `ninja -n` and the inventory. The output directory is independent of the application build. The only generated binaries it needs from the V8 work are host tools. The GN graph for the native demo still starts at `//v8:v8_monolith`.
