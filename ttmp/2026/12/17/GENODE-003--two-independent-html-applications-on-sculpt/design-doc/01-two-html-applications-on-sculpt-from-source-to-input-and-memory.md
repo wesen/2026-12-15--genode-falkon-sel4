@@ -31,7 +31,19 @@ Imagine the following test at the keyboard. The display contains two counters. T
 
 GENODE-002 established that one HTML document runs in a native Sculpt window using our source build of QtWebEngine. GENODE-003 studies what happens when we instantiate that program twice. Two tabs or two views in one application would take less configuration. They would share the enclosing application's failure and accounting boundary. We want to observe two independent component lifetimes, so each window will belong to a different child of the same Genode supervisor.
 
-This is the design before implementation. Read the [investigation diary](../reference/01-two-window-investigation-diary.md) for measured results and changes discovered while testing. The starting revision in the Genode repository is `5ed3453`. All paths below are relative to that repository unless marked otherwise.
+The design below was delivered before implementation. The next section records the changes made during testing. Read the [investigation diary](../reference/01-two-window-investigation-diary.md) for measured results and changes discovered while testing. The starting revision in the Genode repository is `5ed3453`. All paths below are relative to that repository unless marked otherwise.
+
+### Read this first when using the implemented version
+
+The implementation at `fbd6d92` changes three details of the initial plan. Keep this list beside the API reference below. The original experiments and their failures are recorded in diary steps 3 through 5.
+
+- The display positions come from the `duo_wm` option and the generated `lab/pkg/duo_layouter/local` package. The Qt host requests only the view size. The installer inserts two matching rules before the generic assignment. See `repos/gems/experiments/html_window/build`.
+- A widget shortcut failed with the number input focused. `CounterKeys::eventFilter` in `main.cpp` handles the Ctrl+Q key press and calls `QTimer::singleShot` with the window as context. The close runs after the current event dispatch.
+- A zero return from the event loop was followed by a teardown fault. `src/app/html_window/entry.cc` in the experiment now provides `Libc::Component::construct` for this executable. It uses the port's argument and QPA initialization helpers and passes the parent reference to `run_window`. After the counter event loop returns, `finish_counter` calls `Parent::exit` and waits for destruction. This deliberately skips application destructors for these disposable counters. Do not use this path for programs that depend on exit-time writes.
+
+The Build API switch `QT6_COMPONENT_LIB_SO :=` in `target.mk` suppresses the default Qt main wrapper. The host uses the base API and links the loader ABI for the Genode symbols in its entry point. CMake tests its compiler by compiling a static library because a trivial executable lacks the required component entry. The actual application must still link and boot.
+
+The implementation extends the monitor sequence below. Send Meta+Tab again after the second addition to return to the first client. Close it, press Enter in the survivor and close the survivor too. See the [run instructions](../README.md) for the exact commands and how to check the evidence.
 
 ### Scope and success criteria
 

@@ -1,0 +1,59 @@
+22 [init -> runtime -> network] [default] NIC sessions: 0
+287 [init -> runtime -> network] [default] NIC sessions: 1
+290 [init -> runtime -> network] [default] NIC sessions: 2
+387 [init -> runtime -> html_beta] duo loaded "beta" true
+388 [init -> runtime -> html_alpha] duo loaded "alpha" true
+433 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=253
+434 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1279610880 caps=238
+435 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=1279610880 caps=238
+436 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=253
+437 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1279610880 caps=238
+438 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=1279610880 caps=238
+439 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=253
+440 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1279610880 caps=238
+441 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=1279610880 caps=238
+442 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=253
+443 [init -> runtime -> html_alpha] duo event loop returned "alpha" 0
+444 [init -> runtime] child "html_alpha" exited with exit value 0
+445 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1279610880 caps=238
+446 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+447 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=253
+448 [init -> runtime -> network] [default] NIC sessions: 1
+449 [init -> runtime] Warning: depot_rom failed to return session RAM quota (5334)
+450 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1279610880 caps=238
+451 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+452 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=205
+453 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1279610880 caps=238
+454 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+455 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=205
+456 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1280659456 caps=239
+464 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=205
+465 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1279610880 caps=238
+466 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+467 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=205
+468 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1279610880 caps=238
+469 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+470 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=205
+471 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=1279610880 caps=238
+472 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+473 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=205
+474 [init -> runtime -> html_beta] duo event loop returned "beta" 0
+475 [init -> runtime] child "html_beta" exited with exit value 0
+476 [init -> runtime -> leitzentrale -> manager] duo html_beta exited=0
+477 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+478 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519864320 caps=205
+479 [init -> runtime] Warning: depot_rom failed to return session RAM quota (6K)
+480 [init -> runtime -> network] [default] NIC sessions: 0
+481 [init -> runtime] Warning: depot_rom failed to return session RAM quota (5334)
+482 [init -> runtime -> leitzentrale -> manager] duo html_beta exited=0
+483 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+484 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519831552 caps=153
+485 [init -> runtime -> leitzentrale -> manager] duo html_beta exited=0
+486 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+487 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519831552 caps=153
+500 [init -> runtime -> leitzentrale -> manager] duo html_beta exited=0
+501 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+502 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519831552 caps=153
+503 [init -> runtime -> leitzentrale -> manager] duo html_beta exited=0
+504 [init -> runtime -> leitzentrale -> manager] duo html_alpha exited=0
+505 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=519831552 caps=153

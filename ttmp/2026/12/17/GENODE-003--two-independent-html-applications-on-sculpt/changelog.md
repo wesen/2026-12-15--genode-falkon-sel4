@@ -11,3 +11,7 @@ Uploaded the design and intern guide to reMarkable before implementation.
 ## 2026-12-17
 
 Pinned the dual deployment and PD measurements. Verified the seL4 disk against the local source build.
+
+## 2026-12-17
+
+Verified side-by-side input and both runtime exits on base-hw. Recorded seL4 mapping failure and started a fresh snapshot.

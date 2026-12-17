@@ -1,0 +1,14 @@
+48b3274cb06d5c9bec4f154d874c40972ca88f03e71440ca7b7874d2fbdcc463  depot/lab/bin/x86_64/html_window/local/html_window
+4979cc94052b95db56e14b2859b65ec3436c8ddb3c56667e3dc9e7eda2432eff  depot/cproc/bin/x86_64/qt6_webengine/2026-10-27-a/libQt6WebEngineCore.lib.so
++ arg alpha
+<h1>Counter alpha</h1>
+<output id="count">41</output>
+<input type="number" value="1" aria-label="Amount" required>
+lab/raw/html_alpha/local
++ arg beta
+<h1>Counter beta</h1>
+<output id="count">100</output>
+<input type="number" value="10" aria-label="Amount" required>
+lab/raw/html_beta/local
+634ce016c85b0b7168da13585f37208eb1eefd02555bbdfebe69470e85720ef2  ../source-duo-sel4.img
+a0ee1b9fda8a6ae177ca721df6c1070da9fd8ed205e21f6b5010bc9341e97ced  ../source-duo-hw.img

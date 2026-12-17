@@ -7,7 +7,15 @@ Topics:
 DocType: reference
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://genode/repos/gems/experiments/html_window/src/app/html_window/entry.cc
+      Note: Component teardown
+    - Path: repo://genode/repos/gems/sculpt/deploy/html_duo
+      Note: Dual deployment
+    - Path: repo://ttmp/2026/12/17/GENODE-003--two-independent-html-applications-on-sculpt/scripts/03-check-lifecycle.py
+      Note: Serial verification
+    - Path: repo://ttmp/2026/12/17/GENODE-003--two-independent-html-applications-on-sculpt/scripts/04-check-frames.py
+      Note: Client-region comparisons
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-17T07:47:03.500463681-05:00
@@ -128,3 +136,180 @@ I preserved the original profile and added duo with two independently named pack
 ### Technical details
 
 - The build runs in `tmux -L sculpt-lab` session `duo-build`. Window widths are 464 pixels, leaving 48 pixels per half screen for margins and decoration.
+## Step 3: Find two failures at the desktop boundary
+
+Both clients started on base-hw. Input went to the expected child and the values remained independent. Qt geometry requests left the windows overlapping. The planned shortcut failed its first guest test.
+
+![Original desktop](../sources/screenshots/initial-hw-01-ready.png)
+
+![Both values after switching back](../sources/screenshots/initial-hw-05-return.png)
+
+![Beta still accepted Enter](../sources/screenshots/initial-hw-07-beta-still-active.png)
+
+![Separate seL4 runtime nodes](../sources/screenshots/initial-sel4-components.png)
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-design-and-deliver-the-intern-guide).
+
+**Assistant interpretation** — Implement the two-component experiment proposed after GENODE-002 and keep the design and evidence together.
+
+**Inferred user intent** — Teach a new contributor how to reproduce and assess the lab.
+
+**Commit (code)** — Genode `0d50549`, project `0dbe2f7`.
+
+### What I did
+
+- Compared the 174 binary file manifests and checked the rendered values. The seL4 component graph showed both names. On base-hw I sent `ret`, `meta_l-tab`, `ret` and `meta_l-tab` via QEMU.
+
+### Why
+
+- A round trip tests state across lost and regained desktop focus.
+
+### What worked
+
+- Beta changed from 100 to 110. Alpha remained 41 until it received Enter, then changed to 42. The script checked document identity, argv and raw dependencies. The host hash began `dfa43ee3`.
+
+### What didn't work
+
+- HMP `sendkey ctrl-q` emitted no `duo exit` and no exit report. `sendkey ret` then advanced Beta from 110 to 120. The earlier `setGeometry` requests produced overlapping 464 by 480 views.
+
+### What I learned
+
+- `event_filter/default` and `window_layouter.config` handled Meta+Tab. The generic placement rule permits any position. Qt's requested screen position did not determine placement.
+
+### What was tricky to build
+
+- I added a Qt event filter for the key press with a deferred view close. The second build gives the layouter two prefix assignments ahead of the default rule.
+
+### What warrants a second pair of eyes
+
+- Check the placement of both windows and the actual exit report before drawing conclusions about shutdown.
+
+### What should be done in the future
+
+- Reboot both images and test the revised event path.
+
+### Code review instructions
+
+- Compare frames 05 through 07 under `sources/screenshots/initial-hw-*`. The successful link of QShortcut in the previous step did not predict delivery.
+
+### Technical details
+
+- Moved the initial disk images to names ending in `.initial` before rebuilding. The open snapshot backing files remain intact. The two application charges were each approximately 1.19 GiB near first input on base-hw.
+## Step 4: Separate a closed widget from a terminated child
+
+The second base-hw run placed the counters side by side. After Ctrl+Q closed Beta, Alpha advanced from 42 to 43. A subsequent fault left Beta present in the runtime.
+
+![Both clients](../sources/screenshots/hw-05-return.png)
+
+![Alpha responds after Beta disappears](../sources/screenshots/hw-07-survivor.png)
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-design-and-deliver-the-intern-guide).
+
+**Assistant interpretation** — Implement the two-component experiment proposed after GENODE-002 and keep the design and evidence together.
+
+**Inferred user intent** — Teach a new contributor how to reproduce and assess the lab.
+
+**Commit (code)** — Layout `11bc1aa`, new host under test.
+
+### What I did
+
+- Copied the standard WM option with only its fixed layouter package changed. Reused the standard runtime and generated prefix rules at x=24 and x=536. Moved Ctrl+Q to a Qt application event filter and deferred close with QTimer.
+
+### Why
+
+- The layouter controls geometry. The filter sees the key before the target handles it. The standard option has no parameter for changing just its package.
+
+### What worked
+
+- The revised image contained the two rules. HMP `sendkey ctrl-q` produced `duo exit "beta" 0` from the event loop.
+
+### What didn't work
+
+- The next messages were `Warning: 48 dangling allocations at allocator destruction time` and `Error: illegal READ at address 0x40023e380 by pager_object: pd='init -> runtime -> html_beta' thread='ep' ip=0x4c6a8`. Beta remained at 1268994048 bytes and 214 capabilities.
+
+### What I learned
+
+- The event loop return precedes destruction. Genode libc exit.cc invokes atexit handlers even in _exit. The loader runs binary destructors in genode_exit. I did not isolate the individual destructor.
+
+### What was tricky to build
+
+- I disabled QT6_COMPONENT_LIB_SO and supplied a local Libc::Component::construct using qpa_init and populate_args_and_env to pass the parent to the application. The counter requests Parent::exit after the event loop. Runtime init closes sessions in repos/os/src/lib/sandbox/child.h.
+
+### What warrants a second pair of eyes
+
+- This intentionally skips destructors for disposable counters. Do not apply it to applications with unsaved data. Single-window mode retains libc exit.
+
+### What should be done in the future
+
+- Compare both kernels before and after shutdown.
+
+### Code review instructions
+
+- Read entry.cc, main.cpp and target.mk. Check readelf -Ws for the Libc construct symbol.
+
+### Technical details
+
+- Successive `./repos/gems/experiments/html_window/build duo` probes reported `undefined reference to Libc::Component::construct(Libc::Env&)` during CMake's trivial link, `fatal error: util/meta.h: No such file or directory` and undefined Genode::Node symbols. Selected static try-compile, declared base/2026-10-22 and linked ld.lib.so. The fourth probe linked. Renamed the second images with suffix .qtclose before rebuilding.
+## Step 5: Verify shutdown and measure the two clients on base-hw
+
+The final base-hw guest completed a full focus cycle and two successful parent-confirmed exits. I also tested a negative case against the previous faulting guest log. The matching seL4 disk passed the binary comparison, but its first boot stopped making read progress.
+
+![Both counters, ready](../sources/screenshots/hw-final-01-ready.png)
+
+![Focus returned to Alpha](../sources/screenshots/hw-final-05-return.png)
+
+![Beta survived and reached 120](../sources/screenshots/hw-final-07-survivor.png)
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-design-and-deliver-the-intern-guide).
+
+**Assistant interpretation** — Implement the two-component experiment proposed after GENODE-002 and keep the design and evidence together.
+
+**Inferred user intent** — Teach a new contributor how to reproduce and assess the lab.
+
+**Commit (code)** — Genode `fbd6d92` over `11bc1aa`.
+
+### What I did
+
+- Rebuilt the duo profile. Matched 174 files from both disks, checked each document and config and confirmed the layouter rules. Exercised the final host under KVM with QEMU snapshot disks, 8192 MiB and two vCPUs.
+
+### Why
+
+- A clean application log was insufficient after Step 4. I checked the parent and captured the client regions separately.
+
+### What worked
+
+- Alpha went 41 to 42. Meta+Tab gave Beta the next Enter, moving 100 to 110. After switching back and closing Alpha, Beta reached 120. Runtime init recorded each exit value as zero. Immediately before the first close each child used 1279610880 bytes and 238 caps.
+
+### What didn't work
+
+- `python3 scripts/03-check-lifecycle.py sources/duo2-hw.log` rejected the old trace at `fault on line 459`. The final base-hw guest warned `depot_rom failed to return session RAM quota (5334)` and `(6K)`. On seL4 I observed `Error: _alloc_and_map failed, seL4_*_Page*_Map()` near the filesystem flush warnings. HMP `info blockstats` showed 330863616 bytes and 6874 read operations at flush counts 49, 56 and 58. I stopped this guest and started another snapshot of the same verified disk.
+
+### What I learned
+
+- A shared depot charge of 519864320 bytes remained when only Beta was live. Each client has a large separate PD charge. These observations cannot determine unique physical memory usage.
+
+### What was tricky to build
+
+- The pixel test uses the two requested 464 by 480 document rectangles. Title bar focus changes are outside these rectangles. The first Enter changed 1500 pixels in Alpha and none in Beta. The next changed 2169 in Beta and none in Alpha.
+
+### What warrants a second pair of eyes
+
+- The entry point supplies the normal Qt helpers itself so it can retain the parent reference. The initial close fault remains unresolved in normal Qt teardown. Returning from the event loop and exiting the child are separate operations.
+
+### What should be done in the future
+
+- Complete seL4 input and exit tests, investigate mapping failures separately.
+
+### Code review instructions
+
+- Run `python3 scripts/04-check-frames.py hw` and `python3 scripts/03-check-lifecycle.py sources/hw-events.txt` in this ticket. The numeric prefixes in the event extract retain the full serial log's line numbers.
+
+### Technical details
+
+- The control and updated WebEngine core hash are the same, beginning 4979cc94. The new host begins 48b3274c. The final disks are identified by `sources/disk-checks.txt`. The first and second seL4 development VMs were interrupted for revisions before final input validation.
