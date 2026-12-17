@@ -1,0 +1,15 @@
+Folio document 355584 bytes
+preview collection revision=0 items=0
+preview collection revision=1 items=1
+preview collection revision=2 items=2
+preview collection revision=3 items=3
+preview collection revision=4 items=4
+preview collection revision=5 items=4
+preview collection revision=6 items=4
+preview collection revision=7 items=3
+preview collection revision=8 items=4
+PASS 138.0.7204.168 Eight store operations, four expressions, checked drafts, search, restart state, deletion and address policy
+preview collection revision=8 items=4
+preview collection revision=9 items=5
+preview collection revision=10 items=6
+PASS offer policy, Report limits, independent drafts, explicit save, cancellation, acknowledgment and replacement at 800×992 and 1024×768

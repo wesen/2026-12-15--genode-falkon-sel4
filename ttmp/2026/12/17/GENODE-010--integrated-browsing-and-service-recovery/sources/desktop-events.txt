@@ -1,0 +1,53 @@
+desk02.log
+1 occurrences of blink Blink first frame
+0 occurrences of FATAL:
+1 occurrences of -> js_monitor] standalone V8
+1 occurrences of -> js_console] standalone V8
+1 occurrences of -> js_notices] standalone V8
+1 occurrences of -> js_store] standalone V8
+2 occurrences of web_browser started 1024x932
+1 occurrences of web_browser offered page bytes=
+1013 [init -> runtime -> browser] web_browser started 1024x932 single process, temporary profile
+1112 [init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+1501 [init -> runtime -> browser] web_browser navigation origin=https://genode.org committed=1 net=0
+1568 [init -> runtime -> browser] web_browser content frame 1024x932 generation=2
+1699 [init -> runtime -> browser] web_browser offered page bytes=83
+1854 [init -> runtime -> js_store] committed bytes=211
+1857 [init -> runtime -> panel] blink collection revision=1 items=1
+2006 [init -> runtime -> leitzentrale -> manager] duo browser bytes=0 caps=1
+2081 [init -> runtime -> browser] web_browser started 1024x932 single process, temporary profile
+2107 [init -> runtime -> browser] web_browser navigation origin=file:// committed=1 net=0
+2144 [init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+2203 [init -> runtime -> js_store] committed bytes=242
+2207 [init -> runtime -> panel] blink collection revision=2 items=1
+2241 [init -> runtime -> js_console] evaluated seq=1
+desk02cold.log
+1 occurrences of blink Blink first frame
+0 occurrences of FATAL:
+1 occurrences of -> js_monitor] standalone V8
+1 occurrences of -> js_console] standalone V8
+1 occurrences of -> js_notices] standalone V8
+1 occurrences of -> js_store] standalone V8
+1 occurrences of web_browser started 1024x932
+0 occurrences of committed bytes=
+813 [init -> runtime -> js_store] restore revision=2 items=1
+1006 [init -> runtime -> panel] blink collection revision=2 items=1
+desk03.log
+1 occurrences of blink Blink first frame
+0 occurrences of FATAL:
+1 occurrences of -> js_monitor] standalone V8
+1 occurrences of -> js_console] standalone V8
+1 occurrences of -> js_notices] standalone V8
+1 occurrences of -> js_store] standalone V8
+1 occurrences of web_browser started 1024x932
+1663 [init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+1976 [init -> runtime -> network] [uplink] dynamic IP config: none
+2148 [init -> runtime -> js_store] committed bytes=197
+2152 [init -> runtime -> panel] blink collection revision=1 items=1
+2191 [init -> runtime -> network] [uplink] dynamic IP config: interface 10.0.2.15/24, gateway 10.0.2.2, P2P 0, DNS server 10.0.2.3
+2273 [init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+2382 [init -> runtime -> browser] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+2516 [init -> runtime -> browser] web_browser navigation origin=https://en.wikipedia.org committed=1 net=0
+2840 [init -> runtime -> browser] web_browser offered page bytes=86
+3141 [init -> runtime -> browser] web_browser navigation origin=https://expired.badssl.com committed=1 net=-201
+PASS ordered guest events. Read the frames and disk readback separately.

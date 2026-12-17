@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 cli = argparse.ArgumentParser(description=__doc__)
 cli.add_argument("disk", type=Path)
+cli.add_argument("--fixture", type=Path, help="Expected items, revision and seq from another Folio replay")
 args = cli.parse_args()
 # Same closed-overlay extraction as GENODE-007/05-readback.py. That check
 # expects its own exact fixture. Here the JS host generates a fresh writer ID.
@@ -24,7 +25,7 @@ with TemporaryDirectory(dir="build") as temp:
     path = "/recall/js_store/recall/collection.json"
     data = sp.check_output(["debugfs","-R","cat "+path,volume])
     record = json.loads(data)
-    assert record["items"] == [
+    expected = json.loads(args.fixture.read_text()) if args.fixture else dict(revision=5, seq=5, items=[
         {
             "url": "https://genode.org/documentation",
             "title": "Genode documentation",
@@ -40,8 +41,10 @@ with TemporaryDirectory(dir="build") as temp:
             "title": "Embedding V8",
             "note": "Trace the call from JavaScript to the native host. Compare it with the console."
         }
-    ]
-    assert record["revision"] == 5 and record["ack"]["seq"] == 5
+    ])
+    assert record["items"] == expected["items"], "Unexpected stored items"
+    assert record["revision"] == expected["revision"]
+    assert record["ack"]["seq"] == expected["seq"]
     assert isinstance(record["ack"]["generation"], str) and record["ack"]["generation"]
     print("verified",path,len(data),"bytes",sha256(data).hexdigest())
     print("revision",record["revision"],"ack sequence",record["ack"]["seq"])

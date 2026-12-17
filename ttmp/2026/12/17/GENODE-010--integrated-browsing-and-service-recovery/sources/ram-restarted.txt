@@ -1,0 +1,12 @@
+desk02.log lines 2258–2265 in display order
+Component           RAM bytes        MiB   caps
+browser             705302528     672.63    568
+panel               666406912     635.54   1024
+js_store             34775040      33.16    396
+js_console           34619392      33.02    389
+js_monitor           34611200      33.01    386
+js_notices           34603008      33.00    384
+js_bus                 978944       0.93    100
+App subtotal       1511297024    1441.29   3247
+depot_rom           409853952     390.87    346
+Selected total     1921150976    1832.15   3593

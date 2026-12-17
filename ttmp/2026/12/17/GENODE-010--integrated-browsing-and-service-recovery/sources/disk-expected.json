@@ -1,0 +1,11 @@
+{
+  "revision": 2,
+  "seq": 2,
+  "items": [
+    {
+      "url": "https://genode.org/",
+      "title": "Genode - Genode Operating System Framework",
+      "note": "Read about capability routing. Check the routing rules again."
+    }
+  ]
+}

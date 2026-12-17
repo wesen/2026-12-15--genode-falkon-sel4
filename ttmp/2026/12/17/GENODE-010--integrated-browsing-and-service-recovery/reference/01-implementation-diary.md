@@ -72,3 +72,124 @@ I needed to show a live page, a note and two independent clients at once. I test
 ### Technical details
 
 - The discovery process requested 16 MiB for the boot framebuffer. Its own estimate was 9,124 KiB for this mode. This is a separate measurement from a window's PD RAM sample.
+
+## Step 2: Review browser offers in Folio and keep the editor responsive
+
+I added a review action to the existing Folio library. A browser offer becomes a candidate. The operator can inspect the canonical site and path, correct the title, add a note and confirm the save. Only the existing editor sends a store request. The independent V8 console keeps its current expression throughout.
+
+I tested the production document with host Chrome and the actual store, console and notice scripts in separate Node contexts. This step establishes the behavior of the document and the shape of its inputs. The native routes, disk writes and seL4 process lifetimes require a guest run.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Integrate trusted page review into the existing library, give the two-window deployment a finished interface and exercise input and state changes independently.
+
+**Inferred user intent** — Save a useful public page alongside a live browser, keep working through a component interruption and make it easy to tell what actually reached the collection.
+
+**Commit (code)** — Genode `bf417dc49e237326f973a1c9fb160ee6f905f5a8`. Host checks ran on the workspace edits over `98beac9cbc377ec15dd0071020ff947dff474e76`.
+
+### What I did
+
+- Inspected the ticket design, the existing React and Redux Toolkit editor, the service scripts and the earlier 1024 × 768 guest capture. In `repos/gems/experiments/workspace/services.ts`, changed the callback to `genode.onstate(topic, rawJSONtext)`. Only the native label selects a handler. The browser's `offer` value must be a JSON object with exactly two string fields, `url` and `title`, inside the Report byte budget.
+- Used the existing URL parser and one shared address policy for local entry and browser review. A small Node probe showed that `new URL("https:example.org")` repairs the missing slashes and that `https://@bad.tld` loses the empty user field. Check for an explicit HTTP or HTTPS authority, credentials, backslashes and control characters before canonicalizing. Keep the origin and pathname. Remove format controls from titles and collapse whitespace. Render as React text and input values.
+- In `library.tsx`, made Review take the displayed proposal into the current add form. The address stays fixed. A new report replaces only the next candidate. Cancel closes this form without a mutation. In `main.tsx`, marked the Library tab when a page arrives in another view. System displays the Browser row only when supplied by the monitor.
+- Used the taller paired window for horizontal navigation in `workspace.css`. The [standalone library](../sources/screenshots/host-library.png) keeps its sidebar. The [800 × 992 library](../sources/screenshots/host-paired-library.png) preserves the title, service state, all navigation labels, page list and full note editor.
+- Extended `test.mjs` to drive the two-argument bridge, delay acknowledgments, deliver malformed messages, replace a pending proposal, interrupt the mock runtime sample and check both viewport sizes. All host runs used locally installed packages.
+
+### Why
+
+- Immediate submission on receipt would let an Internet-facing producer initiate writes. A second writer would also compete for the same latest-value Report slot. The existing mutation path already checks the serialized request size, matches an acknowledgment and reports duplicates.
+- An automatically opened form could intercept input intended for a note or console. The Review control fits in the existing header and leaves the focused element alone. On Review the dialog takes a snapshot so the form cannot silently change its target.
+
+### What worked
+
+- `pnpm run build && pnpm run test /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/17/GENODE-010--integrated-browsing-and-service-recovery/sources/screenshots` passed under Node 24.18.0, pnpm 10.15.1 and installed host Chrome 138.0.7204.168. The 355,584-byte document had SHA-256 `fcb5e9f0112fb55a085b063145f2c38ea51342f446608c0ef844ea2ffe97e4b8`. The pre-change baseline and final local transcripts are `sources/host-base.log` and `sources/host-03.log`.
+- Eight existing store mutations and four console expressions passed. Two explicit browser saves advanced revision 8 to 10. The test delivered an older state during the ninth operation. The dialog remained pending until its matching acknowledgment. A title containing markup appeared literally with zero image nodes and zero HTTP requests.
+- The [pending offer](../sources/screenshots/host-paired-offer.png), [review](../sources/screenshots/host-paired-review.png) and [acknowledged save](../sources/screenshots/host-paired-saved.png) show an unsaved note on a different page and a later candidate surviving the review. The [process list](../sources/screenshots/host-paired-system.png) uses synthetic runtime samples. The [console](../sources/screenshots/host-paired-console.png) uses the real console script in a host context.
+
+### What didn't work
+
+- `pnpm --offline run test` reported `Unknown option: 'offline'`. The existing local installation needed no install step. Direct `pnpm run test` inside the command sandbox hit `setsockopt: Operation not permitted (1)` in Chrome Crashpad. The approved host run under `tmux -L sculpt-lab` passed.
+- The build and test command above initially reported `actual: [ [ 'action-row', 32, 32, 408, 402 ] ]` in `host-01.log`. The dialog close icon used a negative six-pixel margin. Removing it restored the row width.
+- The next run in `host-02.log` reported `getByRole('button', { name: 'Saving…', exact: true }) resolved to 2 elements`. The underlying note button mirrored the modal's mutation state. Restricting its saving label to note submissions fixed the visible ambiguity.
+
+### What I learned
+
+- A 4,095-byte offer is valid at the native boundary but can exceed the request limit after adding an action, sequence and generation. Count the UTF-8 bytes of both records independently. The host replay checked the valid maximum, an extra byte and multi-byte title input.
+
+### What was tricky to build
+
+- The latest ROM value and the displayed dialog have independent lifetimes. The reducer consumes the displayed object only if it still matches the current proposal. A later candidate remains available after the operator finishes or cancels. The URL stays in the snapshot while title and notes remain editable.
+
+### What warrants a second pair of eyes
+
+- Inspect the authority check, the separate native label argument, the explicit save operation and the flow during a delayed acknowledgment. A stateful console has an independent result path. An offer must never select it.
+
+### What should be done in the future
+
+- Repeat in the two-window guest using the native browser toolbar and the actual Report and ROM routes. Verify persistence after browser replacement and a cold boot of the same writable disk.
+
+### Code review instructions
+
+- Start at `decode` in `services.ts`, then inspect `prompt`, `OfferedAddress` and `confirm` in `library.tsx`. Run the build and test command above from `repos/gems/experiments/workspace`. Compare [standalone review](../sources/screenshots/host-review.png) with the paired capture.
+
+### Technical details
+
+- Press R in Library outside an editor to open a pending review. The first field is Title. Tab moves to Notes, then Cancel and Save page. Enter in Title moves to Notes. Escape cancels an unsent review. The full origin stays visible and a long path can receive keyboard focus for scrolling. The 4,096-byte native buffer reserves one byte for the final NUL.
+
+## Step 3: Keep a note through browser replacement and recover it from disk
+
+I put a native Chromium browser and the trusted Folio application side by side in Sculpt. A browser action sends one bounded offer. Folio reviews it and the storage process acknowledges a separate request. The public document never receives a local service handle.
+
+The guest experiment changed both volatile state and persistent state. The editor held an unsaved sentence during a browser restart. After saving it I compared the actual filesystem bytes with the expected record and booted another guest from a copy of the closed overlay.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Complete a user action across separately restartable components and check its outcome with an independent reader.
+
+**Inferred user intent** — Establish that the browser can contribute public data to a local application without owning its state.
+
+**Commit (code)** — Genode `63d478def15f4e82d0850ca5b61bd3e540b5981f`, `dd3492e0bd61e78abdb1bf5d562e0e1414d74b8e`, `adf2393d259ea5ea171d60a5f922105197addd91` and `bf417dc49e237326f973a1c9fb160ee6f905f5a8`. Chromium client `cb4f7ebface7c4f0b2e1bd5e1a8c2cf27f27db4a`.
+
+### What I did
+
+- Added the paired profile and routed one Report session for `offer` to the bus. Folio subscribes to that ROM. Kept `request`, `evaluate` and other topics independent. Booted with one vCPU, 8 GiB, KVM, QEMU user networking and a 1920 × 1080 VGA framebuffer. Selected [the real page](../sources/screenshots/paired-genode.png) and pressed Ctrl+D. In Folio I invoked [review](../sources/screenshots/paired-review.png), edited the note, and [confirmed](../sources/screenshots/paired-confirm.png).
+
+### Why
+
+- The toolbar reads the current committed public URL, strips query and fragment, and marshals the title. The receiving service still treats the record as untrusted. No offer can authorize a write. This permits an edit to survive loss of the process which supplied its address.
+
+### What worked
+
+- At revision 1 the store wrote 211 bytes. With [an unsaved edit](../sources/screenshots/paired-draft.png), I invoked the [browser restart action](../sources/screenshots/paired-restart.png) in Sculpt. The browser fell to zero charged bytes and one capability. A new process opened the local start page. The monitor reported [the replacement](../sources/screenshots/paired-replacement.png). After confirming the edit, the store committed 242 bytes. [The console](../sources/screenshots/paired-readback.png) displayed the complete saved note. No local component reported a second startup.
+
+### What didn't work
+
+- The first desktop boot showed [only Folio](../sources/screenshots/timeout-folio.png) after `ChildThreadImpl::EnsureConnected()` and three illegal read reports. The log contained 463 cap-related mapping flushes in the control compositor. It had 200 caps. I matched the manager's existing 400-cap control budget. Rebooting the same browser ELF produced zero compositor flushes and a live browser without modifying the watchdog. A single pair does not isolate all timing effects.
+
+### What I learned
+
+- A browser restart tests application lifetimes. An offline filesystem read plus a fresh boot tests persistent state. The [cold boot](../sources/screenshots/paired-cold-start.png) restored the saved title, public URL and complete note without a new save.
+
+### What was tricky to build
+
+- The visible browser and the page still share a PD. Measuring a separate process in another image cannot establish renderer isolation here. The Chromium objects used for this run were compiled in the earlier source-built Qt WebEngine graph. The disk readback checked 41 deployed files and scanned 37 ELF files. The permitted file named `vfs_qtwebengine_shm.lib.so` has no Qt dependency.
+
+### What warrants a second pair of eyes
+
+- Verify the [event order](../sources/desktop-events.txt), the [exact record](../sources/disk-expected.json) and the [raw readback](../sources/disk-pair.txt) together. The note's SHA-256 entry in that readback covers the entire JSON file. The test uses QEMU disk persistence with a clean close. It does not model a sudden power loss.
+
+### What should be done in the future
+
+- Repeat the save with a searchable catalog, then with the independent object graph and a separate renderer in the same guest.
+
+### Code review instructions
+
+- Use [03-boot.sh](../scripts/03-boot.sh) for the wide framebuffer and a named qcow2 overlay. With QEMU stopped, run [GENODE-008's reader](../../GENODE-008--the-javascript-desktop-on-sculpt/scripts/03-readback.py) with `--fixture sources/disk-expected.json`. Use [02-events.py](../scripts/02-events.py) on all three serial logs and compare its observed events with the screenshots.
+
+### Technical details
+
+- The disk SHA-256 for `desk-cap.img` is `0d00ca9b3e6ea25b2f5789d1a0d1c89cd1ff97a568f89fd44784a7e538217da1`. The closed overlay was copied before boot. The full JSON file digest is `84b99e23551986e3c0c1cf88015b3dcd75efe60eb15a8820ce30bc3d1e8afc4e`. See [startup](../sources/ram-start.txt), [the Genode page](../sources/ram-genode.txt) and [after restart](../sources/ram-restarted.txt) for the respective simultaneous RAM and capability samples.

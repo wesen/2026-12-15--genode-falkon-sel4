@@ -1,0 +1,13 @@
+No errors were found on the image.
+18/16592 = 0.11% allocated, 77.78% fragmented, 0.00% compressed clusters
+Image end offset: 1572864
+debugfs 1.47.0 (5-Feb-2023)
+verified /recall/js_store/recall/collection.json 242 bytes 84b99e23551986e3c0c1cf88015b3dcd75efe60eb15a8820ce30bc3d1e8afc4e
+revision 2 ack sequence 2
+[
+  {
+    "url": "https://genode.org/",
+    "title": "Genode - Genode Operating System Framework",
+    "note": "Read about capability routing. Check the routing rules again."
+  }
+]
