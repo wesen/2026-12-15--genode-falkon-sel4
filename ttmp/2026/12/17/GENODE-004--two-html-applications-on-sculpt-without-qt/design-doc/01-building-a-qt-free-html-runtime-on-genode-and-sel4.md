@@ -12,13 +12,13 @@ RelatedFiles:
       Note: Original form and JavaScript
     - Path: repo://ttmp/2026/12/17/GENODE-003--two-independent-html-applications-on-sculpt/sources/qt-audit.txt
       Note: ELF and GN baseline
-    - Path: repo://ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/headless-survey.txt
-      Note: Retained Chromium input inventory
+    - Path: repo://ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/headless-inputs.txt
+      Note: Corrected Headless inventory with quoted paths decoded
 ExternalSources: []
-Summary: ""
+Summary: Design and interfaces for two trusted HTML documents in separate native Sculpt components.
 LastUpdated: 2026-12-17T10:17:14.829641598-05:00
-WhatFor: ""
-WhenToUse: ""
+WhatFor: Understand the page, Genode services, layout and V8 integration before building.
+WhenToUse: Begin here, then use the implementation chapter for the final build.
 ---
 
 # Building a Qt free HTML runtime on Genode and seL4
@@ -27,7 +27,7 @@ WhenToUse: ""
 
 The desktop contains two windows. Alpha displays 41 and an amount of 1. Beta displays 100 and an amount of 10. The first Enter in Alpha must display 42. After selecting Beta, Enter must display 110. Closing one window must leave the other able to submit its form. The program that launched each application must observe its exit. We will keep these behaviors while removing Qt from the running applications and their disk deployment.
 
-This design was written before implementation. The inventory below was corrected after checking every path. The [implementation chapter](../reference/02-from-the-first-allocator-fault-to-a-standalone-genode-v8-build.md) explains the change from reusing existing objects to building V8 independently. The baseline is the Genode branch `sculpt-source` at `fbd6d925b86900954e22a923b847aeef0bde3afd`. GENODE-003 contains the original captures, measurements, and the failure cases that motivate the tests. The chronological implementation diary in GENODE-004 will distinguish measured results from this plan. Start by reading the original page at `repos/gems/experiments/html_window/raw/index.html`. It is short enough to follow every change to the document.
+This design was written before implementation. The inventory below was corrected after checking every path. The [implementation chapter](../reference/02-from-the-first-allocator-fault-to-a-standalone-genode-v8-build.md) explains the change from reusing existing objects to building V8 independently. The baseline is the Genode branch `sculpt-source` at `fbd6d925b86900954e22a923b847aeef0bde3afd`. GENODE-003 contains the original captures, measurements, and the failure cases that motivate the tests. The chronological implementation diary in GENODE-004 distinguishes measured results from this plan. Start by reading the original page at `repos/gems/experiments/html_window/raw/index.html`. It is short enough to follow every change to the document.
 
 You will work at three different levels. The **page** contains markup, styles and the program that performs addition. The **host** supplies a document model, runs the page program and presents the result. The **desktop** chooses which application has focus, places the views and controls each component's lifetime. Each has an independent source of evidence. Read the output element, check the changed client pixels and look for a parent exit record.
 
@@ -121,6 +121,8 @@ One can use litehtml's `document::root`, `element::select_one`, `get_attr` and `
 The bundled Gumbo parser already understands script elements. In litehtml v0.10, `src/el_script.cpp` collects the script text in a private field and contains a TODO for passing it to the host. The `document_container::create_element` hook runs before built-in element selection. It allows a script element to collect the actual text via `appendChild`. Another simple choice for these packaged inputs is to extract the one inline program during packaging and supply its exact bytes as a ROM. Both choices preserve the division of work. Select one implementation and check that it runs the supplied bytes.
 
 ## Building the guest executable
+
+**Reading the proposal after implementation.** The response-file method below brought up the first working pair. The final [native build](https://github.com/wesen/genode-sculpt/tree/e0f1fc43202885fb2348217676490a0f2725f8fd/repos/gems/experiments/native_html) compiles its own GN and V8 from the source archive. Follow the second chapter for the current commands. Keeping the earlier approach here explains how the team separated application development from cross compilation.
 
 The existing output directory is large. Work in a separate application build directory. The Chromium source beneath the Qt WebEngine archive is version 122.0.6261.171. The relative paths below refer to the prepared Genode root. The output path wraps onto multiple lines in this diagram. Concatenate the components separated by slashes.
 
@@ -269,4 +271,4 @@ Begin with the template, the two-window result note in GENODE-003 and the two sc
 - The [Genode GUI session description](https://genode.org/documentation/genode-foundations/26.05/api/OS-level_session_interfaces.html) explains the storage, views and input stream.
 - The [pinned litehtml source](https://github.com/litehtml/litehtml/tree/9bc84b8b8d15a4e50f18b327aa30955048b441c2) is the reference for the container interface, the Gumbo integration and the element tree.
 - The local V8 headers and the generated GN target files under the two paths in the build chapter define the precise API and ABI in this experiment.
-- The project evidence in `GENODE-003/sources/qt-audit.txt`, `GENODE-003/sources/sel4-events.txt` and `GENODE-004/sources/headless-survey.txt` establishes the original dependency and resource observations.
+- The project evidence in `GENODE-003/sources/qt-audit.txt`, `GENODE-003/sources/sel4-events.txt` and `GENODE-004/sources/headless-inputs.txt` establishes the original dependency and resource observations.

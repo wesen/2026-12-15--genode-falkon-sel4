@@ -27,3 +27,7 @@ Pin the private Genode branch at e0f1fc4. Verify the standalone V8 archive, both
 ## 2026-12-17
 
 Complete the independent application build and compare its V8 startup data. Verify a third disk containing the clean executable on seL4 and match all eight frames. The generator produced distinct startup bytes with the same seed.
+
+## 2026-12-17
+
+Add the two complete research reports and tested lab procedure. The combined updated guide and implementation chapter were delivered separately as GENODE-004 Revised guide and standalone V8 results.pdf under /ai/2026/12/17/GENODE-004.

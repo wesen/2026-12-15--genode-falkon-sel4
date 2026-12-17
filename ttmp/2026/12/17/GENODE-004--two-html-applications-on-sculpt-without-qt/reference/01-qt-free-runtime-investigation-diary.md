@@ -10,8 +10,14 @@ Owners: []
 RelatedFiles:
     - Path: repo://ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/scripts/02-page.mjs
       Note: Host-side execution of the packaged scripts
+    - Path: repo://ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/clean-comparison.txt
+      Note: Startup data comparison
     - Path: repo://ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/first-sel4-failure.txt
       Note: Original fault and binary identities
+    - Path: repo://ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/series-summary.txt
+      Note: Long-run accounting
+    - Path: repo://ttmp/2026/12/17/GENODE-004--two-html-applications-on-sculpt-without-qt/sources/standalone-build.txt
+      Note: Build sequence and packaging failure
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-17T10:17:14.965033601-05:00
