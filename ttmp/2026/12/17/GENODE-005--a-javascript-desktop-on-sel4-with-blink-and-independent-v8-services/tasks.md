@@ -9,3 +9,4 @@
 - [ ] GENODE-009 Boot the independent browser and establish its boundaries <!-- t:1y2s -->
 - [ ] GENODE-010 Run the full browsing and service demonstration <!-- t:frn2 -->
 - [ ] Publish the milestone reports in go-go-parc and verify remote commits <!-- t:yl71 -->
+- [ ] GENODE-011 Verify an independent Chromium renderer in a visible browser <!-- t:o5p9 -->

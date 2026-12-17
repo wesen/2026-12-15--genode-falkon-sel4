@@ -26,5 +26,6 @@ Start with the [intern guide](design-doc/01-building-a-qt-free-chromium-desktop-
 3. [GENODE-008](../GENODE-008--the-javascript-desktop-on-sculpt/index.md) turns the services into a clean, functional desktop.
 4. [GENODE-009](../GENODE-009--a-qt-free-chromium-browser-for-genode/index.md) implements the independent networked Chromium browser.
 5. [GENODE-010](../GENODE-010--integrated-browsing-and-service-recovery/index.md) checks the integrated experience and reports public site and controlled sign-in results independently.
+6. [GENODE-011](../GENODE-011--a-chromium-renderer-in-a-separate-genode-process/index.md) brings the measured separate Chromium renderer into a visible Sculpt session.
 
 The previous standalone V8 demonstration is GENODE-004. Its Gumbo and litehtml renderer is useful for comparisons. The new target requires actual Chromium rendering.

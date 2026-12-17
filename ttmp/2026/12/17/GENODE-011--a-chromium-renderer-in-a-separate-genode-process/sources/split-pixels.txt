@@ -1,0 +1,19 @@
+Content receives 68094 capabilities per protection domain
+[init -> content_browser] Content native endpoint pid=1
+[init -> content_renderer] Content native endpoint pid=2
+[init -> content_browser] Content dispatching renderer argc=13 bytes=260
+[init -> content_browser] Content ipcz send bytes=152 caps=1
+[init -> content_browser] Content browser created local tab using ipcz
+[init -> content_renderer] Content ipcz send bytes=48 caps=0
+[init -> content_renderer] Genode ChildThreadImpl accepted Content invitation pipes=3
+[init -> content_browser] Content ipcz send bytes=4896 caps=0
+[init -> content_browser] Content ipcz send bytes=9056 caps=0
+[init -> content_browser] Content ipcz send bytes=5592 caps=1
+[init -> content_browser] Content browser committed expected document=1
+[init -> content_browser] Content browser pid=1 renderer pid=2 title=Genode split 137
+[init -> content_browser] Content Viz ARGB frame=274x274 stride=1096 pixel=0,0,255,255
+[init -> content_browser] Content Viz initial red control white sending click
+[init -> content_browser] Content Viz repaint blue control white after click
+Content interactive document smoke test took 334581 ms
+Run script execution successful.
+RESULT=0
