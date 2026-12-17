@@ -27,3 +27,7 @@ Ticket closed
 ## 2026-12-17
 
 Replayed both kernels and added a read-only dependency, shell input and allocator audit for the project report.
+
+## 2026-12-17
+
+Published the complete illustrated project report to go-go-parc main in 493dc1f8a9a4ee920706d4961da98fd4fb2595b9. Verified the article body and nine PNGs against the ticket.

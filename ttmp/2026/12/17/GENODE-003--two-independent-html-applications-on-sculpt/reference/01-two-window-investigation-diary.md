@@ -433,3 +433,62 @@ I reopened the evidence from the completed two-window run for a publication foll
 ### Technical details
 
 - `0x20000000 + 0x20000000 - 0x1000 = 1073737728`. The generated allocator header has `GLUE_CORE_POOLS=1`. Both diagnostics were read from the existing source build. No shell was compiled in this step.
+
+## Step 8: Publish the illustrated report and verify both copies
+
+I wrote the full report in the ticket and published [Two HTML windows on seL4 and the path to Chromium without Qt](https://github.com/go-go-golems/go-go-parc/blob/main/Research/2026/12/17/ARTICLE%20-%20Two%20HTML%20windows%20on%20seL4%20and%20the%20path%20to%20Chromium%20without%20Qt.md) in go-go-parc. It starts with the intermediate teardown fault. The reader can compare the apparently successful screenshot with the parent’s accounting before moving on to the working guest, the allocation investigation and the proposed native client.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> so how can we do it without qt?
+
+> write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+> Commit and push the bsidian vault when done (go-go-parc vault).
+
+**Assistant interpretation** — Publish the measured project result and explain a concrete way to remove the remaining Qt runtime.
+
+**Inferred user intent** — Make the report useful to a new developer who needs to reproduce the measurements or plan the next port.
+
+**Commit (code)** — `829016a` records the audit. `c8def27` records the project article. Vault main was pushed and verified at `493dc1f8a9a4ee920706d4961da98fd4fb2595b9`.
+
+### What I did
+
+- Wrote the article with three architecture diagrams, nine guest frames, a numeric trace of changed pixels, source links, a memory derivation and pseudocode for the proposed host. Synced vault main first, checked paths before staging and limited the vault commit to the new article and its nine assets.
+
+### Why
+
+- The false success on base-hw and the extra increment in the default seL4 sequence both change the acceptance criteria. A proposed port should reproduce the independent observations, including the supervisor’s report.
+
+### What worked
+
+- Checked 42 repository links at their pinned revisions with git cat-file. Verified the image dimensions and table widths, parsed YAML, checked both earlier note targets, ran docmgr doctor and compared git ls-remote with the pushed vault HEAD. Read the committed note and images back from origin/main. Its body matched the report after replacing image paths and all nine images were byte-identical.
+
+### What didn't work
+
+- The first cross-link check found no matching note for either bare title. Both files have an ARTICLE prefix. I changed the links to refer to those exact filenames with the shorter titles as visible text. A first attempt to release the two audit tmux panes used a session-only target syntax. Using their pane names showed both probes had finished and released them.
+
+### What I learned
+
+- The port’s BeginFrame method is internal to the checked-out Chromium implementation. A submitted frame can still lack a readable surface. The public page builder and the private frame method have different roles in the proposed application.
+
+### What was tricky to build
+
+- The old disk checker requires a Qt WebEngine file, so the new deployment needs its own executable and resource checks. A direct ELF count alone cannot establish that a component can start without Qt.
+
+### What warrants a second pair of eyes
+
+- The allocation argument is supported by the object and the serial warning. A per-allocation trace is still needed to quantify the PD cost. The proposed native path is uncompiled. No new guest boot or physical hardware test is claimed.
+
+### What should be done in the future
+
+- Regenerate the Headless graph in a separate output tree, restore its actual source closure and demonstrate one document, visible input and a parent-confirmed close before repeating the two-client trace.
+
+### Code review instructions
+
+- Read `design-doc/02-two-html-windows-on-sel4-and-the-path-to-chromium-without-qt.md` alongside the three serial evidence files and `sources/qt-audit.txt`. Review the changes in the two project commits before the vault commit.
+
+### Technical details
+
+- Vault path `${load('note3')}`. Images are local under `_assets/genode-003-*.png`. The earlier unrelated files in the vault were left alone. The previous reMarkable guide and results remain unchanged.
