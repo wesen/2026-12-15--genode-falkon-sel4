@@ -1,0 +1,23 @@
+Booting all finished, dropped to user space
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> browser] web_browser started 960x580 single process, temporary profile
+[init -> runtime -> browser] web_browser navigation origin=file:// committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=1
+[init -> runtime -> browser] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=2
+[init -> runtime -> browser] web_browser navigation origin=https://en.wikipedia.org committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=3
+[init -> runtime -> browser] web_browser navigation origin=https://pired.badssl.com committed=1 net=-202
+[init -> runtime -> browser] web_browser navigation origin=https://expired.badssl.com committed=1 net=-201
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=6
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=7
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=8
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=9
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=10
+Verified ordered surface or network-error records file:// https://genode.org https://en.wikipedia.org error:https://expired.badssl.com http://10.0.2.2:35041
+Review the corresponding screenshots for document contents and input.

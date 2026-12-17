@@ -1,0 +1,121 @@
+GENODE-009 browser startup diagnostics
+--------------------------------------
+
+wb01 was built from the frozen Genode wrapper at 734ea30aadafd7b0a44e48c2f84f2a1cd091a137.
+The Chromium diagnostic uses captured -DTOOLKIT_QT objects. The browser program
+and libraries have no Qt dependencies. Tests use only public, non-sensitive
+input in the single-process guest. The production GN build is a separate test.
+
+wb01 serial observations from sources/wb01.log
+web_browser NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+[init -> runtime -> browser] lwIP Nic interface down
+[init -> runtime -> browser] lwIP Nic interface up address=10.0.1.2 netmask=255.255.255.0 gateway=10.0.1.1 nameserver=10.0.2.3
+[init -> runtime -> browser] web_browser stopped, result=1
+[init -> runtime] child "browser" exited with exit value 1
+
+Undefined weak imports in the diagnostic ELF
+                 w OPENSSL_memory_alloc
+                 w OPENSSL_memory_free
+                 w OPENSSL_memory_get_size
+                 w ZSTD_trace_decompress_begin
+                 w ZSTD_trace_decompress_end
+                 w __cxa_pure_virtual
+                 w __gcov_dump
+                 w __gcov_flush
+                 w sdallocx
+
+The first status-1 branch in the application is a failed PathService::Override.
+The next is rejection of browser switches, then failure to open the initial tab.
+Chromium's PathService::Override has a create-and-canonicalize path where the
+configured ROM assets are already an absolute, read-only directory.
+The distinguishing experiment, scripts/06-diagnostic/startup.sh, records access,
+stat and realpath and passes is_absolute=true and create=false for /assets.
+It adds stderr markers around ContentMain, the Headless delegate, and tab setup.
+The browser configuration, allocator object, raw packs, and Genode wrapper are
+unchanged. The old response file is still available to the renderer experiment.
+
+Compilation (sources/web-startup-compile.log)
+Result gen/startup/browser.cc 0 33.58s
+Result gen/startup/headless_content_main_delegate.cc 0 32.93s
+Finished web-startup-compile
+
+Link response files, SHA-256 over absolute local paths
+01343371a65a6368c43379e8d49a07906d3eca0c374f271a044052aa90ed6b29  browser.rsp
+b7e956acf412deba7aeb3f8a64838084faeb7bb2dd28682bfed99fbd639592ab  browser-wb02.rsp
+
+Only two input paths changed
+--- browser.rsp	2026-12-17 15:54:18.964156450 -0500
++++ browser-wb02.rsp	2026-12-17 16:09:50.047658416 -0500
+@@ -2 +2 @@
+-obj/genode_browser/browser.cc.o
++obj/gen/startup/browser.cc.o
+@@ -23 +23 @@
+-obj/headless/lib/headless_content_main_delegate.cc.o
++obj/gen/startup/headless_content_main_delegate.cc.o
+
+wb02 link and package verification (sources/web-startup-link.log)
+Allocator web_browser  100f871:	b9 02 10 00 1d       	mov    $0x1d001002,%ecx
+Linked browser size 203089840
+ 0x0000000000000001 (NEEDED)             Shared library: [expat.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld.lib.so] program interpreter
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [nss3.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [stdcxx.lib.so]
+HID accepted 23 ROM entries and 5 browser assets
+Finished web-startup-link
+e773c5394a98f1e1f70cf6aa69b1ec6ce2b056abe24029c2b7f24840adb4c035  wb02-depot/lab/bin/x86_64/web_browser/local/web_browser
+
+The diagnostic link ran as a single job at nice 19 and consumed more than
+ten minutes of wall time under concurrent GN load. The branch under test
+changed only the two listed object paths. startup.sh now runs the linker
+at normal priority, still with a single make job, for the next iterations.
+
+Serial checker tests, synthetic inputs only
+The --desktop argument selects the 1024 by 932 content area. The default is
+960 by 580. Both dimensions follow Window::area minus Toolbar::kHeight.
+The synthetic viewport tests covered both dimensions and two generations.
+The desktop input failed when the flag was omitted. The failed wb01 serial
+record failed at "web_browser stopped, result=1". With distinct simulated
+sample tuples (42,1) and (41,2), peaks were reported as 42 bytes and 2 caps.
+
+Unstripped wb02 symbols and instruction addresses
+partition_alloc::internal::SystemAllocPagesInternal(unsigned long, unsigned long, partition_alloc::PageAccessibilityConfiguration, partition_alloc::PageTag, int) at ??:?
+browser_main at ??:?
+
+wb02 first boot markers (sources/wb02.log)
+[init -> runtime -> browser] lwIP Nic interface up address=10.0.1.2 netmask=255.255.255.0 gateway=10.0.1.1 nameserver=10.0.2.3
+[init -> runtime -> browser] web_browser startup entry
+[init -> runtime -> browser] web_browser startup assets access=-1 errno=2 directory=1 realpath=1 errno=0
+[init -> runtime -> browser] web_browser startup construct host
+[init -> runtime -> browser] web_browser startup construct Headless
+[init -> runtime -> browser] web_browser startup enter ContentMain
+[init -> runtime -> browser] web_browser startup basic startup
+[init -> runtime -> browser] [1217/212603.044000:ERROR:base_paths_posix.cc(58)] Check failed: false. Unable to resolve path.
+[init -> runtime -> browser] web_browser startup pre-sandbox
+[init -> runtime -> browser] web_browser startup resource packs open
+[init -> runtime -> browser] web_browser startup parse switches
+[init -> runtime -> browser] web_browser startup options accepted
+[init -> runtime -> browser] web_browser startup early initialization
+[init -> runtime -> browser] [1217/212603.391000:ERROR:dns_config_service_posix.cc(147)] DNS config watch failed to start.
+[init -> runtime -> browser] [1217/212603.537000:ERROR:dns_config_service_posix.cc(157)] DNS hosts watch failed to start.
+[init -> runtime -> browser] [1217/212603.553000:WARNING:dns_config_service_posix.cc(206)] Failed to read DnsConfig.
+[init -> runtime -> browser] web_browser startup create browser context
+[init -> runtime -> browser] web_browser startup create tab
+[init -> runtime -> browser] web_browser startup attach tab
+[init -> runtime -> browser] web_browser started 960x580 single process, temporary profile
+[init -> runtime -> browser] web_browser navigation origin=file:// committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=1
+
+First visible browser frame on the guest, SHA-256
+8e671a5d549477a1e8e2b4c34eeecd0b7ddccee3c31c196e85294c20aef316a0  screenshots/web-start.png
+
+Initial sequence verification
+Booting all finished, dropped to user space
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> browser] web_browser started 960x580 single process, temporary profile
+[init -> runtime -> browser] web_browser navigation origin=file:// committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=1
+[init -> runtime -> browser] web_browser navigation origin=https://genode.org committed=1 net=0
+Verified ordered surface or network-error records file://
+Review the corresponding screenshots for document contents and input.

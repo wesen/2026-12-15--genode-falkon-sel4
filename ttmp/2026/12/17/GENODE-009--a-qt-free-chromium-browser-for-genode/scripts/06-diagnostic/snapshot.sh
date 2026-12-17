@@ -4,6 +4,13 @@
 set -euo pipefail
 commit=734ea30aadafd7b0a44e48c2f84f2a1cd091a137
 snap=$PWD/build/headless-lab/early/snapshot
+if [[ ${1-} == --desktop ]]; then
+    commit=cb4f7ebface7c4f0b2e1bd5e1a8c2cf27f27db4a
+    snap=$PWD/build/headless-lab/early/wb03-snapshot
+elif [[ ${1-} == --frames ]]; then
+    commit=fd838476d3088d3f2521dd732dc6593144372bd5
+    snap=$PWD/build/headless-lab/early/wb04-snapshot
+fi
 app=repos/gems/experiments/web_browser
 if [[ ! -d "$snap" ]]; then
     mkdir -p "$snap/depot/cproc"

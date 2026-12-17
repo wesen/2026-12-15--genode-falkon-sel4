@@ -54,6 +54,19 @@ for line in (early / "platform.flags").read_text().splitlines():
 native_flags["gen/native/content/browser/accessibility/browser_accessibility.cc"] = \
     native_flags["gen/native/content/browser/accessibility/browser_accessibility_manager.cc"]
 
+def source_flags(name):
+    if name in ("gen/desktop/nss_util.cc", "gen/desktop/nss_api.cc"):
+        command = shlex.split((early / "nss.flags").read_text())
+        assert command[-3].endswith("/crypto/nss_util.cc")
+        return flags_for(command)
+    flags = native_flags.get(name, default_flags)
+    if name.startswith(("gen/desktop/", "gen/frames/")):
+        # Never mix the wb01 Browser_view contract with the desktop build.
+        flags = list(flags)
+        revision = "wb04" if name.startswith("gen/frames/") else "wb03"
+        flags[flags.index("-I" + str(snapshot))] = "-I" + str(early / (revision + "-snapshot"))
+    return flags
+
 def private_change(original, output, needle, replacement, count=1):
     text = original.read_text()
     assert text.count(needle) == count, (original, needle)
@@ -126,7 +139,7 @@ if __name__ == "__main__":
     names = opts.sources or candidates()
     failures = 0
     for name in names:
-        flags = native_flags.get(name, default_flags)
+        flags = source_flags(name)
         assert not Path(name).is_absolute() and ".." not in Path(name).parts
         start = time.monotonic()
         obj = early/"obj"/(name+".o")

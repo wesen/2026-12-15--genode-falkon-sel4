@@ -1,0 +1,48 @@
+GENODE-009  Child connection watchdog in the first integrated desktop
+---------------------------------------------------------------------
+
+The run used wb03 and reached the standalone V8 components and Folio. Chromium
+reported ChildThreadImpl::EnsureConnected before emitting its first page. The
+subsequent illegal reads occurred after the process teardown message.
+
+The stock switch content/public/common/content_switches.cc:504 accepts an
+integer in seconds. content/child/child_thread_impl.cc:113 defaults to 15.
+The constructor at lines 743-762 posts a delayed task. OnChannelConnected
+at 819-820 invalidates its weak pointer. EnsureConnected at lines 956-959 logs
+the timeout and terminates the current process, including the browser in this
+single-process diagnostic.
+
+I chose two timestamped lines that cover most of the startup period.
+The estimate uses their elapsed time and the count of manager reports from
+repos/gems/src/app/sculpt_manager/main.cc:2671-2702. Each report is counted
+once using its browser row. Extrapolate over one interval per observed report
+through the first Folio panel frame and round up to an integral second. The
+samples are irregular, so this is an estimate for a bounded fallback probe.
+It does not measure an exact IPC duration or establish a worst-case bound.
+
+Observed lines in GENODE-010/sources/desk01.log
+727:[init -> runtime -> system_clock -> system_rtc] Set RTC base from RTC driver to 2026-12-17 21:50:47
+2860:[init -> runtime -> browser] [1217/215509.025000:INFO:child_thread_impl.cc(957)] ChildThreadImpl::EnsureConnected()
+2861:[init -> runtime -> browser] Warning: 23 dangling allocations at allocator destruction time
+2872:Error: illegal READ at address 0x40090aee8 by pager_object: pd='init -> runtime -> browser' thread='pthread.14' ip=0xb9a3c
+2873:Error: illegal READ at address 0x40093c808 by pager_object: pd='init -> runtime -> browser' thread='pthread.3' ip=0x16b43896
+2927:Error: illegal READ at address 0x4002f5088 by pager_object: pd='init -> runtime -> browser' thread='ep' ip=0x85abf
+3003:[init -> runtime -> panel] blink first frame panel
+
+Estimate reproduced by scripts/06-diagnostic/timeout.py
+RTC anchor 2026-12-17 21:50:47 line 727 reports 22
+IPC watchdog 2026-12-17 21:55:09.025000 line 2860 reports 221
+First panel frame line 3003 reports 232
+Measured seconds 262.025 sample intervals 199 estimated launch seconds 305.47638190954774 switch seconds 306
+Candidate gen/frames/wb05_browser.cc --ipc-connection-timeout=306
+
+Object prepared with captured GN flags, no link in this step
+Result gen/frames/wb05_browser.cc 0 44.71s
+--ipc-connection-timeout=306
+a96c71bb287c599416eefffc51c0b2c3da82b5886799893540d0130b0e2980a7  build/headless-lab/early/obj/gen/frames/wb05_browser.cc.o
+
+Only the browser command line was changed
+--- gen/frames/browser.cc	2026-12-17 16:48:09.619797921 -0500
++++ gen/frames/wb05_browser.cc	2026-12-17 16:58:17.840423385 -0500
+@@ -448,0 +449 @@
++                        "--ipc-connection-timeout=306",

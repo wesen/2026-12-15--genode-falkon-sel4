@@ -1,0 +1,81 @@
+GENODE-009  Chromium and NSS evidence
+
+Captured graph
+USE_NSS_CERTS 1
+CHROME_ROOT_STORE_ONLY 1
+CHROME_ROOT_STORE_OPTIONAL 0
+CHROME_ROOT_STORE_SUPPORTED 1
+Chrome Root Store generated SHA-256 17c995af7a264114d129588761cce5917a05c4f0263f7188ca7f56f087dbd69e
+Clean graph
+USE_NSS_CERTS 1
+CHROME_ROOT_STORE_ONLY 1
+CHROME_ROOT_STORE_OPTIONAL 0
+CHROME_ROOT_STORE_SUPPORTED 1
+Chrome Root Store generated SHA-256 17c995af7a264114d129588761cce5917a05c4f0263f7188ca7f56f087dbd69e
+Chrome Root Store version 15
+Distinct published DER certificates 136
+build/headless-lab/early/wb02-depot/lab/bin/x86_64/web_browser/local/web_browser size 203089840 sha256 e773c5394a98f1e1f70cf6aa69b1ec6ce2b056abe24029c2b7f24840adb4c035
+Complete DER encodings present in file 136
+build/headless-lab/early/wb03-depot/lab/bin/x86_64/web_browser/local/web_browser size 203102128 sha256 c48b7e7dc9ceee4d11613bb19a672e186c78e7eb9ed47294b2c56efd371c8c31
+Complete DER encodings present in file 136
+Byte presence does not identify the trust anchor used for any individual request.
+
+Exported NSS module APIs
+00000000001452e0 T NSS_InitReadWrite
+0000000000145580 T NSS_NoDB_Init
+000000000018c5f0 T SECMOD_DestroyModule
+000000000018c1c0 T SECMOD_FindModule
+0000000000189990 T SECMOD_HasRootCerts
+000000000017acc0 T SECMOD_LoadUserModule
+000000000001e9a0 T C_GetFunctionList
+2b7476ea73e3ef792ed80bb0f126894491a40681fa5f079b65b2a1a8fba56c1d  depot/cproc/bin/x86_64/nss3/2026-10-27/nssckbi.lib.so
+760eba251ced3a0101b8bccb7ffe5069b2ef543e48e38a779a33dc08dea1367a  depot/cproc/bin/x86_64/nss3/2026-10-27/nss3.lib.so
+
+Selected source constants in cproc NSS
+10:#define SEC_ERROR_BASE (-0x2000)
+203:    SEC_ERROR_UNKNOWN_PKCS11_ERROR = (SEC_ERROR_BASE + 174),
+265:    "nssckbi.lib.so";
+340:        (void)SECMOD_AddNewModule("Root Certs", oldpath, 0, 0);
+344:        (void)SECMOD_AddNewModule("Root Certs", path, 0, 0);
+737:        if ((!noModDB) && (!noCertDB) && (!noRootInit)) {
+753:                    nss_FindExternalRoot(dbpath, secmodName);
+
+wb02 application and TLS records
+[init -> runtime -> browser] [1217/212654.515000:ERROR:nss_util.cc(361)] After loading Root Certs, loaded==false: NSS error code: -8018
+[init -> runtime -> browser] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=2
+[init -> runtime -> browser] web_browser navigation origin=https://en.wikipedia.org committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 960x580 generation=3
+[init -> runtime -> browser] ERROR: No matching issuer found
+[init -> runtime -> browser] [1217/212836.966000:ERROR:ssl_client_socket_impl.cc(970)] handshake failed; returned -1, SSL error code 1, net_error -202
+[init -> runtime -> browser] web_browser navigation origin=https://pired.badssl.com committed=1 net=-202
+[init -> runtime -> browser] ERROR: Time is after notAfter
+[init -> runtime -> browser] [1217/213001.530000:ERROR:ssl_client_socket_impl.cc(970)] handshake failed; returned -1, SSL error code 1, net_error -201
+[init -> runtime -> browser] web_browser navigation origin=https://expired.badssl.com committed=1 net=-201
+
+wb03 private diagnostic, API probe and package tests
+web-desktop-compile.log:Result gen/desktop/browser.cc 0 36.84s
+web-desktop-compile.log:Result gen/desktop/toolbar.cc 0 5.41s
+web-desktop-compile.log:Finished web-desktop-compile
+web-desktop-nss-link.log:Desktop host revision cb4f7ebface7c4f0b2e1bd5e1a8c2cf27f27db4a
+web-desktop-nss-link.log:Result gen/desktop/nss_api.cc 0 1.16s
+web-desktop-nss-link.log:Result gen/desktop/nss_util.cc 0 3.97s
+web-desktop-nss-link.log:Allocator web_browser  1012988:	b9 02 10 00 1d       	mov    $0x1d001002,%ecx
+web-desktop-nss-link.log:Linked browser size 203102128
+web-desktop-nss-link.log:HID accepted 23 ROM entries and 5 browser assets
+web-desktop-nss-link.log:web_browser NSS roots_before=%d named_loaded=%d builtins=%d slots=%d explicit_load=%d
+web-desktop-nss-link.log:web_browser NSS roots_after=%d
+web-desktop-nss-link.log:Finished web-desktop-nss-link
+
+Unmodified legacy Ninja log
+8766314 2026-12-17 00:59:42.406035512 -0500
+
+Manual desktop test with wb03. See GENODE-010/sources/desk02.log.
+1009:[init -> runtime -> browser] web_browser started 1024x932 single process, temporary profile
+1108:[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+1495:[init -> runtime -> browser] web_browser NSS roots_before=1 named_loaded=1 builtins=1 slots=1 explicit_load=0
+1496:[init -> runtime -> browser] web_browser NSS roots_after=1
+1497:[init -> runtime -> browser] web_browser navigation origin=https://genode.org committed=1 net=0
+1564:[init -> runtime -> browser] web_browser content frame 1024x932 generation=2
+Count of -8018 errors in this run 0
+Count of ChildThreadImpl::EnsureConnected timeouts in this run 0

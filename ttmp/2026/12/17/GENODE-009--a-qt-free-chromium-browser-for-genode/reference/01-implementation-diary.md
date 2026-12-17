@@ -815,3 +815,224 @@ The disk audit passed on the stripped executable. A networked guest then exited 
 ### Technical details
 
 - Step 9 used the first browser snapshot. The subsequent toolbar and link-offer probe compiled separately. No credentials were supplied to this test.
+
+## Step 11: Measure startup across the application, Content and Headless
+
+The first guest returned 1 before the application reported a tab. Three separate code paths could have produced that result. I instrumented the entry point, the Content delegate and the tab builder, then linked a second executable that kept the rest of the browser fixed.
+
+The diagnostic still uses the captured Chromium ABI. The source selection and link sequence are distinct from the clean GN target. The changes are confined to a private directory and to the reproduction scripts in this ticket.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See Step 1 and the project request in GENODE-005.
+
+**Assistant interpretation** — Explain why the packaged guest exited and locate the earliest point at which real browser startup diverges.
+
+**Inferred user intent** — Show working browser windows with enough evidence that another engineer can reconstruct the failure and the fix.
+
+**Commit (code)** — The application snapshot is `734ea30aadafd7b0a44e48c2f84f2a1cd091a137`. The first boot is recorded in `8772db0`. The diagnostic changes are in [startup.py](../scripts/06-diagnostic/startup.py), [startup.sh](../scripts/06-diagnostic/startup.sh) and [link.py](../scripts/06-diagnostic/link.py).
+
+### What I did
+
+- Checked the guest log from the first run against `nm -D --undefined-only`. The unresolved imports reported by the loader are weak. They cannot by themselves establish which code later returned status 1.
+- Read `base/path_service.cc`, `base/files/file_util_posix.cc`, `content/app/content_main_runner_impl.cc`, `headless/lib/headless_content_main_delegate.cc` and `headless/lib/browser/command_line_handler.cc` at the pinned Chromium revision. Traced the application callback through `HeadlessWebContentsImpl::Create` and `OpenURL`.
+- Added `access`, `stat` and `realpath` checks for the fixed directory `/assets`. Registered the known absolute path using `PathService::OverrideAndCreateIfNeeded` with `is_absolute=true` and `create=false`. The two Headless packs and ICU data are read-only ROM modules. Their directory already exists in the component's VFS configuration.
+- Emitted phase markers to the guest's standard error stream. Enabled Headless logging to the same stream for this controlled startup experiment. The checkpoints cover entry, registration, host construction, Content initialization, resource loading, switch parsing, browser context creation and tab attachment.
+- Linked the two changed objects in `build/headless-lab/early/wb02-depot`. Compared both response files by path. Only input lines 2 and 23 changed. Kept the original files available to the independent renderer experiment.
+- Extended [07-check-browser.py](../scripts/07-check-browser.py) for the integrated desktop. The desktop uses a 1024 by 992 buffer and the standalone browser uses 960 by 640. Subtracting the toolbar's 60 pixels gives content viewports of 1024 by 932 and 960 by 580. Separate maxima now report peak bytes and peak capabilities even if they occur on different samples.
+
+### Why
+
+A simple retry of the first binary would have repeated the same ambiguous result. The cheapest useful change was an entry marker followed by individual markers at the failure boundaries. Chromium's default path override also asks for directory creation and canonicalization. Supplying its existing API with the known properties of this path allows later startup stages to run even if one of those two operations fails.
+
+### What worked
+
+- Both translation units compiled with the recorded flags. The verified browser grew from 203,081,648 bytes to 203,089,840 bytes. The modified binary has SHA-256 `e773c5394a98f1e1f70cf6aa69b1ec6ce2b056abe24029c2b7f24840adb4c035`.
+- The HID package audit still accepted 23 ROM entries and five browser assets. The executable needs six shared libraries. The allocator still emits the aligned mapping flags `0x1d001002`.
+- Tested two synthetic serial transcripts using both viewport dimensions and two ordered navigations. The checker rejected a desktop transcript in standalone mode and rejected the actual failed `wb01` transcript at `web_browser stopped, result=1`.
+- The second guest measured `access=-1 errno=2 directory=1 realpath=1 errno=0`. The process then reached the resource-pack, browser-context and tab checkpoints. The real transcript passed `07-check-browser.py` for a `file://` navigation with a 960 by 580 generation-one frame. The [guest capture](../sources/screenshots/web-start.png) shows the navigation controls, the start page artwork, three launch links and the single-process notice.
+
+### What didn't work
+
+- The first browser got no further than the path registration condition, even on a second run of that binary. `PathExists` calls `access(F_OK)`. The guest returned `ENOENT` for `/assets`. The following directory-creation attempt in `CreateDirectoryAndGetError` cannot make a new directory at that fixed VFS mount.
+- The first timing assumption was wrong. Giving GNU ld the lowest CPU priority took more than ten minutes under concurrent GN load. Keep the link at one job and normal scheduling priority for later iterations.
+- After startup, the FreeBSD executable-path query reported `base_paths_posix.cc(58)`. Directory and hosts-file watches for Chromium's asynchronous resolver were unavailable. A later HTTPS request also produced an NSS warning. These records require independent interpretation.
+
+### What I learned
+
+`access`, `stat` and `realpath` gave different answers in the same guest process. The Genode libc implementation of `Fs::access` asks the VFS whether a directory entry exists. `Fs::stat` asks for metadata instead. This distinction matters at a mount boundary even though common Unix filesystems ordinarily agree for this input. The direct measurement refuted the earlier suspicion about canonicalization. Both the directory metadata and the canonical path were available.
+
+### What was tricky to build
+
+One application needs two path keys in a clean build. The captured build also uses `DIR_QT_LIBRARY_DATA` because the pinned `base/i18n/icu_util.cc` was built under the earlier toolkit flag. All three keys point to the same read-only asset directory in this diagnostic. The code that sets the extra key is confined to the old-ABI reproduction.
+
+### What warrants a second pair of eyes
+
+- Check the logs against the full screenshot. A successful navigation plus a surface readback establishes a matching generation, while the image establishes the contents actually displayed.
+- Preserve the application-level call with an absolute path and creation disabled. A global change to `PathExists` would affect unrelated paths. Further VFS tests can establish whether Genode's lookup and metadata behavior should be reconciled at the underlying layer.
+- The startup logger is for controlled public diagnostics. It can emit details from Chromium components. Do not supply personal information or account credentials to this build.
+
+### What should be done in the future
+
+- Apply the asset registration change to the clean GN entry point. Retain the single-process label while the renderer experiment remains separate.
+- Trace the trust stores used on this build and verify HTTPS behavior with a valid and an intentionally invalid public test origin. The browser operator owns network and UI interaction.
+
+### Code review instructions
+
+1. Review the [probe measurements](../sources/browser-startup.txt). The unstripped wb02 entry is at `0x10148b8`. The compiler intentionally omitted source line tables, so `genode-x86-addr2line` resolves symbol names only.
+2. Rebuild the baseline with [run.sh](../scripts/06-diagnostic/run.sh) from the Genode source root. Run [startup.sh](../scripts/06-diagnostic/startup.sh) against the resulting build. The latter leaves the baseline response file in place.
+3. Compare `build/headless-lab/early/browser.rsp` and `browser-wb02.rsp`. Check the deployed file against the digest above. After boot, run `07-check-browser.py sources/wb02.log file://` from the ticket with the script path under `scripts/`. Add `--desktop` only for the desktop configuration.
+
+### Technical details
+
+The native wrapper still runs in a single browser protection domain with a temporary profile. The browser command line delegates process setup to Chromium Content and invokes the callback in `HeadlessBrowserImpl::PreMainMessageLoopRun`. The callback builds one tab. The first committed navigation increased the application generation to one. The compositor callback reported that generation after copying a visible surface. Local logs are `sources/web-startup-compile.log`, `sources/web-startup-link.log` and `sources/wb02.log`.
+
+## Step 12: Trace the NSS module warning and verify the browser's compiled root set
+
+The second browser produced useful pages from two HTTPS origins and rejected two certificate chains. Nevertheless, `crypto/nss_util.cc` reported `After loading Root Certs, loaded==false: NSS error code: -8018`. The message describes an attempt to load a PKCS #11 module. Chromium also has a compiled public root store. I traced both paths and measured how they interact in this guest.
+
+The third browser couples that investigation to the snapshot for the integrated desktop. It has the new desktop geometry, native offer callback and toolbar. It preserves the recorded Chromium ABI for the diagnostic. The only change to a Chromium library for this measurement is a private copy of `crypto/nss_util.cc`.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See Step 1 and the project request in GENODE-005.
+
+**Assistant interpretation** — Check that the deployed browser uses the intended trust configuration, explain the NSS warning and build a desktop package that can resolve it visibly.
+
+**Inferred user intent** — Demonstrate ordinary public HTTPS browsing and a modular desktop without losing the ability to distinguish a successful page from a certificate error.
+
+**Commit (code)** — `cb4f7ebface7c4f0b2e1bd5e1a8c2cf27f27db4a` supplies the desktop browser and native wrapper. See [desktop.sh](../scripts/06-diagnostic/desktop.sh), [desktop.py](../scripts/06-diagnostic/desktop.py) and [root_store.py](../scripts/06-diagnostic/root_store.py).
+
+### What I did
+
+- Checked the generated configuration in both the captured graph and the clean GN output. `CHROME_ROOT_STORE_ONLY` and `USE_NSS_CERTS` were both enabled. Read `net/cert/cert_verifier.cc`, `net/cert/cert_verify_proc.cc`, `net/cert/internal/system_trust_store.cc`, `trust_store_chrome.cc` and `trust_store_nss.cc` to distinguish the sources of trust.
+- Tested a read-only mapping of the wb02 ELF with the first complete 1,471-byte public root. The exact bytes occurred at file offset 193,696,512. I then extracted every certificate referenced by the generated table and checked the complete DER byte strings in both stripped diagnostic executables.
+- Traced initialization inside the pinned `cproc/src/nss3/2026-10-27` sources. Inspected the Genode-specific library name, the NSS database initialization branch, NSPR's lookup by basename, the module initialization return values and the conversion to NSS errors.
+- Confirmed the exports of `SECMOD_FindModule`, `SECMOD_HasRootCerts` and `SECMOD_DestroyModule` in the guest's `nss3.lib.so` and its ABI list. Compiled a minimal syntax-only check before compiling the measured call site. The probe records the presence of roots, the named module's loaded state, a match on the expected library basename, the slot count and whether the explicit load was used. It stores no certificate contents, origin history, database paths or user-provided values.
+- Linked the diagnostic object ahead of `obj/crypto/libcrcrypto.a`. Verified the two new messages in the stripped program. Kept wb02 and the original link inputs intact. Checked a separate, logging-free candidate against `patch --fuzz=0` and the clean graph's exact `obj/crypto/crypto/nss_util.o` compiler options with `-fsyntax-only`.
+
+### Why
+
+`-8018` is `SEC_ERROR_BASE + 174`, or `SEC_ERROR_UNKNOWN_PKCS11_ERROR`. It does not identify a particular certificate or determine which trust anchor a request used. The successful HTTPS pages alone cannot explain the warning. Removing the NSS library would also remove the configured source of local trust settings. Measuring its state around the existing load is a smaller and more discriminating experiment.
+
+### What worked
+
+- Both generated tables had SHA-256 `17c995af7a264114d129588761cce5917a05c4f0263f7188ca7f56f087dbd69e`. This checkout's Chrome Root Store is version 15. The binary check found all 136 distinct public DER encodings in each guest executable. It makes no claim that these issuers are current or that a particular network request used a given root.
+- The wb02 guest committed `https://genode.org` and `https://en.wikipedia.org` with network result zero and produced generations two and three. The operator's first invalid-domain input reached `pired.badssl.com`, whose fallback certificate lacked a matching issuer, yielding `-202`. The corrected `expired.badssl.com` recorded `Time is after notAfter` and `-201`. No validation override was used.
+- The desktop ELF is 203,102,128 bytes with SHA-256 `c48b7e7dc9ceee4d11613bb19a672e186c78e7eb9ed47294b2c56efd371c8c31`. The aligned allocator and six required shared libraries were preserved. The HID audit passed. The legacy Ninja log still had the original size and modification time.
+- On the integrated seL4 desktop, GENODE-010 `desk02.log` lines 1495–1497 show `roots_before=1 named_loaded=1 builtins=1 slots=1 explicit_load=0`, then `roots_after=1`, then the Genode.org navigation with `net=0`. Line 1564 records generation two on the 1024 by 932 surface. There were zero `-8018` warnings. The test establishes that the expected module was already loaded and the explicit second load was unnecessary for this run.
+
+### What didn't work
+
+- The wb02 browser made an explicit request for `nssckbi.lib.so`. The request returned a module with `loaded == false`. Chromium printed `-8018`. Neither that number nor the presence of a root module file alone establishes which operation failed.
+- Checking `DT_NEEDED` cannot tell us whether the module was already initialized. NSS discovers `nssckbi.lib.so` at run time. The package must supply this ROM even while Chromium's separate trust table is compiled into the browser.
+- The generic `SECMOD_HasRootCerts` predicate reports any recognized root slot. The diagnostic checks the named module and expected basename as well before deciding whether to reuse it.
+
+### What I learned
+
+`DefaultCertVerifyProcFactory::CreateCertVerifyProc` picks `CertVerifyProc::CreateBuiltinWithChromeRootStore` for these build flags. The default `TrustStoreChrome` constructor calls `CompiledChromeRootStoreVersion` and loads the generated root table. `CreateSslSystemTrustStoreChromeRoot` builds a collection with `TrustStoreNSS::UseTrustFromAllUserSlots`. The latter can supply local trust settings. `TrustStoreNSS::GetTrust` explicitly skips NSS slots that supply Mozilla CA policy for the certificate. This separation explains why a module warning and normal HTTPS verification can occur in a single process.
+
+The guest found a loaded module before Chromium's explicit load. The pinned NSS initialization sequence explains how the module could be present. With the writable per-process RAM filesystem, Chromium can initialize NSS with `NSS_InitReadWrite`. The cproc build's `lib/nss/nssinit.c` calls `nss_FindExternalRoot` when it has a database and cannot find root slots. That routine asks for the library at a database-relative path ending in `nssckbi.lib.so`. The Genode loader opens a shared object by its last path component. NSPR's `pr_UnlockedFindLibrary` in `src/lib/nspr/pr/src/linking/prlink.c` also compares only the last component of each name.
+
+Chromium then requests the same module by basename. If NSS calls `C_Initialize` on a module already owning its instance, `lib/ckfw/wrap.c` can return `CKR_CRYPTOKI_ALREADY_INITIALIZED`. The default in `lib/pk11wrap/pk11load.c` enforces that error. Its map in `pk11err.c` has no dedicated entry for the value. The generic result is `SEC_ERROR_UNKNOWN_PKCS11_ERROR`. This source trace explains a possible low-level cause. The diagnostic measures the presence of the initial module and the branch taken, without intercepting the underlying PKCS #11 call.
+
+### What was tricky to build
+
+The C++ host and the native Genode wrapper have to agree about the callback table. An earlier `Browser_view` ended at the pixel callback. The desktop adds an offer callback. I created `wb03-snapshot` from a single frozen commit and replaced the earlier application include path for both translation units. The unchanged browser objects retain their original ABI. The NSS object was compiled with its own GN rule from the recorded graph, which has the include paths for the platform headers.
+
+### What warrants a second pair of eyes
+
+- Check the guard against the guest's measured module state and the name in the pinned ROM. `SECMOD_FindModule` returns a reference and may also find a module on the unload list. Check `loaded` explicitly and release the reference with `SECMOD_DestroyModule`.
+- Observe the first HTTPS navigation. Local HTML and plain HTTP do not require certificate verification. An absent log in those cases cannot establish module state.
+- The browser remains a single-process diagnostic with an old pinned Chromium revision. The HTTPS tests cover these requests and these builds. They do not establish up-to-date trust data or account safety.
+
+### What should be done in the future
+
+- Keep the explicit load when NSS has no database or no matching loaded root module. The clean build should apply any accepted fix through the existing private overlay mechanism and retest these HTTPS outcomes.
+- Keep renderer isolation and trust-data maintenance visible as independent tasks. Neither follows from page rendering or the compiled certificate count.
+
+### Code review instructions
+
+1. Read [the trust evidence](../sources/nss-root-store.txt) and the deployed component's `raw/web_browser.config`. The configured `/tmp` filesystem is RAM backed.
+2. From the source root, after the baseline diagnostic, invoke [desktop.sh](../scripts/06-diagnostic/desktop.sh) under tmux. Use [root_store.py](../scripts/06-diagnostic/root_store.py) with the paths to the two stripped executables to compare the tables and the published DER encodings.
+3. Check the post-link logs for the two NSS markers. Follow the call sites at `crypto/nss_util.cc` and `net/cert/internal/system_trust_store.cc`. Match the first valid HTTPS navigation to a subsequent visible frame and inspect the negative certificate tests independently.
+
+### Technical details
+
+The stable Chrome table SHA-256 here covers the generated C++ file. The two executable digests cover the stripped Genode files. The test reads each executable through a read-only mapping. It checks distinct table entries by their full byte sequences. It does not select an alternate root store or alter validation flags. Logs are `sources/web-desktop-compile.log`, `web-desktop-nss-link.log`, `web-nss-proof.log` and `web-nss-clean.log`.
+
+## Step 13: Double x86-64 mapping capacity and test both selector layouts on seL4
+
+The browser's `out of selector` warning names a different resource from the filesystem's earlier `out of CAP`. I changed the Genode code that provisions mapping slots for an address space, then booted small private guests to distinguish mapping-cache eviction from an allocation or content failure.
+
+The first design failed before init because the earliest core mapping could not resolve its selector. I kept each group of leaf CNodes at its original size and doubled the number of groups instead. Two paired runs completed the same page checks. Each installed-core boot issued six selector flushes. Each candidate boot issued zero mapping-cache warnings.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See the project request in GENODE-005 Step 1, linked at the beginning of this diary.
+
+**Assistant interpretation** — Determine whether a small, source-level change can reduce mapping churn in the Qt-free browser on Genode's x86-64 seL4 target and demonstrate its effect in a controlled guest.
+
+**Inferred user intent** — Support a substantial web workload alongside independent V8 applications. Keep the browser, service and operating-system changes independently measurable.
+
+**Commit (code)** — Genode `21e2d61a17123c51fd3fe224bd46c10d595826ff`.
+
+### What I did
+
+- Inspected `sources/wb02.log` and documented the selector allocation, registry and quota boundaries in `sources/08-selectors.md`. The working implementation supersedes the initial leaf-count recommendation.
+- Changed only `repos/base-sel4/src/core/include/vm_space.h` in the Genode checkout for this experiment. The resulting x86-64 layout uses 16 third-level CNodes, 32 leaf CNodes per branch and 128 slots per leaf. Added a compile-time check that each branch can address all its leaves.
+- Created `scripts/09-selector-test/build.sh` and a private Ninja job limit. Ran Genode's `tool/create_builddir` and `make -j2 kernel/sel4 core/sel4` for x86-64 PC in `sources/local/selectors`. The private kernel and core came from source. The two guests reused the same installed source-built loader and init.
+- Wrote `src/test/selector_pages/main.cc` and `run/selector_pages.run` under the experiment directory. Each guest wrote a unique pattern to every page of a 192 MiB dataspace, verified it, detached and freed the dataspace, then repeated with a different pattern.
+- Ran the direct comparison in `sources/selector-probe02.log`. Repeated it through `selector-core.inc` in `sources/selector-probe03.log`. The include acts just before the final link and logs the staged archive's hash. This experiment did not invoke the shared image packer or update depot archives.
+
+### Why
+
+- The earlier selector budget was 32,768 slots and paging structures draw from the same allocator. Increasing a component's RAM or cap donation leaves the allocator's bitmap unchanged.
+- A 192 MiB allocation lies midway between the 128 MiB and 256 MiB nominal limits. A volatile write and read on every page exercises mappings without requiring Chromium or an external server. Releasing the first allocation tests reuse in the same address space.
+- Doubling the leaf count was the simplest initial experiment. After its failure, keeping the original branch shape preserved the constructor's publication order. It cost 32 KiB more per address space than the failed layout. Changing the kernel configuration or reordering construction would have enlarged the scope.
+
+### What worked
+
+- The private x86-64 kernel SHA-256 matched the installed kernel byte for byte. The test ELF also matched between the two boots. The private build and test products occupied 77 MiB after the pair.
+- The installed guest logged `Physical memory per PD at most: 128M`. The candidate logged `Physical memory per PD at most: 256M`. Both verified 49,152 pages on each of two passes. The candidate did not replace selector flushes with RAM or cap flushes.
+- `python3 scripts/09-selector-test/check.py sources/selector-probe03.log` reported `original: 128 MiB, two verified passes, 6 selector flushes` and `candidate: 256 MiB, two verified passes, 0 selector flushes`.
+- The original depot archive retained its SHA-256 after both runs. A small Expect probe confirmed that the Tcl execution trace fired before the target command. The repeated guest boot then verified the run-tool hook itself.
+
+### What didn't work
+
+- The first private build passed the cross prefix through the generated configuration alone. `sources/selector-build01.log` recorded `/usr/bin/bash: line 1: /usr/local/genode/tool/25.05/bin/genode-x86-ar: No such file or directory`. I isolated the failed kernel cache and passed the checkout's Genode 25.05 prefix on the Make command line. The build then completed.
+- The first layout used eight branches of 64 leaves. After compiling successfully it logged `Attempted to invoke a null cap #2097152.`, `Error: seL4_*_Page_Map 0x122000->0x3b32000 returned 2`, `Error: local map in core failed` and `Error: Cnode construction failed`. The run ended with `Error: Test execution timed out`. See `sources/selector-probe01.log` lines 255–265. The alternate 16 × 32 layout booted with the same nominal number of slots.
+
+### What I learned
+
+The first selector belonging to core is `1 << 21`, or 2,097,152. A CNode can have a valid local capability while its branch is still unreachable through the top-level CSpace. The compile-time radix check ensures that a branch fits. It cannot establish whether the first mapping path exists when the allocator needs it.
+
+### What was tricky to build
+
+`Vm_space` fills the third-level CNode before installing it in the VM padding node. CNode construction allocates physical backing. Additional allocator metadata can require a local mapping before the platform constructor has returned. The null first selector, the timing of the failed local mapping and the successful 32-leaf runs support this explanation. The experiment did not instrument the precise allocator call stack.
+
+The run tool can build an optional debug image and a bootable image. The private include skips `debug/core-sel4.a` and acts on the run-directory archive for the final link only. The original package manifest and optional debug link therefore do not identify the replacement archive. Keep the SHA-256 values with any diagnostic image that uses this hook.
+
+### What warrants a second pair of eyes
+
+- Every x86-64 VM space now allocates 264 additional CNodes up front. That costs 1,056 KiB of physical backing and 264 core selectors per address space, plus a 4 KiB larger bitmap and additional CNode metadata. Check total capacity with the full desktop.
+- The guest tests exercise dataspace teardown. Browser process replacement and complete protection-domain teardown remain distinct tests.
+- A reduction in cache flushes on this synthetic access pattern does not establish a browser speedup. Compare the same browser executable and navigation actions, including possible changes in other warning classes.
+
+### What should be done in the future
+
+- Try the candidate archive in a separate Sculpt image using the tested run-tool include. Preserve the baseline and compare matched browser frames, navigation and warning counts.
+- If the complete browser workload benefits, rebuild the normal base package and update its provenance before treating any image as reproducible.
+
+### Code review instructions
+
+1. Read `sources/09-selector-results.md` for the commands, archive digests and the failed proposal. Compare the constructor, `_leaf_cnode`, `_idx_to_sel` and `_revert_cnodes_l3` in `repos/base-sel4/src/core/include/vm_space.h`.
+2. Review `scripts/09-selector-test/selector-core.inc` with `tool/run/run` at `build_core_image` and `build_core`. Confirm that the non-debug archive comes from the private build and the target belongs to the run directory.
+3. Rebuild and run the pair in a dedicated `tmux -L sculpt-lab` session as documented, then check the log with `check.py`. Verify both runs reach the second pass. The first layout's boot failure demonstrates why a link alone is insufficient.
+
+### Technical details
+
+- The generated kernel configuration kept `CONFIG_WORD_SIZE = 64` and `CONFIG_ROOT_CNODE_SIZE_BITS = 19`. The one-page leaf radix remains seven.
+- I enumerated all 65,536 indices using the selector arithmetic. For VM 1 the resulting selectors were distinct and ranged from `0x200000` to `0x23cfff` across 16 branches. Decoding the fields recovered every branch, leaf and entry.
+- QEMU used 800 MiB and one virtual CPU. The original core assigned 475 MiB and 523,288 caps to init. The candidate assigned 474 MiB and 523,288 caps. The rounded init banner is a startup observation, separate from the calculated per-VM costs.
+- The tested core's SHA-256 is `9fe8a5c299ad5ecb163815a4399d213867e09364cbf8e1316782a0c03a9129d7`. Kernel and test digests, the failed archive and source banner differences are recorded in `sources/09-selector-results.md`.

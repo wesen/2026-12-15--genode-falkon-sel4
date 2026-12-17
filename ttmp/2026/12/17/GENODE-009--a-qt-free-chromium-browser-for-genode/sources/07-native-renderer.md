@@ -105,7 +105,7 @@ A source-set object can be removed by its exact response-file path. An archive m
 
 ### What was tricky to build
 
-A peer can mutate packet-stream storage. The receiver first copies a bounded snapshot, then checks the outer sequence, fragment dimensions, capability count and ipcz header. The receive buffer grows from bytes actually received. Per-direction queue budgets and aggregate session grants use the configured maximum Mojo message size, 256 MiB in this build. The maximum of 64 attachments comes from the pinned `mojo/core/channel.cc`. The maximum argument payload comes from the Genode libc `ARG_MAX` of 262144 bytes.
+A peer can mutate packet-stream storage. The receiver first copies a bounded snapshot, then checks the outer sequence, fragment dimensions, capability count and ipcz header. The receive buffer grows from bytes actually received. Per-direction queue budgets and aggregate session grants use the configured maximum Mojo message size. Chromium Content sets this to 128 MiB in `content/app/initialize_mojo_core.cc` before use. An earlier reading of 256 MiB described the default before that initialization. The maximum of 64 attachments comes from the pinned `mojo/core/channel.cc`. The maximum argument payload comes from the Genode libc `ARG_MAX` of 262144 bytes.
 
 ### What warrants a second pair of eyes
 
