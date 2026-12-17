@@ -244,3 +244,62 @@ See Step 1 for the original request.
 ### Technical details
 
 - The two readbacks each checked 28 ELF files, all depot paths and 32 binary-archive files. The native executable digest was `07b37d64d8d81a1f5a46c0047dda9f80eac0aea229c6ab5df82ad8358c0f1041`. The four direct libraries were `ld.lib.so`, `libc.lib.so`, `libm.lib.so` and `stdcxx.lib.so`.
+
+## Step 5: Separate the V8 build from WebEngine's build products
+
+The first working guest linked target objects that had been compiled during GENODE-002. Those objects had no Qt runtime dependencies, but an intern following that recipe would still need a WebEngine build directory. I tested Chromium's V8 static library target in its own GN graph, then bootstrapped the matching GN executable directly from source.
+
+The new graph uses only the GN and Chromium subdirectories of the Genode WebEngine source archive. The guest library build is still in progress at the time of this entry. The separate run records for the working version remain under `sources/reused-v8`.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**Assistant interpretation** — Build and verify a Qt-free version of the two HTML clients on Sculpt, with a guide before implementation.
+
+**Inferred user intent** — Keep HTML and real JavaScript responsible for the two independent applications and make the runtime dependencies auditable.
+
+**Commit (code)** — Genode `ea373182347bc3dcaf054478f33d3a828de11032`. The two original guest traces are in research commit `eca7776722e41457e114ead73b0a9e556ffcceaf`.
+
+### What I did
+
+- Set the GN dotfile's root to `//v8:v8_monolith` and used Chromium's `gcc_toolchain` template for the Linux build programs and Genode target. Selected V8 lite mode, embedded startup data and ICU. Set a separate output root, `build/native-v8`. Kept the publisher's original files untouched by linking sibling directories and applying the platform patch to one private source file.
+- Ran `ninja -C build/native-v8/verify -n v8_monolith icudtl.dat` and compared `ninja -t inputs` against the first standalone graph. Derived a new native depot manifest with the existing `tool/depot/dependencies` command. It includes the local application and removes the Falkon root.
+
+### Why
+
+- The previous response files contained WebEngine and Chromium objects together. Selecting V8 by path was useful to bring up the first two components. A dedicated static V8 target lets GN compute its own dependencies, including code generators, for the new build.
+
+### What worked
+
+- GN compiled and linked in 200 Ninja actions. `readelf -d build/native-v8/gn/gn` showed only libgcc_s.so.1, libc.so.6 and ld-linux-x86-64.so.2. Both the original host GN and the new one produced the same 6,521 input paths and identical target V8 base rules. The configured graph generated 1,641 targets from 363 files and a 2,115 step dry run. A Python digest of ICU data matched `sha256sum`.
+- The revised manifest has 15 roots, 95 binary archives including the native client and 197 source, API, package and data archives. The sole qt6 entry in the latter is the source container for Chromium and GN. The former 113 binary archives lose 19 and gain one.
+
+### What didn't work
+
+- With `v8_enable_i18n_support=false`, GN reported `ERROR at //v8/BUILD.gn:5778:5: Item not found` trying to remove `src/objects/js-display-names.cc`. Setting `use_jumbo_build=false` alone produced the same error. Keeping ICU removed it. Chromium also asserted `Chromium does not use BRP without PA-E`, which required turning off backup reference pointer support when using Genode libc allocation.
+- An initial `python3 .../gn/build/gen.py --out-path ... --no-last-commit-position --allow-warnings --cc /usr/bin/cc --cxx /usr/bin/c++` ended with `TypeError: can only concatenate str (not "NoneType") to str` in WriteGenericNinja. Providing `--ld /usr/bin/c++ --ar /usr/bin/ar` fixed generation. The distribution's `gn_main.cc` requires a version header, so the bootstrap also passes its original version label.
+
+### What I learned
+
+- Specifying `use_qt=false` was unnecessary here. GN reported that the argument had no effect because this graph never loaded the Qt toolkit configuration. I removed the unused argument and checked the generated commands. V8's `src/flags/flag-definitions.h` makes jitless read-only and true for this build.
+
+### What was tricky to build
+
+- The Chromium tree sets `-g2` even under its `no_symbols` configuration. The compiler commands confirmed that the toolchain's trailing `-g0` takes precedence. This matters with 8.6 GiB of filesystem space initially available. I retained the original merge limit of eight source files, and four concurrent Ninja jobs as in the stable Genode client build. The separate GN probe ran two host jobs concurrently.
+
+### What warrants a second pair of eyes
+
+- Check that the startup data and generated Torque code use the Linux compiler for the programs that run during the build. They must describe the same V8 flags and x64 layout used by the Genode archive. Confirm that the standalone monolith supplies the only linked platform object.
+
+### What should be done in the future
+
+- Finish the standalone archive, link it to the GUI client, recheck both disks against the new manifest and repeat the input and closure checks. The dedicated build should supersede the old object selection in the main script.
+
+### Code review instructions
+
+- Start with `repos/gems/experiments/native_html/gn/v8.gn`, `gn/args.gn`, `gn/BUILD.gn` and `build-v8.py`. Compare `sources/roots` and `sources/closure` to GENODE-002. Inspect `scripts/06-audit-v8.py` for the separate link and compiler checks.
+
+### Technical details
+
+- The private V8 target build consumes the cproc C library API from 2026-10-27 and C++ library API from 2026-09-28. GN uses the freebsd OS label with Genode cross-compiler flags, headers and the Genode-specific V8 platform implementation. The label selects BSD conditionals in Chromium.

@@ -6,3 +6,4 @@
 - [x] Install two clients and audit dependencies in both disk images <!-- t:5fiq -->
 - [x] Boot the guests and check focus, arithmetic and independent exits <!-- t:ux87 -->
 - [ ] Record evidence and reproducible instructions <!-- t:cpnt -->
+- [ ] Cross-build V8 and GN directly from the Chromium source archive and rerun both guests with no Qt build inputs <!-- t:rwu8 -->
