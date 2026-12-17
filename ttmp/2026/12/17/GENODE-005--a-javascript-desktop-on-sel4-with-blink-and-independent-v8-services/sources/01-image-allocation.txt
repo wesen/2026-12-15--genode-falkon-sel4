@@ -1,0 +1,46 @@
+Filesystem                            1B-blocks          Used  Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 1964615131136 1868665147392 6083440640 100% /
+../html-588.img: 381.8 MiB (400318464 bytes) converted to sparse holes.
+../html-588.img: OK
+../html-adapt.img: 381.8 MiB (400314368 bytes) converted to sparse holes.
+../html-adapt.img: OK
+../html-caps.img: 381.8 MiB (400318464 bytes) converted to sparse holes.
+../html-caps.img: OK
+../html-control-hw.img: 435.1 MiB (456212480 bytes) converted to sparse holes.
+../html-control-hw.img: OK
+../html-control.img: 381.8 MiB (400318464 bytes) converted to sparse holes.
+../html-control.img: OK
+../html-managed.img: 381.8 MiB (400314368 bytes) converted to sparse holes.
+../html-managed.img: OK
+../sculpt-falkon-hw.img: 411.8 MiB (431767552 bytes) converted to sparse holes.
+../sculpt-falkon-hw.img: OK
+../sculpt-falkon-sel4.img: 358.5 MiB (375873536 bytes) converted to sparse holes.
+../sculpt-falkon-sel4.img: OK
+../source-duo-hw.img: 434.8 MiB (455958528 bytes) converted to sparse holes.
+../source-duo-hw.img: OK
+../source-duo-sel4.img: 381.5 MiB (400039936 bytes) converted to sparse holes.
+../source-duo-sel4.img: OK
+../source-html-hw.img: 434.9 MiB (456077312 bytes) converted to sparse holes.
+../source-html-hw.img: OK
+../source-html-sel4.img: 381.6 MiB (400154624 bytes) converted to sparse holes.
+../source-html-sel4.img: OK
+../source-hw.img: 422.7 MiB (443256832 bytes) converted to sparse holes.
+../source-hw.img: OK
+../source-native-hw.img: 958.5 MiB (1005068288 bytes) converted to sparse holes.
+../source-native-hw.img: OK
+../source-native-sel4.img: 905.2 MiB (949153792 bytes) converted to sparse holes.
+../source-native-sel4.img: OK
+../source-sel4.img: 369.4 MiB (387334144 bytes) converted to sparse holes.
+../source-sel4.img: OK
+../source-duo-hw.img.initial: 434.9 MiB (456024064 bytes) converted to sparse holes.
+../source-duo-hw.img.initial: OK
+../source-duo-sel4.img.initial: 381.6 MiB (400105472 bytes) converted to sparse holes.
+../source-duo-sel4.img.initial: OK
+../source-duo-hw.img.qtclose: 434.9 MiB (456024064 bytes) converted to sparse holes.
+../source-duo-hw.img.qtclose: OK
+../source-duo-sel4.img.qtclose: 381.6 MiB (400105472 bytes) converted to sparse holes.
+../source-duo-sel4.img.qtclose: OK
+build/source-native-sel4.img: 905.2 MiB (949153792 bytes) converted to sparse holes.
+build/source-native-sel4.img: OK
+Filesystem                            1B-blocks          Used   Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 1964615131136 1858287951872 16460636160 100% /

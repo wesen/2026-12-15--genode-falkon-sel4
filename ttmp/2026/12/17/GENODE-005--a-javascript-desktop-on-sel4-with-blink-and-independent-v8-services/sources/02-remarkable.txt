@@ -1,0 +1,1 @@
+OK: uploaded GENODE-005 - Building a Qt-free Chromium desktop for Genode.pdf -> /ai/2026/12/17/GENODE-005
