@@ -1,0 +1,26 @@
+GENODE-006 private RAM dataspace control under seL4 x86-64
+kernel e754b11fd176f388e7b5d53f67b04e9bb2c749ce0f9cfdd7787f093d291d7015
+original_core d93c4dfbf5cd57f464c9b3bfd91e1a5dc3a8da18923de3b39829e25e32f795b5
+staged_core 1cfeb6c6f33f7d797741e49b3e5ad03d0ebe6b23c930556254f93f9a1548c79c
+Physical memory per PD at most: 256M
+RDS browser 1 open 0
+RDS browser 2 alloc 499712
+RDS browser 3 alloc 4096
+RDS browser 4 alloc 4096
+RDS browser 5 alloc 16384
+RDS browser 6 alloc 4096
+RDS browser 7 alloc 32768
+RDS browser 8 alloc 65536
+RDS browser 9 alloc 32768
+RDS browser 10 alloc 4096
+RDS browser 11 alloc 4096
+[init -> browser] RAM probe begin
+RDS browser 12 alloc 8192
+[init -> browser] RAM probe live requested=4097 actual=8192
+RDS browser 13 free 8192
+RDS browser 14 alloc 536870912
+[init -> browser] RAM probe live requested=536870912 actual=536870912
+RDS browser 15 free 536870912
+[init -> browser] RAM probe PASS
+startup=667648 small=675840 large=537538560 retained=667648 peak=537538560
+PASS. No event for the denied request. Both successful allocations were released.

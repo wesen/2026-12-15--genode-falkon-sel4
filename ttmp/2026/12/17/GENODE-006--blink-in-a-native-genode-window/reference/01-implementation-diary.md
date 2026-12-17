@@ -385,3 +385,77 @@ build/venv/bin/python3 -uB "$ticket/scripts/11-gn-audit/verify_dependencies.py"
 ```
 
 The second command needs the historical dependency file and Ninja timing log. The old graph supplies observations only. Its compiler flags, object files and libraries are absent from the new browser edge. The pending counts depend on the time of observation.
+
+## Step 7: Trace physical RAM dataspaces in an opt-in seL4 core
+
+Sculpt's periodic memory reports measure a protection domain's quota account. Chromium's allocator reports describe pools and reservations. To test whether a 512 MiB pool leads to an actual physical allocation, I added a private diagnostic at the Genode RAM dataspace factory. It records the byte size at successful allocation and release, with a fixed process name and per-session sequence number.
+
+A small seL4 guest exercised the measurement independently of Chromium. An allocation of exactly 536,870,912 bytes raised the observed balance by exactly that amount, even though the test never attached the large dataspace. Releasing it returned the process to its startup balance. This establishes the behavior of the observer. Assigning any such allocation in the desktop to a particular allocator still requires an independent application marker.
+
+### Prompt Context
+
+**User prompt (verbatim)** — “do you know what is taking so much heap for the browser processes? is that something we can sample at the OS level?”
+
+**Assistant interpretation** — Measure how much RAM is physically backed for each graphical process and separate that accounting from allocator reservations and application heap totals.
+
+**Inferred user intent** — Explain the cost of independent graphical services using observed operating-system allocations and give the next investigator a way to repeat the measurement.
+
+### What I did
+
+- Read `Pd_session_component::alloc_ram`, `free_ram` and `stats`, the RAM dataspace factory and the path from the PD account to Sculpt's `duo` lines. Located the existing ownership check, factory mutex and teardown loop.
+- Created `scripts/10-ram-dataspaces/`. The opt-in `trace.patch` passes the PD label at factory construction, selects a fixed subject based on its last element and emits events only for the selected names. `browser`, `panel`, `content_browser`, `content_renderer`, the two standalone Blink windows, the JS components and `depot_rom` are distinct subjects.
+- Built the kernel and core privately in `sources/local/ram-dataspaces`, with the tagged source inputs checked by `base.sha256`. The build used Genode's repository search order, two Make jobs and a single compiler for the nested Ninja step. The checkout, shared build trees and depot archives were unchanged.
+- Reused GENODE-009's selector run-tool include from `ram-core.inc`. It replaced the run-directory archive for the boot link only. The diagnostic kept the x86-64 selector change from `21e2d61a17123c51fd3fe224bd46c10d595826ff`.
+- Ran the control in a private QEMU/KVM guest. Wrote `ram_trace.py`, four automated parser tests and `check_guest.py`. Generated the compact, reparsable proof in `sources/10-ram-probe.txt`.
+
+### Why
+
+A counter at the PD request boundary would include denials. A counter limited to explicit public free requests would omit the factory destructor. I chose the successful allocation path after export, clearing, RPC management and commitment of the physical range. The free event follows physical release inside the factory's ownership check. The same code sees allocations from the PD's internal metadata allocator, so its totals describe backing held by that factory.
+
+The diagnostic patch is confined to a private copy of the base repository. It introduces no permanent logging branch in the ordinary build. Fixed names and sizes are sufficient for accounting. Printing arbitrary labels, addresses, capabilities or page contents would introduce irrelevant data.
+
+### What worked
+
+- The diagnostic guest reported `Physical memory per PD at most: 256M`. The private kernel digest matched the installed kernel. The complete private build and guest image occupied 76 MiB.
+- Raw `sources/ram-probe02.log` lines 138–156 show 10 startup allocations totaling 667,648 bytes, followed by the controlled requests. A denied zero-byte request generated no event. A request for 4,097 bytes generated an 8,192-byte allocation and matching release. The 512 MiB test raised the total to 537,538,560 bytes. The final balance returned to 667,648 bytes.
+- Four parser tests passed, including split process names, multiple identical sizes, restart generations, a prefixed child message, missing or overlapping opens, sequence gaps, invalid sizes, unmatched frees and inconsistent close events.
+- Selecting the line immediately after the large allocation or stopping before the guest's large-size marker returned identical balances. Parsing an earlier non-diagnostic guest log reported `No core RDS events in this trace interval`.
+
+### What didn't work
+
+- The first private build failed in `sources/ram-build01.log` with `‘class Core::Ram_dataspace_factory’ has pointer data members [-Werror=effc++]`. A pointer to a static name triggered Genode's copy-policy check. I used `Genode::String` sized for the longest fixed subject including the terminator. The original warning policy remains enabled.
+- The first test executable build failed in `sources/ram-probe01.log` with `no match for call to` followed by a reference-binding diagnostic ending in `discards qualifiers`. The success callback to `Attempt::convert` took a mutable RAM dataspace capability reference. Changing the callback parameter to `Ram_dataspace_capability const &` allowed the test to link and boot.
+- The first successful private core lacked the nested browser and renderer names. I added both and repeated the build. Only the resulting archive was used for the passing private probe.
+
+### What I learned
+
+A dataspace can own physical backing larger than the number of frame selectors available to the process. A successful 512 MiB allocation does not mean that a process with a 256 MiB nominal mapping budget simultaneously mapped every page. The test calls `ram_size` on the capability and never attaches it. It provides a direct control for interpreting large allocation events.
+
+### What was tricky to build
+
+The PD factory is constructed before the platform PD. Supplying the subject in the initializer captures early allocations. During destruction, the factory releases any remaining dataspace directly. Its sequence ends only after that loop. Sequence checks detect a missing record when a subsequent record arrives. A still-active trace has no proof that its tail is complete. The control stops at the pass marker, so the parser's teardown checks were exercised with test records.
+
+QEMU emitted carriage returns before some line feeds. The parser counts physical LF-delimited lines, so `--at-line` agrees with `grep -n`. It replays the full prefix up to the requested marker. Slicing a serial log at the beginning of navigation would discard earlier allocations.
+
+### What warrants a second pair of eyes
+
+- A matching final label must identify only one active PD at a time. The parser separates restart generations and detects overlapping lifetimes of the same subject. A log observer perturbs execution, especially during rapid release and recreation of mapping metadata.
+- The manager samples quota use asynchronously. Its signed difference from the trace at the time its line arrived includes latency and accounting outside the factory. Shared ROMs are charged to their owners. Combining process peaks measured at different times would overstate a concurrent total.
+- A 512 MiB event establishes the owner PD and backing size. Compare independent allocator markers before assigning it to a particular pool or JavaScript engine.
+
+### What should be done in the future
+
+- Run the same diagnostic core in the complete desktop, align its serial markers with Chromium and V8 output, and report live size distributions alongside the existing PD-account samples.
+- Check full process teardown and replacement in a diagnostic boot. Rebuild with matching debug symbols before using the modified core in a release image.
+
+### Code review instructions
+
+1. Read `scripts/10-ram-dataspaces/README.md`, `trace.patch` and `ram-core.inc`. Compare the measured sites with the original `repos/base/src/core/ram_dataspace_factory.cc` and `include/pd_session_component.h`.
+2. Run `python3 -B scripts/10-ram-dataspaces/test_ram_trace.py -v` from the ticket. Replay `python3 -B scripts/10-ram-dataspaces/ram_trace.py sources/10-ram-probe.txt --through 'RAM probe live requested=536870912' --summary`.
+3. Repeat the isolated build and test in the documented `tmux -L sculpt-lab` session. Run `check_guest.py` against the complete serial log. Check the staged digest against the private output and preserve it with the image.
+
+### Technical details
+
+- The final private kernel SHA-256 was `e754b11fd176f388e7b5d53f67b04e9bb2c749ce0f9cfdd7787f093d291d7015`. The staged diagnostic core was `1cfeb6c6f33f7d797741e49b3e5ad03d0ebe6b23c930556254f93f9a1548c79c`. The private core banner was `Genode sculpt-26.10-50-g3d10fcc`. It describes the source checkout, so the patch and archive digest must accompany it.
+- The control used 1,536 MiB of guest RAM. Init received 1,210 MiB. The test received 576 MiB. The 64 MiB margin above the large request avoids conflating the control with the loader's startup needs.
+- Each event carries `RDS <subject> <sequence> <open|alloc|free|close> <bytes>`. The observer has no object identifiers. The exact per-size balance is the number of successful allocations less verified frees, multiplied by the page-rounded size.

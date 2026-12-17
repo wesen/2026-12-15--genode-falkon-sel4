@@ -1,0 +1,74 @@
+GENODE-009  Viz frame consumer from fd83847
+
+fd838476d3088d3f2521dd732dc6593144372bd5
+ repos/gems/experiments/web_browser/gn/BUILD.gn   |   2 +-
+ repos/gems/experiments/web_browser/gn/browser.cc | 104 ++++++++++-------------
+ 2 files changed, 45 insertions(+), 61 deletions(-)
+
+Only one object selection changed
+--- browser-wb03.rsp	2026-12-17 16:35:34.513841915 -0500
++++ browser-wb04.rsp	2026-12-17 16:49:17.568136781 -0500
+@@ -2 +2 @@
+-obj/gen/desktop/browser.cc.o
++obj/gen/frames/browser.cc.o
+
+Consumer dependencies on the new application object
+                 U content::DevToolsVideoConsumer::StartCapture()
+                 U content::DevToolsVideoConsumer::SetFrameSinkId(viz::FrameSinkId const&)
+                 U content::DevToolsVideoConsumer::SetMinCapturePeriod(base::TimeDelta)
+                 U content::DevToolsVideoConsumer::SetMinAndMaxFrameSize(gfx::Size, gfx::Size)
+                 U content::DevToolsVideoConsumer::SetFormat(media::VideoPixelFormat)
+                 U content::DevToolsVideoConsumer::DevToolsVideoConsumer(base::RepeatingCallback<void (scoped_refptr<media::VideoFrame>)>)
+
+Linked DevToolsVideoConsumer methods from the packaged separate debug file
+00000000045497b0 T content::DevToolsVideoConsumer::OnStopped()
+0000000004549960 T content::DevToolsVideoConsumer::~DevToolsVideoConsumer()
+00000000045499c0 T content::DevToolsVideoConsumer::~DevToolsVideoConsumer()
+0000000004549a30 T content::DevToolsVideoConsumer::OnFrameCaptured(mojo::StructPtr<media::mojom::VideoBufferHandle>, mojo::StructPtr<media::mojom::VideoFrameInfo>, gfx::Rect const&, mojo::PendingRemote<viz::mojom::FrameSinkVideoConsumerFrameCallbacks>)
+0000000004549e40 T content::DevToolsVideoConsumer::DevToolsVideoConsumer(base::RepeatingCallback<void (scoped_refptr<media::VideoFrame>)>)
+0000000004549eb0 T content::DevToolsVideoConsumer::StopCapture()
+0000000004549ee0 T content::DevToolsVideoConsumer::SetFrameSinkId(viz::FrameSinkId const&)
+0000000004549f90 T content::DevToolsVideoConsumer::SetMinCapturePeriod(base::TimeDelta)
+0000000004549fe0 T content::DevToolsVideoConsumer::SetMinAndMaxFrameSize(gfx::Size, gfx::Size)
+000000000454a040 T content::DevToolsVideoConsumer::SetFormat(media::VideoPixelFormat)
+000000000454a090 T content::DevToolsVideoConsumer::InnerStartCapture(std::unique_ptr<viz::ClientFrameSinkVideoCapturer, std::default_delete<viz::ClientFrameSinkVideoCapturer> >)
+000000000454a1f0 T content::DevToolsVideoConsumer::StartCapture()
+000000000454a290 T content::DevToolsVideoConsumer::GetSkBitmapFromFrame(scoped_refptr<media::VideoFrame>)
+
+Final stripped executable and symbols
+7d49924cc2c70e5c58c4eed9d5d0825097be446eafca1b9015d45f88ac70a442  build/headless-lab/early/wb04-depot/lab/bin/x86_64/web_browser/local/web_browser
+823d33dbe36f9fb4e02dfaba0e6ee2126c65f31db57c30b2efc34ed38410c3c3  build/headless-lab/early/wb04-depot/lab/dbg/x86_64/web_browser/local/web_browser.debug
+203098032 build/headless-lab/early/wb04-depot/lab/bin/x86_64/web_browser/local/web_browser
+70618680 build/headless-lab/early/wb04-depot/lab/dbg/x86_64/web_browser/local/web_browser.debug
+777240576	build/headless-lab/early/wb03-depot
+295682048	build/headless-lab/early/wb04-depot
+
+Compile and link markers
+Desktop host revision fd838476d3088d3f2521dd732dc6593144372bd5
+Result gen/frames/browser.cc 0 22.46s
+Finished web-frames-compile
+Allocator web_browser  1012988:	b9 02 10 00 1d       	mov    $0x1d001002,%ecx
+Linked browser size 203098032
+HID accepted 23 ROM entries and 5 browser assets
+web_browser NSS roots_before=%d named_loaded=%d builtins=%d slots=%d explicit_load=%d
+web_browser NSS roots_after=%d
+Finished web-frames-link
+
+Chrome root store check
+Captured graph
+USE_NSS_CERTS 1
+CHROME_ROOT_STORE_ONLY 1
+CHROME_ROOT_STORE_OPTIONAL 0
+CHROME_ROOT_STORE_SUPPORTED 1
+Chrome Root Store generated SHA-256 17c995af7a264114d129588761cce5917a05c4f0263f7188ca7f56f087dbd69e
+Clean graph
+USE_NSS_CERTS 1
+CHROME_ROOT_STORE_ONLY 1
+CHROME_ROOT_STORE_OPTIONAL 0
+CHROME_ROOT_STORE_SUPPORTED 1
+Chrome Root Store generated SHA-256 17c995af7a264114d129588761cce5917a05c4f0263f7188ca7f56f087dbd69e
+Chrome Root Store version 15
+Distinct published DER certificates 136
+build/headless-lab/early/wb04-depot/lab/bin/x86_64/web_browser/local/web_browser size 203098032 sha256 7d49924cc2c70e5c58c4eed9d5d0825097be446eafca1b9015d45f88ac70a442
+Complete DER encodings present in file 136
+Byte presence does not identify the trust anchor used for any individual request.

@@ -1,0 +1,31 @@
+GENODE-009  Browser package integration
+
+The command ran against a disposable project root and depot.
+It used the real native wrapper, Genode SDK, packaging scripts and data files.
+The test archive contains only browser_main. No browser started in this test.
+
+Inputs from the source root
+0eb1f07c48377319667bde8a326d9631ee54bbf7e7f9bc51a9340bd62f7fcd0c  repos/gems/experiments/web_browser/build
+9976c11c025f6cc9f5e5efe92b80bb91811cc9b3a9e36f0670be16002ecc07c2  repos/gems/experiments/web_browser/src/app/web_browser/target.mk
+
+Selected lines from sources/web-build-review.log
+Rejected Run blink/configure.py --browser
+Rejected Unexpected Qt configuration
+Private package check with synthetic browser_main and the real native wrapper.
+    COMPILE  main.o
+    LINK     web_browser
+Thin archive linked and replaced an earlier file in the private publisher.
+Archive rule installed ELF and hash, cleaned the temporary Genode build.
+headless_lib_data.pak 1233757 c1a1611d9e8b725c83e28e1697a6a19a0387d7b57c61cc93de66f8f4a06b0ad0
+headless_lib_strings.pak 9865950 f636dd11a954e29eb581cf15d53534e009e5ab52b91f7c987b22f3c1d9a658b8
+icudtl.dat 10717680 7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9
+HID accepted 23 ROM entries and 5 browser assets
+web_browser needs expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+Private package audit passed. No live GN or depot directories were written.
+Finished web-build-review
+
+Diagnostic storage figures from sources/frame-link.txt
+203098032 build/headless-lab/early/wb04-depot/lab/bin/x86_64/web_browser/local/web_browser
+70618680 build/headless-lab/early/wb04-depot/lab/dbg/x86_64/web_browser/local/web_browser.debug
+777240576	build/headless-lab/early/wb03-depot
+295682048	build/headless-lab/early/wb04-depot

@@ -1036,3 +1036,186 @@ The run tool can build an optional debug image and a bootable image. The private
 - I enumerated all 65,536 indices using the selector arithmetic. For VM 1 the resulting selectors were distinct and ranged from `0x200000` to `0x23cfff` across 16 branches. Decoding the fields recovered every branch, leaf and entry.
 - QEMU used 800 MiB and one virtual CPU. The original core assigned 475 MiB and 523,288 caps to init. The candidate assigned 474 MiB and 523,288 caps. The rounded init banner is a startup observation, separate from the calculated per-VM costs.
 - The tested core's SHA-256 is `9fe8a5c299ad5ecb163815a4399d213867e09364cbf8e1316782a0c03a9129d7`. Kernel and test digests, the failed archive and source banner differences are recorded in `sources/09-selector-results.md`.
+
+## Step 14: Reach two public sites and check certificate rejection
+
+I started the single-process browser from the seL4 disk image. The standalone view uses a 960 × 580 content area. Browser input goes through the Genode GUI session and a native toolbar. These tests used the earlier-object Chromium diagnostic and the network supplied by QEMU.
+
+The first page with a visible error in the certificate experiment did not test the condition I intended. Comparing the typed address to the logged origin resolved the discrepancy. The second run established Chromium's handling of an expired chain.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Test real navigation in the complete Sculpt composition and keep the observations distinct from the separate renderer experiment.
+
+**Inferred user intent** — Determine how much of the browsing demonstration works from a guest without Qt and gather reproducible evidence of the remaining failures.
+
+**Commit (code)** — Genode `2ee0252b44e424f60f4c6bfbbc9f2f61748c208d`, `cb4f7ebface7c4f0b2e1bd5e1a8c2cf27f27db4a` and `3912e4c81acb068273fd12bfcb1f8614cbd2c279`.
+
+### What I did
+
+- Compared the original startup with `wb01cap` after increasing the capability allocation of the filesystem serving the selected volume from 400 to 800. Ran the asset-path fix in `wb02`. Captured [the toolbar](../sources/screenshots/web-start.png), [Genode](../sources/screenshots/web-genode-settled.png) and [Wikipedia](../sources/screenshots/web-wiki-later.png). Checked the navigation records against the generation of the first returned frame.
+
+### Why
+
+- A warning identified the selected volume as the process running out of capability slots. I wanted to separate that source of eviction from the startup failure in Chromium. A working local document only exercises the file route.
+
+### What worked
+
+- The selected filesystem went from 224 flushes to zero. Total flushes over those two startup logs fell from 239 to 15. The second guest still stopped with result 1. With the path fix the browser returned generations 1, 2 and 3 for the local page and the two HTTPS origins. The [ordered trace](../sources/browser-guest.txt) preserves the actual request order.
+
+### What didn't work
+
+- Early keystrokes were lost while replacing a URL. The first run visited `pired.badssl.com` and reported -202. I waited after selecting the field, paced the key presses and [verified the corrected address](../sources/screenshots/tls-date-address.png) before sending Return. The resulting [certificate page](../sources/screenshots/tls-date-blocked.png) showed `ERR_CERT_DATE_INVALID` and the serial code was -201. No certificate override was used.
+
+### What I learned
+
+- A successful top-level commit can accompany an error document. The net value, surface generation and visible content each answer a different question.
+
+### What was tricky to build
+
+- The browser and the displayed page share a protection domain in this image. The GUI route gives the browser a real input stream. I used only public destinations and a separate test origin with no account data.
+
+### What warrants a second pair of eyes
+
+- The memory mapping warnings differ by PD and resource. In the completed standalone run, 12 warnings named the browser's selectors. The volume cap adjustment addresses another class of warning.
+
+### What should be done in the future
+
+- Test the new core on the same workload, then recheck public navigation in a build using only the independent GN graph.
+
+### Code review instructions
+
+- Run `python3 scripts/07-check-browser.py sources/wb02.log file:// https://genode.org https://en.wikipedia.org error:https://expired.badssl.com http://10.0.2.2:35041`. Inspect the earlier -202 result before the requested -201. Review `repos/gems/src/app/sculpt_manager/model/partition.h` and `storage.cc` for the selected-volume budget.
+
+### Technical details
+
+- The browser uses `base::PathService::OverrideAndCreateIfNeeded` for an absolute read-only mount with directory creation disabled. [Startup](../sources/browser-startup.txt) and [NSS diagnostics](../sources/nss-root-store.txt) record separate probes. The successful Chromium TLS test used the pinned browser's trust data.
+
+## Step 15: Display changes after navigation by subscribing to the active Viz frame sink
+
+The first public page could display text and images, while the small test origin exposed a presentation bug. An asynchronous fetch updated the DOM without a user action to request a fresh copy of the frame. On screen, the server reply could remain pending after the request had finished.
+
+I changed the way the Genode browser obtains rendered pixels and repeated the same sequence. The new capture path showed two successive replies in the same document, then a failure and a successful retry after a link interruption.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Observe real dynamic content and distinguish a stale browser surface from a network failure.
+
+**Inferred user intent** — Make the graphical browser useful for applications that rely on asynchronous JavaScript updates.
+
+**Commit (code)** — Genode `fd838476d3088d3f2521dd732dc6593144372bd5`. The executable for this test is the diagnostic `wb04`.
+
+### What I did
+
+- Recorded the [initial page](../sources/screenshots/origin-guest.png), [reload](../sources/screenshots/origin-reloaded.png) and [delayed state](../sources/screenshots/origin-delayed.png). I used the existing Chromium `DevToolsVideoConsumer` class to subscribe to the active view's frame sink. Bound the callback to the navigation generation and the browser's weak pointer. Configured ARGB and a fixed viewport size. Cross-compiled the [API probe](../scripts/10-frame-probe.cc).
+
+### Why
+
+- A snapshot requested in response to a key or load event can precede an asynchronous paint. The frame sink already accounts for damage. Polling the entire content area would introduce copies even when the page stayed still.
+
+### What worked
+
+- A [link comparison](../sources/frame-link.txt) differs by exactly the selected browser object. In the integrated guest, [reply 9](../../GENODE-010--integrated-browsing-and-service-recovery/sources/screenshots/stream-ping-one.png) and [reply 10](../../GENODE-010--integrated-browsing-and-service-recovery/sources/screenshots/stream-ping-two.png) both appeared without a navigation. The public article later acquired a diagram without a second navigation.
+
+### What didn't work
+
+- Before the change, the server accepted requests while the visible reply sometimes remained pending. Additional waiting alone did not cause the displayed text to reflect the response.
+
+### What I learned
+
+- The consumer is a local C++ capture client for Viz. No remote debugging port or JavaScript API was added. Captures flow to the browser's own Genode GUI buffer.
+
+### What was tricky to build
+
+- A previous generation can deliver a late frame. The observer must clear the prior consumer on navigation. The checked size, pixel format and frame stride determine how much data can be copied.
+
+### What warrants a second pair of eyes
+
+- This test does not show whether the graphics pipeline remains responsive under sustained animation. It also cannot prove process isolation. The split browser has a separate test.
+
+### What should be done in the future
+
+- Repeat the interaction and resource tests after linking the independently compiled browser. Review behavior when the renderer exits during a frame.
+
+### Code review instructions
+
+- Read `StartFrames`, `Frame` and the navigation handler in `repos/gems/experiments/web_browser/gn/browser.cc`. Compare the two response files in [the link record](../sources/frame-link.txt). Run `bash scripts/06-diagnostic/desktop.sh --frames` from the prepared source tree using the absolute path to this ticket's script.
+
+### Technical details
+
+- The stripped 203,098,032-byte browser has SHA-256 `7d49924cc2c70e5c58c4eed9d5d0825097be446eafca1b9015d45f88ac70a442`. The viewport is 1024 × 932 pixels. Each complete 32-bit frame has 3,817,472 bytes of pixel data before any row padding.
+
+## Step 16: Publish the source-built browser through the normal Sculpt depot
+
+The browser build now consumes the shared Chromium directory and prepares `lab/pkg/web_browser/local` in the source tree. This is the package that standalone Sculpt uses and that `workspace/stage-desktop` extends with the page offer route. The same binary selects its view geometry and optional Genode reporter from the runtime configuration.
+
+I exercised the link and package path with a small test archive while the full source build continued. The test uses the actual Genode application, SDK and three Chromium data files. A single test function replaces the Chromium entry point for this test. The resulting ELF verifies build integration only. It never goes into a guest image.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See Step 1 and the project request in GENODE-005.
+
+**Assistant interpretation** — Make the source build produce the browser package for the standalone and integrated desktop profiles.
+
+**Inferred user intent** — Reproduce the browsing demo from source and keep its JavaScript services and remote web client separately packaged.
+
+**Commit (code)** — `3d10fccc115cf68177287f0c671327955de3565d` in genode-sculpt. The changes are confined to `repos/gems/experiments/web_browser/build` and `src/app/web_browser/target.mk` below that directory.
+
+### What I did
+
+- Compared `blink/build`, `workspace/stage-desktop` and `tool/depot/mk/build_bin_archive`. Verified the target alias in the GN manifest and checked that the archive uses `ar -T`. The SDK's minimal archive probe wrote the magic `!<thin>` and exported `browser_main`.
+- Added the browser's four Ninja targets to the existing build command. Used the same six concurrent actions as the shared Blink build and one final Genode link. Kept `publisher` and `stage` unchanged so previous diagnostic packages can still be inspected privately.
+- Selected the GNU linker options exercised by the desktop diagnostic. `--no-whole-archive` allows archive extraction by referenced symbols. `--gc-sections` removes unreachable sections, `--no-keep-memory` releases cached input information and `-S` omits debug sections.
+- Built the real native wrapper against a disposable test archive and verified package contents, dynamic dependencies, resource bytes, publisher replacement and removal of intermediate files.
+
+### Why
+
+The old command consumed an existing archive and published only below `build/headless-lab/depot`. That required a separate copy before the main source depot could resolve its packages. The new path asks Ninja for the archive and packs together and lets Genode's stock archive rule install the stripped binary.
+
+Keeping the intermediate build directory would avoid some subsequent links. The wb03 diagnostic with this option used 777,240,576 bytes. The related wb04 run with a separate symbol file used 295,682,048 bytes. Their executables differed by 4,096 bytes. The recorded difference in depot space was 481,558,528 bytes. The normal source build keeps only its stripped binary and package inputs. Repeating the command performs the final link again. The large GN object graph remains incremental.
+
+### What worked
+
+- The scratch test resolved `genode_browser:browser`, `headless_lib_data.pak`, `headless_lib_strings.pak` and `icudtl.dat`. Genode compiled the native `main.cc`, linked the thin archive and replaced the previous file in the disposable publisher.
+- The archive hash file existed. The temporary Genode build directory and a separate debug archive were absent. The package check accepted all 23 ROM entries and five browser assets. The three data files matched their inputs byte for byte.
+
+### What didn't work
+
+- The previous default required a GN directory argument and left the browser in a private publisher. The integrated profile reads a different depot.
+- Negative probes with an absent browser rule and a rule defining `TOOLKIT_QT` each stopped before publisher creation. A shared directory previously configured only for local Blink needs a browser-enabled GN configuration first.
+
+### What I learned
+
+The Ninja product is a thin archive whose members refer to the GN object directory. The Genode archive builder can consume that file in place. The movable deployment inputs are the linked ELF, resource data and package metadata. The shared Chromium object directory must remain available through the link.
+
+### What was tricky to build
+
+With the standard archive cleanup enabled, `local.build/bin/web_browser` disappears before staging. The surviving executable resides in `depot/lab/bin/x86_64/web_browser/local/web_browser`. The existing stage script already knows how to avoid copying a file onto itself.
+
+### What warrants a second pair of eyes
+
+The small archive cannot reveal missing symbols elsewhere in Chromium or prove that a real page renders. Inspect the complete link and boot the resulting image before crediting the new package with the earlier diagnostic browser's network results.
+
+### What should be done in the future
+
+Run the full browser from both deployment profiles. Repeat HTTPS, invalid certificate rejection and frame delivery. The integrated profile also needs a page offer and an explicit confirmation from Folio.
+
+### Code review instructions
+
+1. Compare [the private package test](../scripts/12-browser-build/check.py) with [the measured results](../sources/12-browser-build.txt) and [the prior link sizes](../sources/frame-link.txt).
+2. Run the package test in tmux from the Genode root with the three matching data files in one directory. The recorded test used `build/headless-lab/early`.
+3. Review the source invocation separately. Standalone builds first call `blink/configure.py --browser`. The integrated desktop first calls `blink/build --browser`, which configures the same graph. Both then invoke `repos/gems/experiments/web_browser/build` without arguments.
+
+### Technical details
+
+```sh
+cd /home/manuel/code/others/sculpt-lab/source
+ticket=/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/17/GENODE-009--a-qt-free-chromium-browser-for-genode
+build/venv/bin/python3 -uB "$ticket/scripts/12-browser-build/check.py" build/headless-lab/early
+```
+
+The test copies the application under a temporary project root and directs both Ninja and the Genode archive builder there. The real Chromium manifest and published packages stay untouched.

@@ -1,0 +1,24 @@
+Booting all finished, dropped to user space
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> browser] web_browser started 1024x932 single process, temporary profile
+[init -> runtime -> browser] web_browser navigation origin=file:// committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=2
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=3
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=4
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=5
+[init -> runtime -> browser] web_browser navigation origin=http://10.0.2.2:35041 committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=6
+[init -> runtime -> browser] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> browser] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=8
+[init -> runtime -> browser] web_browser navigation origin=https://en.wikipedia.org committed=1 net=0
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=9
+[init -> runtime -> browser] web_browser navigation origin=https://expired.badssl.com committed=1 net=-201
+Separate sampled peaks, bytes and caps 776679424 1288
+Verified ordered surface or network-error records file:// http://10.0.2.2:35041 https://www.amazon.com https://en.wikipedia.org error:https://expired.badssl.com
+Review the corresponding screenshots for document contents and input.
