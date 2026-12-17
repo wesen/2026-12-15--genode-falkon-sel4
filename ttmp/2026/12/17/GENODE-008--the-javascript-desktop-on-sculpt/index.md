@@ -1,7 +1,7 @@
 ---
 Title: The JavaScript desktop on Sculpt
 Ticket: GENODE-008
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,10 +9,10 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "The JavaScript desktop on Sculpt"
-LastUpdated: 2026-12-17T13:55:31.630100778-05:00
-WhatFor: "Implement the collection, live console, notifications and process display"
-WhenToUse: "Follow this milestone through implementation and validation."
+Summary: The JavaScript desktop on Sculpt
+LastUpdated: 2026-12-17T17:06:02.874046793-05:00
+WhatFor: Implement the collection, live console, notifications and process display
+WhenToUse: Follow this milestone through implementation and validation.
 ---
 
 # The JavaScript desktop on Sculpt

@@ -193,3 +193,59 @@ I changed the point at which Genode reports a started child. I repeated the full
 ### Technical details
 
 - Raw image `a2f40a5b8765e92dcac201f2aba8c54d0a4859d2fae246510afe85d7fdcb5a07`. Both corrected runs use the same raw disk and separate writable overlays. The file digest varies with the randomly generated editor identity. The [disk check](../scripts/03-readback.py) compares the actual item strings, identity presence, sequence and revision. The hardware presented by QEMU used q35, KVM, one vCPU, 8192 MiB and an XRGB display with pitch 4096.
+
+## Step 4: Publish the Folio restart study and original frames
+
+I converted the verified standalone desktop run into [a detailed technical article](../design-doc/02-keeping-an-html-editor-alive-through-a-storage-restart-on-sel4.md). I followed one sentence across two different operations. Restarting the store left the only copy of the draft in the editor. Starting a new machine recovered a value that the replacement store had acknowledged and written to disk.
+
+I published the article with 15 guest frames in the [go-go-parc vault](https://github.com/go-go-golems/go-go-parc/blob/f55aef4fa16ee260d87d9a2fe0dd64b281a0948e/Research/2026/12/17/ARTICLE%20-%20Keeping%20an%20HTML%20editor%20alive%20through%20a%20storage%20restart%20on%20seL4.md). The vault chapter describes the original single-document experiment. The combined browser uses a later version of the host API.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Explain the architecture and the failed runs, then publish a tested chapter for the desktop milestone.
+
+**Inferred user intent** — Give a new engineer enough detail to reproduce the result and diagnose a stale view on their own.
+
+**Commit (code)** — Genode `98beac9cbc377ec15dd0071020ff947dff474e76`, evidence `0caf95740d874824a8b9918d97d6707a0396a579` and vault `f55aef4fa16ee260d87d9a2fe0dd64b281a0948e`.
+
+### What I did
+
+- Recorded the [reference set](../sources/technical-references.md), verified application sources at their original commit and compared the text and every screenshot between the ticket and the vault.
+
+### Why
+
+- A current source link would point to the later two-argument message handler. The original executable used an envelope and one argument. The demonstration needs a stable reference to that version.
+
+### What worked
+
+- Mermaid parsed the process diagram and the request sequence. Every pinned link resolved. The example JSON parsed and all 15 PNGs matched byte for byte. The published file SHA-256 was `9ce763623bc938cb7f89e4a0ff03de744a263f451c2d253244ac67be33236f89`.
+
+### What didn't work
+
+- Another vault author had published a chapter since the prior push. Git rejected my first push. I fetched main, checked that only my article commit was ahead and that the remote did not change this article path, replayed the commit on `bad3544`, pushed and compared the remote head. No unrelated files were staged.
+
+### What I learned
+
+- The process display distinguishes a reported start from a restored document. These observations require different tests. A complete account needs both, plus the disk record for a cold restart.
+
+### What was tricky to build
+
+- The keyboard replay accepts a positional prefix and requires an explicit operator timeout. I checked the invocation against the saved ws05 script and corrected the example before publication.
+
+### What warrants a second pair of eyes
+
+- Review the state change in the sandbox library and the role of `fclose`, `rename` and readback. The test does not verify sudden power loss or simultaneous writers.
+
+### What should be done in the future
+
+- Apply the same separation of runtime, application and disk evidence to GENODE-010. Repeat the application proof with the independently compiled engine after GENODE-006 completes.
+
+### Code review instructions
+
+- Start at the first image of the disabled Save button. Follow the restart matrix, the diagram and the 477-byte observation to the final cold console frame. Run the replay, serial checker and closed-disk reader under scripts.
+
+### Technical details
+
+- The opening and closing images are native guest evidence. The chapter has about 6,500 words, two diagrams, an example command, a six-component memory table and replication instructions. The desktop still uses earlier Chromium objects built from source with the toolkit define.

@@ -5,7 +5,7 @@
 - [x] Create milestone tickets and connect each implementation design <!-- t:znah -->
 - [ ] GENODE-006 Verify the Blink graphical component on seL4 <!-- t:h3i3 -->
 - [x] GENODE-007 Verify independent services and their persisted state <!-- t:tifv -->
-- [ ] GENODE-008 Deliver the desktop and review its guest captures <!-- t:23j3 -->
+- [x] GENODE-008 Deliver the desktop and review its guest captures <!-- t:23j3 -->
 - [ ] GENODE-009 Boot the independent browser and establish its boundaries <!-- t:1y2s -->
 - [ ] GENODE-010 Run the full browsing and service demonstration <!-- t:frn2 -->
 - [ ] Publish the milestone reports in go-go-parc and verify remote commits <!-- t:yl71 -->
