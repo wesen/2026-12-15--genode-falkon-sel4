@@ -15,3 +15,7 @@ Verified two real document contexts and focused input on seL4 with an earlier-ob
 ## 2026-12-17
 
 Tested the allocator change in both compiler configurations. Aligned diagnostic reports 608.65 and 608.31 MiB with identical post-input frames. Full graph is still building.
+
+## 2026-12-17
+
+Matched actual allocator counters with the Genode physical backing. Restored pointer and keyboard operation on the tracing core. Reduced both active Chromium build entry points to five concurrent compiler jobs.

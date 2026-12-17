@@ -1,0 +1,12 @@
+desk04.log lines 10734–10741 in display order
+Component           RAM bytes        MiB   caps
+browser             714661888     681.55   1242
+panel               658022400     627.54    910
+js_store             34758656      33.15    392
+js_console           34603008      33.00    385
+js_monitor           34611200      33.01    386
+js_notices           34603008      33.00    384
+js_bus                 925696       0.88     89
+App subtotal       1512185856    1442.13   3788
+depot_rom           406855680     388.01    276
+Selected total     1919041536    1830.14   4064

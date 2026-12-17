@@ -459,3 +459,61 @@ QEMU emitted carriage returns before some line feeds. The parser counts physical
 - The final private kernel SHA-256 was `e754b11fd176f388e7b5d53f67b04e9bb2c749ce0f9cfdd7787f093d291d7015`. The staged diagnostic core was `1cfeb6c6f33f7d797741e49b3e5ad03d0ebe6b23c930556254f93f9a1548c79c`. The private core banner was `Genode sculpt-26.10-50-g3d10fcc`. It describes the source checkout, so the patch and archive digest must accompany it.
 - The control used 1,536 MiB of guest RAM. Init received 1,210 MiB. The test received 576 MiB. The 64 MiB margin above the large request avoids conflating the control with the loader's startup needs.
 - Each event carries `RDS <subject> <sequence> <open|alloc|free|close> <bytes>`. The observer has no object identifiers. The exact per-size balance is the number of successful allocations less verified frees, multiplied by the page-rounded size.
+
+## Step 8: Correlate the live pool and V8 counters with the two 512 MiB dataspaces
+
+I compiled private probes for the main browser document and the Folio state receiver. Their samples were taken inside the same boot as the physical allocation trace. The later public-page experiment exercised the keyboard and mouse after the PS/2 quota fix. Both are runtime Qt-free diagnostics linked against locally compiled Chromium objects from the earlier Qt-configured graph.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> oh so we don't fully know if they're actually used, it's just reserved by chromium up front.
+
+> yeah the slow execution is because of all the C++ processes, maybe scope to -j5 or so? to have a few cores to do stuff
+
+**Assistant interpretation** — Measure assigned superpages and actual heap counters as well as the cost to the PD. Keep compiler jobs below the number of available host CPUs.
+
+**Inferred user intent** — Separate a concrete optimization opportunity from speculation about the JavaScript working set. Keep the host usable while this large build runs.
+
+**Commit (code)** — `9fb33f2` sets five Ninja jobs. `70c179b` changes the PC PS/2 component quota. `34684a5` adds a native pool for a separate experiment.
+
+### What I did
+
+- Compiled [the observer and document](../scripts/11-heap/build.py), substituted them in private links and packed the seL4 desktop with the allocation-tracing core. Compared `desk-heap.img` and `desk-heap-ps2.img` using the SHA-256 lists from disk readback. Captured a local page and an Amazon landing page.
+
+### Why
+
+- The manager and V8 count different resources. We need the same program, kernel and milestones to interpret the readings.
+
+### What worked
+
+- At local load the browser reported 8 MiB regular pool occupancy, zero BRP, 1,687,552 bytes committed to Blink and 1,502,640 bytes in its main isolate's heap. Folio's first state reported 18 MiB regular occupancy and 4,324,264 bytes of V8 heap in use. A later browser on Amazon reported 42 MiB regular occupancy, 18,886,656 bytes committed to Blink and 17,215,736 bytes in use on its main V8 heap. See [the landing page](../../GENODE-010--integrated-browsing-and-service-recovery/sources/screenshots/heap-ps2-storefront.png).
+
+### What didn't work
+
+- The first instrumented boot requested another 6 KiB for PS/2 and the UI did not accept input. The second boot hit `ChildThreadImpl::EnsureConnected()` and subsequent illegal reads. Restarting only the browser in the Sculpt component graph restored the page. The start and landing measurements belong to different boots and the latter follows that restart.
+
+### What I learned
+
+- The 512 MiB pool is physically backed up front. Only a fraction of its superpages were assigned at either observation. The browser PD at the [last complete report before the fourth frame](../../GENODE-010--integrated-browsing-and-service-recovery/sources/ram-heap-store.txt) used 859.05 MiB. These figures overlap.
+
+### What was tricky to build
+
+- I changed the 1 MiB PS/2 donation to the next whole MiB used in the PC option for small services. The new boot accepted function keys, a pointer click and the search text. The two manifests compared equal across all 41 files. The quota setting is in the boot configuration.
+
+### What warrants a second pair of eyes
+
+- Verify the renderer callback runs on the owning main thread. The browser sample is taken on main-frame load. The panel uses the paint and state callbacks. Neither call forces a garbage collection or measures other isolates.
+
+### What should be done in the future
+
+- Use the same settings to test the [native memory implementation](../../GENODE-012--sparse-backing-for-chromium-memory-pools-on-genode/index.md). Record loading errors separately from changed memory use.
+
+### Code review instructions
+
+- Read [sample.h](../scripts/11-heap/sample.h), [the raw resource replay](../sources/10-desktop.txt), [the start report](../../GENODE-010--integrated-browsing-and-service-recovery/sources/ram-heap-start.txt) and [the corresponding frame](../../GENODE-010--integrated-browsing-and-service-recovery/sources/screenshots/heap-idle.png). Inspect the private leader object in the link response before interpreting any result.
+
+### Technical details
+
+- The corrected boot image SHA-256 is `433664e41f190e91ed2b89d10f41b36b52d10bf2757dd8e82ce21e97cc663aa2`. On a host exposing eight logical CPUs, I interrupted `blink05` after step 2,271/3,903. I regenerated the graph with the allocator changes and started `blink06` with `nice -n 10 ninja -j5`. I checked the five compiler processes and their priorities. The graph regenerated some V8 outputs. Its remaining count was 2,227 rather than the prior estimate of 1,632.

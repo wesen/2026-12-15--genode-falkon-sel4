@@ -1,0 +1,26 @@
+Dynamic imports also exported by the routed Genode libc. No call counts.
+41569c965fe27b8a84a19b2ef5468f7a4b2c8c5b05aeb2ee2f5064a030a73217 depot/cproc/bin/x86_64/libc/2026-10-27-a/libc.lib.so
+cacac56605c4b1d69fa0616cf55972db815e6ebe78b71343bd78037a6a6edc2a depot/lab/bin/x86_64/web_browser/local/web_browser
+desk_browser unique dynamic imports 618 matching libc exports 294
+  memory mmap munmap madvise
+  threads pthread_create pthread_mutex_lock pthread_cond_wait pthread_key_create
+  clock clock_gettime nanosleep
+  files open fstat read write fcntl pipe
+  events poll select kqueue kevent
+  network socket connect recvmsg getaddrinfo
+  process fork setrlimit sysctl dlopen
+351098a3042c7805a68e6b61b42bfd668f0dae9561252bb314006e756025d48b depot/lab/bin/x86_64/blink_window/local/blink_window
+desk_folio unique dynamic imports 495 matching libc exports 250
+  memory mmap munmap madvise
+  threads pthread_create pthread_mutex_lock pthread_cond_wait pthread_key_create
+  clock clock_gettime nanosleep
+  files open fstat read write fcntl pipe
+  events poll select
+  network socket connect recvmsg getaddrinfo
+  process sysctl
+7f430de10b1a975dced348323b1f327969f2501f2067395a95f85034acd686cb depot/lab/bin/x86_64/js_service/local/js_service
+js_store unique dynamic imports 292 matching libc exports 132
+  memory mmap munmap madvise
+  threads pthread_create pthread_mutex_lock pthread_cond_wait
+  clock clock_gettime
+  files open fstat write

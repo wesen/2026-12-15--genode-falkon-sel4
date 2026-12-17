@@ -144,3 +144,61 @@ The roadmap now has a design and implementation workspace for each of GENODE-006
 ### Technical details
 
 - The upload tool reported `OK: uploaded GENODE-005 - Building a Qt-free Chromium desktop for Genode.pdf -> /ai/2026/12/17/GENODE-005`. This is a cloud receipt. Physical tablet synchronization was not observed. The verified article file is `Research/2026/12/17/ARTICLE - Running independent JavaScript services on seL4 with Genode and V8.md`.
+
+## Step 3: Specify the final demonstration and include physical memory in the measurements
+
+The existing milestones describe real progress in separate images. I wrote down which tests must pass in one image for us to call the desktop demonstration complete. The measurements also justify a separate memory milestone.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> ok, do you have enough tickets and design docs to cover the work ahead of you? what would you call a "done" state / what's your goal?
+
+> what's the posix facing code that's left / who's doing the posix layer?
+
+**Assistant interpretation** — Make completion independently checkable and identify the remaining interfaces.
+
+**Inferred user intent** — Keep the modular desktop and substantial browsing as the main result. Avoid confusing a successful laboratory control with a final deployment.
+
+**Commit (code)** — `34684a5` in genode-sculpt begins GENODE-012.
+
+### What I did
+
+- Extended the [roadmap](../index.md) with an integrated test and [GENODE-012](../../GENODE-012--sparse-backing-for-chromium-memory-pools-on-genode/index.md).
+
+### Why
+
+- Early Chromium objects, a new GN configuration and a separate renderer have different assurance levels. They must be labeled on every result.
+
+### What worked
+
+- The independent service and workspace milestones have tested recovery cases and published reports. A native browser can already offer a public document to the workspace.
+
+### What didn't work
+
+- A collection of partial runs cannot certify the independent final GN closure. A successful disposable sign-in does not certify an authenticated Amazon session.
+
+### What I learned
+
+- Matching the binary exports to the routed Genode libc makes the POSIX dependency inventory concrete.
+
+### What was tricky to build
+
+- The browser can exercise a complete catalog sequence on a second site even if a particular Amazon response has a continuation step. The two outcomes must be reported separately.
+
+### What warrants a second pair of eyes
+
+- Verify the independent build identity, shared disk and network routes on the final machine.
+
+### What should be done in the future
+
+- Keep sign-in to the controlled origin. Track landing, search, product, sign-in and authenticated pages individually.
+
+### Code review instructions
+
+- Follow the [acceptance run](../index.md#one-integrated-acceptance-run) against the evidence in each milestone.
+
+### Technical details
+
+- The reference display is 1920 × 1080. The paired desktop currently gives Web a 1024 × 932 content viewport.

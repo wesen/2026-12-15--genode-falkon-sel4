@@ -1,0 +1,69 @@
+Genode x86-64 seL4 diagnostic desktop, desk04, 2026-12-17
+
+This is a startup sample with the browser on a local page. The keyboard
+and mouse were unavailable. Eight PDs emitted 9,109 sequenced records,
+including eight opens. No closes or sequence gaps appeared. The trace
+covers allocations made by each PD's RAM dataspace factory. It excludes
+other PDs and does not count virtual reservations or heap objects.
+
+Run from the GENODE-006 ticket with the local serial log retained.
+
+python3 -B scripts/10-ram-dataspaces/ram_trace.py ../GENODE-010--integrated-browsing-and-service-recovery/sources/desk04.log --at-line 10948 --summary
+
+All amounts below are bytes. The last eight manager observations are at
+LF lines 10941–10948. Each process's balance was unchanged between its own
+report line and the end. The reports sample PD accounts asynchronously.
+
+PD                  Live RAM      Observed peak      Manager used     Used - live
+browser          712,314,880        712,364,032       714,661,888       2,347,008
+panel            652,656,640        656,883,712       654,356,480       1,699,840
+js_store          34,033,664         34,033,664        34,758,656         724,992
+js_monitor        33,894,400         33,894,400        34,611,200         716,800
+js_console        33,890,304         33,890,304        34,603,008         712,704
+js_notices        33,890,304         33,890,304        34,603,008         712,704
+js_bus               888,832            888,832           925,696          36,864
+depot_rom        406,675,456        406,675,456       406,855,680         180,224
+Selected       1,908,244,480                        1,915,375,616       7,131,136
+
+The browser and panel each hold one 536,870,912-byte dataspace, allocated
+at lines 9126 and 9697. Together these two allocations account for 78.66%
+of the graphical PDs' live backing. Each also holds one 67,108,864-byte
+dataspace (9451 and 9777). This second size matches V8's Genode x64 default
+code-range maximum (v8/src/common/globals.h:447, v8/src/heap/heap.cc:5476).
+Sizes and timing alone cannot identify the allocator inside a process.
+The panel state and browser loaded markers at 10103 and 10330 describe
+different instants. Use --at-line before comparing application counters.
+
+The [dynamic linker](../../../../../../genode/repos/base/src/lib/ldso/include/file.h#L367)
+allocates a private writable segment from ELF p_memsz. The two staged
+binaries match the build hashes in heaplink01.log. Their RW LOAD sizes
+rounded to 4 KiB match 11,862,016 for web_browser (3372) and 8,667,136 for
+blink_window (8758). Subtracting these and the two large allocations from
+each graphical PD leaves 96,473,088 and 40,009,728 bytes respectively.
+
+The separate depot_rom balance includes allocations matching the rounded
+executable lengths of web_browser, blink_window and js_service at 449,
+475 and 501 (203,100,160, 126,570,496 and 14,413,824 bytes). Three more
+10,719,232-byte allocations at 5474, 5558 and 9210 match the three staged
+icudtl.dat files under lab/raw/{web_browser,blink_window,js_service}/local.
+Each file was 10,717,680 bytes with the same SHA-256. A single shared ROM
+could save 20.45 MiB if these mappings correspond to those files. Confirm
+by changing only the ROM routes and comparing another trace.
+
+PS/2 detected the keyboard and mouse at 356 and 359, then requested 6K at
+363. The [session budget](../../../../../../genode/repos/base/include/base/service.h#L163)
+deducts sizeof(SESSION) plus allocator overhead. The compiled PD object
+sizes in Local_service<Pd_session_component>::budget_adjusted_args were
+91,296 B at 128 MiB capacity, 120,736 B at 256 MiB, and 120,776 B in this
+diagnostic. The first change adds 29,440 B to the session object. The
+observer adds 40 B. The [6K request](../../../../../../genode/repos/base/src/lib/base/component.cc#L186)
+can represent a full ROM donation. The log does not name the exact session.
+A 32 KiB increase covers the measured object growth in whole pages. The
+[manager](../../../../../../genode/repos/gems/src/app/sculpt_manager/deploy.h#L86)
+can instead grow a child with a configured max_ram. Check actual input
+events in the retest. No selector flush occurred during this boot. The
+depot ROM PD logged 80 RAM and one CAP mapping-cache flush. AHCI logged
+one CAP flush. A quota differential alone is not proof of a memory leak.
+
+[Measurement and controls](../scripts/10-ram-dataspaces/README.md)
+[Private guest proof](10-ram-probe.txt)

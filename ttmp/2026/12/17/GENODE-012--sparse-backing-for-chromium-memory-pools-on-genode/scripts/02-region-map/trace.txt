@@ -1,0 +1,32 @@
+Serial SHA-256 500f543165fbb2444bb8dd9f3a813c88bddfb95482fde372ce5bb3fe77b5b55c
+Line  Phase                   PD_used   PD_limit  Caps  Cap_limit   RDS_live  2MiB
+ 147  begin                     712704   66904668    21       2023     696320     0
+ 148  reserved                  712704   62644828    21       1507     696320     0
+ 150  one-superpage            2809856   62644828    22       1507    2793472     1
+ 162  three-superpages         7016448   62644828    27       1505    6991872     3
+ 165  distant-only             2822144   62644828    25       1505    2797568     1
+ 169  unreserved                724992   62644828    24       1505     700416     0
+ 182  startup-765              5001216   62644828    46       1505    4935680     2
+ 195  reclaimed                 724992   62644828    24       1505     700416     0
+ 270  regular-18MiB           20148224   62644828   167       1505   19841024     9
+ 345  regular-released          724992   62644828    24       1505     700416     0
+ 348  dense-empty               757760   62644828    29       1505     733184     0
+ 472  dense-30MiB             33128448   62644828   267       1505   32632832    15
+ 514  dense-40MiB             43921408   62644828   347       1505   43266048    20
+ 556  dense-50MiB             54710272   62644828   426       1505   53899264    25
+ 639  dense-shrink-30MiB      33140736   62644828   270       1505   32636928    15
+ 764  dense-released            761856   62644828    30       1505     733184     0
+ 767  pressure-full            2859008   62644828    31       1505    2830336     1
+ 770  pressure-rollback        2859008   62644828    31       1505    2830336     1
+ 774  pressure-retry-freed      761856   62644828    30       1505     733184     0
+ 777  released                  724992   66904668    24       2021     700416     0
+ 780  repeated                  724992   66904668    24       2021     700416     0
+ 766  Pool pressure aliases=30318
+ 782  Calibration pages=0 extra_ram=0 extra_caps=0
+ 790  Calibration pages=512 extra_ram=24576 extra_caps=7
+ 794  Calibration pages=765 extra_ram=65536 extra_caps=12
+ 806  Calibration pages=1536 extra_ram=172032 extra_caps=25
+ 807  Calibration bound=caps
+ 808  Calibration pages=30321 extra_ram=4194304 extra_caps=512
+Data pages checked at peak 12625, guard-page READ faults 175
+RAM denial, RM exhaustion, release and repeat PASS
