@@ -8,6 +8,14 @@ DocType: design-doc
 Intent: long-term
 Owners: []
 RelatedFiles:
+    - Path: abs:///home/manuel/code/others/sculpt-lab/source/repos/gems/experiments/js_services/raw/console.js
+      Note: Local JS evaluation and edit proposal
+    - Path: abs:///home/manuel/code/others/sculpt-lab/source/repos/gems/experiments/js_services/raw/store.js
+      Note: Collection updates and acknowledgments
+    - Path: abs:///home/manuel/code/others/sculpt-lab/source/repos/gems/experiments/js_services/src/app/js_service/main.cc
+      Note: Standalone V8 and Report/ROM integration
+    - Path: abs:///home/manuel/code/others/sculpt-lab/source/repos/gems/sculpt/option/js_services
+      Note: Private broker and disk route
     - Path: repo://ttmp/2026/12/17/GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/design-doc/01-building-a-qt-free-chromium-desktop-for-genode.md
       Note: Shared intern guide and roadmap
 ExternalSources: []
