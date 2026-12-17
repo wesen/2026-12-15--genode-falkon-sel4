@@ -15,3 +15,7 @@ Folio source and host preview tests passed in 8ca3013. The new panel is staged f
 ## 2026-12-17
 
 Booted Folio, corrected the direct focus route and consumed the shortcut before entering Console. Ran the real four-service replay, including persistence and a store restart that revealed stale startup reporting.
+
+## 2026-12-17
+
+Rebuilt the shared sandbox library at Genode 98beac9, preserved the edit through store replacement, verified every field in the 477-byte record and read it back in a new seL4 guest.

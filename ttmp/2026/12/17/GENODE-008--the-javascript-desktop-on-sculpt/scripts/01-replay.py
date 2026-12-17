@@ -83,7 +83,7 @@ if args.phase == "setup":
 elif args.phase == "resume":
     seen("js_store] restore revision=4 items=3")
     seen("js_store] replay revision=4 items=3")
-    actions(shot("recovered"), "sendkey e", "wait:0.6", "sendkey tab",
+    actions(shot("recovered"), "sendkey tab",
             "wait:0.6", "sendkey tab", "wait:0.9", "sendkey ret", "wait:3")
     seen("blink collection revision=5 items=3")
     actions(shot("saved"), "sendkey 3", "wait:1.5", shot("replacement"))

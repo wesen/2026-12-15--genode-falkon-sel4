@@ -56,7 +56,7 @@ cursor = iter(selected)
 for step in steps:
     assert any(step in s for s in cursor), step
 for line in lines:
-    if re.search(r"^(?:[0-9a-f]{64}  |blink_window NEEDED|js_service NEEDED|Checked |\d+ .*\.sha256|Booting all finished|Genode sculpt-|boot module 'init'|.*using boot framebuffer:)", line):
+    if re.search(r"^(?:[0-9a-f]{64}  |blink_window NEEDED|js_service NEEDED|Checked |\d+ .*\.sha256|Booting all finished|Genode sculpt-|boot module 'init'|boot module 'sandbox[.]lib[.]so'|.*using boot framebuffer:)", line):
         print(line)
 for line in selected:
     print(line)

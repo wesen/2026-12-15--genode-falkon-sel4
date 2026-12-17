@@ -1,0 +1,33 @@
+Booting all finished, dropped to user space
+boot module 'sandbox.lib.so' (580928 bytes)
+boot module 'init' (438912 bytes)
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> boot_fb] using boot framebuffer: 1024x768x32 @ 0xfd000000 type=1 pitch=4096 -> 1024x768
+[init -> runtime -> js_console] standalone V8 12.2.281.28 role=console
+[init -> runtime -> js_monitor] standalone V8 12.2.281.28 role=monitor
+[init -> runtime -> js_store] standalone V8 12.2.281.28 role=store
+[init -> runtime -> js_notices] standalone V8 12.2.281.28 role=notices
+[init -> runtime -> js_store] restore revision=5 items=3
+[init -> runtime -> js_notices] notice revision=5 Collection restored
+[init -> runtime -> panel] blink starting panel 1024x768
+[init -> runtime -> panel] blink Blink ICU ready
+[init -> runtime -> panel] blink Blink resources ready
+[init -> runtime -> panel] blink Blink controller and V8 initialized
+[init -> runtime -> panel] blink Blink installing HTML
+[init -> runtime -> panel] blink Blink main world bound
+[init -> runtime -> panel] blink Blink retained the application model and DOM element
+[init -> runtime -> panel] blink view Library
+[init -> runtime -> panel] blink Folio mounted
+[init -> runtime -> panel] blink Blink inline HTML parsed
+[init -> runtime -> panel] blink Blink first frame, paint ops 109
+[init -> runtime -> panel] blink first frame panel
+[init -> runtime -> panel] blink Blink model and DOM identity verified
+[init -> runtime -> panel] blink collection revision=5 items=3
+[init -> runtime -> panel] blink Blink state callback ran in the original main world
+[init -> runtime -> panel] blink view Console
+[init -> runtime -> js_console] evaluated seq=1
+warning count 'mapping cache full' 152
+warning count 'minherit: minherit not implemented' 5
+warning count 'attempt to handle the same signal context twice' 2
+warning count 'munmap: failed' 1
+PASS cold startup

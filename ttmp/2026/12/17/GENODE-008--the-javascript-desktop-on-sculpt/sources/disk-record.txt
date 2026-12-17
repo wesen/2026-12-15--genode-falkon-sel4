@@ -1,0 +1,23 @@
+No errors were found on the image.
+16/16592 = 0.10% allocated, 81.25% fragmented, 0.00% compressed clusters
+Image end offset: 1441792
+debugfs 1.47.0 (5-Feb-2023)
+verified /recall/js_store/recall/collection.json 477 bytes 3a2690318b41f33c560448ac95f0d527b44d1e8929b916714a15b989389ae7bd
+revision 5 ack sequence 5
+[
+  {
+    "url": "https://genode.org/documentation",
+    "title": "Genode documentation",
+    "note": "Check keyboard focus and GUI routing."
+  },
+  {
+    "url": "https://sel4.systems/",
+    "title": "The seL4 microkernel",
+    "note": "Read the kernel reference before the next boot."
+  },
+  {
+    "url": "https://v8.dev/docs/embed",
+    "title": "Embedding V8",
+    "note": "Trace the call from JavaScript to the native host. Compare it with the console."
+  }
+]

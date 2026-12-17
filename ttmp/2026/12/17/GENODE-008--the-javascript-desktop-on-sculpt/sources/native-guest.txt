@@ -1,0 +1,71 @@
+Booting all finished, dropped to user space
+boot module 'sandbox.lib.so' (580928 bytes)
+boot module 'init' (438912 bytes)
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> boot_fb] using boot framebuffer: 1024x768x32 @ 0xfd000000 type=1 pitch=4096 -> 1024x768
+[init -> runtime -> js_console] standalone V8 12.2.281.28 role=console
+[init -> runtime -> js_notices] standalone V8 12.2.281.28 role=notices
+[init -> runtime -> js_store] standalone V8 12.2.281.28 role=store
+[init -> runtime -> js_monitor] standalone V8 12.2.281.28 role=monitor
+[init -> runtime -> js_store] restore revision=0 items=0
+[init -> runtime -> js_notices] notice revision=0 Ready to save
+[init -> runtime -> panel] blink starting panel 1024x768
+[init -> runtime -> panel] blink Blink ICU ready
+[init -> runtime -> panel] blink Blink resources ready
+[init -> runtime -> panel] blink Blink controller and V8 initialized
+[init -> runtime -> panel] blink Blink installing HTML
+[init -> runtime -> panel] blink Blink main world bound
+[init -> runtime -> panel] blink Blink retained the application model and DOM element
+[init -> runtime -> panel] blink view Library
+[init -> runtime -> panel] blink Folio mounted
+[init -> runtime -> panel] blink Blink inline HTML parsed
+[init -> runtime -> panel] blink Blink first frame, paint ops 109
+[init -> runtime -> panel] blink first frame panel
+[init -> runtime -> panel] blink Blink model and DOM identity verified
+[init -> runtime -> panel] blink collection revision=0 items=0
+[init -> runtime -> panel] blink Blink state callback ran in the original main world
+[init -> runtime -> js_store] committed bytes=212
+[init -> runtime -> js_store] save revision=1 items=1
+[init -> runtime -> panel] blink Blink model and DOM identity verified
+[init -> runtime -> panel] blink collection revision=1 items=1
+[init -> runtime -> js_notices] notice revision=1 Saved to collection
+[init -> runtime -> js_store] committed bytes=332
+[init -> runtime -> js_store] save revision=2 items=2
+[init -> runtime -> js_notices] notice revision=2 Saved to collection
+[init -> runtime -> panel] blink Blink model and DOM identity verified
+[init -> runtime -> panel] blink collection revision=2 items=2
+[init -> runtime -> js_store] committed bytes=451
+[init -> runtime -> js_store] save revision=3 items=3
+[init -> runtime -> panel] blink Blink model and DOM identity verified
+[init -> runtime -> panel] blink collection revision=3 items=3
+[init -> runtime -> js_notices] notice revision=3 Saved to collection
+[init -> runtime -> panel] blink view Console
+[init -> runtime -> js_console] evaluated seq=1
+[init -> runtime -> js_console] evaluated seq=2
+[init -> runtime -> js_console] evaluated seq=3
+[init -> runtime -> js_store] committed bytes=448
+[init -> runtime -> js_store] edit revision=4 items=3
+[init -> runtime -> js_notices] notice revision=4 Note updated
+[init -> runtime -> panel] blink Blink model and DOM identity verified
+[init -> runtime -> panel] blink collection revision=4 items=3
+[init -> runtime -> js_console] evaluated seq=4
+[init -> runtime -> panel] blink view System
+[init -> runtime -> panel] blink view Library
+[init -> runtime -> js_store] standalone V8 12.2.281.28 role=store
+[init -> runtime -> js_store] restore revision=4 items=3
+[init -> runtime -> panel] blink Blink model and DOM identity verified
+[init -> runtime -> panel] blink collection revision=4 items=3
+[init -> runtime -> js_store] replay revision=4 items=3
+[init -> runtime -> panel] blink Blink model and DOM identity verified
+[init -> runtime -> panel] blink collection revision=4 items=3
+[init -> runtime -> js_store] committed bytes=477
+[init -> runtime -> js_store] edit revision=5 items=3
+[init -> runtime -> js_notices] notice revision=5 Note updated
+[init -> runtime -> panel] blink Blink model and DOM identity verified
+[init -> runtime -> panel] blink collection revision=5 items=3
+[init -> runtime -> panel] blink view System
+warning count 'mapping cache full' 109
+warning count 'minherit: minherit not implemented' 6
+warning count 'attempt to handle the same signal context twice' 3
+warning count 'munmap: failed' 1
+PASS interaction, restart and subsequent save

@@ -134,3 +134,62 @@ Two separate defects appeared. The GUI route picked the wrong label for a deploy
 ### Technical details
 
 - The input document hash changed from `35d31b174a2bebdb4d6bac4d10060c1fffc2641af1535f10cbdf2225945d8819` to `f1abff3cc229311975147f577770cbefa94ad31f1cb47811af5aa3eb89248410` after canceling the shortcut. The host replay in Chrome 138.0.7204.168 completed eight store operations and four console evaluations. The image readback scanned 20 ELF files and matched all 22 binary archive files.
+
+## Step 3: Report the actual child start and recover a draft through a store replacement
+
+The new store announced that it had restored three items and replayed the last request. Folio still disabled Save and displayed an offline banner. These were observations from two sources. The store reported its own work. The monitor read the runtime parent's report. Replacing a second service made the store appear healthy and moved the incomplete marker to the other process.
+
+I changed the point at which Genode reports a started child. I repeated the full interaction twice, stopped the second guest, compared each saved field with the original fixture and started a third guest against the closed overlay. That guest restored all three notes and evaluated one expression without committing a write.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Verify a substantial HTML application, including what the user can keep doing while a service is replaced.
+
+**Inferred user intent** — Retain the onscreen edit and let the user save it after the replacement becomes available. Check the disk independently of the application UI.
+
+**Commit (code)** — `98beac9cbc377ec15dd0071020ff947dff474e76` in `repos/os/src/lib/sandbox/child.h` and `repos/gems/sculpt/workspace-pc.sculpt`.
+
+### What I did
+
+- Used `scripts/01-replay.py` for the 1024 × 768 guest. Added the Genode, seL4 and V8 pages, evaluated four expressions, edited through the console and typed a second edit in Library. Used the actual Sculpt restart circle for `js_store`. Kept the same editor and waiting draft in memory. Inspected the status panel before and after. Saved the note with Tab, Tab, Enter.
+- Compared `ws02`, `ws03`, `ws04` and `ws05` in [the restart matrix](../sources/restart-matrix.txt). In `ws02` the second configuration change was a restart of `js_notices`. I left the other services alone in the remaining runs.
+- Checked every item with `scripts/03-readback.py ../folio-verified.qcow2` after QEMU stopped. Reopened the same overlay under `ws05cold`. Ran `items.map(i => i.note)` in the new console.
+
+### Why
+
+- `Sandbox::Child::try_start` checks `_child.active()` at configuration time. Asynchronous environment sessions may finish later. `report_state` still emitted the incomplete state for `RAM_INITIALIZED`. Marking it alive at the actual thread start and requesting an update removes the need for the next configuration change.
+
+### What worked
+
+- The [corrected guest](../sources/native-guest.txt) launched one panel, one console, one monitor, one notification service and two successive store instances. The store restored revision 4, replayed revision 4, then wrote revision 5. The DOM and Redux object checks ran on every collection notification. The [System view](../sources/screenshots/verified-replacement.png) displayed version 1 for the store and 0 for the other five rows.
+- The [closed disk](../sources/disk-record.txt) contained 477 bytes with sequence 5, revision 5 and exactly three matching items. The [cold run](../sources/cold-guest.txt) read them and made no changes. The [new console](../sources/screenshots/verified-readback.png) displayed all three notes.
+
+### What didn't work
+
+- Rebuilding `init` alone changed its boot size to 438,944 bytes but left `sandbox.lib.so` at 580,904. The [incorrect status](../sources/screenshots/folio-later.png) persisted. `readelf -d` on `monitor` pointed to the shared library. Building `lib/sandbox` brought that module to 580,928 bytes. A first replay of that image recorded 478 bytes. The first exact-match assertion failed. The [saved field](../sources/screenshots/native-saved.png) showed a final `e` after the period. The editor had retained focus, so the supposedly redundant edit shortcut inserted text. I removed the keystroke and used a fresh overlay. I kept the expected fixture unchanged.
+
+### What I learned
+
+- A component can start successfully while its parent's lifecycle report remains stale. Continued editing and the data returned by another process establish separate properties. The byte-level check detected a mistake that the revision counter could not.
+
+### What was tricky to build
+
+- The script must await real state transitions and let the operator identify the service on the live graph. Its repeatable sequence ends before the destructive gesture. I checked the highlighted service and circle manually before each click. I used the actual focus remaining in the editor on return.
+
+### What warrants a second pair of eyes
+
+- Review the callback at the shared sandbox layer because other Genode users of this library can see the change. Only the pending startup state changes. The monitor still reports an exit, a stalled dependency or missed heartbeats independently. Review the 109 and 152 mapping-cache warnings in the two final runs, the nested signals and a failed munmap lookup in each. No observed failure followed them in the tested operations.
+
+### What should be done in the future
+
+- Retest with the independent GN archive when it completes. The current qualified client still links earlier source-built Chromium objects from the WebEngine build, with no Qt runtime. The integrated desktop must also verify separate browser replacement and a cold reload after an offered page.
+
+### Code review instructions
+
+- Compare [the stale process report](../sources/screenshots/focus-metrics-second.png) with [the corrected version](../sources/screenshots/verified-replacement.png). Check `repos/os/src/lib/sandbox/child.{h,cc}`, `repos/gems/experiments/js_services/src/app/js_service/main.cc` and the deployment build line. The native proof and the cold proof have distinct launch counts and order checks in `scripts/02-check.py`.
+
+### Technical details
+
+- Raw image `a2f40a5b8765e92dcac201f2aba8c54d0a4859d2fae246510afe85d7fdcb5a07`. Both corrected runs use the same raw disk and separate writable overlays. The file digest varies with the randomly generated editor identity. The [disk check](../scripts/03-readback.py) compares the actual item strings, identity presence, sequence and revision. The hardware presented by QEMU used q35, KVM, one vCPU, 8192 MiB and an XRGB display with pitch 4096.
