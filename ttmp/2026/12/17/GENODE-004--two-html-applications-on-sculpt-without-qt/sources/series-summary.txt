@@ -1,0 +1,7 @@
+Verified 90 Beta additions from 100 to 1000, Beta exit, Alpha 42, Alpha exit.
+alpha 22 PD samples from immediately before first input to before Beta exit
+  bytes first/last/min/max 37896192 37896192 37896192 37896192
+  caps  first/last/min/max 418 418 418 418
+beta 22 PD samples from immediately before first input to before Beta exit
+  bytes first/last/min/max 37896192 37904384 37896192 37904384
+  caps  first/last/min/max 418 420 418 420

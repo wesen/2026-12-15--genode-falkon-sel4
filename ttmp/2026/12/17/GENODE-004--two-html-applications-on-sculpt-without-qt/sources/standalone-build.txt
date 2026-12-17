@@ -1,0 +1,12 @@
+Initial standalone build in build/native-v8
+Done. Made 1641 targets from 363 files in 442ms
+[2107/2115] LINK host/mksnapshot
+[2108/2115] ACTION //v8:run_mksnapshot_default(//genode:target)
+[2115/2115] AR obj/v8/libv8_monolith.a
+Refresh with C++ only TLS flag and final client link
+Done. Made 1641 targets from 363 files in 879ms
+[26/26] AR obj/v8/libv8_monolith.a
+    LINK     native_html
+Fresh GN bootstrap and V8 generation in build/native-clean
+[200/200] LINK gn
+Done. Made 1641 targets from 363 files in 1646ms

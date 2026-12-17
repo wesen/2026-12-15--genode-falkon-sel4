@@ -1,0 +1,15 @@
+Last PD samples before beta close
+  depot_rom 40243200 bytes (38.38 MiB) 121 caps
+  html_alpha 36360192 bytes (34.68 MiB) 59 caps
+  html_beta 36360192 bytes (34.68 MiB) 59 caps
+Last PD samples before alpha close
+  depot_rom 40243200 bytes (38.38 MiB) 107 caps
+  html_alpha 36360192 bytes (34.68 MiB) 59 caps
+Verified guest event order [('beta', 110), ('alpha', 42), ('beta', 'exit'), ('alpha', 43), ('alpha', 'exit')]
+hw 1->2: [0, 1982] changed pixels, ['beta']
+hw 2->3: [0, 0] changed pixels, []
+hw 3->4: [1448, 0] changed pixels, ['alpha']
+hw 4->5: [0, 0] changed pixels, []
+hw 5->6: [0, 222720] changed pixels, ['beta']
+hw 6->7: [801, 0] changed pixels, ['alpha']
+hw 7->8: [222720, 0] changed pixels, ['alpha']

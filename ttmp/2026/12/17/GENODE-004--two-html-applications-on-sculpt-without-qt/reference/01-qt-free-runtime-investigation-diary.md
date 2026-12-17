@@ -425,3 +425,120 @@ See Step 1 for the original request.
 ### Technical details
 
 - The probe stops at `ninja -n` and the inventory. The output directory is independent of the application build. The only generated binaries it needs from the V8 work are host tools. The GN graph for the native demo still starts at `//v8:v8_monolith`.
+
+## Step 8: Link the independent V8 archive and compare the two disks and sixteen frames
+
+The standalone graph produced `libv8_monolith.a`. I linked the client using that library, rebuilt the two disks from the native manifest and repeated the short traces. The independent rebuild from a clean application directory was still compiling during these tests.
+
+The separate [seL4 run](../sources/sel4-replay.txt) and [base-hw run](../sources/hw-replay.txt) each used eight captures. All sixteen PNG files were byte-for-byte identical to their counterparts from the first native implementation.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**Assistant interpretation** — Build and verify a Qt-free version of the two HTML clients on Sculpt, with a guide before implementation.
+
+**Inferred user intent** — Keep HTML and real JavaScript responsible for the two independent applications and make the runtime dependencies auditable.
+
+**Commit (code)** — Genode `e0f1fc43202885fb2348217676490a0f2725f8fd`, following the GN definition in `ea373182347bc3dcaf054478f33d3a828de11032`. Research `aa38d68` records the separate Blink probe.
+
+### What I did
+
+- Ran `./tool/build-sculpt-source "$ticket/sources" native` from the Genode checkout. This bootstrapped GN from its sources, refreshed the existing target after moving the TLS flag out of C invocations, recompiled the client, verified the 95 binary dependency paths and checked the on-disk files.
+- Ran `node "$ticket/scripts/02-page.mjs"` and `python3 "$ticket/scripts/06-audit-v8.py"`. Compared the object extracted with `ar p` to the platform object built by the Genode compiler, inspected the rule and its compiler dependencies, checked five feature values and required the map to show the platform member in the final link.
+- Booted each guest in snapshot mode. Both opened with Beta focused. I selected Alpha with Meta+Tab on seL4 before the first recorded frame so both runs would start with the same focus orders as the corresponding older traces.
+
+### Why
+
+- The small guest, a working build and a tested independent rebuild are three different claims. Comparing all recorded PNGs makes it possible to distinguish changed appearance from a change to the executable that produces the same observer-visible behavior.
+
+### What worked
+
+- The initial engine build completed all 2,115 actions. The refreshed archive measured 53,281,518 bytes with 770 members. Its sole platform member and the separately produced target file had digest `6c66c28210cb49ad1b5e8be397e5744563edc821204a67ebdc8a06121e369455`, distinct from the Linux object. The linker map referenced this member. See [standalone audit](../sources/standalone-audit.txt).
+- Both disks had the same [32 binary files](../sources/native-binaries.sha256) and passed the check on 28 ELF files plus all depot names. The [seL4 capture](../sources/screenshots/sel4-final-04-ret.png) shows 42 and 110. Beta reached 120 after Alpha closed. In the [base-hw capture](../sources/screenshots/hw-final-07-ret.png) Alpha reached 43 after Beta closed. Each supervisor confirmed both exit codes were zero.
+
+### What didn't work
+
+- The old RNG and Wasm warnings disappeared, but each client still reported an unimplemented `minherit`. The short seL4 run had 16 mapping-cache warnings across services, including six saying `depot_rom out of RAM`. I kept these in the [numbered events](../sources/sel4-events.txt). The desktop preparation shell also logged unknown descriptors for `fcntl` and exited with value zero. The guest logs are not warning-free.
+
+### What I learned
+
+- `repos/base-sel4/src/core/include/vm_space.h` emits the cache warning while flushing the page-table registry. In the failed insertion path `_map_frame` tries the insertion again. The clients subsequently loaded and ran. The string alone does not diagnose exhaustion of all 8 GiB of guest RAM. The earlier V8 exception and these warnings originate in different layers.
+
+### What was tricky to build
+
+- The fresh linker produced a 16,296,280 byte client, down from 29,410,776 bytes, yet each seL4 client was charged 37,896,192 bytes versus the earlier 37,310,464. Depot ROM fell from 53,747,712 to 40,550,400 bytes. Keep code size, service charge and per-component usage separate when comparing the two implementations.
+
+### What warrants a second pair of eyes
+
+- Inspect `scripts/06-audit-v8.py` for the names checked, the selected Genode compiler command and the platform object comparison. The audit is bounded to the named files and build tools. It does not track every host file open or prove isolation against untrusted pages.
+
+### What should be done in the future
+
+- Finish the 90-submission run and the edited-input trace on the independent build. Compare the fresh build's artifacts and preserve the result even if some digests differ.
+
+### Code review instructions
+
+- From the ticket's `sources` directory run `sha256sum -c frame-pairs.sha256`, then `(cd reused-v8 && sha256sum -c ../frame-pairs.sha256)`. From the ticket root run `python3 scripts/04-check-native.py sel4 sources/sel4-events.txt` and repeat with `hw`. The checks also ran against the complete serial logs before extraction.
+
+### Technical details
+
+- `scripts/01-boot-native.sh` runs q35 with KVM, one CPU on seL4 and two on base-hw. The first two nonzero Enter changes were 1,448 pixels in Alpha and 1,982 in Beta, in the order determined by initial focus. The focus-only transitions changed zero pixels inside the measured client rectangles. The host, engine, client, ICU and disk identities are in [the build audit](../sources/standalone-audit.txt) and [disk readbacks](../sources/disks.txt).
+
+## Step 9: Repeat the edited form, pointer and four-digit tests with the independent client
+
+I started two fresh guests from the new disks. The initial focus was Beta in both. One run checked the series of 90 amounts on seL4. The other checked the blank input, edit, mouse and sibling lifetime on base-hw. The full runs and the reduced records passed their respective checkers.
+
+I also pushed the source revision to the private GitHub branch, verified the remote Git object name and checked it out in the clean submodule. I did not change the upstream Codeberg branch.
+
+### Prompt Context
+
+See Step 1 for the original request.
+
+**Assistant interpretation** — Build and verify a Qt-free version of the two HTML clients on Sculpt, with a guide before implementation.
+
+**Inferred user intent** — Keep HTML and real JavaScript responsible for the two independent applications and make the runtime dependencies auditable.
+
+**Commit (code)** — `e0f1fc43202885fb2348217676490a0f2725f8fd` on `github/sculpt-source`. The parent research commit pins that exact tree.
+
+### What I did
+
+- Recorded all 93 actions on seL4. The [ninetieth addition](../sources/screenshots/native-series-90-ret.png) makes the fourth digit visible. On base-hw I sent Backspace twice, Enter, 7 and Enter. I moved the pointer inside Add and pressed and released the left button. I closed Alpha, submitted Beta again and closed Beta.
+- Wrote `scripts/11-check-edits.py` and ran it on both builds. An ImageMagick RGB crop probe reproduced the same hash before and after the blank submission. Beta's submitted crop also matched its crop after the click on Alpha. The checker compares the complete event sequence and both client rectangles at the relevant times.
+
+### Why
+
+- A correct fixed increment is consistent with a hard-coded implementation. A user edit, validation of the empty value and repeated addition of the edited amount check the behavior of the page with new input. Reusing the same long sequence also exposes a change in resource usage while keeping the visible workload fixed.
+
+### What worked
+
+- All 90 values were present in order. Beta exited with zero, Alpha reached 42, then exited with zero. Across 22 manager samples per client, Alpha stayed at 37,896,192 bytes and 418 capabilities. Beta increased by 8,192 bytes and two capabilities, ending at 37,904,384 and 420. Frames 89, 90 and 92 matched the corresponding older PNGs byte for byte.
+- The [edited trace](../sources/edited-events.txt) recorded an unchanged empty form and counts 107, 42 and 114 in the expected order. Both parent exit records were zero. See [after the pointer press](../sources/screenshots/click-alpha-01-frame.png) and [the surviving counter](../sources/screenshots/edited-close-02-ret.png).
+
+### What didn't work
+
+- The two edited runs did not have byte-identical click and survivor images. The pointer landed at a different position in Alpha. A pixel comparison found exactly 178 different pixels in each pair, confined to columns 394 through 432 and rows 403 through 422. That area falls entirely in Alpha's button rectangle before closing. The remaining client was unaffected.
+
+### What I learned
+
+- The small measured growth in the active component is different from the earlier 280 KiB increase. Sample counts and pre-existing heap capacity can differ. Neither sequence by itself identifies the allocations responsible or establishes a long-term growth rate.
+
+### What was tricky to build
+
+- QEMU relative mouse motion depends on the current pointer state. I captured its position after the motions and verified that it lay inside the measured button before pressing it. Testing the post-press pixels inside Beta avoids treating pointer placement as a change to the second document.
+
+### What warrants a second pair of eyes
+
+- Inspect the status checks when the amount is empty and the explicit ordering of close and surviving input. Review `sources/series-summary.txt` and its input file `sources/series-events.txt` before drawing any conclusion about memory reclamation.
+
+### What should be done in the future
+
+- Finish the fresh build comparison and write the independent build and guest results into the companion guide and full articles. Preserve the original reMarkable PDF when uploading the revised edition.
+
+### Code review instructions
+
+- Run `python3 scripts/11-check-edits.py sources/edited-events.txt` and `python3 scripts/08-check-series.py sources/series-events.txt` from the ticket directory. Repeat with the files under `sources/reused-v8`. Check `git -C genode rev-parse HEAD` from the research repository.
+
+### Technical details
+
+- The pointer sequence in this run used `mouse_move -10 4`, `mouse_move -96 23` and `mouse_move 16 -16`. The observed pointer tip was near (394,408). I compared the frames using `convert … -depth 8 rgb:-` and grouped differing triplets by their position in 1024-pixel rows. The three retained series frames and the five edited snapshots with earlier equivalents support comparisons without the full capture stream.

@@ -1,0 +1,244 @@
+255 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> report -> log_terminal out of CAP
+365 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> leitzentrale -> nitpicker out of CAP
+366 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci out of CAP
+372 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=0 caps=1
+373 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=0 caps=1
+375 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=0 caps=1
+376 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=0 caps=1
+379 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=0 caps=1
+380 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=0 caps=1
+387 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=0 caps=1
+388 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=0 caps=1
+391 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+392 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=0 caps=1
+393 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=0 caps=1
+395 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of CAP
+399 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=2514944 caps=45
+400 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=2514944 caps=45
+403 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=2514944 caps=45
+404 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=2514944 caps=45
+406 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=2514944 caps=45
+407 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=2514944 caps=45
+410 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=2514944 caps=45
+411 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=5128192 caps=46
+414 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=5160960 caps=54
+415 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=5160960 caps=54
+419 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=5160960 caps=54
+420 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=5160960 caps=54
+423 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=5246976 caps=55
+424 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=5246976 caps=55
+427 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=5275648 caps=58
+428 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=5275648 caps=58
+430 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+431 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+432 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=5275648 caps=58
+433 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=5275648 caps=58
+436 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=6123520 caps=87
+437 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=6123520 caps=87
+440 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=6123520 caps=87
+441 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=6123520 caps=87
+443 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+444 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+445 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+446 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=6123520 caps=87
+447 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=6123520 caps=87
+449 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+450 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+451 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=6123520 caps=87
+452 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=6123520 caps=87
+454 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+455 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+456 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=6123520 caps=87
+457 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=6123520 caps=87
+459 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+460 [init -> runtime -> html_beta] native V8 12.2.281.28
+461 [init -> runtime -> html_alpha] native V8 12.2.281.28
+462 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=35024896 caps=285
+463 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=34652160 caps=194
+465 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=35352576 caps=365
+466 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=35352576 caps=365
+468 [init -> runtime -> html_beta] Warning: minherit: minherit not implemented
+469 [init -> runtime -> html_alpha] Warning: minherit: minherit not implemented
+470 [init -> runtime -> html_beta] native beta count=100 amount=10 status=Ready
+471 [init -> runtime -> html_beta] native loaded beta
+472 [init -> runtime -> html_alpha] native alpha count=41 amount=1 status=Ready
+473 [init -> runtime -> html_alpha] native loaded alpha
+491 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+492 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+495 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+496 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+498 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+499 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+501 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+502 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+505 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+506 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+508 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+509 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+511 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+512 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+514 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+515 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+517 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+518 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+520 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+521 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+523 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+524 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+526 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+527 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+529 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+530 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+532 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+533 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+535 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+536 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+538 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+539 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+541 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+542 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+544 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+545 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+547 [init -> runtime -> html_beta] native beta count=110 amount=10 status=Input received
+548 [init -> runtime -> html_beta] native beta count=120 amount=10 status=Input received
+549 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+550 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+552 [init -> runtime -> html_beta] native beta count=130 amount=10 status=Input received
+553 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+554 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+556 [init -> runtime -> html_beta] native beta count=140 amount=10 status=Input received
+557 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+558 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+560 [init -> runtime -> html_beta] native beta count=150 amount=10 status=Input received
+561 [init -> runtime -> html_beta] native beta count=160 amount=10 status=Input received
+562 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+563 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+565 [init -> runtime -> html_beta] native beta count=170 amount=10 status=Input received
+566 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+567 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+569 [init -> runtime -> html_beta] native beta count=180 amount=10 status=Input received
+570 [init -> runtime -> html_beta] native beta count=190 amount=10 status=Input received
+571 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+572 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+574 [init -> runtime -> html_beta] native beta count=200 amount=10 status=Input received
+575 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+576 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+578 [init -> runtime -> html_beta] native beta count=210 amount=10 status=Input received
+579 [init -> runtime -> html_beta] native beta count=220 amount=10 status=Input received
+580 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+581 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+583 [init -> runtime -> html_beta] native beta count=230 amount=10 status=Input received
+584 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+585 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+587 [init -> runtime -> html_beta] native beta count=240 amount=10 status=Input received
+588 [init -> runtime -> html_beta] native beta count=250 amount=10 status=Input received
+589 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+590 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+592 [init -> runtime -> html_beta] native beta count=260 amount=10 status=Input received
+593 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+594 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+596 [init -> runtime -> html_beta] native beta count=270 amount=10 status=Input received
+597 [init -> runtime -> html_beta] native beta count=280 amount=10 status=Input received
+598 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+599 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+601 [init -> runtime -> html_beta] native beta count=290 amount=10 status=Input received
+602 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+603 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+605 [init -> runtime -> html_beta] native beta count=300 amount=10 status=Input received
+606 [init -> runtime -> html_beta] native beta count=310 amount=10 status=Input received
+607 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+608 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+610 [init -> runtime -> html_beta] native beta count=320 amount=10 status=Input received
+611 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+612 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+614 [init -> runtime -> html_beta] native beta count=330 amount=10 status=Input received
+615 [init -> runtime -> html_beta] native beta count=340 amount=10 status=Input received
+616 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+617 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+619 [init -> runtime -> html_beta] native beta count=350 amount=10 status=Input received
+620 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+621 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+623 [init -> runtime -> html_beta] native beta count=360 amount=10 status=Input received
+624 [init -> runtime -> html_beta] native beta count=370 amount=10 status=Input received
+625 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+626 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+628 [init -> runtime -> html_beta] native beta count=380 amount=10 status=Input received
+629 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+630 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+632 [init -> runtime -> html_beta] native beta count=390 amount=10 status=Input received
+633 [init -> runtime -> html_beta] native beta count=400 amount=10 status=Input received
+634 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+635 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+637 [init -> runtime -> html_beta] native beta count=410 amount=10 status=Input received
+638 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37904384 caps=420
+639 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+640 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=40546304 caps=165
+641 [init -> runtime -> html_beta] native beta count=420 amount=10 status=Input received
+642 [init -> runtime -> html_beta] native beta count=430 amount=10 status=Input received
+643 [init -> runtime -> html_beta] native beta count=440 amount=10 status=Input received
+644 [init -> runtime -> html_beta] native beta count=450 amount=10 status=Input received
+645 [init -> runtime -> html_beta] native beta count=460 amount=10 status=Input received
+646 [init -> runtime -> html_beta] native beta count=470 amount=10 status=Input received
+647 [init -> runtime -> html_beta] native beta count=480 amount=10 status=Input received
+648 [init -> runtime -> html_beta] native beta count=490 amount=10 status=Input received
+649 [init -> runtime -> html_beta] native beta count=500 amount=10 status=Input received
+650 [init -> runtime -> html_beta] native beta count=510 amount=10 status=Input received
+651 [init -> runtime -> html_beta] native beta count=520 amount=10 status=Input received
+652 [init -> runtime -> html_beta] native beta count=530 amount=10 status=Input received
+653 [init -> runtime -> html_beta] native beta count=540 amount=10 status=Input received
+654 [init -> runtime -> html_beta] native beta count=550 amount=10 status=Input received
+655 [init -> runtime -> html_beta] native beta count=560 amount=10 status=Input received
+656 [init -> runtime -> html_beta] native beta count=570 amount=10 status=Input received
+657 [init -> runtime -> html_beta] native beta count=580 amount=10 status=Input received
+658 [init -> runtime -> html_beta] native beta count=590 amount=10 status=Input received
+659 [init -> runtime -> html_beta] native beta count=600 amount=10 status=Input received
+660 [init -> runtime -> html_beta] native beta count=610 amount=10 status=Input received
+661 [init -> runtime -> html_beta] native beta count=620 amount=10 status=Input received
+662 [init -> runtime -> html_beta] native beta count=630 amount=10 status=Input received
+663 [init -> runtime -> html_beta] native beta count=640 amount=10 status=Input received
+664 [init -> runtime -> html_beta] native beta count=650 amount=10 status=Input received
+665 [init -> runtime -> html_beta] native beta count=660 amount=10 status=Input received
+666 [init -> runtime -> html_beta] native beta count=670 amount=10 status=Input received
+667 [init -> runtime -> html_beta] native beta count=680 amount=10 status=Input received
+668 [init -> runtime -> html_beta] native beta count=690 amount=10 status=Input received
+669 [init -> runtime -> html_beta] native beta count=700 amount=10 status=Input received
+670 [init -> runtime -> html_beta] native beta count=710 amount=10 status=Input received
+671 [init -> runtime -> html_beta] native beta count=720 amount=10 status=Input received
+672 [init -> runtime -> html_beta] native beta count=730 amount=10 status=Input received
+673 [init -> runtime -> html_beta] native beta count=740 amount=10 status=Input received
+674 [init -> runtime -> html_beta] native beta count=750 amount=10 status=Input received
+675 [init -> runtime -> html_beta] native beta count=760 amount=10 status=Input received
+676 [init -> runtime -> html_beta] native beta count=770 amount=10 status=Input received
+677 [init -> runtime -> html_beta] native beta count=780 amount=10 status=Input received
+678 [init -> runtime -> html_beta] native beta count=790 amount=10 status=Input received
+679 [init -> runtime -> html_beta] native beta count=800 amount=10 status=Input received
+680 [init -> runtime -> html_beta] native beta count=810 amount=10 status=Input received
+681 [init -> runtime -> html_beta] native beta count=820 amount=10 status=Input received
+682 [init -> runtime -> html_beta] native beta count=830 amount=10 status=Input received
+683 [init -> runtime -> html_beta] native beta count=840 amount=10 status=Input received
+684 [init -> runtime -> html_beta] native beta count=850 amount=10 status=Input received
+685 [init -> runtime -> html_beta] native beta count=860 amount=10 status=Input received
+686 [init -> runtime -> html_beta] native beta count=870 amount=10 status=Input received
+687 [init -> runtime -> html_beta] native beta count=880 amount=10 status=Input received
+688 [init -> runtime -> html_beta] native beta count=890 amount=10 status=Input received
+689 [init -> runtime -> html_beta] native beta count=900 amount=10 status=Input received
+690 [init -> runtime -> html_beta] native beta count=910 amount=10 status=Input received
+691 [init -> runtime -> html_beta] native beta count=920 amount=10 status=Input received
+692 [init -> runtime -> html_beta] native beta count=930 amount=10 status=Input received
+693 [init -> runtime -> html_beta] native beta count=940 amount=10 status=Input received
+694 [init -> runtime -> html_beta] native beta count=950 amount=10 status=Input received
+695 [init -> runtime -> html_beta] native beta count=960 amount=10 status=Input received
+696 [init -> runtime -> html_beta] native beta count=970 amount=10 status=Input received
+697 [init -> runtime -> html_beta] native beta count=980 amount=10 status=Input received
+698 [init -> runtime -> html_beta] native beta count=990 amount=10 status=Input received
+699 [init -> runtime -> html_beta] native beta count=1000 amount=10 status=Input received
+700 [init -> runtime -> html_beta] native closing beta
+701 [init -> runtime] child "html_beta" exited with exit value 0
+703 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+712 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+714 [init -> runtime -> html_alpha] native alpha count=42 amount=1 status=Input received
+716 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+719 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+720 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=40546304 caps=151
+721 [init -> runtime -> html_alpha] native closing alpha
+722 [init -> runtime] child "html_alpha" exited with exit value 0

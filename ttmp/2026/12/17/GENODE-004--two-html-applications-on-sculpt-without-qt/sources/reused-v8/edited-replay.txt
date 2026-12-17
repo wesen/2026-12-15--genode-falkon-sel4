@@ -1,0 +1,2 @@
+Beta empty, unchanged on Enter, then 7 and 107. Alpha 42, exit 0. Beta 114, exit 0.
+Client RGB checks passed for the empty form, edited submission, pointer and survivor.

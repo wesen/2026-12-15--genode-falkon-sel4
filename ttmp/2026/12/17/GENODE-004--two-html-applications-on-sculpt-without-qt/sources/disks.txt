@@ -1,0 +1,10 @@
+native_html NEEDED ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+Checked 28 ELF files and all depot paths for Qt
+32 ../source-native-sel4.img.sha256
+272f222be267beed9920003714e47753a3014138324093063aaed7d2ee0d95a1  depot/lab/bin/x86_64/native_html/local/native_html
+01a996aca12e2db856ef3179e9ced8a3bb8ef12c383459b052aef3dd398d5127  ../source-native-sel4.img
+native_html NEEDED ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+Checked 28 ELF files and all depot paths for Qt
+32 ../source-native-hw.img.sha256
+272f222be267beed9920003714e47753a3014138324093063aaed7d2ee0d95a1  depot/lab/bin/x86_64/native_html/local/native_html
+d4a64b80595970ab59ddea4754840391a388a121ac27a3e57711bbd9b640e081  ../source-native-hw.img

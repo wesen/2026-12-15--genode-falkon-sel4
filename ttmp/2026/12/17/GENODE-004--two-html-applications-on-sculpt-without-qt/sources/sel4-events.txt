@@ -1,0 +1,36 @@
+255 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> report -> log_terminal out of CAP
+360 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> leitzentrale -> nitpicker out of CAP
+365 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> leitzentrale -> nitpicker out of CAP
+366 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci out of CAP
+391 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+392 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of CAP
+429 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+461 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+470 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+471 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+472 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+473 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+477 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+478 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+482 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of RAM
+486 [init -> runtime -> html_alpha] native V8 12.2.281.28
+487 [init -> runtime -> html_beta] native V8 12.2.281.28
+488 [init -> runtime -> html_beta] Warning: minherit: minherit not implemented
+489 [init -> runtime -> html_alpha] Warning: minherit: minherit not implemented
+490 [init -> runtime -> html_beta] native beta count=100 amount=10 status=Ready
+491 [init -> runtime -> html_beta] native loaded beta
+492 [init -> runtime -> html_alpha] native alpha count=41 amount=1 status=Ready
+493 [init -> runtime -> html_alpha] native loaded alpha
+494 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> ahci-0.3.fs out of CAP
+574 [init -> runtime -> html_alpha] native alpha count=42 amount=1 status=Input received
+578 [init -> runtime -> html_beta] native beta count=110 amount=10 status=Input received
+579 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+580 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=37896192 caps=418
+581 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=40550400 caps=166
+582 [init -> runtime -> html_alpha] native closing alpha
+583 [init -> runtime] child "html_alpha" exited with exit value 0
+593 [init -> runtime -> html_beta] native beta count=120 amount=10 status=Input received
+597 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=37896192 caps=418
+599 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=40550400 caps=152
+600 [init -> runtime -> html_beta] native closing beta
+601 [init -> runtime] child "html_beta" exited with exit value 0

@@ -1,0 +1,20 @@
+210 [init -> runtime -> html_beta] native V8 12.2.281.28
+211 [init -> runtime -> html_alpha] native V8 12.2.281.28
+212 [init -> runtime -> html_beta] Warning: minherit: minherit not implemented
+213 [init -> runtime -> html_alpha] Warning: minherit: minherit not implemented
+214 [init -> runtime -> html_beta] native beta count=100 amount=10 status=Ready
+215 [init -> runtime -> html_beta] native loaded beta
+216 [init -> runtime -> html_alpha] native alpha count=41 amount=1 status=Ready
+217 [init -> runtime -> html_alpha] native loaded alpha
+281 [init -> runtime -> html_beta] native beta count=110 amount=10 status=Input received
+285 [init -> runtime -> html_alpha] native alpha count=42 amount=1 status=Input received
+286 [init -> runtime -> leitzentrale -> manager] duo html_beta bytes=36360192 caps=59
+287 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=36360192 caps=59
+288 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=40243200 caps=121
+289 [init -> runtime -> html_beta] native closing beta
+290 [init -> runtime] child "html_beta" exited with exit value 0
+306 [init -> runtime -> html_alpha] native alpha count=43 amount=1 status=Input received
+311 [init -> runtime -> leitzentrale -> manager] duo html_alpha bytes=36360192 caps=59
+312 [init -> runtime -> leitzentrale -> manager] duo depot_rom bytes=40243200 caps=107
+313 [init -> runtime -> html_alpha] native closing alpha
+314 [init -> runtime] child "html_alpha" exited with exit value 0
