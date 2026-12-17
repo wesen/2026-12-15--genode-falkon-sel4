@@ -1,0 +1,9 @@
+139c400ec4a1bf0474ebc71fa8d62fe6544bb370ede9ba613af4bea552fe385a  depot/lab/bin/x86_64/web_browser/local/web_browser
+vfs_qtwebengine_shm.lib.so Genode shared-memory VFS, no NEEDED entries
+web_browser NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+Checked 33 ELF files and all depot paths for Qt
+36 ../web-first.img.sha256
+139c400ec4a1bf0474ebc71fa8d62fe6544bb370ede9ba613af4bea552fe385a  depot/lab/bin/x86_64/web_browser/local/web_browser
+[init -> runtime -> browser] lwIP Nic interface up address=10.0.1.2 netmask=255.255.255.0 gateway=10.0.1.1 nameserver=10.0.2.3
+[init -> runtime -> browser] web_browser stopped, result=1
+[init -> runtime] child "browser" exited with exit value 1

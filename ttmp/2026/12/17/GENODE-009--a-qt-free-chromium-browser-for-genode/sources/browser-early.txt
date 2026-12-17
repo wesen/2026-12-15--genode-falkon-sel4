@@ -95,3 +95,85 @@ Tab 6 content coordinates 846 546 SUMMARY
 Local probe shows undefined and counts six typed characters after scrolling.
 Search submission intercepted locally. No requests sent to external destinations.
 Finished web-start-focus
+
+Second link, captured ABI with native Viz, UI resource and generic accessibility manager implementations
+Result gen/native/ui/base/dragdrop/os_exchange_data_provider_factory.cc 0 4.07s
+Result gen/native/content/browser/accessibility/browser_accessibility_manager.cc 0 90.56s
+Result gen/native/gen/content/public/browser/browser_sources_jumbo_1.cc 0 27.63s
+Result gen/native/gen/components/viz/service/service_jumbo_7.cc 0 47.60s
+Result gen/native/components/viz/service/display_embedder/skia_output_surface_impl_on_gpu.cc 0 30.42s
+Result gen/native/ui/base/resource/resource_bundle.cc 0 14.68s
+Stock direct inputs 5786 read-only inputs Counter({'.o': 4346, '.a': 1104}) absent 331
+Private object count 91 missing 0
+Response file 1194624 bytes
+      1 aura_extra::WindowPositionInRootMonitor::WindowPositionInRootMonitor
+      1 content::BrowserAccessibility::Create
+      4 crash_reporter::kDefaultUploadUrl'
+      1 ui::TouchHandleDrawableAura::TouchHandleDrawableAura
+      1 ui::TouchSelectionMagnifierAura::ShowFocusBound
+      1 ui::TouchSelectionMagnifierAura::TouchSelectionMagnifierAura
+
+Third link, Aura position and touch selection, vector icons and generic accessibility objects
+Result components/crash/core/app/url_constants.cc 0 0.04s
+Result ui/aura_extra/window_position_in_root_monitor.cc 0 3.85s
+Result ui/touch_selection/touch_selection_magnifier_aura.cc 0 6.43s
+Result gen/ui/touch_selection/vector_icons/vector_icons.cc 0 1.35s
+Result ui/touch_selection/touch_handle_drawable_aura.cc 0 6.96s
+Result gen/native/content/browser/accessibility/browser_accessibility.cc 0 6.34s
+Stock direct inputs 5786 read-only inputs Counter({'.o': 4345, '.a': 1104}) absent 331
+Private object count 97 missing 0
+Response file 1195172 bytes
+
+Private diagnostic package, captured ABI
+Allocator web_browser  100f871:	b9 02 10 00 1d       	mov    $0x1d001002,%ecx
+Linked browser size 203081648
+HID accepted 23 ROM entries and 5 browser assets
+  Class:                             ELF64
+  Type:                              EXEC (Executable file)
+  Machine:                           Advanced Micro Devices X86-64
+  Entry point address:               0x1000000
+ 0x0000000000000001 (NEEDED)             Shared library: [expat.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld.lib.so] program interpreter
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [nss3.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [stdcxx.lib.so]
+139c400ec4a1bf0474ebc71fa8d62fe6544bb370ede9ba613af4bea552fe385a  web_browser
+Recorded .ninja_log after the third link
+8766314 2026-12-17 00:59:42.406035512 -0500
+Native ROMs and aggregate sizes
+     446 fonts.conf
+ 1233757 headless_lib_data.pak
+ 9865950 headless_lib_strings.pak
+10717680 icudtl.dat
+    7358 start.html
+     444 start.js
+     779 web_browser.config
+21826414 total
+72fec46dc7b166d8df0678f30ca662e12bd2facea09a235808d002824264f9fe  fonts.conf
+c1a1611d9e8b725c83e28e1697a6a19a0387d7b57c61cc93de66f8f4a06b0ad0  headless_lib_data.pak
+f636dd11a954e29eb581cf15d53534e009e5ab52b91f7c987b22f3c1d9a658b8  headless_lib_strings.pak
+7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9  icudtl.dat
+88203f12202c556e4ff57d4e5a8e754f090aabafd9e468d2ff6eb00b75d4e8fe  start.html
+c4ad808283ff792e6f6b8e05d144023549ecc2297e2b1876532cc809c497663f  start.js
+dc0a6272aaf30906230e1fce9beb1d661f4c8a58845662ab3358abb8ec1286f7  web_browser.config
+
+Separate current application syntax probe with only clean generated headers
+ACTION 1
+[1/1] ACTION //components/services/storage/public/mojom/buckets:buckets_shared__generator(//genode:target)
+../tree/genode_browser/browser.cc 0
+all dependencies 1810
+../tree/genode_browser/toolbar.cc 0
+all dependencies 194
+missing 0
+no direct generator set()
+Finished web-clean-buckets
+ccdd55ec0e086b53685ab4369fd9cdd625a140914d8464552f70be98e788b2fe  browser.cc
+a6c22fafee0925a48f01116969177cd9df4caa54dce1da1e9ebf0f4b27a40321  toolbar.cc
+d212266d628f87b75f91bc64f1fbdb1cca59e0619b138d0b83a217d59cd6e7ee  browser_api.h
+c0a13c84b07dd0a11f0c0c660f74067afa86abaf279430ccd0b705592be488ba  toolbar.h
+Syntax probe ../tree/genode_browser/browser.cc
+Syntax OK ../tree/genode_browser/browser.cc
+Syntax probe ../tree/genode_browser/toolbar.cc
+Syntax OK ../tree/genode_browser/toolbar.cc
+Finished web-clean-syntax

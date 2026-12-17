@@ -686,3 +686,132 @@ Follow [the run instructions](../scripts/08-local-origin/README.txt) in a projec
 ### Technical details
 
 The guest page submits only to `/sign-in` and `/logout`. The GET routes are `/`, `/style.css`, `/check.js` and `/ping`. There is no file-server route. QEMU's host alias is accepted only on the exact bound port. The host checker confines its page requests to the loopback fixture and uses a temporary profile.
+
+## Step 9: Close the Aura and Viz dependencies in the recorded browser ABI
+
+The third link produced a 203,081,648-byte x86-64 Genode executable. Its SHA-256 is `139c400ec4a1bf0474ebc71fa8d62fe6544bb370ede9ba613af4bea552fe385a`. This binary uses the recorded Chromium ABI and the new application program. It does not link a Qt library.
+
+The second link reduced the original 24 missing symbols to six. The failures now involved a per-node accessibility factory, three touch-selection operations, a window position observer and one crash-reporter constant. The definitions exist in Chromium. They were absent from the earlier browser's selected source set or guarded by a platform build flag.
+
+### Prompt Context
+
+**User prompt (verbatim)** — See Step 1 and the project request in GENODE-005.
+
+**Assistant interpretation** — Resolve actual platform dependencies, preserve the distinction between the diagnostic and the clean GN build, and hand the correct package to the guest image builder.
+
+**Inferred user intent** — Run Chromium's own Content and rendering code in a Genode browser and determine what the port requires.
+
+**Commit (code)** — The experiment uses the application and native wrapper from `734ea30`. The first selection is recorded in `368ed75`. The updated recipes are in [scripts/06-diagnostic](../scripts/06-diagnostic/run.sh).
+
+### What I did
+
+- Compiled the additional `WebContentsViewAura`, `RenderWidgetHostViewAura`, keyboard, pointer and resource sources. Confirmed that the unmodified `os_exchange_data_provider_factory.cc` compiled, then discovered with `nm -C` that its conditional excluded `CreateProvider`. Selected the existing Ozone implementation in that translation unit.
+- Added `ui/aura_extra/window_position_in_root_monitor.cc`, `ui/touch_selection/touch_handle_drawable_aura.cc`, `touch_selection_magnifier_aura.cc` and `components/crash/core/app/url_constants.cc`. Selected the generic node factory from `content/browser/accessibility/browser_accessibility.cc` using the same condition as the generic tree manager.
+- Ran `ninja -C build/headless-lab/out -n gen/ui/touch_selection/vector_icons/vector_icons.cc`. The private dry run reported 2,494 actions, including a full `libbase.a` build. The recorded icon command invokes `components/vector_icons/aggregate_vector_icons.py`. I passed it the three original center, left and right handle definitions and the existing templates. Its generated header declared all three icons. The actual C++ definitions compiled in the diagnostic.
+- Recorded the second and third object inventories in [browser-early.txt](../sources/browser-early.txt).
+
+### Why
+
+Recompiling a complete parallel GN graph would delay the active clean build and duplicate the common libraries. The native-source script only reselects the original implementations. The generated touch icons use the same tool as GN. The diagnostic has no substitute event, accessibility, compositing or input implementation.
+
+### What worked
+
+- The Aura additions compiled at one job and niceness 19. Individual timings varied considerably under load. The render-widget event handler took 129 seconds and the gesture-navigation source took 226.59 seconds. The recorded median component duration from Step 6 was unsuitable as a wall-clock estimate for these files.
+- The third link selected 4,345 recorded direct objects and 1,104 recorded archives, 97 privately compiled translation units and the separately qualified allocator object. The response file listed 5,547 paths in 1,195,172 bytes.
+- `readelf -d` reported exactly `expat.lib.so`, `ld.lib.so`, `libc.lib.so`, `libm.lib.so`, `nss3.lib.so` and `stdcxx.lib.so`. The package's seven raw files totaled 21,826,414 bytes. HID accepted all 23 ROM entries. The program disassembly contained the 512 MiB alignment request selected in GENODE-006. The original Ninja log retained its size and modification time.
+- I also returned to the clean GN syntax probe with no headers from the older browser. A single Mojo generator supplied the remaining six missing bucket interfaces. Both live application files then passed syntax checking with 1,810 browser and 194 toolbar dependencies. This probe covers the integration sources in `sources/web-clean-syntax.log`. The guest package remains pinned to the earlier application commit.
+- The crash URL definition satisfies a link dependency. The browser command line supplies no `--enable-crash-reporter`. `headless/lib/headless_content_main_delegate.cc` returns from `InitCrashReporter` before initializing any reporter in this configuration.
+
+### What didn't work
+
+- `sources/web-early-native.log` reported nine references to six missing symbols. The linker rejected `content::BrowserAccessibility::Create(content::BrowserAccessibilityManager*, ui::AXNode*)` after the generic manager was selected. It also reported `ui::TouchHandleDrawableAura::TouchHandleDrawableAura`, `ui::TouchSelectionMagnifierAura::ShowFocusBound` and the magnifier constructor.
+- Running the full icon target would have rebuilt the base library. I stopped at the dry run and verified the exact icon declarations produced by the recorded Python action.
+
+### What I learned
+
+A compiler can emit a valid object while a feature guard excludes the only definition the caller needs. The drag-and-drop provider and the accessibility factory illustrated two different forms of this problem. The first used `TOOLKIT_QT` directly. The second used `HAS_PLATFORM_ACCESSIBILITY_SUPPORT` from the earlier generated UI flags.
+
+### What was tricky to build
+
+Some native implementations live inside aggregate translation units. Selecting a corrected standalone source next to the earlier aggregate could produce duplicate symbols for the other functions in that source. The diagnostic keeps the aggregate's original include order and replaces exactly the one relevant source in each of its two affected aggregates.
+
+### What warrants a second pair of eyes
+
+- Review the first object and the directly excluded object list in `link.py`. The initial link and the final link do not have the same direct object count.
+- Check the final ELF dependency list and the package ROMs independently. The VFS plugin named `vfs_qtwebengine_shm` is a Genode shared-memory implementation. The names of the plugin and compiler flags do not determine dynamic Qt linkage.
+
+### What should be done in the future
+
+Boot the staged package on seL4, match the deployed executable against its SHA-256 and inspect startup before interacting with the local page. Treat the result separately from the clean build, which must be tested with its own GN compiler settings and resource packs.
+
+### Code review instructions
+
+```sh
+early=build/headless-lab/early
+bin="$early/browser-depot/lab/bin/x86_64/web_browser/local/web_browser"
+sha256sum "$bin"
+readelf -d "$bin" | grep NEEDED
+python3 "$ticket/scripts/03-browser-package.py" \
+  --app "$early/snapshot/repos/gems/experiments/web_browser" \
+  --depot "$early/browser-depot"
+```
+
+The linker logs are `sources/web-early-aura.log`, `sources/web-early-aura-rest.log`, `sources/web-early-native.log` and `sources/web-early-third.log`. The retained summary is [browser-early.txt](../sources/browser-early.txt). The two clean-graph dependency checks are `sources/web-clean-headers.log` and `sources/web-clean-buckets.log`.
+
+### Technical details
+
+`SystemAllocPagesInternal` contains `mov $0x1d001002,%ecx` at `0x100f871` in the linked diagnostic. This is the mapping flag combination from the aligned allocator probe. The unstripped application under `local.build/app/web_browser/` has 273,692,576 bytes and preserves symbols for investigation. The stripped file under `local/` is the one deployed to the guest.
+
+## Step 10: Boot the first complete browser image and separate packaging from startup
+
+The disk audit passed on the stripped executable. A networked guest then exited before producing a page. I recorded both results because the binary, the network link and the renderer have independent tests.
+
+### Prompt Context
+
+**User prompt** — See [GENODE-005, Step 1](../../GENODE-005--a-javascript-desktop-on-sel4-with-blink-and-independent-v8-services/reference/01-implementation-diary.md#step-1-separate-graphical-javascript-services-and-web-content).
+
+**Assistant interpretation** — Establish a real browser process in the same family of Sculpt images as the local HTML and V8 applications.
+
+**Inferred user intent** — Show a working page with a reproducible account of which libraries the demonstration needs.
+
+**Commit (code)** — `003579b416011775a4725d421fb87eb00f0f06de`, `tool/check-sculpt-image` in the Genode source tree.
+
+### What I did
+
+- Staged the Step 9 package, enumerated its archive closure, read back partition 3 and compared every binary to its local build. Booted `wb01` on QEMU q35 with seL4, a single vCPU, KVM, the same e1000 link and a transient disk snapshot.
+
+### Why
+
+- The contained ELF dependency list alone misses dynamic VFS modules. Scan the whole depot and compare the on-disk bytes to the identified source build.
+
+### What worked
+
+- The disk held 36 binary archive files and 33 ELF files. The browser SHA-256 matched at staging and readback. Its lwIP client obtained `10.0.1.2` with gateway `10.0.1.1` and DNS server `10.0.2.3`.
+
+### What didn't work
+
+- Startup ended with `web_browser stopped, result=1`. There was no Content initialization or output frame. The executable contains weak imports, which led to loader warnings. Their presence alone does not explain the return value.
+
+### What I learned
+
+- The native shared-memory module `vfs_qtwebengine_shm.lib.so` implements Genode VFS operations. Its source imports Genode APIs and its ELF has zero NEEDED entries. The path scanner originally rejected the module's name.
+
+### What was tricky to build
+
+- The audit allows only that one path, its two named parent directories and the pinned version, only for the browser. It verifies an ELF with no dependencies, retains the remaining checks and compares the file against the local depot. A sparse temporary volume saves host space.
+
+### What warrants a second pair of eyes
+
+- Check the module's source and local provenance separately from direct ELF dependencies. The diagnostic still reuses earlier source-built Chromium objects with toolkit conditionals. The clean GN build is an independent requirement.
+
+### What should be done in the future
+
+- Instrument the earliest returns, including resource lookup in the read-only VFS. Record the first actual frame before advancing the launch task.
+
+### Code review instructions
+
+- See [the closure](../sources/early-browser-closure.txt), [the readback](../sources/first-boot.txt) and `tool/check-sculpt-image`. Reproduce with `tool/pack-sculpt-image web-browser sel4 ../web-first.img` followed by the GENODE-006 boot script.
+
+### Technical details
+
+- Step 9 used the first browser snapshot. The subsequent toolbar and link-offer probe compiled separately. No credentials were supplied to this test.

@@ -22,6 +22,7 @@ previous = {str(Path(p).relative_to(legacy))
 excluded = {"obj/headless/headless_shell/headless_shell_main.o",
             "obj/ui/ozone/platform/constructor_list.o",
             "obj/ui/ozone/platform/platform_list.o",
+            "obj/content/browser/browser/browser_accessibility.o",
             "obj/content/browser/browser/browser_accessibility_manager.o",
             "obj/content/public/browser/browser_sources/browser_sources_jumbo_1.o"}
 permitted = [p for p in stock if p in previous and p not in excluded]

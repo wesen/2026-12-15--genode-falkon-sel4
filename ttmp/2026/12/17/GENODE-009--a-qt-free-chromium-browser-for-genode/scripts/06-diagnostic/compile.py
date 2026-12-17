@@ -50,6 +50,9 @@ for line in (early / "platform.flags").read_text().splitlines():
     command = shlex.split(line)
     rel = command[-3].split("/chromium/")[-1]
     native_flags["gen/native/" + rel] = flags_for(command)
+# Both files use the same content/browser/browser.ninja cxx rule and flags.
+native_flags["gen/native/content/browser/accessibility/browser_accessibility.cc"] = \
+    native_flags["gen/native/content/browser/accessibility/browser_accessibility_manager.cc"]
 
 def private_change(original, output, needle, replacement, count=1):
     text = original.read_text()
