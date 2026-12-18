@@ -5,8 +5,15 @@ import subprocess
 import sys
 
 root = Path.cwd()
-work = root / "build/blink-link/allocation"
+sparse = "--sparse" in sys.argv
+work = root / "build/blink-link" / ("sparse" if sparse else "allocation")
 work.mkdir(parents=True, exist_ok=True)
+if sparse:
+    pool = root / "repos/gems/experiments/blink/pool"
+    alias = work / "genode_pool"
+    if not alias.exists():
+        alias.symlink_to(pool)
+    assert alias.resolve() == pool
 pa = "base/allocator/partition_allocator/src/partition_alloc"
 target = f"obj/{pa}/allocator_core/page_allocator.o"
 old = root / ("depot/cproc/bin/x86_64/qt6_webengine/2026-10-27-a.build/"
@@ -46,4 +53,8 @@ for build, stem in [(old, "earlier"), (new, "fresh")]:
     else:
         subprocess.run([*compile, "-c",source / "page_allocator.cc", "-o",out],
                        cwd=build,check=True)
+        if sparse:
+            symbols = subprocess.check_output(["nm", "-u", out], text=True).split()
+            for name in ("reserve", "release", "set", "zero"):
+                assert "genode_pa_"+name in symbols, (stem, name)
     print("PASS",stem,flush=True)

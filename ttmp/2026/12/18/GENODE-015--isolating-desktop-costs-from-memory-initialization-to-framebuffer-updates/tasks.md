@@ -7,3 +7,4 @@
 - [x] Attribute Chromium executable delivery time across storage, cache, copying, mapping and scheduling <!-- t:1c5g -->
 - [x] Measure V8 isolate creation, context creation, snapshot effects and JavaScript throughput independently <!-- t:93gm -->
 - [x] Test selective framebuffer writes and refresh in the guest against full updates with pixel and latency checks <!-- t:30rt -->
+- [ ] Preserve Genode edits, inventory project patches and verify recovery from clean Git trees <!-- t:06dl -->

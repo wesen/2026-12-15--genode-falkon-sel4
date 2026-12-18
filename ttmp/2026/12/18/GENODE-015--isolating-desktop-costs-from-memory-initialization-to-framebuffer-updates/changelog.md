@@ -27,3 +27,7 @@ Trace executable delivery, benchmark V8 snapshots and test guest framebuffer upd
 ## 2026-12-18
 
 Published six desktop performance experiments, the source audit and the go-go-parc article in 1929309.
+
+## 2026-12-18
+
+Pin the split browser and sparse allocator changes after comparing the generated window with the tested source.
