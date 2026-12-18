@@ -4,6 +4,11 @@ set -euo pipefail
 here=$(dirname "$(realpath "$0")")
 old=( "$here"/../../../17/GENODE-010--*/scripts/09-distcc )
 work=$(realpath "$here/../sources/local/work")
+python3 "$here/06-check-source.py"
+test ! -e "$work/depot/cproc/bin"
+rule=$work/build/blink/out/obj/genode_browser/browser.ninja
+test -s "$rule"
+if grep -Eq -- "-DTOOLKIT_QT|QtWebEngineCore" "$rule"; then echo "Unexpected Qt browser flags" >&2; exit 1; fi
 remote=$work/build/remote
 mkdir -p "$remote"/{state,tools/usr/bin}
 cp build/remote/{server,tools/usr/bin/distcc} "$remote/"
@@ -28,7 +33,6 @@ run bash -ec '
   ./dispatch "$cxx" -O1 -MMD -MF remote.d -c probe.cc -o remote.o
   cmp local.o remote.o && sha256sum local.o remote.o
 '
-out=$work/build/blink/out
 # GENODE-010 expects Ninja to have written a log before switching compilers.
 cp "${old[0]}/graph.py" "$remote/"
 run bash -ec 'cd build/blink/out; test -e .ninja_log || echo "# ninja log v5" > .ninja_log; python3 ../../remote/graph.py'

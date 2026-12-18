@@ -3,12 +3,13 @@
 set -euo pipefail
 here=$(dirname "$(realpath "$0")")
 local=$here/../sources/local
-work=$local/work
-pin=d5a346015442c0ef6f351ff1077543fd8022639b
+work=$PWD/build/clean16
+pin=fe65bf67fd33698c336ac0d78bed4b3822261492
 public=../genode-26.10/public
 mkdir -p "$local"
 sha256sum --check "$here/inputs.sha256"
 mkdir "$work"
+ln -s "$work" "$local/work"
 git archive "$pin" | tar -x -C "$work"
 printf '%s\n' "$pin" > "$local/revision"
 mkdir -p "$work/build/headless-lab/downloads" "$work/build/utils" "$work/build/venv"
