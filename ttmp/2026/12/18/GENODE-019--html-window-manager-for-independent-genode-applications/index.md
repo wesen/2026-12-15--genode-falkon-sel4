@@ -19,7 +19,7 @@ WhenToUse: ""
 
 Use HTML, CSS and JavaScript to control desktop layout, window chrome and interaction while retaining independent applications.
 
-Read the [design and implementation guide](design-doc/01-mounting-live-application-views-inside-a-chromium-desktop.md) before taking the first [implementation task](tasks.md). The [design diary](reference/01-design-diary.md) records the investigation. [Probe results](sources/host-rectangles.csv) are checked in. Implementation is open.
+Read the [design and implementation guide](design-doc/01-mounting-live-application-views-inside-a-chromium-desktop.md) before taking the first [implementation task](tasks.md). The [design diary](reference/01-design-diary.md) records the investigation. [Probe results](sources/host-rectangles.csv) are checked in. The [native guest trace](sources/mount19.serial) shows a single live mount. Guest-rendered HTML decorations remain open.
 
 ## Desktop roadmap
 

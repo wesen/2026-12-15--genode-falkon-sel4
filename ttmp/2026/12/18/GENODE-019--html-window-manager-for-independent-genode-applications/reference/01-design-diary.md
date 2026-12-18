@@ -73,3 +73,64 @@ Review of the actual GUI and Blink code identified two distinct acknowledgments.
 ### Remaining requirements and next action
 
 No guest policy has changed. Prove the association, pointer translation and independent repaint in je74 before replacing either desktop component.
+
+## Step 2: Mount a live Genode client at the measured Notes rectangle
+
+A browser can describe where an application should appear. A separate GUI client still has to own the pixels and receive the correct local events. This experiment exercises the actual window registry, compositor and input path with the shell framebuffer held constant.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> ok
+
+This followed the proposal to start GENODE-016 and test one native mount independently in GENODE-019.
+
+**Assistant interpretation** — Test the smallest live handoff before integrating the full Chromium shell.
+
+**Inferred user intent** — Determine whether declarative placement can preserve independent application rendering and input.
+
+**Commit (code)** — `d05ba4d`
+
+### What I did
+
+- Exported the first Notes body rectangle from the existing host Chrome fixture before its overlap and resize tests. Generated a header under `sources/local`. Built `mount_client`, `mount_shell` and `mount_observe` from source and packaged them with the stock base-hw PC, init, timer, wm, report_rom and Nitpicker components.
+- The shell uses separate layouter and decorator sessions. It reads the authorized label and area from `window_list`, uses the actual window ID as the decorator view title, then sends Geometry and Front. The observer submits input with Event and checks the composed XRGB image via Capture.
+
+### Why
+
+- An ordinary view can resemble a successful import. Only the client writes the counter-dependent color. A full-frame comparison and client input logs distinguish a live mount from a placeholder.
+
+### What worked
+
+- Host Chrome measured a 352 × 234 body at (26, 66) on a 640 × 420 desktop. The registry issued ID 1 to `mount_client -> decorator`. The session suffix alone conferred no decorator role. A click at (143, 65) produced no client press. All three clicks at (143, 124) arrived at (117, 58).
+- The client changed the color twice, then destroyed the view. The observer checked 268,800 pixels per state across four states, including the restored shell. The final trace records the registry removal and `MOUNT19 PASS`. The test harness stopped QEMU.
+
+### What didn't work
+
+- The first header used anonymous enums. Conditional arithmetic failed under `-Werror`, and Genode logging expected a printable type. An intermediate cast also missed a parenthesis. Changed the header to integer constants.
+- Run `test19a` passed pixel checks but init reported `illegal announcement of service "Report"` and `"ROM"` for wm. Declared both services, made serial errors fatal, added the outside click and reran as `test19b`. The final boot had no errors.
+
+### What I learned
+
+- Stock wm already supports identity-based content association. The shell never needs a mapping of the client framebuffer. This is a single integral slot test. Blink did not execute in the guest.
+
+### What was tricky to build
+
+- The real identity appears after application registration. The shell subscribes before reading the current list, guards against duplicate reports and waits for the registry entry to disappear. The observer independently waits for the original background.
+
+### What warrants a second pair of eyes
+
+- The single-window test does not cover identity reuse or arbitrary stacking. The guest uses a flat background and an externally measured DOM rectangle. A live shell will need frame-consistent geometry and chrome.
+
+### What should be done in the future
+
+- For b2w2, move DOM measurement into the guest Blink renderer. Repeat with overlapping clients, raised windows and a menu crossing a client. Keep the physical input route separate from the shell’s layout policy.
+
+### Code review instructions
+
+- From the Genode source root in tmux run `bash "$u/03-native/build.sh"` and then `flock /tmp/genode15-qemu.lock python3 "$u/03-native/boot.py" fresh-tag`, where `u` is this ticket’s absolute scripts directory. Each run needs an unused tag. Inspect `run/mount19.run` and compare the [serial record](../sources/mount19.serial) with the observer assertions.
+
+### Technical details
+
+- QEMU 8.2.2, KVM, two vCPUs, 8 GiB memfd. The 14,852 KiB image had SHA-256 `9d09b37855f8e30ac705a50cc0078a3abaffcc1d9311f510511eb82f7a9b0ded`. The serial excerpt removes carriage returns, blank lines and trailing spaces. No changes were made to the regular desktop image.

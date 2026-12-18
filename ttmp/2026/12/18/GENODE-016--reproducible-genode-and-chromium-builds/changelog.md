@@ -7,3 +7,7 @@
 ## 2026-12-18
 
 Created implementation guide and tasks. Recorded the source investigation and measured probe in the design diary.
+
+## 2026-12-18
+
+Generated the isolated browser graph, compared local and remote objects, reproduced the missing crt0.o dependency and pinned the Genode headless change. The engine build continues on uu.local.
