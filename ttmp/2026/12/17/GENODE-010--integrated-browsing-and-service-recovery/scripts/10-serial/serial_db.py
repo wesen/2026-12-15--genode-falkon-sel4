@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Ingest unclocked serial logs, boot TSVs, or a live QEMU stdout stream."""
 import argparse
+import threading
+
+writer = threading.Lock()
 import importlib.util
 import os
 from pathlib import Path
@@ -55,23 +58,25 @@ def ingest(db, stream, mode, start=None, echo=False, finish=None):
         else:
             us = (now - started) // 1000 if mode == "live" else None
         row = event(us, raw)
-        result = db.execute("INSERT INTO events(us,line,component,seq,action,bytes,mark) VALUES(?,?,?,?,?,?,?)", row)
-        if row[4] is None:
-            for key, val in FIELD.findall(row[1]):
-                if val.lstrip("-").isdigit() and -(2**63) <= int(val) < 2**63:
-                    val = int(val)
-                db.execute("INSERT INTO metrics VALUES(?,?,?)", (result.lastrowid, key, val))
-        # For live data publish every normal line. Batch RDS bursts up to one
-        # second of incoming lines to avoid a transaction per traced page.
-        if (mode == "live" and not row[4]) or now - last >= 1_000_000_000:
-            db.commit()
-            last = now
+        with writer:
+            result = db.execute("INSERT INTO events(us,line,component,seq,action,bytes,mark) VALUES(?,?,?,?,?,?,?)", row)
+            if row[4] is None:
+                for key, val in FIELD.findall(row[1]):
+                    if val.lstrip("-").isdigit() and -(2**63) <= int(val) < 2**63:
+                        val = int(val)
+                    db.execute("INSERT INTO metrics VALUES(?,?,?)", (result.lastrowid, key, val))
+            # For live data publish every normal line. Batch RDS bursts up to one
+            # second of incoming lines to avoid a transaction per traced page.
+            if (mode == "live" and not row[4]) or now - last >= 1_000_000_000:
+                db.commit()
+                last = now
         if row[-1] and finish and finish(row[-1]):
             break
         if echo and not row[4]:
             sys.stdout.buffer.write(raw)
             sys.stdout.buffer.flush()
-    db.commit()
+    with writer:
+        db.commit()
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)

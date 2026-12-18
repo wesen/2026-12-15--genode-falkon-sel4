@@ -13,7 +13,7 @@ import sqlite3
 import subprocess
 import threading
 import time
-from serial_db import HERE, ingest
+from serial_db import HERE, ingest, writer
 
 TICKS = os.sysconf("SC_CLK_TCK")
 PAGE = os.sysconf("SC_PAGE_SIZE")
@@ -46,17 +46,44 @@ def qmp(stream, cmd, **args):
         if "return" in obj:
             return obj["return"]
 
-def sample(dbfile, pid, sock, start, stopped):
-    with sqlite3.connect(dbfile) as db, socket.socket(socket.AF_UNIX) as conn:
+def pressure():
+    # The service CPU counter survives changes to the worker PID.
+    uid=os.getuid()
+    group=Path(f"/sys/fs/cgroup/user.slice/user-{uid}.slice/user@{uid}.service/app.slice/restic-crib-backup.service")
+    backup=read=write=None
+    try:
+        backup=int(dict(line.split() for line in (group/"cpu.stat").read_text().splitlines())["usage_usec"])
+        read=write=0
+        for pid in (group/"cgroup.procs").read_text().split():
+            try:
+                io=dict(row.split(": ") for row in Path(f"/proc/{pid}/io").read_text().splitlines())
+                read+=int(io["read_bytes"])
+                write+=int(io["write_bytes"])
+            except OSError:
+                read=write=None
+                break
+    except OSError:
+        pass
+    totals=[]
+    for name in ("cpu","io","memory"):
+        first=Path("/proc/pressure",name).read_text().splitlines()[0]
+        totals.append(int(first.split("total=")[1]))
+    return (*totals,backup,read,write)
+
+def sample(db, pid, sock, start, stopped):
+    with socket.socket(socket.AF_UNIX) as conn:
         # QEMU can preallocate before accepting the monitor connection.
         stream = None
         pending = True
         while not stopped.is_set():
             try:
                 h = host(pid)
+                load = pressure()
                 us = (time.monotonic_ns()-start)//1000
-                db.execute("INSERT INTO host VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)", (us,*h))
-                db.commit()
+                with writer:
+                    db.execute("INSERT INTO pressure VALUES(?,?,?,?,?,?,?)", (us,*load))
+                    db.execute("INSERT INTO host VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)", (us,*h))
+                    db.commit()
                 if stream is None and sock.exists():
                     conn.connect(str(sock))
                     stream = conn.makefile("rwb", buffering=0)
@@ -69,11 +96,12 @@ def sample(dbfile, pid, sock, start, stopped):
                     reply = qmp(stream,"query-stats",target="vcpu",
                                 providers=[{"provider":"kvm","names":KVM}])
                     us = (time.monotonic_ns()-start)//1000
-                    for cpu in reply:
-                        values = {v["name"]:v["value"] for v in cpu["stats"]}
-                        db.execute("INSERT INTO kvm VALUES("+",".join(["?"]*(len(KVM)+2))+")",
-                                   (us,cpu["qom-path"],*(values.get(k) for k in KVM)))
-                    db.commit()
+                    with writer:
+                        for cpu in reply:
+                            values = {v["name"]:v["value"] for v in cpu["stats"]}
+                            db.execute("INSERT INTO kvm VALUES("+",".join(["?"]*(len(KVM)+2))+")",
+                                       (us,cpu["qom-path"],*(values.get(k) for k in KVM)))
+                        db.commit()
             except (OSError,ValueError,RuntimeError) as exc:
                 if not stopped.is_set():
                     print("Sampler ended:",exc,flush=True)
@@ -103,11 +131,13 @@ def main():
     backend = "memfd" if a.memfd else ("prealloc" if a.prealloc else "demand")
     args = ["bash",str(HERE.parent/"03-boot.sh"),a.image,a.name,"",str(a.cpus),
             str(a.ram),backend,str(sock),"gtk" if a.window else "none"]
-    with sqlite3.connect(path) as db:
+    with sqlite3.connect(path, check_same_thread=False) as db:
         db.executescript((HERE/"schema.sql").read_text())
+        db.execute("PRAGMA synchronous=NORMAL")
         db.execute("CREATE TABLE run(settings TEXT)")
         db.execute("INSERT INTO run VALUES(?)",(json.dumps(vars(a)),))
         db.execute("CREATE TABLE host(us INTEGER PRIMARY KEY,user_s,system_s,guest_s,runqueue_s,minflt,majflt,rss,read_bytes,compact_stall,pgscan_direct,thp_fallback,pswpout)")
+        db.execute("CREATE TABLE pressure(us INTEGER PRIMARY KEY,cpu_us,io_us,memory_us,backup_us,backup_read,backup_write)")
         db.execute("CREATE TABLE kvm(us,cpu,"+",".join(KVM)+")")
         db.commit()
         if a.window:
@@ -117,8 +147,11 @@ def main():
         print(path,flush=True)
         start=time.monotonic_ns()
         with subprocess.Popen(args, stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as child:
+            db.execute("CREATE TABLE recorder(pid)")
+            db.execute("INSERT INTO recorder VALUES(?)",(os.getpid(),))
+            db.commit()
             done=threading.Event()
-            sampler=threading.Thread(target=sample,args=(path,child.pid,sock,start,done),daemon=True)
+            sampler=threading.Thread(target=sample,args=(db,child.pid,sock,start,done),daemon=True)
             sampler.start()
             wanted={"init"} if a.early else {"folio_frame","browser_frame"}
             def finish(mark):

@@ -5,7 +5,8 @@ set -eu
 export PATH=$PWD/build/venv/bin:$PWD/build/utils/usr/bin:/home/manuel/.local/share/pnpm:/home/manuel/.local/bin:/home/manuel/.nvm/versions/node/v24.18.0/bin:/usr/local/bin:/usr/bin:/usr/sbin:/bin
 sha256sum --quiet -c ../desk-observed.img.sha256
 hook=$(echo "$d"/GENODE-009--*/scripts/09-selector-test/selector-core.inc)
-image=../desk-quiet.img
+hook=${1:-$hook}
+image=${2:-../desk-quiet.img}
 test ! -e "$image"
 boot=$PWD/build/boot/disk
 cross=$PWD/build/utils/usr/local/genode/tool/25.05/bin/genode-x86-
