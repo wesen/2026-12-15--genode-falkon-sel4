@@ -19,3 +19,11 @@ Compiled the privileged desktop path, the Blink shell and the independent Sketch
 ## 2026-12-18
 
 Qualified the base-hw Atlas profile with Web, Folio and Sketch. Saved the guest replay, CSS-only and heartbeat tests and stock comparison using the GENODE-015 harness. The broader GENODE-017 benchmark remains separate.
+
+## 2026-12-18
+
+Published the Atlas chapter and six captures in go-go-parc af8c28f. See design-doc/02 for the complete chapter, 26712de for all sixteen captures and 9cc350f6f4 for the Genode source.
+
+## 2026-12-18
+
+Ticket closed

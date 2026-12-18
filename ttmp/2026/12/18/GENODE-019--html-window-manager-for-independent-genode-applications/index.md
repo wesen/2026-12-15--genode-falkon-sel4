@@ -1,7 +1,7 @@
 ---
 Title: HTML window manager for independent Genode applications
 Ticket: GENODE-019
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "Use HTML, CSS and JavaScript to control desktop layout, window chrome and interaction while retaining independent applications."
-LastUpdated: 2026-12-18T16:11:51.84612595-05:00
+Summary: Use HTML, CSS and JavaScript to control desktop layout, window chrome and interaction while retaining independent applications.
+LastUpdated: 2026-12-18T17:26:52.527960673-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -19,7 +19,7 @@ WhenToUse: ""
 
 Use HTML, CSS and JavaScript to control desktop layout, window chrome and interaction while retaining independent applications.
 
-Read the [design and implementation guide](design-doc/01-mounting-live-application-views-inside-a-chromium-desktop.md) before taking the first [implementation task](tasks.md). The [design diary](reference/01-design-diary.md) records the investigation. [Probe results](sources/host-rectangles.csv) are checked in. The [native guest trace](sources/mount19.serial) shows a single live mount. Guest-rendered HTML decorations remain open.
+Read the [project report](design-doc/02-atlas-in-sculpt-window-management-with-blink-and-independent-genode-views.md) for the implementation, the [guest screenshots](sources/screenshots/) and the stock desktop comparison. The [original design](design-doc/01-mounting-live-application-views-inside-a-chromium-desktop.md), [diary](reference/01-design-diary.md) and [tasks](tasks.md) document the work. The [native observer](sources/mount19-qualified.serial), [full desktop](sources/full.serial) and [restart](sources/recovery.serial) traces cover separate tests.
 
 ## Desktop roadmap
 

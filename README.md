@@ -4,9 +4,12 @@
 
 The primary development target is Sculpt on base-hw. From the prepared lab, run `~/code/others/sculpt-lab/try-web` for Chromium, Folio and the standalone V8 services. Press F12 to switch between the component graph and desktop. The launcher uses QEMU/KVM, two virtual CPUs, 8 GiB of RAM, memfd and disposable writes. Closing the VM discards guest changes.
 
+Run `~/code/others/sculpt-lab/try-atlas` for the [Atlas HTML window manager](ttmp/2026/12/18/GENODE-019--html-window-manager-for-independent-genode-applications/design-doc/02-atlas-in-sculpt-window-management-with-blink-and-independent-genode-views.md). Press F12, click Atlas, type `ske` and press Enter to draw in Sketch. Drag its striped corner to resize. The menu restores running applications. Restart the disposable guest to bring back a closed client.
+
 | Invocation | Target |
 |---|---|
 | `try-web` | base-hw desktop |
+| `try-atlas` | base-hw with Blink window management |
 | `try-web --sel4` | seL4 reference |
 | `try-web --fast` | seL4 experimental utilization clock and raised cap limit |
 | `try-web --trace` | seL4 allocation tracing |

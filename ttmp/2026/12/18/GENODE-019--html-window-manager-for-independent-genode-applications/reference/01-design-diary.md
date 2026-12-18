@@ -314,3 +314,59 @@ See Step 3 for the implementation request. Follow-up questions were “what is A
 ### Technical details
 
 - The profiles ran in order stock, Atlas, Atlas, stock under the QEMU lock. The figures include guest execution, QEMU and screen polling. `sources/atlas-readback.txt` identifies the installed image. The final test guests exited. No screenshot viewer was launched.
+
+## Step 6: Publish the technical report and verify the remote artifacts
+
+I wrote the report after the replay and recovery checks, following one client through registration, ordering, input, resize and removal. I used the clipped click as a calculation the reader can repeat. The chapter separates measured times, explicit buffer sizes and service-level accounting.
+
+The vault copy has six unedited guest captures beside it. All sixteen remain in the ticket. I verified the published vault commit against the remote main branch.
+
+### Prompt Context
+
+See Step 3 for the original publication request.
+
+**Assistant interpretation** — Deliver a textbook-style account and keep its source evidence accessible after the working directory changes.
+
+**Inferred user intent** — Allow a developer to reproduce the experiment and reason about its limitations without the original terminal history.
+
+**Commit (code)** — Research evidence `26712de`, Genode `9cc350f6f4`, go-go-parc `af8c28fd734cb295ca9575f7c0b9634ccb2197ed`.
+
+### What I did
+
+- Added the second design document and copied its chapter into `Research/2026/12/18/ARTICLE - Atlas in Sculpt - Window management with Blink and independent Genode views.md`. Updated the repository launcher table and ticket index. Ran docmgr doctor for GENODE-016 and GENODE-019.
+
+### Why
+
+- The original design describes intended behavior. The report identifies exactly what shipped in the prepared image and what was exercised.
+
+### What worked
+
+- Verified 22 source and evidence targets using Git object lookup, compared each vault figure against its ticket counterpart byte for byte and checked the installed image hash. Pushed the evidence and vault, then verified the source branch and vault heads with `git ls-remote`.
+
+### What didn't work
+
+- The four startup observations are insufficient to attribute a per-component cost. Web and Folio still have fixed dimensions. A replacement shell reconstructs default placement rather than persisting the previous stack.
+
+### What I learned
+
+- The strongest evidence combines the known unclipped origin, independent client coordinates and the image. Hash equality checks browser content independently of desktop styling.
+
+### What was tricky to build
+
+- The two Markdown locations require different image paths. The copies share a chapter and use local relative image links. The code and data links use immutable revisions.
+
+### What warrants a second pair of eyes
+
+- Review whether readiness and host capture sampling are adequate for GENODE-017. The detailed report distinguishes the first detected change from a stable screenshot.
+
+### What should be done in the future
+
+- Integrate the profile with the clean GENODE-016 build, then measure the desktop with comparable backing media and component-level CPU and RAM accounting. No new guest is needed to read the captured evidence.
+
+### Code review instructions
+
+- Start with the table of source links in Chapter 8. Follow the action from `ui/main.tsx` into `Desktop::present`, then compare `decorator_gui.h` with `sources/full.serial`. Compare frames 12 and 13 in the bounded case with the second `DESK shell ready` in the replacement run.
+
+### Technical details
+
+- The lab shortcut is `~/code/others/sculpt-lab/try-atlas`. Headless tests used two vCPUs and 8192 MiB. All Atlas test VMs exited. The independent clean build continued in tmux. The publication commit contains only the article and its six figures.
