@@ -17,6 +17,8 @@ WhenToUse: When extending or reproducing the component view.
 
 # Live Sculpt components in Atlas
 
+Read the two full chapters on [the Atlas window manager and Components view](../GENODE-019--html-window-manager-for-independent-genode-applications/design-doc/02-atlas-in-sculpt-window-management-with-blink-and-independent-genode-views.md) and [the UEFI loader conflict](design-doc/01-booting-atlas-from-usb-diagnosing-a-uefi-memory-conflict-in-sculpt.md).
+
 Run `~/code/others/sculpt-lab/try-atlas`, press F12 and choose **Components** in the taskbar. The selected component uses the providers on its left and serves clients on its right. Click a neighbor to follow a route or type a name and press Enter. Escape restores application focus. F12 still reaches the original Sculpt administrative surface.
 
 ![The component inspector centered on wm](sources/view20-wm.png)
