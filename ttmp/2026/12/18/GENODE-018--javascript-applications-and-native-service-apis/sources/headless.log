@@ -1,0 +1,67 @@
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=4096 caps=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=4096 caps=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=5062656 caps=26
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=5128192 caps=28
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=5128192 caps=28
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=5128192 caps=29
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=5128192 caps=28
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=5128192 caps=29
+[init -> runtime -> notes_probe] Warning: minherit: minherit not implemented
+[init -> runtime -> notes_store] Warning: minherit: minherit not implemented
+[init -> runtime -> notes_probe] standalone V8 12.2.281.28 role=notes_probe
+[init -> runtime -> notes_store] standalone V8 12.2.281.28 role=notes_fault
+[init -> runtime -> notes_store] notes restore revision=0 seq=0
+[init -> runtime -> notes_probe] probe bind 0 revision=0
+[init -> runtime -> notes_store] notes attach revision=0 seq=0
+[init -> runtime -> notes_probe] probe before revision=0
+[init -> runtime -> notes_store] notes test exit before replacement
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes restarting notes_store version=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=4096 caps=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> notes_store] Warning: minherit: minherit not implemented
+[init -> runtime -> notes_store] standalone V8 12.2.281.28 role=notes_fault
+[init -> runtime -> notes_store] notes restore revision=0 seq=0
+[init -> runtime -> notes_probe] probe bind 1 revision=0
+[init -> runtime -> notes_store] notes attach revision=0 seq=0
+[init -> runtime -> notes_probe] probe after revision=0
+[init -> runtime -> notes_store] committed bytes=202
+[init -> runtime -> notes_store] notes test exit after replacement
+[init -> runtime -> leitzentrale -> manager] notes restarting notes_store version=2
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=4096 caps=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> notes_store] Warning: minherit: minherit not implemented
+[init -> runtime -> notes_store] standalone V8 12.2.281.28 role=notes_fault
+[init -> runtime -> notes_store] notes restore revision=1 seq=2
+[init -> runtime -> notes_probe] probe bind 2 revision=1
+[init -> runtime -> notes_store] notes attach revision=1 seq=2
+[init -> runtime -> notes_probe] probe duplicate revision=1
+[init -> runtime -> notes_store] notes replay revision=1 seq=2
+[init -> runtime -> notes_probe] probe conflict revision=1
+[init -> runtime -> notes_store] notes conflict revision=1 seq=2
+[init -> runtime -> notes_probe] NOTES PASS revision=1 saved_seq=2 before after replay conflict
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes_probe bytes=33189888 caps=58
