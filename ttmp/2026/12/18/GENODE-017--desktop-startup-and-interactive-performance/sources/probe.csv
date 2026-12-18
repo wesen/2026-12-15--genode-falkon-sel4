@@ -1,0 +1,5 @@
+run,us_per_ack,copy_ms,device_bytes_per_payload_byte,mean_payload_bytes
+fills15-normal1,16358.22,79.13,1.027,2093963
+fills15-half1,31642.26,102.71,1.89,1046982
+fills15-half2,31240.77,86.87,1.89,1046982
+fills15-normal2,35696.25,109.6,1.201,2093963

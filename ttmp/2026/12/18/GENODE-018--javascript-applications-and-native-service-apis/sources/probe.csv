@@ -1,0 +1,7 @@
+sample,utf16_units,utf8_bytes_with_nul,fits
+ascii,4095,4096,true
+ascii,4096,4097,false
+accent,2075,4095,true
+accent,2076,4097,false
+astral,2074,4093,true
+astral,2076,4097,false
