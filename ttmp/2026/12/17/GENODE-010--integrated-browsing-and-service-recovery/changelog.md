@@ -31,3 +31,7 @@ Link a diagnostic browser with navigation, resource and isolated layout counters
 ## 2026-12-17
 
 Resume the target build over SSH at five jobs and record a byte-identical V8 compilation with measured timings.
+
+## 2026-12-17
+
+Verify browser and isolated renderer diagnostics in the guest and compare Amazon loading frames with resource and layout samples.

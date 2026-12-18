@@ -439,3 +439,57 @@ The local build reached 130 of 2,227 actions in the document phase. I stopped th
 ### Technical details
 
 - The client is 3.4 and the server is 3.3.5. The tmux session uu-build01 runs Ninja with -j5 at nice 10. Local retries are disabled so an unavailable worker is visible. The restart scripts consolidate individually exercised commands. I syntax-checked the scripts and compared graph.py and dispatch byte for byte with the live versions.
+
+## Step 8: Correlate the Amazon loading frames with Chromium resource and layout data
+
+I booted the instrumented desk-observed.img under seL4 with the five-job build continuing separately. This image uses the previous browser build. The diagnostic path now has evidence from a running renderer.
+
+### Prompt Context
+
+**User prompt** — See Step 6 for the guest debugging request and Step 5 for the host comparison.
+
+**Assistant interpretation** — Confirm the renderer can return aggregate page state on demand.
+
+**Inferred user intent** — Distinguish changes in page content over time from persistent layout differences.
+
+**Commit (code)** — The diagnostic code is in 8d47dfe. This checkpoint records its first execution.
+
+### What I did
+
+- Booted using scripts/03-boot.sh, dismissed the graph with F12, focused the browser and used F8. Navigated with Ctrl-L to the public Amazon homepage and repeated F8 during loading.
+
+### Why
+
+- The start page exercises resource accounting. The layout code runs only on a committed HTTP(S) page.
+
+### What worked
+
+- The local document and script both returned HTTP 200. Amazon first returned 202. The following navigation committed HTTP 200 in 598 ms. At 10.114 s the renderer counted seven of ten visible images loaded. At 26.794 s it counted ten of ten.
+
+### What didn't work
+
+- At 40.933 s the page was still loading. The font requests included CACHE_MISS (-400 in net/base/net_error_list.h) and HTTP 200. The counts do not identify whether these refer to the same font.
+
+### What I learned
+
+- At 1024×932 the guest and host navigation bars were both 1024×60. The guest search input measured 223×38 against 250.27×38 on the host. The guest still had 16 images and 116 script elements at layout 4. The completed host sample had 60 and 150. These are distinct responses at different loading stages.
+
+### What was tricky to build
+
+- The first isolated-world callback measured a document while the next navigation was pending. Compare layouts 2–4 with navigation 2. Framebuffer capture and renderer callbacks are asynchronous.
+
+### What warrants a second pair of eyes
+
+- Image naturalWidth and visibility do not confirm that pixels reached the screen. A zero console error count cannot establish that all scripts executed.
+
+### What should be done in the future
+
+- Capture another sample after onload and compare the stable document height and search controls.
+
+### Code review instructions
+
+- Read sources/observed-samples.txt next to observed-home.png, observed-later.png and observed-progress.png. Compare with the first entry of chrome01-observations.json.
+
+### Technical details
+
+- Row zero contains viewport and document state. Row one records all and visible image counts. Row five measures the search input. Only aggregate measurements and public screenshots were retained here.
