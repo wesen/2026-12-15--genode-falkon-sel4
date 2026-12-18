@@ -1,0 +1,42 @@
+Parsing gen/frames/wb04_probe.cc
+In file included from /home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/v8/include/v8-forward.h:12,
+                 from /home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/content/public/renderer/content_renderer_client.h:36,
+                 from /home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/headless/lib/headless_content_main_delegate.h:15,
+                 from /home/manuel/code/others/sculpt-lab/source/build/headless-lab/early/gen/frames/wb04_probe.cc:32:
+/home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/v8/include/v8-local-handle.h:400:30: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+  400 |   V8_INLINE explicit Local<T>(const LocalBase<T>& other)
+      |                              ^
+/home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/v8/include/v8-local-handle.h:400:30: note: remove the ‘< >’
+Result gen/frames/wb04_probe.cc 0 39.18s
+Compiling gen/frames/wb04_probe.cc
+In file included from /home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/v8/include/v8-forward.h:12,
+                 from /home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/content/public/renderer/content_renderer_client.h:36,
+                 from /home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/headless/lib/headless_content_main_delegate.h:15,
+                 from /home/manuel/code/others/sculpt-lab/source/build/headless-lab/early/gen/frames/wb04_probe.cc:32:
+/home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/v8/include/v8-local-handle.h:400:30: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]
+  400 |   V8_INLINE explicit Local<T>(const LocalBase<T>& other)
+      |                              ^
+/home/manuel/code/others/sculpt-lab/genode-26.10/depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine/src/3rdparty/chromium/v8/include/v8-local-handle.h:400:30: note: remove the ‘< >’
+Result gen/frames/wb04_probe.cc 0 37.20s
+75ae1742f81970cbe48beb06df87c3d0419554eb3e75718cdd822a1daa85acbc  /home/manuel/code/others/sculpt-lab/source/build/headless-lab/early/obj/gen/frames/wb04_probe.cc.o
+0000000000000000 t (anonymous namespace)::ReportLayout(unsigned int, base::Value)
+0000000000000000 t genode_browser::(anonymous namespace)::LoadProbe::DidFinishNavigation(content::NavigationHandle*)
+0000000000000000 t genode_browser::(anonymous namespace)::LoadProbe::ResourceLoadComplete(content::RenderFrameHost*, content::GlobalRequestID const&, blink::mojom::ResourceLoadInfo const&)
+0000000000000000 t genode_browser::(anonymous namespace)::LoadProbe::OnDidAddMessageToConsole(content::RenderFrameHost*, blink::mojom::ConsoleMessageLevel, std::__cxx11::basic_string<char16_t, std::char_traits<char16_t>, std::allocator<char16_t> > const&, int, std::__cxx11::basic_string<char16_t, std::char_traits<char16_t>, std::allocator<char16_t> > const&, std::optional<std::__cxx11::basic_string<char16_t, std::char_traits<char16_t>, std::allocator<char16_t> > > const&)
+0000000000000000 T browser_main
+                 U base::Value::GetIfInt() const
+                 U base::Value::GetIfList()
+                 U base::Value::GetIfList() const
+                 U base::Value::List::begin() const
+                 U base::Value::List::empty() const
+                 U base::Value::List::end() const
+                 U base::Value::List::operator[](unsigned long) const
+                 U base::Value::List::size() const
+                 U base::Value::Value(base::Value&&)
+                 U base::Value::~Value()
+                 U base::ValueView::ValueView(base::Value const&)
+                 U network::RequestDestinationToStringForHistogram(network::mojom::RequestDestination)
+                 U std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
+                 U std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+                 U std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
+Finished web-browser-probe

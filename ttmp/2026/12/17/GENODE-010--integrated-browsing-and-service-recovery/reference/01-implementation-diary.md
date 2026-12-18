@@ -307,3 +307,73 @@ I ran the host at the two guest content sizes. On the controlled page the horizo
 ### Technical details
 
 - The product RAM sample measures component charges. V8 used 32,301,768 bytes at the recorded load event. Separate the pool reservation from this live heap metric.
+
+## Step 6: Measure Chromium's loading milestones and resource outcomes in the guest
+
+The host comparison records response status and console categories. A screenshot of the guest can show that an element is missing, but it cannot distinguish a document that is still loading from one that finished with failed resources. I added a second `WebContentsObserver` in a private copy of the browser. It reports a small automatic navigation summary. Pressing F8 captures the current state, including the results for each resource category, then requests the optional isolated-world layout measurements.
+
+I linked the browser and isolated-world layout probe in desk-observed.img. The image SHA-256 is 0fb0858127026b4d2ae219571bf28764b896320f5138619d898626a4ad9b87da. The link succeeded. Guest execution remains to be tested.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> is there tooling that could help you better debug browser issues in genode?
+
+**Assistant interpretation** — Collect comparable guest evidence for public website trials without printing page text, secrets or request identifiers.
+
+**Inferred user intent** — Determine how much of the page actually worked and identify where further investigation belongs.
+
+**Commit (code)** — This checkpoint includes scripts 06 and 07 and build evidence.
+
+### What I did
+
+- Traced `ResourceLoadInfoNotifierWrapper::NotifyResourceLoadCompleted` through `RenderFrameImpl::NotifyResourceLoadCompleted` and `WebContentsImpl::ResourceLoadComplete`. Checked the independent renderer cancellation path and the timing of console notifications.
+- Added `scripts/06-browser-probe/probe.inc`, `prepare.py` and a field reference in `README.md`. The generator checks each anchor and omits the original origin print. The second observer attaches after the browser's existing `Observe(page->web_contents())` call.
+- Consumed both F8 key edges before normal page delivery. The down event calls `LoadProbe::Snapshot()` followed by `SnapshotLayout(web_contents())` when generated with `--layout scripts/07-layout/layout.inc`.
+- Ran the GENODE-009 private driver twice in one tmux session. First I used `syntax gen/frames/wb04_probe.cc`, then `compile gen/frames/wb04_probe.cc`. I inspected the object and the earlier link inputs with `nm -C`.
+
+### Why
+
+- The existing Content observer already sees resource results and console severity on the browser UI thread. It requires no remote debugging connection or renderer changes. An individual serial print per resource would add work precisely when the tab is busy, so each callback updates an aggregate. Full detail is emitted only on F8.
+- The earlier browser's compile configuration and the independent source build have different ABI settings. Source instrumentation works with either host. The object from this experiment belongs to wb04.
+
+### What worked
+
+- The source generator passed four combinations of wb04 and clean browser inputs, each with and without the layout include. I checked exactly one attach and F8 trigger, conditional layout invocation, absence of the origin print and reproducibility of the combined wb04 source.
+- The combined wb04 syntax check completed in 39.18 seconds and compilation in 37.20 seconds. `build/headless-lab/early/obj/gen/frames/wb04_probe.cc.o` was 136,336 bytes. Its SHA-256 was `75ae1742f81970cbe48beb06df87c3d0419554eb3e75718cdd822a1daa85acbc`.
+- `nm -C` found global `browser_main`, local `ReportLayout` and the observer callbacks. All additional `base::Value` references were present in the existing `libbase.a`. The network archives defined `RequestDestinationToStringForHistogram`. The original wb04 ELF already imported the same three red-black tree functions from the C++ runtime.
+
+### What didn't work
+
+- There is no paired start and cancellation stream on this observer. `RenderFrameImpl::NotifyResourceLoadCanceled` calls `DidCancelResponse` with a renderer-side request ID. The observer does not receive a corresponding completion. I omitted pending counts per category. The tab's current loading flag, waiting flag, progress and numeric load state remain useful during a delayed navigation.
+- Neither compile command failed. The included V8 header emitted the existing `v8-local-handle.h:400:30: warning: template-id not allowed for constructor in C++20 [-Wtemplate-id-cdtor]`.
+
+### What I learned
+
+- `SetAlwaysSendSubresourceNotifications()` affects a different response-started IPC. The renderer forwards completions independently. I left renderer preferences unchanged.
+- `DidFinishNavigation` can precede DOMContentLoaded, first nonempty paint, the end of primary onload handlers and the tab loading stop. The probe records these individually. A later sample can contain more resource results after the initial stop.
+
+### What was tricky to build
+
+- The initial tab can navigate before `Observe` attaches. Navigation ordinal zero covers that interval. Each subsequent primary cross-document start resets the measurement window. The current navigation ID gates ready-to-commit, redirect and finish events. Same-document changes keep the current sample.
+- The driver selects the desktop snapshot by the `gen/frames/` source prefix and tracks only the generated source timestamp. The generator writes a new private copy on each invocation so edits to either included probe trigger recompilation.
+
+### What warrants a second pair of eyes
+
+- Resource and console counts cover all tab frames during the window. Older navigations can still complete work during the next window. A nonzero network result is separate from an HTTP error response. A Fetch destination of `empty` may cover several request classes. Review these distinctions before comparing guest counts with Playwright events.
+- The probe ignores console text, stack traces, URLs and state parameters. Review unrelated guest output separately before publication.
+
+### What should be done in the future
+
+- Compare F8 snapshots at the same visible intervention points on a controlled page and each public site. Keep the host screenshot and the corresponding guest screenshot with the relevant sample numbers.
+
+### Code review instructions
+
+- Read `scripts/06-browser-probe/README.md`, then inspect the callback signatures in `probe.inc` and the private transformations in `prepare.py`. Reproduce the two driver commands using the README. Compare the defined symbols with `sources/web-browser-probe.log`.
+
+### Technical details
+
+- `content/public/browser/web_contents_observer.h` defines the navigation, document, resource and console callbacks. `content/browser/web_contents/web_contents_impl.cc` forwards resource and console events. `net/base/load_states_list.h` defines the printed integer states.
+- `third_party/blink/renderer/platform/exported/resource_load_info_notifier_wrapper.cc` obtains HTTP status from response headers and the network result from completion status. The observer records one count per tuple of Fetch destination, network result and HTTP status, plus the subset where `was_cached` was set. The separate memory cache event stays separate.
+- Milliseconds are measured against Chromium's monotonic `NavigationStart()`. An unavailable milestone is -1. Status zero records absence of a reported HTTP response code. The optional layout callback runs asynchronously and uses its own sequence counter.

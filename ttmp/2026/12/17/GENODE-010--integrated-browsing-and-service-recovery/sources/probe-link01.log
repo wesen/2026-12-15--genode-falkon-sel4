@@ -1,0 +1,125 @@
+  [00;33mLibrary[0m ld.abi.so
+    CONVERT  symbols.s
+    ASSEMBLE symbols.o
+    MERGE    ld.abi.so
+  [00;33mLibrary[0m base.lib.a
+    MERGE    base.lib.a
+  [00;33mLibrary[0m expat.abi.so
+    CONVERT  symbols.s
+    ASSEMBLE symbols.o
+    MERGE    expat.abi.so
+  [00;33mLibrary[0m ldso_so_support.lib.a
+    COMPILE  so_support.o
+    MERGE    ldso_so_support.lib.a
+  [00;33mLibrary[0m expat.lib.so
+    MERGE    expat.lib.so
+  [00;33mLibrary[0m framebuffer_session.lib.a
+    MERGE    framebuffer_session.lib.a
+  [00;33mLibrary[0m gui_session.lib.a
+    MERGE    gui_session.lib.a
+  [00;33mLibrary[0m input_session.lib.a
+    MERGE    input_session.lib.a
+  [00;33mLibrary[0m ld.lib.so
+  [00;33mLibrary[0m libc.abi.so
+    CONVERT  symbols.s
+    ASSEMBLE symbols.o
+    MERGE    libc.abi.so
+  [00;33mLibrary[0m libc.lib.so
+    MERGE    libc.lib.so
+  [00;33mLibrary[0m nss3.abi.so
+    CONVERT  symbols.s
+    ASSEMBLE symbols.o
+    MERGE    nss3.abi.so
+  [00;33mLibrary[0m nss3.lib.so
+    MERGE    nss3.lib.so
+  [00;33mLibrary[0m os.lib.a
+    MERGE    os.lib.a
+  [00;33mLibrary[0m report_session.lib.a
+    MERGE    report_session.lib.a
+  [00;33mLibrary[0m so.lib.a
+    MERGE    so.lib.a
+  [00;33mLibrary[0m stdcxx.abi.so
+    CONVERT  symbols.s
+    ASSEMBLE symbols.o
+    MERGE    stdcxx.abi.so
+  [00;33mLibrary[0m stdcxx.lib.so
+    MERGE    stdcxx.lib.so
+  [00;33mLibrary[0m timer_session.lib.a
+    MERGE    timer_session.lib.a
+  [00;33mLibrary[0m libm.abi.so
+    CONVERT  symbols.s
+    ASSEMBLE symbols.o
+    MERGE    libm.abi.so
+  [01;33mProgram[0m app/web_browser/web_browser
+    COMPILE  main.o
+    LINK     web_browser
+[00;33mcreated[0m lab/bin/x86_64/web_browser/local
+93c35af1248e11d4dec6755c4b5b0126bb88f59ac3b2702544d5e3a7710282a0  /home/manuel/code/others/sculpt-lab/source/build/headless-lab/early/observed-depot/lab/bin/x86_64/web_browser/local/web_browser
+ 0x0000000000000001 (NEEDED)             Shared library: [expat.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld.lib.so] program interpreter
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [nss3.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [stdcxx.lib.so]
+Staged lab/pkg/web_browser/local under /home/manuel/code/others/sculpt-lab/source/depot
+351098a3042c7805a68e6b61b42bfd668f0dae9561252bb314006e756025d48b  depot/lab/bin/x86_64/blink_window/local/blink_window
+fcb5e9f0112fb55a085b063145f2c38ea51342f446608c0ef844ea2ffe97e4b8  depot/lab/raw/folio/local/index.html
+make: Entering directory '/home/manuel/code/others/sculpt-lab/source/build/x86_64'
+including /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/17/GENODE-006--blink-in-a-native-genode-window/scripts/11-heap/../10-ram-dataspaces/ram-core.inc
+including /home/manuel/code/others/sculpt-lab/source/tool/run/power_on/qemu
+including /home/manuel/code/others/sculpt-lab/source/tool/run/log/qemu
+including /home/manuel/code/others/sculpt-lab/source/tool/run/image/disk
+including /home/manuel/code/others/sculpt-lab/source/tool/run/boot_dir/sel4
+including /home/manuel/code/others/sculpt-lab/source/repos/gems/run/sculpt_image.run
+building targets: app/pc_discover app/sculpt_manager lib/sandbox
+spawn make app/pc_discover app/sculpt_manager lib/sandbox
+make[1]: Entering directory '/home/manuel/code/others/sculpt-lab/source/build/x86_64'
+  [00;33mLibrary[0m sandbox.abi.so
+  [00;33mLibrary[0m ld.abi.so
+  [00;33mLibrary[0m base.lib.a
+  [00;33mLibrary[0m ldso_so_support.lib.a
+  [00;33mLibrary[0m sandbox.lib.so
+  [01;33mProgram[0m app/pc_discover/pc_discover
+  [00;33mLibrary[0m vfs.abi.so
+  [01;33mProgram[0m app/sculpt_manager/sculpt_manager
+make[1]: Leaving directory '/home/manuel/code/others/sculpt-lab/source/build/x86_64'
+genode build completed
+using 'core-sel4.a' as 'core.a'
+Selector test original d93c4dfbf5cd57f464c9b3bfd91e1a5dc3a8da18923de3b39829e25e32f795b5  var/run/sculpt_image/genode/core-sel4.a
+Selector test staged   1cfeb6c6f33f7d797741e49b3e5ad03d0ebe6b23c930556254f93f9a1548c79c  var/run/sculpt_image/genode/core-sel4.a
+Created image file var/run/sculpt_image.img (1061920kiB)
+Disk image:     /home/manuel/code/others/sculpt-lab/source/depot/genodelabs/image/sculpt-pc-2026-12-17.img
+Boot directory: /home/manuel/code/others/sculpt-lab/source/depot/genodelabs/image/sculpt-pc-2026-12-17
+
+Don't forget to extend your /home/manuel/code/others/sculpt-lab/source/depot/genodelabs/image/index file
+
+index
++ image | os: sculpt | board: pc | version: 2026-12-17
+  + info | text: ...
+...
+-
+
+Once updated, publish the image index along with the new image as follows:
+
+  /home/manuel/code/others/sculpt-lab/source/tool/depot/publish genodelabs/image/sculpt-pc-2026-12-17 genodelabs/image/index
+
+
+Run script execution successful.
+make: Leaving directory '/home/manuel/code/others/sculpt-lab/source/build/x86_64'
+Warning: The kernel is still using the old partition table.
+The new table will be used at the next reboot or after you
+run partprobe(8) or kpartx(8)
+The operation has completed successfully.
+
+No problems found. 8125 free sectors (4.0 MiB) available in 3
+segments, the largest of which is 4096 (2.0 MiB) in size.
+debugfs 1.47.0 (5-Feb-2023)
+vfs_qtwebengine_shm.lib.so Genode shared-memory VFS, no NEEDED entries
+blink_window NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+js_service NEEDED ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+web_browser NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+Checked 37 ELF files and all depot paths for Qt
+41 ../desk-observed.img.sha256
+93c35af1248e11d4dec6755c4b5b0126bb88f59ac3b2702544d5e3a7710282a0  depot/lab/bin/x86_64/web_browser/local/web_browser
+debugfs 1.47.0 (5-Feb-2023)
+0fb0858127026b4d2ae219571bf28764b896320f5138619d898626a4ad9b87da  ../desk-observed.img

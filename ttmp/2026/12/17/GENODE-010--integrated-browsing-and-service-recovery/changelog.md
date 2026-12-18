@@ -23,3 +23,7 @@ Verified controlled visitor state, an offline write, a public search, product di
 ## 2026-12-17
 
 Compare measured CSS geometry in two guest browsers with matched host Chromium captures and preserve public-site variations.
+
+## 2026-12-17
+
+Link a diagnostic browser with navigation, resource and isolated layout counters. Runtime validation remains open.
