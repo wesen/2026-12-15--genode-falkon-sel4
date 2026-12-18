@@ -11,3 +11,7 @@ Created implementation guide and tasks. Recorded the source investigation and me
 ## 2026-12-18
 
 Generated the isolated browser graph, compared local and remote objects, reproduced the missing crt0.o dependency and pinned the Genode headless change. The engine build continues on uu.local.
+
+## 2026-12-18
+
+Pinned the missing Open Screen integer header in the isolated overlay. Resumed remote compilation.

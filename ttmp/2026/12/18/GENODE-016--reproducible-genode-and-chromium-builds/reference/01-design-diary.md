@@ -111,3 +111,57 @@ This followed the proposal to start GENODE-016 and test one native mount indepen
 ### Technical details
 
 - `browser16c` runs under tmux. See `sources/local/browser16c.out` and `sources/local/planned.log`. Only the normalized [source check](../sources/source-check.txt) is committed. The worker is independent of the guest experiment.
+
+## Step 3: Declare the Open Screen integer type dependency
+
+The remote Chromium build progressed through 6,948 actions in the resumed graph before failing in a third-party header. The failure was reproducible in the graph while Atlas continued to use the older independent document archive.
+
+### Prompt Context
+
+See Step 2 for the desktop worker request.
+
+**Assistant interpretation** — Keep the independent build moving alongside GENODE-019.
+
+**Inferred user intent** — Maintain a recoverable source-only graph.
+
+**Commit (code)** — Genode `00a8fc5`
+
+### What I did
+
+- Inspected the first diagnostic from `browser16c`, patched Open Screen in the overlay and resumed via the same distcc runner.
+
+### Why
+
+- The scoped enumeration uses int8_t. The compiler needs the declaring header even if another standard library implementation includes it indirectly.
+
+### What worked
+
+- `browser16d` regenerated the graph and continued with 21,818 planned actions. No SDK or installed vendor file was edited.
+
+### What didn't work
+
+- `bash "$s/05-browser.sh"` failed on `third_party/openscreen/src/platform/base/error.h:24:21: error: ‘int8_t’ was not declared in this scope`. Later Code member errors followed from the same line.
+
+### What I learned
+
+- The compiler diagnosed the missing `<cstdint>` declaration before the cascade of enum errors.
+
+### What was tricky to build
+
+- The checkout remains pinned at `fe65bf6` while the active branch also contains 019. Install just the explicit patch and verify its bytes in addition to the old tracked blobs.
+
+### What warrants a second pair of eyes
+
+- Review `scripts/openscreen.patch` against the new file at Genode `00a8fc5`. A full link still needs separate evidence.
+
+### What should be done in the future
+
+- Continue to monitor the clean build. A running Ninja job says nothing about final linker inputs.
+
+### Code review instructions
+
+- Check `02-bootstrap.sh`, `06-check-source.py` and the first failed command in `sources/local/browser16c.out`. The next log is `browser16d.out`.
+
+### Technical details
+
+- The build used the same SSH host, five-job dispatcher, private build root and graph generator as Step 2.
