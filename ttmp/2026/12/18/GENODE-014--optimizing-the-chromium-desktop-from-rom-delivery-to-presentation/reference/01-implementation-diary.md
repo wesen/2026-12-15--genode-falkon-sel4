@@ -237,9 +237,65 @@ The control kernels use two CPUID instructions around a timestamp read. I tested
 
 ### Code review instructions
 
-- Follow scripts/README.md. Compare sources/kernel.csv, ceiling.csv, stall.txt and requests.txt. Verify the HTTP 200 marker and second frame in sources/interactive.txt and the screenshot growweb14-page.png.
+- Follow scripts/01-reproduction.md. Compare sources/kernel.csv, ceiling.csv, stall.txt and requests.txt. Verify the HTTP 200 marker and second frame in sources/interactive.txt and the screenshot growweb14-page.png.
 
 ### Technical details
 
 - The extended launcher accepts disposable qcow2 backing images. Normal startup and --trace retain their raw images. The successful final smoke loaded example.org beside Folio. Some scripts on the page lack glyphs in the guest font set.
+
+## Step 5: Compare visible boot with published results and test presentation costs
+
+I measured the first visible menu independently of application startup. The experimental kernel brings it closer to Genode’s reported boot time, but a large interval remains before init. I also built compiler and framebuffer controls to decide which changes merit a guest test.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Additional user prompt (verbatim)** — what are published "benchmarks" around genode and sel4 and v8 (if that applies) saying? are we somehow in the ballpark or are we missing something here
+
+**Assistant interpretation** — Identify the closest public benchmark for each layer and repeat the observable portion here. Retain failed controls so the result can be checked.
+
+**Inferred user intent** — Determine whether waiting for Chromium explains the delay, and choose the next experiment using measurements.
+
+**Commit (code)** — 56e1487 (kernel and launcher), go-go-parc 4ac0afb (published comparison). The remaining scripts and samples are in the commit containing this step.
+
+### What I did
+
+- Added scripts/menu.py using the existing QMP recorder. Collected six menu samples and screenshots, ran two compiler settings against one V8 archive and tested row comparisons in scripts/present.cc. Added reference/02-benchmark-comparison.md and updated the vault article with the guest screenshots.
+
+### Why
+
+- Genode times kernel entry to GUI. Our previous endpoint included QEMU startup and two application frames. Aligning the endpoints approximately isolates the part of the delay where a V8 change could have no effect.
+
+### What worked
+
+- The matched reference header appeared 15.115 s after the kernel line on the control and 9.155, 10.697 and 9.977 s on experimental 8 GiB runs. The retype interval occupied 5.337 s in menu14k. Three phase tests, bash syntax checks and docmgr doctor passed.
+
+### What didn't work
+
+- Early attempts menu14a and menu14d missed the menu. The original reference came from a later state and two translucent rows varied. Both 4 GiB guests showed session failures. Neither establishes a usable smaller desktop. The initial script README also needed frontmatter and a numeric prefix for docmgr.
+
+### What I learned
+
+- Changing guest memory changes device layout as well as the RAM object count. Comparing KVM exit counts with sel4bench IPC cycles would mix unrelated events. Compiler output grew by 12,288 bytes at -O3. No guest timing improvement follows from that observation.
+
+### What was tricky to build
+
+- Restricted the image comparison to the stable menu interior at (874,10) through (1046,29), exclusive of the far bounds. Recorded the last negative sample start and first positive completion. This bounds observation of the header at this resolution. It does not time input dispatch.
+
+### What warrants a second pair of eyes
+
+- Check the padded stride, first and last changed row, unchanged data and remapping cases in present.cc. Inspect service-build.txt with the platform implementation before inferring permission changes from a successful mprotect return.
+
+### What should be done in the future
+
+- Time object creation separately from backing memory allocation. Exercise the capability grant under load. Compare real guest refresh cost and validate permission transitions before any service JIT work. These are separate open tasks.
+
+### Code review instructions
+
+- Use scripts/01-reproduction.md. Subtract kernel from menu_by in sources/menu.jsonl. Compare the two smaller runs with sources/ram-warnings.txt. Check sources/present-O2.csv and present-O3.csv for both sparse updates and all-row updates.
+
+### Technical details
+
+- The sparse test wrote 245,760 instead of 229,048,320 bytes across 60 frames. The comparison still reads memory. Full-change timings overlapped. No framebuffer or JavaScript execution change was deployed. Reproduction materials and public source links accompany the comparison.
 

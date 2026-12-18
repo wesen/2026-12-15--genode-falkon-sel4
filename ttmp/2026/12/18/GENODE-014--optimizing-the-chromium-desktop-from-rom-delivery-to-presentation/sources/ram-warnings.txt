@@ -1,0 +1,10 @@
+menu14j
+      1 PERF span=retype phase=end bits=12 batches=7815 ram_objects=942562 device_objects=1048862
+      2 [init -> runtime] Error: PD session (label="themed_decorator", ram_quota=196608, cap_quota=13) unavailable
+     10 [init -> runtime] Warning: unable to initiate CPU session
+menu14k
+      1 PERF span=retype phase=end bits=12 batches=7955 ram_objects=1503799 device_objects=524574
+menu14l
+      1 PERF span=retype phase=end bits=12 batches=7815 ram_objects=942562 device_objects=1048862
+      1 [init -> runtime] Error: PD session (label="themed_decorator", ram_quota=196608, cap_quota=13) unavailable
+      8 [init -> runtime] Warning: unable to initiate CPU session

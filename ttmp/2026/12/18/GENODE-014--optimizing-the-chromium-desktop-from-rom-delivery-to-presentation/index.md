@@ -14,6 +14,12 @@ RelatedFiles:
       Note: Boot image control
     - Path: repo://ttmp/2026/12/18/GENODE-013--whole-system-profiling-for-sculpt-on-sel4-and-qemu/sources/boot-comparison.csv
       Note: Baseline
+    - Path: repo://ttmp/2026/12/18/GENODE-014--optimizing-the-chromium-desktop-from-rom-delivery-to-presentation/scripts/build-clock.sh
+      Note: Private utilization clock
+    - Path: repo://ttmp/2026/12/18/GENODE-014--optimizing-the-chromium-desktop-from-rom-delivery-to-presentation/scripts/menu.py
+      Note: Time the visible Sculpt menu
+    - Path: repo://ttmp/2026/12/18/GENODE-014--optimizing-the-chromium-desktop-from-rom-delivery-to-presentation/sources/kernel.csv
+      Note: Experimental controls and failures
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-18T14:00:57.185907793-05:00

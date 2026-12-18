@@ -19,3 +19,7 @@ Trace ROM transfer overlap and retain incomplete boot evidence
 ## 2026-12-18
 
 Test a lower-overhead seL4 utilization clock and expose an opt-in fast desktop
+
+## 2026-12-18
+
+Measure the visible menu and qualify compiler and framebuffer experiments

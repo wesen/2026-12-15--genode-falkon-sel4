@@ -1,3 +1,19 @@
+---
+Title: Reproduce the Sculpt performance experiments
+Ticket: GENODE-014
+Status: active
+Topics: [genode]
+DocType: reference
+Intent: long-term
+Owners: []
+RelatedFiles: []
+ExternalSources: []
+Summary: "Compiler, boot and framebuffer experiments with the Chromium desktop."
+LastUpdated: 2026-12-18T14:27:00-05:00
+WhatFor: "Local lab experiments"
+WhenToUse: "Reproducing GENODE-014"
+---
+
 # GENODE-014 reproduction notes
 
 Start in the prepared Genode worktree. Use a tmux shell. The existing lab already has the images. For a fresh series choose unused output and run names. Every file in this directory belongs to GENODE-014 except the two referenced earlier tools. Keep normal controls unchanged.
@@ -53,3 +69,9 @@ bash "$s/build-service.sh"
 ```
 
 The last two scripts are host-side experiments. The C++ test verifies a candidate row-copy implementation against the original full-copy semantics. The service build compares native host sizes using the same standalone V8 archive. Neither changes the deployed application binaries.
+
+## Comparing the visible menu with published boot times
+
+Run `python3 -B "$s/menu.py" mymenu ../desk-grow14.qcow2 8192` from the lab source root. Use a fresh capture name. The script uses the existing recorder QMP API and Pillow to compare the Files and Components interior at the fixed desktop geometry. It terminates at the menu and does not measure application readiness. The two 4096 MiB controls produced session warnings. Keep the interactive default at 8192 MiB.
+
+The C++ benchmark compares copies of 932 BGRA rows, with an unchanged top area and one padding pixel in each source row. Its synthetic all-row case changes the first byte of each row, favorable to early comparison exit. Rebuilds of the JS host use isolated depot directories and the same standalone V8 archive. Neither the host microbenchmark nor service sizes supply guest interaction timings.
