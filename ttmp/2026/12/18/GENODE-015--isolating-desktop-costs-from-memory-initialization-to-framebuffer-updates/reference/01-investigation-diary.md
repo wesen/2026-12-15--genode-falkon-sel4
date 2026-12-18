@@ -165,3 +165,59 @@ then, implement, commit at appropriate intervals and keep a detailed diary as yo
 ### Technical details
 
 - The 41-file desktop runtime manifest remains unchanged. The previously compiled Chromium inputs and V8 archive came from source. The framework uses prepared depot components. No new engine was compiled for this step.
+
+## Step 3: Instrument retype and control host page allocation
+
+Nine KVM boots cover two reset sizes, eager and demand-backed memfd, base-hw and an uninstrumented seL4 control. In every instrumented boot the guest reset 6,157,725,696 bytes. Kernel accounting places 99.55–99.76% of the measured decode interval inside reset. This includes host work and time descheduled.
+
+The recorder now supports preallocation with the same backing type and optional block statistics. The 50 ms sample interval resolves less than two percent of the earlier 2.77 second span. Actual sample boundaries are in the CSV.
+
+### Prompt Context
+
+**User prompt** — See Step 2.
+
+**Assistant interpretation** — Implement the measurement plan in task order and retain reproducible controls.
+
+**Inferred user intent** — Determine what makes desktop development slow and identify changes supported by measurements.
+
+**Commit (code)** — 3ed2ead (guide and audit), implementation in this commit
+
+### What I did
+
+- Built two private seL4 kernels with the same GENODE-014 clock. Bracketed reset and creation inside retype and collected QMP and host data. Reproduced the CSV from nine completed databases.
+
+### Why
+
+- Counting created frames alone confounds the cost of clearing them with the cost of installing their capabilities.
+
+### What worked
+
+- The six instrumented runs agree on 7,955 completed batches and 2,028,373 children. Eager allocation reduced in-span minor faults from about 1.46 million to zero or one.
+
+### What didn't work
+
+- The first build rejected a nested extern for retype_lab_char under -Werror. Moved its prototype to file scope. The first counter print split a serial marker, so output now follows the terminating newline. The first export raced the final control database and was repeated after COMPLETE.
+
+### What I learned
+
+- The 8 GiB physical address ceiling excludes 2,063,249,408 bytes of ordinary ranges. The resource difference between kernels still has a residual.
+
+### What was tricky to build
+
+- Track restarted calls and avoid adding nested reset and creation clocks to their parent. The CSV bits column denotes frame size. The build directories identify reset chunk size.
+
+### What warrants a second pair of eyes
+
+- Reset includes preemption checks and host scheduling. The longest page-chunk run accumulated 4.22 seconds of runnable delay.
+
+### What should be done in the future
+
+- Repeat on a quiet host before changing any kernel default. Account separately for boot objects below the address ceiling.
+
+### Code review instructions
+
+- Read scripts/01-memory/instrument.py with sources/01-memory/runs.csv. Verify the hashes in identity.txt. GENODE-013 check-launch.sh and three serial tests passed.
+
+### Technical details
+
+- The measured page and demand arms use 4 KiB and 256 B reset chunks respectively. Caller-visible completion implies init was reached. Empty observations on base-hw and the control are intentional.

@@ -70,7 +70,7 @@ def pressure():
         totals.append(int(first.split("total=")[1]))
     return (*totals,backup,read,write)
 
-def sample(db, pid, sock, start, stopped):
+def sample(db, pid, sock, start, stopped, period=1, block_stats=False):
     with socket.socket(socket.AF_UNIX) as conn:
         # QEMU can preallocate before accepting the monitor connection.
         stream = None
@@ -93,6 +93,15 @@ def sample(db, pid, sock, start, stopped):
                     pending = False
                     qmp(stream, "qmp_capabilities")
                 if stream and not pending:
+                    if block_stats:
+                        disks = qmp(stream,"query-blockstats")
+                        stamp = (time.monotonic_ns()-start)//1000
+                        with writer:
+                            for disk in disks:
+                                vals = disk["stats"]
+                                db.execute("INSERT INTO block_reads VALUES(?,?,?,?,?)",
+                                    (stamp, disk.get("device"), vals["rd_bytes"],
+                                     vals["rd_operations"], vals["rd_total_time_ns"]))
                     reply = qmp(stream,"query-stats",target="vcpu",
                                 providers=[{"provider":"kvm","names":KVM}])
                     us = (time.monotonic_ns()-start)//1000
@@ -106,7 +115,7 @@ def sample(db, pid, sock, start, stopped):
                 if not stopped.is_set():
                     print("Sampler ended:",exc,flush=True)
                 return
-            stopped.wait(1)  # Resolve pauses of multiple seconds.
+            stopped.wait(period)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
@@ -118,7 +127,11 @@ def main():
     ap.add_argument("--memfd",action="store_true")
     ap.add_argument("--window",action="store_true")
     ap.add_argument("--early",action="store_true",help="stop at init for the memory-size control")
+    ap.add_argument("--sample-ms",type=int,default=1000,help="host and KVM counter sample period")
+    ap.add_argument("--block-stats",action="store_true",help="also sample QMP disk read counters")
     a = ap.parse_args()
+    if a.sample_ms <= 0:
+        ap.error("sample period must be positive")
     if not re.fullmatch(r"[a-zA-Z0-9_-]+",a.name):
         ap.error("expected a simple run name")
     dest = HERE.parents[1]/"sources/local/serial"
@@ -128,12 +141,17 @@ def main():
     if sock.exists() or path.exists():
         ap.error("run name already exists")
     os.umask(0o077)
-    backend = "memfd" if a.memfd else ("prealloc" if a.prealloc else "demand")
+    if a.memfd:
+        backend = "memfd-prealloc" if a.prealloc else "memfd"
+    else:
+        backend = "prealloc" if a.prealloc else "demand"
     args = ["bash",str(HERE.parent/"03-boot.sh"),a.image,a.name,"",str(a.cpus),
             str(a.ram),backend,str(sock),"gtk" if a.window else "none"]
     with sqlite3.connect(path, check_same_thread=False) as db:
         db.executescript((HERE/"schema.sql").read_text())
         db.execute("PRAGMA synchronous=NORMAL")
+        if a.block_stats:
+            db.execute("CREATE TABLE block_reads(us INTEGER,device TEXT,bytes INTEGER,ops INTEGER,ns INTEGER)")
         db.execute("CREATE TABLE run(settings TEXT)")
         db.execute("INSERT INTO run VALUES(?)",(json.dumps(vars(a)),))
         db.execute("CREATE TABLE host(us INTEGER PRIMARY KEY,user_s,system_s,guest_s,runqueue_s,minflt,majflt,rss,read_bytes,compact_stall,pgscan_direct,thp_fallback,pswpout)")
@@ -151,7 +169,7 @@ def main():
             db.execute("INSERT INTO recorder VALUES(?)",(os.getpid(),))
             db.commit()
             done=threading.Event()
-            sampler=threading.Thread(target=sample,args=(db,child.pid,sock,start,done),daemon=True)
+            sampler=threading.Thread(target=sample,args=(db,child.pid,sock,start,done,a.sample_ms/1000,a.block_stats),daemon=True)
             sampler.start()
             wanted={"init"} if a.early else {"folio_frame","browser_frame"}
             def finish(mark):

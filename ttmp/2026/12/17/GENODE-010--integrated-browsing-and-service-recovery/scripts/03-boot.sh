@@ -41,9 +41,13 @@ else
     if [[ -n ${9:-} ]]; then
         extra+=(-S -gdb "unix:$9,server=on,wait=off")
     fi
-    if [[ ${6:-demand} == memfd ]]; then
+    if [[ ${6:-demand} == memfd || ${6:-demand} == memfd-prealloc ]]; then
         machine+=,memory-backend=ram
-        extra+=(-object "memory-backend-memfd,id=ram,size=${ram}M")
+        options=""
+        if [[ $6 == memfd-prealloc ]]; then
+            options=",prealloc=on,prealloc-threads=$cpus"
+        fi
+        extra+=(-object "memory-backend-memfd,id=ram,size=${ram}M$options")
     fi
     if [[ ${6:-demand} == prealloc ]]; then
         machine+=,memory-backend=ram
