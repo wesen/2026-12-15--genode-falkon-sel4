@@ -15,6 +15,7 @@ run() {
     wait "$boot" || true
     return "$result"
 }
+if [[ ${2:-} == recovery ]]; then run recovery "$1recovery" recovery; exit; fi
 run pack "$1full"
 run css "$1css" css
 run recovery "$1recovery" recovery

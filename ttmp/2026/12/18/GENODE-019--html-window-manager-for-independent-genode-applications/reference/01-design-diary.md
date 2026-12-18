@@ -74,7 +74,7 @@ Review of the actual GUI and Blink code identified two distinct acknowledgments.
 
 No guest policy has changed. Prove the association, pointer translation and independent repaint in je74 before replacing either desktop component.
 
-## Step 2: Mount a live Genode client at the measured Notes rectangle
+## Step 2b: Mount a live Genode client at the measured Notes rectangle
 
 A browser can describe where an application should appear. A separate GUI client still has to own the pixels and receive the correct local events. This experiment exercises the actual window registry, compositor and input path with the shell framebuffer held constant.
 
@@ -256,3 +256,61 @@ See Step 3 for the original implementation and report requests.
 ### Technical details
 
 - `test19q` built the modified server in the small native test. It requested an unfunded buffer, retried via the normal connection, attempted a duplicate mount, queued the command buffer capacity of 64 entries, placed the client after rollover and finally attempted a retired handle. The expected rejections and all four pixel checks passed.
+
+## Step 5: Distinguish successful presentation, interrupted execution and replacement
+
+I tested the verified image and two disposable variants. The most important qualification result was the difference between an unresponsive shell and an unresponsive application. A replacement application got a fresh identity. A replacement shell rebuilt its scene using the surviving clients.
+
+The stock comparison caught an error in the way I drove the guest. I kept the bad run out of the measurements and required fresh navigation evidence before accepting the image hashes.
+
+### Prompt Context
+
+See Step 3 for the implementation request. Follow-up questions were “what is Atlas?” and “do you have screenshots already?”
+
+**Assistant interpretation** — Test the working desktop in QEMU and preserve inspectable proof of the results.
+
+**Inferred user intent** — Evaluate independent rendering, input ownership and recovery with both screenshots and native event records.
+
+**Commit (code)** — Genode `9cc350f6f4`, research `f4bfd44` plus the trial scripts and evidence in this step.
+
+### What I did
+
+- Booted `g19full` and `g19css` under `11-trials.sh`. Ran the final restart variant as `h19recovery`. Extracted events and 16 captures with `python3 -B scripts/13-evidence.py g19 stock19a atlas19c atlas19d stock19b --recovery h19` from the ticket directory. Checked the colors with Pillow and ran `bash -n` on the ticket shell scripts.
+
+### Why
+
+- A successful GUI boot cannot establish keyboard ownership, proper local coordinates, clipping, the lifetime of a mount or the behavior of a hung desktop.
+
+### What worked
+
+- Frame 9 showed the outline, Sketch accepted 699 × 441, frame 13 hid it, frame 14 restored it and frame 24 displayed the menu above two clients. Clicking the clipped body logged `SKETCH pen 250,216`. Delete cleared ink and closing removed the client by frame 27. Folio's header at (1400,60) changed from (40,89,78) to (112,63,81) with a CSS-only payload. Web remained (237,240,235).
+- A blocked Sketch was replaced, ID 1 becoming 4. A nonreturning JS handler led to a second `DESK shell ready` and the same Folio 2 and Web 3 mounts. The new scene began at frame 1.
+
+### What didn't work
+
+- `atlas19a` typed the fixture URL in Folio. The original HTTP check accepted nav 0 and then no fixture pixels changed. I segmented pointer movement, required nav 1 and checked HTTP and RGB evidence again for every retained trial.
+- In `g19recovery`, a 20-second Date.now loop returned and advanced frame 12 to 13, without a new shell ready marker. Repeated input was inconclusive. Stopped that replay and retained its first bounded-stall trace. Used a nonreturning JS loop in the disposable test only, with an external replay deadline and VM cleanup.
+
+### What I learned
+
+- Both profiles returned the same five viewport hashes on both boots. Readiness samples were 40.941 and 26.777 seconds for the original profile and 45.737 and 30.901 for Atlas. Compilation ran concurrently. This sample cannot isolate the shell's CPU cost.
+
+### What was tricky to build
+
+- Genode's heartbeat counts unanswered signals. The 20-second JS bound did not guarantee a restart. The evidence identifies replacement by reinitialization and client identities, without assuming a fixed wall-clock deadline.
+
+### What warrants a second pair of eyes
+
+- Review the screenshot sequence against `sources/full.serial`, especially the five transitions preceding the clipped click. Inspect the offscreen drag, focus after Escape, and the distinction between closing and stalling the client.
+
+### What should be done in the future
+
+- GENODE-017 should equalize storage location, host load and sampling across profiles and include the shell in per-component accounting. Add a forced exit during an active drag and dynamic browser resizing as separate cases.
+
+### Code review instructions
+
+- Compare `scripts/10-variants.sh` with `scripts/05-pack.sh`. No fault trigger belongs to the standard image. Check the compact event CSV against the five canvas operations in GENODE-015. Verify the stock comparison has a new HTTP response per guest.
+
+### Technical details
+
+- The profiles ran in order stock, Atlas, Atlas, stock under the QEMU lock. The figures include guest execution, QEMU and screen polling. `sources/atlas-readback.txt` identifies the installed image. The final test guests exited. No screenshot viewer was launched.

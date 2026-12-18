@@ -15,8 +15,8 @@ if [[ $variant == css ]]; then
     sed 's|</style>|.front header{background:#703f51}</style>|' "$root/$html" > "$dir/$html"
     cmp -s "$root/$html" "$dir/$html" && exit 1
 else
-    # A bounded stall longer than the configured four skipped two-second heartbeats.
-    sed 's|</body>|<script>window.addEventListener("keydown",e=>{if(e.key==="z"){genode.log("stall test");let t=Date.now()+20000;while(Date.now()<t){}}})</script></body>|' "$root/$html" > "$dir/$html"
+    # Block without calling the guest clock. The external replay timeout shuts down QEMU.
+    sed 's|</body>|<script>window.addEventListener("keydown",e=>{if(e.key==="z"){genode.log("stall test");for(;;){}}})</script></body>|' "$root/$html" > "$dir/$html"
     grep -q 'stall test' "$dir/$html"
     export PATH="$PWD/build/venv/bin:$PWD/build/utils/usr/bin:/usr/local/bin:/usr/bin:/usr/sbin:/bin"
     src=$dir/src/app/sketch

@@ -1,0 +1,3 @@
+[init -> runtime -> shell] DESK frame=12 registry=6 focus=0 layers=8
+[init -> runtime -> shell] DESK JS stall test
+[init -> runtime -> shell] DESK frame=13 registry=6 focus=0 layers=8

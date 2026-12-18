@@ -1,0 +1,21 @@
+[init -> runtime -> shell] DESK JS Blink ICU ready
+[init -> runtime -> shell] DESK JS Blink resources ready
+[init -> runtime -> shell] DESK JS Blink controller and V8 initialized
+[init -> runtime -> shell] DESK JS Blink installing HTML
+[init -> runtime -> shell] DESK JS Blink main world bound
+[init -> runtime -> shell] DESK JS Atlas ready
+[init -> runtime -> shell] DESK JS Blink inline HTML parsed
+[init -> runtime -> shell] DESK shell ready
+[init -> runtime -> shell] DESK registered pad -> id=1 560x360
+[init -> runtime -> shell] DESK JS Blink state callback ran in the original main world
+[init -> runtime -> shell] DESK JS Blink first frame, paint ops 95
+[init -> runtime -> shell] DESK frame=1 registry=1 focus=0 layers=1
+[init -> runtime -> shell] DESK registered pad -> id=1 560x360
+[init -> runtime -> shell] DESK registered browser -> id=3 1024x992
+[init -> runtime -> shell] DESK mounted web id=3
+[init -> runtime -> shell] DESK frame=2 registry=2 focus=3 layers=4
+[init -> runtime -> shell] DESK registered pad -> id=1 560x360
+[init -> runtime -> shell] DESK registered panel -> id=2 800x992
+[init -> runtime -> shell] DESK registered browser -> id=3 1024x992
+[init -> runtime -> shell] DESK mounted folio id=2
+[init -> runtime -> shell] DESK frame=3 registry=3 focus=2 layers=7
