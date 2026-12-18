@@ -11,6 +11,8 @@ assert f"pin={pin}\n" in (ticket / "scripts/02-bootstrap.sh").read_text()
 work = local / "work"
 overlay = work / "repos/gems/experiments/blink/patches/third_party/openscreen/src/platform/base/error.h.patch"
 assert overlay.read_bytes() == (ticket / "scripts/openscreen.patch").read_bytes()
+phone = work / "repos/gems/experiments/blink/patches/third_party/libphonenumber/BUILD.gn.patch"
+assert phone.read_bytes() == (ticket / "scripts/libphonenumber.patch").read_bytes()
 entries = subprocess.check_output(["git", "ls-tree", "-r", "-z", pin]).split(b"\0")
 checked = 0
 for entry in filter(None, entries):

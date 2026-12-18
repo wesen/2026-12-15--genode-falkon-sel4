@@ -13,6 +13,7 @@ ln -s "$work" "$local/work"
 git archive "$pin" | tar -x -C "$work"
 overlay=repos/gems/experiments/blink/patches/third_party/openscreen/src/platform/base/error.h.patch
 install -D -m644 "$here/openscreen.patch" "$work/$overlay"
+install -D -m644 "$here/libphonenumber.patch" "$work/repos/gems/experiments/blink/patches/third_party/libphonenumber/BUILD.gn.patch"
 printf '%s\n' "$pin" > "$local/revision"
 mkdir -p "$work/build/headless-lab/downloads" "$work/build/utils" "$work/build/venv"
 cp build/headless-lab/downloads/{invalidation,libphonenumber,omnibox-common,policy-resources,sync,third_party-libphonenumber,translate}.tar.gz "$work/build/headless-lab/downloads/"

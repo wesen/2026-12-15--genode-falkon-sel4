@@ -165,3 +165,59 @@ See Step 2 for the desktop worker request.
 ### Technical details
 
 - The build used the same SSH host, five-job dispatcher, private build root and graph generator as Step 2.
+
+## Step 4: Resume the clean target with pthread locks
+
+The clean build reached libphonenumber. Its fallback lock failed to compile under the Genode target toolchain.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> ok
+
+**Assistant interpretation** — Resume GENODE-016 with uu.local in parallel with GENODE-018.
+
+**Inferred user intent** — Keep the full clean build independent from desktop development.
+
+**Commit (code)** — Genode d41b44f
+
+### What I did
+
+- Selected I18N_PHONENUMBERS_HAVE_POSIX_THREAD for //genode:target and added the overlay to scripts/02-bootstrap.sh and scripts/06-check-source.py.
+
+### Why
+
+- Genode libc supplies pthreads. The host toolchain keeps its original flags.
+
+### What worked
+
+- patch --dry-run --fuzz=0 succeeded. configure.py --browser generated 19231 targets. All 8843 pinned entries matched. Both probe objects had the SHA-256 prefix e25e91972140.
+
+### What didn't work
+
+- browser16d stopped at the uninitialized const ThreadChecker in lock_unsafe.h.
+
+### What I learned
+
+- Inspect the target Ninja flags to confirm the pthread branch before checking the object.
+
+### What was tricky to build
+
+- The GN system uses Linux settings with a distinct Genode toolchain.
+
+### What warrants a second pair of eyes
+
+- Check other users of the public config.
+
+### What should be done in the future
+
+- Complete the remaining 14569 Ninja actions and validate packaging.
+
+### Code review instructions
+
+- Compare scripts/libphonenumber.patch to experiments/blink/patches/third_party/libphonenumber/BUILD.gn.patch.
+
+### Technical details
+
+- From sculpt-lab/source ran bash "$s/03-isolate.sh" python3 -B repos/gems/experiments/blink/configure.py --browser then bash "$s/05-browser.sh" under tmux browser16e with -j5. Log in sources/local/browser16e.out.

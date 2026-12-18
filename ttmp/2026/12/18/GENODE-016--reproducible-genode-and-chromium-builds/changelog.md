@@ -15,3 +15,7 @@ Generated the isolated browser graph, compared local and remote objects, reprodu
 ## 2026-12-18
 
 Pinned the missing Open Screen integer header in the isolated overlay. Resumed remote compilation.
+
+## 2026-12-18
+
+Select Genode pthread locks in libphonenumber and resume the verified distributed build (d41b44f).
