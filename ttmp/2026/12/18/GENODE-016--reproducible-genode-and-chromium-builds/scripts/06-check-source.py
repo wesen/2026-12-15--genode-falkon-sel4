@@ -13,6 +13,10 @@ overlay = work / "repos/gems/experiments/blink/patches/third_party/openscreen/sr
 assert overlay.read_bytes() == (ticket / "scripts/openscreen.patch").read_bytes()
 phone = work / "repos/gems/experiments/blink/patches/third_party/libphonenumber/BUILD.gn.patch"
 assert phone.read_bytes() == (ticket / "scripts/libphonenumber.patch").read_bytes()
+distiller = work / "repos/gems/experiments/blink/patches/components/resources/components_resources.grd.patch"
+assert distiller.read_bytes() == (ticket / "scripts/distiller.patch").read_bytes()
+assert (work / "repos/gems/experiments/blink/patches/components/plus_addresses/plus_address_types.h.patch").read_bytes() == (ticket / "scripts/plus_address_types.patch").read_bytes()
+assert (work / "repos/gems/experiments/blink/patches/components/assist_ranker/ranker_example_util.cc.patch").read_bytes() == (ticket / "scripts/ranker_example_util.patch").read_bytes()
 entries = subprocess.check_output(["git", "ls-tree", "-r", "-z", pin]).split(b"\0")
 checked = 0
 for entry in filter(None, entries):

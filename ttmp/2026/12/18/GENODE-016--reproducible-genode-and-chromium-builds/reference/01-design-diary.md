@@ -221,3 +221,57 @@ The clean build reached libphonenumber. Its fallback lock failed to compile unde
 ### Technical details
 
 - From sculpt-lab/source ran bash "$s/03-isolate.sh" python3 -B repos/gems/experiments/blink/configure.py --browser then bash "$s/05-browser.sh" under tmux browser16e with -j5. Log in sources/local/browser16e.out.
+
+## Step 5: Supply the missing Chromium resources and standard headers
+
+The isolated build reached the browser implementation. Three corrections were needed in the overlay.
+
+### Prompt Context
+
+See the continuing clean build request in step 4.
+
+**Assistant interpretation** — Continue GENODE-016 while developing the service series.
+
+**Inferred user intent** — Keep every clean build adjustment reproducible.
+
+**Commit (code)** — Genode 9c2aa14, 3a6389d and 3ebb3ea
+
+### What I did
+
+- Adjusted the GRIT part, math header and optional header. Copied all three patches into scripts/ and added them to the bootstrap and source check.
+
+### Why
+
+- Qt's source package disabled a resource part used by the full browser. The other failures were missing C++ standard headers.
+
+### What worked
+
+- A zero-fuzz dry run succeeded for each patch. Generated IDR_LONG_PAGE_SERIALIZED_MODEL was 37171. browser16h progressed into content/browser.
+
+### What didn't work
+
+- Running 03-isolate.sh configure.py --browser then 05-browser.sh in browser16e failed with IDR_DISTILLER_JS was not declared. In browser16f frexp is not a member of std. In browser16g optional in namespace std does not name a template type.
+
+### What I learned
+
+- The original depot already includes the Distiller model and JavaScript files.
+
+### What was tricky to build
+
+- Preserve the isolated input revision and add overlays separately.
+
+### What warrants a second pair of eyes
+
+- Check the final resource pack at runtime.
+
+### What should be done in the future
+
+- Finish the isolated link and guest test.
+
+### Code review instructions
+
+- Inspect the three patches against the original depot paths.
+
+### Technical details
+
+- Logs are under sources/local/browser16{e,f,g,h}.out.
