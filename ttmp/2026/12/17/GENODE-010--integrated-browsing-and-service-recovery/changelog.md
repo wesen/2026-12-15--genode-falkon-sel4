@@ -19,3 +19,7 @@ Verified a public page offer, recovery of an unsaved note through browser replac
 ## 2026-12-17
 
 Verified controlled visitor state, an offline write, a public search, product display and a 336-byte proposal. Confirmation of this particular product and any real account remain separate checks.
+
+## 2026-12-17
+
+Compare measured CSS geometry in two guest browsers with matched host Chromium captures and preserve public-site variations.

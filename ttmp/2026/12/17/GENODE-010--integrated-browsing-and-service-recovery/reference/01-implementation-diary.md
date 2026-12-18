@@ -249,3 +249,61 @@ All three are seL4 runs of the single-process browser built from our earlier Chr
 ### Technical details
 
 - The controlled endpoint is http://10.0.2.2:35041/ in the guest. The host binds to loopback. Its form sets a disposable indicator, accepts no credentials and cannot authenticate an Amazon account. The ordered serial replay checks the network transition and a 197-byte local write.
+
+## Step 5: Compare public pages and controlled layouts at matched viewport sizes
+
+I ran the host at the two guest content sizes. On the controlled page the horizontal edges agree exactly. Public pages diverged substantially between requests. I preserved the screenshots and observations together so a later review can distinguish geometry, returned content and time spent waiting.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> can you compare to a host chromium playwright screenshot or so to figure out what might be missing with JS / rendering / CSS / layout wise
+
+> is it a lot of effort for you to run the qtwebengine version as a 3rd comparison browser? or would that require a lot of compiling?
+
+**Assistant interpretation** — Measure the two guest configurations against Chromium on Linux.
+
+**Inferred user intent** — Identify what to instrument next.
+
+**Commit (code)** — This checkpoint contains scripts 04 and 05, observations and comparison plates.
+
+### What I did
+
+- Ran Playwright at 1024×932 and 1476×768. Booted the existing source-built Falkon image after verifying its manifest. Captured the controlled fixture, Amazon and reference pages.
+
+### Why
+
+- Matching the CSS viewport eliminates one cause of layout changes. Reusing the previous Qt build avoided compilation.
+
+### What worked
+
+- Controlled button widths were 394 and 407 pixels at the respective sizes on both sides. Falkon advanced the test counter. The smaller host run returned 16 search results.
+
+### What didn't work
+
+- The wider host hit Continue Shopping. Falkon timed out initially, then loaded promotional images. The final frame still showed promotions after search submission. A screenshot cannot establish which scripts ran.
+
+### What I learned
+
+- Heading ink spans 426 pixels on Linux and 434 or 435 on Genode. Check fonts before changing layout code.
+
+### What was tricky to build
+
+- Measured guest origins at (32,114) and (150,192). Both relative and portable HTML passed the 12-image Playwright check.
+
+### What warrants a second pair of eyes
+
+- The Qt guest took about 26 minutes to start and reported capability pressure. The requests and response bodies varied.
+
+### What should be done in the future
+
+- Correlate resource completions with renderer measurements and visible frames.
+
+### Code review instructions
+
+- Open sources/browser-comparison.html, compare sources/fixture-pixels.txt and check qt-final.png against qt-submit.png.
+
+### Technical details
+
+- The product RAM sample measures component charges. V8 used 32,301,768 bytes at the recorded load event. Separate the pool reservation from this live heap metric.

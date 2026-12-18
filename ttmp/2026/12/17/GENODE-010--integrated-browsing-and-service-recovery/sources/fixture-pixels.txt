@@ -1,0 +1,4 @@
+chrome01-control-home heading ink (50, 475, 426) card x (48, 501, 454) button x (552, 945, 394) button y (402, 447, 46)
+stream-live heading ink (52, 485, 434) card x (48, 501, 454) button x (552, 945, 394) button y (402, 447, 46)
+wide01-control-home heading ink (263, 688, 426) card x (261, 727, 467) button x (778, 1184, 407) button y (402, 447, 46)
+qt-local-ready heading ink (265, 699, 435) card x (261, 727, 467) button x (778, 1184, 407) button y (402, 447, 46)

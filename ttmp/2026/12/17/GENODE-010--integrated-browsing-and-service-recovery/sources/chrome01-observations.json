@@ -1,0 +1,704 @@
+{
+  "browser": "138.0.7204.168",
+  "viewport": {
+    "width": 1024,
+    "height": 932
+  },
+  "shots": [
+    {
+      "id": "chrome01-amazon-home",
+      "elapsedMs": 21200,
+      "origin": "https://www.amazon.com",
+      "search": true,
+      "entries": 0,
+      "continuation": false,
+      "doc": [
+        1024,
+        1024,
+        2670
+      ],
+      "dpr": 1,
+      "state": "complete",
+      "scripts": 150,
+      "stylesheets": 34,
+      "image": {
+        "count": 60,
+        "loaded": 60,
+        "broken": 0
+      },
+      "onscreen": {
+        "count": 18,
+        "loaded": 18,
+        "broken": 0
+      },
+      "fonts": "loaded",
+      "boxes": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 2670.359375,
+          "font": "Arial, sans-serif",
+          "px": "14px",
+          "display": "block",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgb(255, 255, 255)"
+        },
+        "#nav-belt": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 60,
+          "font": "Arial, sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#twotabsearchtextbox": {
+          "x": 373.78125,
+          "y": 11,
+          "width": 250.265625,
+          "height": 38,
+          "font": "Arial, sans-serif",
+          "px": "15px",
+          "display": "flex",
+          "color": "rgb(17, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#nav-search-submit-button": {
+          "x": 624.046875,
+          "y": 10,
+          "width": 45,
+          "height": 42,
+          "font": "Arial, sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#nav-link-accountList": {
+          "x": 736.5,
+          "y": 5,
+          "width": 147.578125,
+          "height": 55,
+          "font": "Arial, sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      },
+      "responses": {
+        "document 202": 1,
+        "script 200": 26,
+        "fetch 200": 3,
+        "document 200": 3,
+        "stylesheet 200": 8,
+        "image 200": 113,
+        "font 200": 17,
+        "ping 200": 13,
+        "document 302": 1,
+        "image 302": 39,
+        "xhr 200": 3,
+        "image 303": 1,
+        "image 400": 1,
+        "image 204": 1,
+        "media 206": 8
+      },
+      "failure": {
+        "fetch net::ERR_TRUST_TOKEN_OPERATION_FAILED": 1,
+        "image net::ERR_BLOCKED_BY_ORB": 3,
+        "image net::ERR_CONNECTION_CLOSED": 1,
+        "media net::ERR_ABORTED": 3
+      },
+      "exceptions": {},
+      "console": {
+        "error": 3,
+        "warning": 1
+      }
+    },
+    {
+      "id": "chrome01-amazon-query",
+      "elapsedMs": 24211,
+      "origin": "https://www.amazon.com",
+      "search": true,
+      "entries": 0,
+      "continuation": false,
+      "doc": [
+        1024,
+        1024,
+        2670
+      ],
+      "dpr": 1,
+      "state": "complete",
+      "scripts": 150,
+      "stylesheets": 34,
+      "image": {
+        "count": 60,
+        "loaded": 60,
+        "broken": 0
+      },
+      "onscreen": {
+        "count": 18,
+        "loaded": 18,
+        "broken": 0
+      },
+      "fonts": "loaded",
+      "boxes": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 2670.359375,
+          "font": "Arial, sans-serif",
+          "px": "14px",
+          "display": "block",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgb(255, 255, 255)"
+        },
+        "#nav-belt": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 60,
+          "font": "Arial, sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#twotabsearchtextbox": {
+          "x": 373.78125,
+          "y": 11,
+          "width": 250.265625,
+          "height": 38,
+          "font": "Arial, sans-serif",
+          "px": "15px",
+          "display": "flex",
+          "color": "rgb(17, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#nav-search-submit-button": {
+          "x": 624.046875,
+          "y": 10,
+          "width": 45,
+          "height": 42,
+          "font": "Arial, sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#nav-link-accountList": {
+          "x": 736.5,
+          "y": 5,
+          "width": 147.578125,
+          "height": 55,
+          "font": "Arial, sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      },
+      "responses": {
+        "document 202": 1,
+        "script 200": 26,
+        "fetch 200": 3,
+        "document 200": 3,
+        "stylesheet 200": 8,
+        "image 200": 122,
+        "font 200": 17,
+        "ping 200": 13,
+        "document 302": 1,
+        "image 302": 39,
+        "xhr 200": 6,
+        "image 303": 1,
+        "image 400": 1,
+        "image 204": 1,
+        "media 206": 8
+      },
+      "failure": {
+        "fetch net::ERR_TRUST_TOKEN_OPERATION_FAILED": 1,
+        "image net::ERR_BLOCKED_BY_ORB": 3,
+        "image net::ERR_CONNECTION_CLOSED": 1,
+        "media net::ERR_ABORTED": 3
+      },
+      "exceptions": {},
+      "console": {
+        "error": 3,
+        "warning": 1
+      }
+    },
+    {
+      "id": "chrome01-amazon-submitted",
+      "elapsedMs": 38061,
+      "origin": "https://www.amazon.com",
+      "search": true,
+      "entries": 16,
+      "continuation": false,
+      "doc": [
+        1024,
+        1024,
+        6947
+      ],
+      "dpr": 1,
+      "state": "complete",
+      "scripts": 123,
+      "stylesheets": 34,
+      "image": {
+        "count": 26,
+        "loaded": 26,
+        "broken": 0
+      },
+      "onscreen": {
+        "count": 3,
+        "loaded": 3,
+        "broken": 0
+      },
+      "fonts": "loaded",
+      "boxes": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 6947,
+          "font": "\"Amazon Ember\", Arial, sans-serif",
+          "px": "14px",
+          "display": "block",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgb(255, 255, 255)"
+        },
+        "#nav-belt": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 60,
+          "font": "\"Amazon Ember\", Arial, sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#twotabsearchtextbox": {
+          "x": 377.921875,
+          "y": 11,
+          "width": 254.21875,
+          "height": 38,
+          "font": "\"Amazon Ember\", Arial, sans-serif",
+          "px": "15px",
+          "display": "flex",
+          "color": "rgb(17, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#nav-search-submit-button": {
+          "x": 632.140625,
+          "y": 10,
+          "width": 45,
+          "height": 42,
+          "font": "\"Amazon Ember\", Arial, sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#nav-link-accountList": {
+          "x": 743.515625,
+          "y": 5,
+          "width": 141.53125,
+          "height": 55,
+          "font": "\"Amazon Ember\", Arial, sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "[data-component-type=\"s-search-result\"]": {
+          "x": 265,
+          "y": 215,
+          "width": 747,
+          "height": 348,
+          "font": "\"Amazon Ember\", Arial, sans-serif",
+          "px": "14px",
+          "display": "block",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "h1": {
+          "x": 0,
+          "y": 99,
+          "width": 1024,
+          "height": 42,
+          "font": "\"Amazon Ember\", Arial, sans-serif",
+          "px": "14px",
+          "display": "block",
+          "color": "rgb(15, 17, 17)",
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "responses": {
+        "document 202": 1,
+        "script 200": 49,
+        "fetch 200": 3,
+        "document 200": 6,
+        "stylesheet 200": 21,
+        "image 200": 171,
+        "font 200": 28,
+        "ping 200": 26,
+        "document 302": 1,
+        "image 302": 44,
+        "xhr 200": 11,
+        "image 303": 2,
+        "image 400": 2,
+        "image 204": 1,
+        "media 206": 8
+      },
+      "failure": {
+        "fetch net::ERR_TRUST_TOKEN_OPERATION_FAILED": 2,
+        "image net::ERR_BLOCKED_BY_ORB": 5,
+        "image net::ERR_CONNECTION_CLOSED": 2,
+        "media net::ERR_ABORTED": 3,
+        "ping net::ERR_ABORTED": 2
+      },
+      "exceptions": {},
+      "console": {
+        "error": 6,
+        "warning": 2,
+        "log": 1
+      }
+    },
+    {
+      "id": "chrome01-wiki-home",
+      "elapsedMs": 13808,
+      "origin": "https://en.wikipedia.org",
+      "search": false,
+      "entries": 0,
+      "continuation": false,
+      "doc": [
+        1024,
+        1024,
+        11297
+      ],
+      "dpr": 1,
+      "state": "complete",
+      "scripts": 5,
+      "stylesheets": 17,
+      "image": {
+        "count": 11,
+        "loaded": 5,
+        "broken": 0
+      },
+      "onscreen": {
+        "count": 4,
+        "loaded": 4,
+        "broken": 0
+      },
+      "fonts": "loaded",
+      "boxes": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 932,
+          "font": "sans-serif",
+          "px": "16px",
+          "display": "block",
+          "color": "rgb(32, 33, 34)",
+          "background": "rgb(248, 249, 250)"
+        },
+        "#firstHeading": {
+          "x": 64,
+          "y": 92.25,
+          "width": 791.296875,
+          "height": 39.59375,
+          "font": "\"Linux Libertine\", Georgia, Times, \"Source Serif 4\", serif",
+          "px": "28.8px",
+          "display": "flow-root",
+          "color": "rgb(16, 20, 24)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        ".mw-body-content": {
+          "x": 24,
+          "y": 213.796875,
+          "width": 976,
+          "height": 10797.40625,
+          "font": "sans-serif",
+          "px": "16px",
+          "display": "block",
+          "color": "rgb(32, 33, 34)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "main": {
+          "x": 24,
+          "y": 90.046875,
+          "width": 976,
+          "height": 10975.15625,
+          "font": "sans-serif",
+          "px": "16px",
+          "display": "block",
+          "color": "rgb(32, 33, 34)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "h1": {
+          "x": 64,
+          "y": 92.25,
+          "width": 791.296875,
+          "height": 39.59375,
+          "font": "\"Linux Libertine\", Georgia, Times, \"Source Serif 4\", serif",
+          "px": "28.8px",
+          "display": "flow-root",
+          "color": "rgb(16, 20, 24)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      },
+      "responses": {
+        "document 200": 1,
+        "stylesheet 200": 2,
+        "image 200": 18,
+        "script 200": 8,
+        "script 302": 1,
+        "ping 202": 1,
+        "other 200": 1
+      },
+      "failure": {},
+      "exceptions": {},
+      "console": {}
+    },
+    {
+      "id": "chrome01-control-home",
+      "elapsedMs": 904,
+      "origin": "http://127.0.0.1:35041",
+      "search": false,
+      "entries": 0,
+      "continuation": false,
+      "doc": [
+        1024,
+        1024,
+        932
+      ],
+      "dpr": 1,
+      "state": "complete",
+      "scripts": 1,
+      "stylesheets": 1,
+      "image": {
+        "count": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "onscreen": {
+        "count": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "fonts": "loaded",
+      "boxes": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 555.859375,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "15px",
+          "display": "block",
+          "color": "rgb(20, 45, 59)",
+          "background": "rgb(247, 250, 246)"
+        },
+        "main": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 555.859375,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "15px",
+          "display": "block",
+          "color": "rgb(20, 45, 59)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "h1": {
+          "x": 48,
+          "y": 88,
+          "width": 928,
+          "height": 53.359375,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "46px",
+          "display": "block",
+          "color": "rgb(20, 45, 59)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#ping": {
+          "x": 552,
+          "y": 402.359375,
+          "width": 394,
+          "height": 46,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(0, 105, 93)"
+        },
+        "#result": {
+          "x": 552,
+          "y": 266.859375,
+          "width": 123.328125,
+          "height": 34.5,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "23px",
+          "display": "block",
+          "color": "rgb(20, 45, 59)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#number": {
+          "x": 701.546875,
+          "y": 268.859375,
+          "width": 28.4375,
+          "height": 30,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "27px",
+          "display": "inline",
+          "color": "rgb(0, 105, 93)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#binding": {
+          "x": 913.890625,
+          "y": 516.359375,
+          "width": 62.109375,
+          "height": 15,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "13px",
+          "display": "inline",
+          "color": "rgb(0, 105, 93)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      },
+      "binding": "undefined",
+      "pong": "16",
+      "responses": {
+        "document 200": 1,
+        "stylesheet 200": 1,
+        "script 200": 1
+      },
+      "failure": {},
+      "exceptions": {},
+      "console": {}
+    },
+    {
+      "id": "chrome01-control-replied",
+      "elapsedMs": 1434,
+      "origin": "http://127.0.0.1:35041",
+      "search": false,
+      "entries": 0,
+      "continuation": false,
+      "doc": [
+        1024,
+        1024,
+        932
+      ],
+      "dpr": 1,
+      "state": "complete",
+      "scripts": 1,
+      "stylesheets": 1,
+      "image": {
+        "count": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "onscreen": {
+        "count": 0,
+        "loaded": 0,
+        "broken": 0
+      },
+      "fonts": "loaded",
+      "boxes": {
+        "body": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 555.859375,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "15px",
+          "display": "block",
+          "color": "rgb(20, 45, 59)",
+          "background": "rgb(247, 250, 246)"
+        },
+        "main": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 555.859375,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "15px",
+          "display": "block",
+          "color": "rgb(20, 45, 59)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "h1": {
+          "x": 48,
+          "y": 88,
+          "width": 928,
+          "height": 53.359375,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "46px",
+          "display": "block",
+          "color": "rgb(20, 45, 59)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#ping": {
+          "x": 552,
+          "y": 402.359375,
+          "width": 394,
+          "height": 46,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "14px",
+          "display": "flex",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(0, 80, 74)"
+        },
+        "#result": {
+          "x": 552,
+          "y": 266.859375,
+          "width": 123.328125,
+          "height": 34.5,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "23px",
+          "display": "block",
+          "color": "rgb(20, 45, 59)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#number": {
+          "x": 701.546875,
+          "y": 268.859375,
+          "width": 28.4375,
+          "height": 30,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "27px",
+          "display": "inline",
+          "color": "rgb(0, 105, 93)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "#binding": {
+          "x": 913.890625,
+          "y": 516.359375,
+          "width": 62.109375,
+          "height": 15,
+          "font": "\"Bitstream Vera Sans\", sans-serif",
+          "px": "13px",
+          "display": "inline",
+          "color": "rgb(0, 105, 93)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      },
+      "binding": "undefined",
+      "pong": "17",
+      "responses": {
+        "document 200": 1,
+        "stylesheet 200": 1,
+        "script 200": 1,
+        "fetch 200": 1
+      },
+      "failure": {},
+      "exceptions": {},
+      "console": {}
+    }
+  ]
+}
