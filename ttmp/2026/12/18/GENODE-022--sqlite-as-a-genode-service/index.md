@@ -1,7 +1,7 @@
 ---
 Title: SQLite as a Genode service
 Ticket: GENODE-022
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "Storage ownership transactions and recovery in SQLite"
-LastUpdated: 2026-12-18T18:34:47.381236701-05:00
+Summary: Storage ownership transactions and recovery in SQLite
+LastUpdated: 2026-12-18T18:54:43.779278734-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -28,3 +28,5 @@ Read the [intern guide](design-doc/01-storage-ownership-transactions-and-recover
 - [GENODE-023](../GENODE-023--serving-http-with-v8-on-sculpt/index.md) — Serving HTTP with V8 on Sculpt
 - [GENODE-024](../GENODE-024--multi-client-notes-on-atlas-and-http/index.md) — Multi-client Notes on Atlas and HTTP
 - [GENODE-025](../GENODE-025--live-inspection-for-javascript-services/index.md) — Live inspection for JavaScript services
+
+[Measured implementation report](design-doc/02-a-private-sqlite-database-for-genode-components.md) · [Public source](https://github.com/wesen/sculpt-lab/tree/15ec93240d40de1594e182999e4453fbc8d2b754) · Vault commit cf2a032
