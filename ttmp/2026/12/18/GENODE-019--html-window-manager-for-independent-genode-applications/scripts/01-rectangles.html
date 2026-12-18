@@ -25,6 +25,8 @@ const [a,b] = document.querySelectorAll('article')
 const menu = document.querySelector('aside')
 const desktop = document.querySelector('main')
 const report = []
+const slot = a.querySelector("section").getBoundingClientRect()
+document.body.dataset.slot = [desktop.offsetWidth, desktop.offsetHeight, slot.x, slot.y, slot.width, slot.height].join(",")
 function measure(state) {
   const screen = desktop.getBoundingClientRect()
   const items = [...desktop.querySelectorAll('[data-owner]')].filter(e => e.getClientRects().length)

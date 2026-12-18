@@ -1,0 +1,24 @@
+Bender Version 0.9-beta7-51-g77a6918-dirty
+Patching BDA with I/O port 0x3f8.
+Bender: Hello World.
+hwp config: eeo=na irq=na hwp=na epp=na epb=na
+TSC 2803954 kHz / APIC 7814 kHz
+TSC 2803954 kHz / APIC 7814 kHz
+Cpu apic_id=0x0 [0:0:0:0:0:0]
+Cpu apic_id=0x1 [0:0:0:0:1:0]
+kernel initialized
+Genode sculpt-26.10-2-gc0cc72e
+8177 MiB RAM and 64536 caps assigned to init
+[init -> mount_shell] MOUNT19 shell painted once
+[init -> mount_shell] MOUNT19 registry id=1 label=mount_client -> decorator
+[init -> mount_shell] MOUNT19 mounted A id=1 at 26,66
+[init -> mount_shell] MOUNT19 registry id=1 label=mount_client -> decorator
+[init -> mount_observe] MOUNT19 frame 0 verified 268800 pixels
+[init -> mount_client] MOUNT19 click 117,58 count=1
+[init -> mount_observe] MOUNT19 frame 1 verified 268800 pixels
+[init -> mount_client] MOUNT19 click 117,58 count=2
+[init -> mount_observe] MOUNT19 frame 2 verified 268800 pixels
+[init -> mount_client] MOUNT19 click 117,58 count=3
+[init -> mount_shell] MOUNT19 removed
+[init -> mount_observe] MOUNT19 frame 3 verified 268800 pixels
+[init -> mount_observe] MOUNT19 PASS
