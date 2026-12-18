@@ -38,19 +38,27 @@ def apply(tmp, patch):
     return git(tmp, "write-tree").decode().strip()
 
 
-def deps(source):
+def deps(source, *, exporting=False):
     port = next((source / "contrib").glob("sel4-*/src/kernel/sel4"))
     qt = source / "depot/cproc/src/qt6_webengine/2026-10-27-a/src/lib/qt6_webengine"
-    return {
-        "html-control": source.parent / "html-control",
+    inputs = {
+        "html-control": source.parent / "html-control" if exporting else source,
         "morbo": source / "build/boot/morbo",
         "qt6-webengine": qt,
         "sel4-port": port,
-        "sel4-clock": next(ticket.parent.glob("GENODE-014--*/sources/local/sel4")),
+        "sel4-clock": port,
         "sel4-pilot": ticket / "sources/local/memory/sel4",
         "sel4-reset8": ticket / "sources/local/memory8/sel4",
         "sel4-reset12": ticket / "sources/local/memory12/sel4",
     }
+    if exporting:
+        inputs["sel4-clock"] = next(ticket.parent.glob("GENODE-014--*/sources/local/sel4"))
+    else:
+        # Only the pristine seL4 commit is needed for every kernel variant.
+        for name in inputs:
+            if name.startswith("sel4-"):
+                inputs[name] = port
+    return inputs
 
 
 def diff(repo, *revisions):
@@ -87,7 +95,7 @@ def export(source, root):
         if name.endswith(".patch"):
             save(root, "raw/"+name, git(source, "show", tip+":"+name))
     variants = ["patch\tbase\tresult_tree"]
-    for label, repo in deps(source).items():
+    for label, repo in deps(source, exporting=True).items():
         base = rev(repo, "HEAD")
         patch = diff(repo, base)
         path = "variants/" + label + ".patch"
@@ -143,9 +151,10 @@ def verify(root, genode, lab):
                 raise ValueError("Raw patch differs at " + str(p))
         print("Replayed Genode trees", len(history), "final", tree)
     if lab:
+        donors = deps(lab)
         for row in rows(root, "variants.tsv"):
             patch = root / row["patch"]
-            with scratch(deps(lab)[patch.stem]) as tmp:
+            with scratch(donors[patch.stem]) as tmp:
                 git(tmp, "read-tree", row["base"])
                 if apply(tmp, patch.read_bytes()) != row["result_tree"]:
                     raise ValueError("Variant differs at " + patch.name)

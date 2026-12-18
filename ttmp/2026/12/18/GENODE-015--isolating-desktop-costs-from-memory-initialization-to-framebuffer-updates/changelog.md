@@ -31,3 +31,7 @@ Published six desktop performance experiments, the source audit and the go-go-pa
 ## 2026-12-18
 
 Pin the split browser and sparse allocator changes after comparing the generated window with the tested source.
+
+## 2026-12-18
+
+Replayed 55 Genode patches from upstream and all eight independent variants. Added source locations, recovery instructions and checksums.

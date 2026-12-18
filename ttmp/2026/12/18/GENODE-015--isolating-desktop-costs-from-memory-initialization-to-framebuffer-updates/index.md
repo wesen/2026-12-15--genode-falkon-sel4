@@ -30,6 +30,10 @@ The default desktop is now base-hw. Keep seL4 available for paired kernel measur
 3. Read the [diary](reference/01-investigation-diary.md) for the platform change, including the desktop test.
 4. Use [GENODE-014](../GENODE-014--optimizing-the-chromium-desktop-from-rom-delivery-to-presentation/index.md) for the existing probes and historical results.
 
+## Source recovery
+
+See the [patch inventory and recovery guide](reference/03-source-changes-and-patch-recovery-guide.md) for the final gitlink, dependency variants and independent replay. The original audit describes the checkout before recovery.
+
 ## Decisions
 
 Keep the two-vCPU base-hw desktop with demand-backed memory. Retain the reference seL4 image and experimental clock separately. Keep the normal ROM packet size, built-in V8 initialization and full-frame updates. The strongest remaining browser question is how file-system requests spend the time between submission and acknowledgement.

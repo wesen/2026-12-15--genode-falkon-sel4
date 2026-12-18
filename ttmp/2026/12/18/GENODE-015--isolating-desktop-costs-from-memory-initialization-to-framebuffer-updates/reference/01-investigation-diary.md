@@ -443,3 +443,59 @@ The original audit covered the packaged sources and one Genode checkout. I expan
 ### Technical details
 
 - The earlier no-hardlink probe git clone -qn --local failed with ‘Invalid cross-device link’. git clone -qn --no-hardlinks followed by git read-tree, git apply --cached and git write-tree exactly reproduced the first commit tree.
+
+## Step 8: Verify the archive against independent source trees and recover older evidence
+
+The fork and research repository now have distinct roles. The fork retains the working history. The parent repository also contains a numbered patch per commit, byte-identical patch files for the experiments and kernel port, vendor patches, and separate diffs for external variants. The guide identifies their respective bases.
+
+I recovered the older split-browser notes before classifying the local scratch directories. I kept the exact evidence filenames referenced by the diary. Later screenshots with new names will still appear in Git status.
+
+### Prompt Context
+
+**User prompt** — See Step 7.
+
+**Assistant interpretation** — Make the source changes independently recoverable and document how to review them.
+
+**Inferred user intent** — Have a clean project checkout and precise recovery evidence.
+
+**Commit (code)** — d91c2c9 (gitlink and probes), a16ae1a (archive), 4ee434a (diaries, earlier tests and evidence)
+
+### What I did
+
+- Created scripts/08-patch-archive.py, ordered and hashed the changes, and used temporary Git indexes to compare generated trees. Checked the GitHub submodule pointer in a fresh clone. Restored GENODE-011 step 2, the GN excerpt, GENODE-012 probe sources and 37 screenshots. Related the guide to the four manifests and verification script.
+
+### Why
+
+- A snapshot of only the modified files would omit earlier versions of the patch sets. A copy of only the submodule would still require the fork. The archive can reconstruct the release-relative tree with ordinary git apply.
+
+### What worked
+
+- Verified all 222 SHA-256 entries, all 55 intermediate trees and the 56 raw Genode patches. The eight variants matched their recorded trees. Applying the 12 seL4 port patches with strip level three yielded f7f89e8bd6724b13460f60d03ee464daf971756f. git clone --depth=1 --recurse-submodules --shallow-submodules fetched the expected gitlink. A separate real git apply --index replay on the clean 04b91c7 checkout matched ea801fa2f1e18e1b547ac905d6179a259adf44fa.
+
+### What didn't work
+
+- git diff --cached --check flagged literal unified-diff context as trailing whitespace. Preserved the bytes with attributes scoped to archived patch and diff files. docmgr task check --ticket GENODE-015 --id 06dl reported ‘ticket ambiguous’ because the verification clone inside sources/local contained a second index. Moved my temporary clone outside the ticket tree and repeated the operation successfully.
+
+### What I learned
+
+- The earlier pool diary was identical to the existing entry, and the local public trace excerpt matched the checked-in copy. Kept one version of each. The 233 surplus captures remain on disk with exact filename exclusions. Local build directories and raw logs are excluded.
+
+### What was tricky to build
+
+- The original research submodule was shallow and lacked the release tag. Fetched sculpt-26.10 explicitly. Repeated the entire sequence from the independent release-only checkout to rule out relying on the patched tree. Kernel verification now uses the port as an object donor and works without the test build copies.
+
+### What warrants a second pair of eyes
+
+- The HTML control, Morbo and prepared vendor trees intentionally retain their original local contents. They have recorded diffs with distinct bases. Replaying them as a single stack would be incorrect.
+
+### What should be done in the future
+
+- Run the independent replay again when creating a later dated archive. Continue using named source commits and advance the parent gitlink after publication.
+
+### Code review instructions
+
+- Read reference/03-source-changes-and-patch-recovery-guide.md. Run the documented checks, inspect series.tsv and variants.tsv, and compare changed-files.tsv to the release diff. Verified local links in the guide, root README, ticket index, three recovered ticket READMEs and the restored split diary. docmgr doctor --ticket GENODE-015 passed.
+
+### Technical details
+
+- The final tree has 216 changed files. Verification covers source identity, modes and symlinks. It does not reproduce build products or prove runtime behavior. The earlier measurement article and performance evidence remain unchanged.

@@ -35,6 +35,8 @@ cd 2026-12-15--genode-falkon-sel4
 git submodule status
 ```
 
+The [source changes and recovery guide](ttmp/2026/12/18/GENODE-015--isolating-desktop-costs-from-memory-initialization-to-framebuffer-updates/reference/03-source-changes-and-patch-recovery-guide.md) maps the 55 Genode changes and eight separate variants to their source files. The [patch archive](ttmp/2026/12/18/GENODE-015--isolating-desktop-costs-from-memory-initialization-to-framebuffer-updates/sources/patches/) can reproduce the GENODE-015 tree from Sculpt 26.10. A recursive clone already includes the changes.
+
 The [Genode submodule](genode) pins the source revision. The branch `sculpt-source` descends from the Codeberg tag `sculpt-26.10`. The earlier `sculpt-falkon` branch records the packaged-browser experiment. Push code changes to the Genode repository before committing a new submodule pointer here.
 
 The checkout includes the local changes and build scripts. The Genode cross toolchain, versioned depot sources, host Qt build, disk images and transient logs live outside Git. The GRUB, gnulib and Morbo revisions are pinned by [the boot preparation script](genode/tool/prepare-sculpt-boot). The optional [HTML host](genode/repos/gems/experiments/html_window) uses a separate Sculpt deployment.
