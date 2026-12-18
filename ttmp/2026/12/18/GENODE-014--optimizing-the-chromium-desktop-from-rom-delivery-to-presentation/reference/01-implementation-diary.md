@@ -299,3 +299,61 @@ I measured the first visible menu independently of application startup. The expe
 
 - The sparse test wrote 245,760 instead of 229,048,320 bytes across 60 frames. The comparison still reads memory. Full-change timings overlapped. No framebuffer or JavaScript execution change was deployed. Reproduction materials and public source links accompany the comparison.
 
+## Step 6: Compare two official releases and the local kernel pair
+
+I separated the time from QEMU launch from the time after the first instruction of the loaded kernel image. Official 21.10 on NOVA came closest to the historical report. The much larger gap between the two local builds occurs under the same virtual hardware.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+- can we reproduce the published genode results by using the official genode builds or so? see how much of it is our qemu + cpu setup?
+- what does sel4 vs base-hw give us?
+- does base-hw also have capabilities and isolation and stuff?
+
+**Assistant interpretation** — Run published disks as controls. Identify the protection and resource-management differences that could explain the local results.
+
+**Inferred user intent** — Determine whether the virtual CPU setup dominates boot time and whether using base-hw would cost application isolation.
+
+**Commit (code)** — 3383a40 — Time unmodified Sculpt releases from QEMU launch and bootstrap entry
+
+### What I did
+
+- Verified both release hashes. Ran bash scripts/02-stock.sh official14 and bash scripts/04-entry.sh bootstrap14 from the lab using absolute script paths in tmux. Recorded three trials per condition. Read the per-domain capability tree and IPC lookup in repos/base-hw/src/core/kernel.
+
+### Why
+
+- Starting the timer at QEMU launch includes firmware. The current release is serial silent. A GDB hardware breakpoint gives a separate starting observation without patching the official release.
+
+### What worked
+
+- All 21 named samples produced matching menus. The lab and upstream 26.10 launch medians were 5.628 and 5.611 seconds. The local seL4 and base-hw medians were 16.814 and 5.629 seconds. NOVA’s entry interval was 3.133–3.347 seconds at the median.
+
+### What didn't work
+
+- timeout 25 python3 -B scripts/menu.py stock14a ../sculpt-26-10.img 8192 --sample-from-launch left QEMU in state Tl with no framebuffer sample. Disconnecting stdin and using the internal deadline let the guest run. The first archive trial entry14b ended in “menu not matched”. The release drew the same labels using different colors. Saved its own reference. A readelf -h - probe reported “readelf: Error: '-': No such file”. Parsed the decompressed 64-bit header directly and used readelf on the extracted NOVA file.
+
+### What I learned
+
+- The stock CPU-count difference is below the timing resolution. The local systems provide different starting RAM quotas. Both protect capabilities. Their privileged boundaries and kernel object management differ.
+
+### What was tricky to build
+
+- Recorded monotonic time before and after debugger detach and retained the previous negative framebuffer observation. The 21.10 GRUB module is a separate NOVA ELF, whereas 26.10 enters the base-hw bootstrap.
+
+### What warrants a second pair of eyes
+
+- The reported benchmark predates the archived release. Base-hw includes bootstrap in the measured interval. Inspect the paired source images and the serial quota excerpts before attributing any difference to hardware or kernel instructions alone.
+
+### What should be done in the future
+
+- Reconcile the initial RAM assignment difference before tuning allocations. A matched native run would be needed to isolate virtualization overhead.
+
+### Code review instructions
+
+- Read reference/03-official-boot-controls.md, then run python3 -B scripts/05-check.py official14 bootstrap14 from this ticket. Bash syntax checks and docmgr doctor passed. No guest remained running.
+
+### Technical details
+
+- The ninth headless launcher parameter selects a private Unix GDB socket and starts paused. Existing invocations omit it. The image overlays are disposable. The official controls measure only the Sculpt menu and the local pair uses the source-built Falkon profile.
+

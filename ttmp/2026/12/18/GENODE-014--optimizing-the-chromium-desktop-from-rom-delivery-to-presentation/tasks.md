@@ -11,3 +11,4 @@
 - [ ] Exercise the file server capability request and verify actual grant and recovery <!-- t:61ck -->
 - [ ] Validate row comparison in guest with real refresh traffic before changing presentation <!-- t:datf -->
 - [ ] Verify native permission transitions before running any standalone JIT trial <!-- t:tha0 -->
+- [x] Measure the official Sculpt release under the lab and Genode QEMU configurations <!-- t:frne -->

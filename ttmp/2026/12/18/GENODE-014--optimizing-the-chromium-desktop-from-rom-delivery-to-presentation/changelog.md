@@ -23,3 +23,7 @@ Test a lower-overhead seL4 utilization clock and expose an opt-in fast desktop
 ## 2026-12-18
 
 Measure the visible menu and qualify compiler and framebuffer experiments
+
+## 2026-12-18
+
+Document the official Sculpt comparison and isolation boundaries
