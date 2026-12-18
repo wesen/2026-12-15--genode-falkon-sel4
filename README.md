@@ -1,4 +1,19 @@
-# Genode, Falkon and seL4
+# Genode and the Chromium desktop
+
+## Development desktop
+
+The primary development target is Sculpt on base-hw. From the prepared lab, run `~/code/others/sculpt-lab/try-web` for Chromium, Folio and the standalone V8 services. Press F12 to switch between the component graph and desktop. The launcher uses QEMU/KVM, two virtual CPUs, 8 GiB of RAM, memfd and disposable writes. Closing the VM discards guest changes.
+
+| Invocation | Target |
+|---|---|
+| `try-web` | base-hw desktop |
+| `try-web --sel4` | seL4 reference |
+| `try-web --fast` | seL4 experimental utilization clock and raised cap limit |
+| `try-web --trace` | seL4 allocation tracing |
+
+An optional final CPU count overrides the two-CPU default. See the [desktop build and smoke test](ttmp/2026/12/18/GENODE-014--optimizing-the-chromium-desktop-from-rom-delivery-to-presentation/scripts/01-reproduction.md) and [performance investigation](ttmp/2026/12/18/GENODE-015--isolating-desktop-costs-from-memory-initialization-to-framebuffer-updates/index.md).
+
+## Original Falkon work
 
 [GENODE-001](ttmp/2026/12/16/GENODE-001--run-falkon-on-sculpt-os-and-sel4/index.md) tracks a Chromium-based browser on Sculpt OS under QEMU/KVM.
 

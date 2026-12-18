@@ -1,5 +1,5 @@
 #!/bin/bash
-# Use only the experimental snapshot. Output captures stay inside GENODE-014.
+# Verify the development desktop or a specified image. Output captures stay inside GENODE-014.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 old=$(realpath "$here"/../../../17/GENODE-010--*)
@@ -8,7 +8,7 @@ name=$1
 log=$here/../sources/local/$name.log
 test ! -e "$log"
 test ! -e "../$name.sock"
-bash "$old/scripts/03-boot.sh" ../desk-grow14.qcow2 "$name" "" 2 8192 memfd >"$log" 2>&1 &
+bash "$old/scripts/03-boot.sh" "${2:-../desk-hw.img}" "$name" "" 2 8192 memfd </dev/null >"$log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true; wait "$pid" || true' EXIT
 monitor_guest() { python3 -B "$monitor" --frames "$here/../sources/screenshots" "$name" "$@"; }

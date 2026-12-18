@@ -111,7 +111,7 @@ def sample(db, pid, sock, start, stopped):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("name", type=str)
-    ap.add_argument("--image", default="../desk-quiet.img")
+    ap.add_argument("--image", default="../desk-hw.img")
     ap.add_argument("--cpus", type=int, default=2)
     ap.add_argument("--ram", type=int, default=8192, help="MiB")
     ap.add_argument("--prealloc",action="store_true")

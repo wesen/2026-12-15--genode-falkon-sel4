@@ -59,11 +59,11 @@ The experimental kernel reads the TSC between LFENCE instructions instead of ser
 
 ## Interactive and host tests
 
-The installed `~/code/others/sculpt-lab/try-web --fast` selects ../desk-grow14.qcow2. To recreate that exact name in a fresh lab, substitute it for ../study-grow.qcow2 above. The plain launcher keeps the original image. Both use two vCPUs, KVM, memfd, and disposable disk writes. The headless smoke test uses the fast image, assumes the initial component graph is open and sends input through the private HMP socket. It checks both frames, closes the graph and requests example.org. Inspect the resulting screenshots for focus, URL, page and fonts. Input delays allow the PS/2 events to be consumed and are excluded from boot measurements.
+The installed `~/code/others/sculpt-lab/try-web --fast` selects ../desk-grow14.qcow2. To recreate that exact name in a fresh lab, substitute it for ../study-grow.qcow2 above. Use --sel4 for the original image. The plain launcher uses base-hw. Both use two vCPUs, KVM, memfd, and disposable disk writes. The following headless smoke test selects the fast image, assumes the initial component graph is open and sends input through the private HMP socket. It checks both frames, closes the graph and requests example.org. Inspect the resulting screenshots for focus, URL, page and fonts. Input delays allow the PS/2 events to be consumed and are excluded from boot measurements.
 
 ```bash
 bash "$obs/scripts/check-launch.sh"
-bash "$s/smoke.sh" newweb
+bash "$s/smoke.sh" newweb ../desk-grow14.qcow2
 bash "$s/present.sh"
 bash "$s/build-service.sh"
 ```
@@ -75,3 +75,15 @@ The last two scripts are host-side experiments. The C++ test verifies a candidat
 Run `python3 -B "$s/menu.py" mymenu ../desk-grow14.qcow2 8192` from the lab source root. Use a fresh capture name. The script uses the existing recorder QMP API and Pillow to compare the Files and Components interior at the fixed desktop geometry. It terminates at the menu and does not measure application readiness. The two 4096 MiB controls produced session warnings. Keep the interactive default at 8192 MiB.
 
 The C++ benchmark compares copies of 932 BGRA rows, with an unchanged top area and one padding pixel in each source row. Its synthetic all-row case changes the first byte of each row, favorable to early comparison exit. Rebuilds of the JS host use isolated depot directories and the same standalone V8 archive. Neither the host microbenchmark nor service sizes supply guest interaction timings.
+
+## Primary base-hw desktop
+
+Use the prepared source checkout and the same 41 binaries as the seL4 reference. Run inside tmux, with the checkout idle. The script verifies the staged binaries, reuses the existing base-hw build tree in private RAM-backed scratch space, applies the manager reset patch during packaging and restores the source on exit. The scratch directory contains a copy of the standard packer and checker so their build-relative readback also stays in RAM. The depot and toolchain are shared with the checkout. The seL4 core hook is excluded. The remaining deployment hook supplies the same 416 MiB and 464 caps as the reference. The final image is a sparse raw disk. Use a fresh path for a new candidate.
+
+```bash
+bash "$s/06-pack-hw.sh" ../candidate-hw.img
+bash "$s/smoke.sh" candidateweb ../candidate-hw.img
+bash "$obs/scripts/check-launch.sh"
+```
+
+The installed default is ../desk-hw.img. Run `bash "$s/06-pack-hw.sh"` without an argument to create it in a fresh prepared lab. A desktop boot with the default recorder uses `python3 -B "$root"/17/GENODE-010--*/scripts/10-serial/profile.py candidatehw --memfd` with an unused capture name. The three measured runs are in [primary-hw.txt](../sources/primary-hw.txt). The [guest screenshot](../sources/screenshots/primary14aweb-page.png) shows the site, remaining font gaps and the online Folio services.

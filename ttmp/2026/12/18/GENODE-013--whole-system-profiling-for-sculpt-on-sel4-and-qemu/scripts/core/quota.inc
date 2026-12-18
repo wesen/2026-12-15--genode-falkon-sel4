@@ -1,4 +1,4 @@
-source [file join [file dirname [info script]] phase-core.inc]
+if {![info exists ::desktop_hw]} { source [file join [file dirname [info script]] phase-core.inc] }
 proc reserve_rom {cmd code result op} {
     set dest [lindex $cmd 2]
     if {$code != 0 || ![string match */model/option/sculpt $dest]} { return }

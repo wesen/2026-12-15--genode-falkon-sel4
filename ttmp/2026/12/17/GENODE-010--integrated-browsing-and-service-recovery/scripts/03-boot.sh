@@ -1,16 +1,19 @@
 #!/bin/bash
 # Boot in the Genode worktree. A named qcow2 overlay also permits a cold boot.
 set -euo pipefail
-# Interactive shortcut from the lab directory (try-web [--fast|--trace] [vCPUs]).
+# Interactive shortcut from the lab directory (try-web [--sel4|--fast|--trace] [vCPUs]).
 # Headless: IMAGE NAME [OVERLAY [CPUS]]. Use an empty overlay for a snapshot.
 cpus=2
 display=none
 machine=q35,accel=kvm
 extra=()
 ram=8192
-if (( $# < 2 )) || [[ $1 == --trace || $1 == --fast ]]; then
-    image=../desk-budget.img
-    if [[ ${1:-} == --fast ]]; then
+if (( $# < 2 )) || [[ $1 == --sel4 || $1 == --trace || $1 == --fast ]]; then
+    image=../desk-hw.img
+    if [[ ${1:-} == --sel4 ]]; then
+        image=../desk-budget.img
+        shift
+    elif [[ ${1:-} == --fast ]]; then
         image=../desk-grow14.qcow2
         shift
     elif [[ ${1:-} == --trace ]]; then
@@ -20,7 +23,7 @@ if (( $# < 2 )) || [[ $1 == --trace || $1 == --fast ]]; then
     (( $# <= 1 )) || exit 2
     cpus=${1:-$cpus}
     [[ $cpus =~ ^([1-9]|1[0-6])$ ]] || {
-        echo "Usage: try-web [--fast|--trace] [vCPUs 1..16]" >&2
+        echo "Usage: try-web [--sel4|--fast|--trace] [vCPUs 1..16]" >&2
         exit 2
     }
     scripts=$(dirname "$(realpath "$0")")

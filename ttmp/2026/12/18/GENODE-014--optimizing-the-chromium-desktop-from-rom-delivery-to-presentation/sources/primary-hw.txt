@@ -1,0 +1,37 @@
+Reserved 464 caps for depot_rom
+Reserved 416M for depot_rom in var/run/sculpt_image/model/option/sculpt
+Checked 37 ELF files and all depot paths for Qt
+41 desktop.img.sha256
+93c35af1248e11d4dec6755c4b5b0126bb88f59ac3b2702544d5e3a7710282a0  depot/lab/bin/x86_64/web_browser/local/web_browser
+da05e269027d867b14582f7d43a5882ee1f73e2fd4ba92e47b84f35a22859301  desktop.img
+primary14a
+loader 2 1.81
+init 14 1.952
+storage_scan 104 3.666
+folio_frame 267 9.947
+browser_start 291 10.631
+browser_frame 301 11.102
+primary14b
+loader 2 2.108
+init 14 2.287
+storage_scan 111 4.168
+folio_frame 267 10.136
+browser_start 291 10.734
+browser_frame 302 11.15
+primary14c
+loader 2 2.114
+init 14 2.267
+storage_scan 110 3.772
+folio_frame 262 9.356
+browser_start 273 9.972
+browser_frame 281 10.38
+kernel initialized
+8086 MiB RAM and 64536 caps assigned to init
+[init -> runtime -> js_console] standalone V8 12.2.281.28 role=console
+[init -> runtime -> js_notices] standalone V8 12.2.281.28 role=notices
+[init -> runtime -> js_monitor] standalone V8 12.2.281.28 role=monitor
+[init -> runtime -> js_store] standalone V8 12.2.281.28 role=store
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+[init -> runtime -> browser] probe nav=1 timing_ms ready=440 finish=462 dom=546 paint=-1 onload=547 stop=570 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=2
+[init -> runtime -> browser] probe nav=1 timing_ms ready=440 finish=462 dom=546 paint=-1 onload=547 stop=570 redirects=0 committed=1 error=0 net=0 http=200
