@@ -54,6 +54,8 @@ depot packages + deployment configuration + base-hw → image → KVM test
 
 The [link inventory probe](../scripts/01-inputs.py) groups the earlier measured link by origin. Its [output](../sources/probe.csv) shows 4,345 direct objects and 1,104 archives. An additional 8,372 object paths, representing 9,739,081,232 bytes, appeared only after archive expansion. An audit that inspected direct object arguments alone would have missed most of the object paths. The inventory describes the old link. It does not prove the current independent target uses that same graph.
 
+To reproduce this check from the ticket directory, run `python3 -B scripts/01-inputs.py` and compare the output with `sources/probe.csv`. The old file list records the selected archive and object paths. It has no producer identities, so the new build must collect those before discarding the GN output.
+
 The existing project has already done important work. In the Genode checkout, inspect the following paths in order.
 
 | File or directory | What to check |

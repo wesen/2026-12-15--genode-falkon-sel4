@@ -40,6 +40,8 @@ The GENODE-015 transfer probe observed a 203,114,448-byte browser. The normal tr
 | Half 2 | 31.24 ms | 86.87 ms | 1.890 |
 | Normal 2 | 35.70 ms | 109.60 ms | 1.201 |
 
+Run `python3 -B scripts/01-costs.py` from this ticket. The calculation divides aggregate acknowledgement ticks by the guest TSC frequency and completed packet count. It divides the sampled block-byte delta by the guest's confirmed payload length. The first result is a mean elapsed wait and the second is a ratio across different observation boundaries.
+
 A constant per-packet delay does not explain this series. The normal measurements alone span both half-size measurements. The device samples include other clients, and host runnable delay varied during the original runs. The ratio of 1.890 motivates examining read amplification. It cannot establish which client submitted the extra reads.
 
 Reservation happened before this bracket. The fill measurements assigned 95.16–98.56% of their elapsed guest time to submission through acknowledgement. That interval includes waiting to run and other components' work. The earlier guest probe did not exercise a second browser launch. A warm service ROM observation cannot answer that question.

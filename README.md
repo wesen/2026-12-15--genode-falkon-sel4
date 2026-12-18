@@ -13,6 +13,19 @@ The primary development target is Sculpt on base-hw. From the prepared lab, run 
 
 An optional final CPU count overrides the two-CPU default. See the [desktop build and smoke test](ttmp/2026/12/18/GENODE-014--optimizing-the-chromium-desktop-from-rom-delivery-to-presentation/scripts/01-reproduction.md) and [performance investigation](ttmp/2026/12/18/GENODE-015--isolating-desktop-costs-from-memory-initialization-to-framebuffer-updates/index.md).
 
+## Desktop roadmap
+
+The next four tickets have design guides and open implementation tasks. Start with the clean build. The window manager can test view placement with existing apps while the JavaScript application model develops.
+
+| Ticket | Design guide |
+|---|---|
+| [GENODE-016](ttmp/2026/12/18/GENODE-016--reproducible-genode-and-chromium-builds/index.md) | [Rebuilding the desktop from pinned sources](ttmp/2026/12/18/GENODE-016--reproducible-genode-and-chromium-builds/design-doc/01-rebuilding-the-desktop-from-pinned-sources.md) |
+| [GENODE-017](ttmp/2026/12/18/GENODE-017--desktop-startup-and-interactive-performance/index.md) | [Tracing launch latency from file reads to visible frames](ttmp/2026/12/18/GENODE-017--desktop-startup-and-interactive-performance/design-doc/01-tracing-launch-latency-from-file-reads-to-visible-frames.md) |
+| [GENODE-018](ttmp/2026/12/18/GENODE-018--javascript-applications-and-native-service-apis/index.md) | [Running a headless V8 service with optional Chromium views](ttmp/2026/12/18/GENODE-018--javascript-applications-and-native-service-apis/design-doc/01-running-a-headless-v8-service-with-optional-chromium-views.md) |
+| [GENODE-019](ttmp/2026/12/18/GENODE-019--html-window-manager-for-independent-genode-applications/index.md) | [Mounting live application views inside a Chromium desktop](ttmp/2026/12/18/GENODE-019--html-window-manager-for-independent-genode-applications/design-doc/01-mounting-live-application-views-inside-a-chromium-desktop.md) |
+
+The HTML desktop takes GENODE-019. Public browser compatibility, including the Amazon workload, remains a separate follow-up.
+
 ## Original Falkon work
 
 [GENODE-001](ttmp/2026/12/16/GENODE-001--run-falkon-on-sculpt-os-and-sel4/index.md) tracks a Chromium-based browser on Sculpt OS under QEMU/KVM.
