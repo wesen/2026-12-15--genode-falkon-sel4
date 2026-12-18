@@ -377,3 +377,65 @@ I linked the browser and isolated-world layout probe in desk-observed.img. The i
 - `content/public/browser/web_contents_observer.h` defines the navigation, document, resource and console callbacks. `content/browser/web_contents/web_contents_impl.cc` forwards resource and console events. `net/base/load_states_list.h` defines the printed integer states.
 - `third_party/blink/renderer/platform/exported/resource_load_info_notifier_wrapper.cc` obtains HTTP status from response headers and the network result from completion status. The observer records one count per tuple of Fetch destination, network result and HTTP status, plus the subset where `was_cached` was set. The separate memory cache event stays separate.
 - Milliseconds are measured against Chromium's monotonic `NavigationStart()`. An unavailable milestone is -1. Status zero records absence of a reported HTTP response code. The optional layout callback runs asynchronously and uses its own sequence counter.
+
+## Step 7: Move target compilation to uu.local over SSH
+
+The local build reached 130 of 2,227 actions in the document phase. I stopped that Ninja invocation and resumed with a separate graph that retains the commands for the completed objects. The new invocation began with 2,097 actions. I observed compiler processes on the desktop and fresh V8 objects in the local Ninja log.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> can you use distcc or remote compilation on uu.local? it's my desktop machine.
+
+> or the tailscale address if there's mdns issues
+
+> i can install them for you
+
+> commit at appropriate intervals and keep a detailed diary as you work (using the diary format from the skill) btw in case you forgot
+
+**Assistant interpretation** — Move the expensive target C++ work while keeping the local five-job limit.
+
+**Inferred user intent** — Keep the workstation responsive during Chromium builds and make the experiment repeatable.
+
+**Commit (code)** — This checkpoint includes scripts/09-distcc and sources/uu-sample.txt.
+
+### What I did
+
+- Verified SSH to uu.local and extracted Ubuntu distcc packages locally and remotely. Copied the SDK compiler, assembler and private runtime. Ran the server per SSH invocation. Compared two small objects and a V8 jumbo object. Switched the active build in tmux.
+
+### Why
+
+- The desktop has 32 logical CPUs. Plain SSH already worked. Avoiding a system installation kept the setup private to this build. A global GN cc_wrapper change would change existing compile commands. The alternate Ninja graph keeps the old commands for 9,426 paths.
+
+### What worked
+
+- The existing jumbo 5 object took 109.172 seconds in the loaded local build. A remote compile including local preprocessing took 24.780 seconds. Both SHA-256 values matched. The full probe including extracting the Ninja command took 45.316 seconds. The first five new jobs finished in 28–39 seconds apiece.
+
+### What didn't work
+
+- The desktop libc was too old. A patched compiler crashed. Running unchanged SDK programs via the copied loader worked. Jammy distccd then exited 110 because its system masquerade directory was absent. See the SSH-only constraint in the runbook.
+
+### What I learned
+
+- The 14,097,433-byte preprocessed source compressed to 3,019,241 bytes. This test includes transfer cost. The host load and job mix varied, so the ratio is specific to this sample.
+
+### What was tricky to build
+
+- The original build advanced during the two dry runs. The first count was 2,101 and the second 2,097. Refreezing the baseline once after the interrupt reconciled the four additional completions.
+
+### What warrants a second pair of eyes
+
+- Check that the SSH wrapper never starts a network listener. Keep the SDK drivers private. Check command changes on the next GN regeneration. The worker must be trusted with source and returned objects.
+
+### What should be done in the future
+
+- Measure the full phase and inspect the new browser link. The diagnostic image boot running alongside it uses the earlier build.
+
+### Code review instructions
+
+- Inspect scripts/09-distcc/README.md, stage.sh and the two command rules in graph.py. Compare the hashes and first five completion rows in sources/uu-sample.txt.
+
+### Technical details
+
+- The client is 3.4 and the server is 3.3.5. The tmux session uu-build01 runs Ninja with -j5 at nice 10. Local retries are disabled so an unavailable worker is visible. The restart scripts consolidate individually exercised commands. I syntax-checked the scripts and compared graph.py and dispatch byte for byte with the live versions.

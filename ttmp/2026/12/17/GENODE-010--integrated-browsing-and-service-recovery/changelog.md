@@ -27,3 +27,7 @@ Compare measured CSS geometry in two guest browsers with matched host Chromium c
 ## 2026-12-17
 
 Link a diagnostic browser with navigation, resource and isolated layout counters. Runtime validation remains open.
+
+## 2026-12-17
+
+Resume the target build over SSH at five jobs and record a byte-identical V8 compilation with measured timings.
