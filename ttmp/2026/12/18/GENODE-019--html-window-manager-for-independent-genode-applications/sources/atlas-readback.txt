@@ -1,0 +1,14 @@
+vfs_qtwebengine_shm.lib.so Genode shared-memory VFS, no NEEDED entries
+blink_window NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+desktop_shell NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+js_service NEEDED ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+web_browser NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+Checked 28 ELF files and all depot paths for Qt
+63815ccdee7d9b284539fb3f35a06a0623eb9705ae61b6fe33da6fdab174d89c  atlas.img
+Atlas readback verified
+2fe48f3acd2e9a196ab2c854f16045acc7bd932d857f62f48863295f6b36a4c2  depot/lab/bin/x86_64/desktop_shell/local/desktop_shell
+2622ba650f9e5b5f9cf9ffc7e06310555c0e7a038801c75b7104a2052aef7c3b  depot/lab/bin/x86_64/html_wm/local/wm
+351098a3042c7805a68e6b61b42bfd668f0dae9561252bb314006e756025d48b  depot/lab/bin/x86_64/blink_window/local/blink_window
+93c35af1248e11d4dec6755c4b5b0126bb88f59ac3b2702544d5e3a7710282a0  depot/lab/bin/x86_64/web_browser/local/web_browser
+b6ec297df4dacf0c013a37fe69f9c1cb59633851ee8607051be71b293b2766ec  depot/lab/bin/x86_64/sketch/local/sketch
+3b66d2e86c95188f04395fb94fa807a6bb1d0d5bc190caa0514cdc6b61472949  depot/lab/raw/desktop_shell/local/index.html

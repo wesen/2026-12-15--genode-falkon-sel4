@@ -10,11 +10,17 @@ struct Shell {
     Attached_rom_dataspace list, requests;
     Gui::Area const size { SW, SH };
     Dataspace_capability buffer() {
+        Gui::Session_client rpc(decor.cap());
+        if (rpc.buffer({.area=size,.alpha=false}) != Gui::Session::Buffer_result::OUT_OF_RAM)
+            error("MOUNT19 FAIL unexpected initial quota");
+        else log("MOUNT19 refused unfunded buffer");
         decor.buffer({.area = size, .alpha = false});
         return decor.framebuffer.dataspace();
     }
     Attached_dataspace fb;
-    Gui::View_id const desk { 1 }, slot { 2 };
+    Gui::View_id const desk { 1u << 31 };
+    Gui::View_id slot { 0 };
+    using Result = Gui::Session::Associate_result;
     Signal_handler<Shell> change;
     bool mounted = false;
 
@@ -30,7 +36,17 @@ struct Shell {
                 win.attribute_value("height", 0u) != H) return;
             found = true;
             if (mounted) return;
-            decor.view(slot, {.title = {id}, .rect = {}, .front = false});
+            Gui::Session_client rpc(decor.cap());
+            slot = Gui::View_id{id};
+            if (rpc.associate(slot,{}) != Result::OK ||
+                rpc.associate(slot,{}) != Result::INVALID) {
+                error("MOUNT19 FAIL duplicate check");
+                return;
+            }
+            constexpr unsigned n = Gui::Session::Command_buffer::MAX_COMMANDS;
+            for (unsigned i=0; i<n; ++i)
+                decor.enqueue<Gui::Session::Command::Front>(desk);
+            log("MOUNT19 duplicate rejected, queued ",n," commands before placement");
             decor.enqueue<Gui::Session::Command::Geometry>(slot, Gui::Rect{{X,Y},{W,H}});
             decor.enqueue<Gui::Session::Command::Front>(slot);
             decor.execute();
@@ -39,6 +55,9 @@ struct Shell {
         });
         if (mounted && !found) {
             decor.destroy_view(slot);
+            if (Gui::Session_client(decor.cap()).associate(slot,{}) != Result::INVALID)
+                error("MOUNT19 FAIL stale handle accepted");
+            else log("MOUNT19 stale handle rejected");
             mounted = false;
             log("MOUNT19 removed");
         }

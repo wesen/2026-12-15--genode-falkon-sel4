@@ -199,3 +199,60 @@ The previous experiment used a rectangle measured on the host. The new Atlas pac
 ### Technical details
 
 - The PC display is 1920 × 1080 with no scaling. The shell has no NIC. The independent browser retains its existing network route. The new image uses the existing desktop packages and an additional shell link, with a larger ROM budget. It is independent of the ongoing clean graph.
+
+## Step 4: Boot three independent clients and verify the compositor boundary
+
+The launcher painted on the very first Atlas boot, but no application occupied a slot. Serial evidence distinguished an identity mismatch from a failed import. The next images produced a live desktop and exposed a second distinction between application clicks and decoration input.
+
+### Prompt Context
+
+See Step 3 for the original implementation and report requests.
+
+**Assistant interpretation** — Verify the guest output and qualify the actual input path.
+
+**Inferred user intent** — Keep existing clients independently usable while HTML controls presentation.
+
+**Commit (code)** — Genode `9df0171` and `9cc350f`. Build harness started in parent `37b9137`.
+
+### What I did
+
+- Ran `bash "$u/05-pack.sh"` followed by `bash "$u/06-boot.sh" atlasb`. The packer read back 28 ELF files. Compared actual GUI labels with package identity and inspected the native client config route. Used `07-refresh.sh` to verify each replacement on a copy of the ext2 volume.
+- Recorded `atlasc` with both Blink and Chromium clients, then `atlasd` with Sketch as well. Replayed relative pointer events from the QEMU monitor. The exact movements are encoded in `09-replay.py`.
+
+### Why
+
+- The display alone cannot tell whether a body is live. Drawing, independent navigation, focus changes, window-list transitions and pixel checks all provide different evidence.
+
+### What worked
+
+- `atlasc` loaded https://example.org/ with HTTP 200, committed=1, net=0. Missing glyphs remained in the multilingual text. `atlasd` reported the shell and all three registered applications. The launcher filtered Sketch and restored it with Enter. The client independently acknowledged 698 × 441 and retained ink across minimize and restore. Dragging its origin to (−150, 284) placed the menu above a clipped canvas. A click at (100, 500) delivered (250, 216) and Delete cleared Sketch. Its close request produced exit 0, a fresh registry and two remaining clients.
+
+### What didn't work
+
+- The first run logged `DESK registered browser -> id=2 1024x992` and `DESK frame=2 registry=2 focus=0 layers=1`. The expected label lacked the final arrow. `pad` also logged `stop because parent denied ROM-session: label="config"`. Exact deployment labels and an inline config fixed this.
+- Packing while relinking yielded `depot/lab/bin/x86_64/desktop_shell/local/desktop_shell: FAILED` in the readback check. That image was used only as a base for explicit payload replacement. Serialized the final relink and full pack.
+- A large unsegmented negative pointer motion did not reset the PS/2 position predictably. Saturated event steps now reproduce positions. An ordinary application click also produced a synthetic layout click, which could act on a different control after a concurrent layout. In the final profile the WM reports the active handle instead.
+
+### What I learned
+
+- The shell can fold an activation observation into its next registry snapshot and keep keyboard text within the current target. Cursor motion is accelerated by Sculpt before the host GUI sees it. Pixel-exact test actions have to account for that curve.
+
+### What was tricky to build
+
+- The nominal client label is distinct from the value of the session label in a GUI request. Do not accept a prefix for privileged roles. The exact session policy was retained. The compositor maps a slice using the negative source origin. A clipped client also needs its true unclipped origin in wm for input.
+
+### What warrants a second pair of eyes
+
+- Check heartbeat behavior, control of the global menu key, clearing of stale associations and the assumptions behind capture timing. One web page rendered incomplete font coverage.
+
+### What should be done in the future
+
+- Use the same fixture for stock and Atlas timing. Test a CSS-only change and blocked entrypoints in private images. Keep unmodified boot artifacts separate.
+
+### Code review instructions
+
+- Inspect `sources/mount19-qualified.serial`, the screenshot sequence and the profile in `sculpt/option/atlas_wm`. Compare the application input branch in `wm/gui.h` to the legacy branch.
+
+### Technical details
+
+- `test19q` built the modified server in the small native test. It requested an unfunded buffer, retried via the normal connection, attempted a duplicate mount, queued the command buffer capacity of 64 entries, placed the client after rollover and finally attempted a retired handle. The expected rejections and all four pixel checks passed.

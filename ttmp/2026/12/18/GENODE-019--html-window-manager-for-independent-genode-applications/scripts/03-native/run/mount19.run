@@ -1,7 +1,7 @@
-build { test/mount19 }
+build { test/mount19 server/wm }
 create_boot_directory
 import_from_depot [depot_user]/src/[base_src] [depot_user]/src/init \
-                  [depot_user]/src/nitpicker [depot_user]/src/report_rom [depot_user]/src/wm
+                  [depot_user]/src/nitpicker [depot_user]/src/report_rom
 install_config {
 config
 + parent-provides
@@ -45,8 +45,8 @@ config
     + service Gui
     + service Report
     + service ROM
-  + config
-    + policy | label: mount_shell -> decorator | role: decorator
+  + config | desktop: yes
+    + policy | label: mount_shell -> decorator | role: desktop
     + policy | label: mount_shell -> layouter  | role: layouter
     + default-policy
   + route

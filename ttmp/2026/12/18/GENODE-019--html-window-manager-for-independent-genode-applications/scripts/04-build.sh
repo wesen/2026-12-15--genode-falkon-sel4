@@ -16,6 +16,11 @@ case "$1" in
     mkdir -p depot/lab/bin/x86_64/sketch/local
     cp -L "$b/bin/sketch" depot/lab/bin/x86_64/sketch/local/sketch
     ;;
+  relink)
+    bin=depot/lab/bin/x86_64/desktop_shell/local
+    make -j1 -C "$bin.build" BLINK_ROOT="$PWD" CROSS_DEV_PREFIX="$cross"
+    cp -L "$bin.build/bin/desktop_shell" "$bin/"
+    ;;
   host)
     mkdir -p depot/lab/src/desktop_shell
     test -e depot/lab/src/desktop_shell/local || ln -s "$x" depot/lab/src/desktop_shell/local
