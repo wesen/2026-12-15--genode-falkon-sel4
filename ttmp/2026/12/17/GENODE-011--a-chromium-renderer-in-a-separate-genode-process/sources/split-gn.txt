@@ -1,0 +1,19 @@
+Private GN generation without TOOLKIT_QT. No target compiled or linked by this proof.
+Done. Made 19232 targets from 3116 files in 55248ms
+7.0M private tree
+610M generated build metadata
+
+Archive obj/genode_browser/browser/browser.o
+Archive obj/genode_browser/browser/toolbar.o
+Archive obj/genode_browser/window/window.o
+Archive obj/genode_browser/transport/channel_genode.o
+Archive obj/genode_browser/transport/platform_shared_memory_genode.o
+Direct obj/genode_browser/entry/entry.o
+PASS GN source selection. Compilation and guest execution need separate checks.
+
+Final dry-run task for each requested object or generated header, Ninja -n with one job.
+[4797/4797] CXX obj/genode_browser/entry/entry.o
+[4797/4797] CXX obj/genode_browser/window/window.o
+[4798/4798] CXX obj/genode_browser/transport/channel_genode.o
+[13159/13159] CXX obj/genode_browser/browser/browser.o
+[577/577] ACTION //content/public/common:interfaces__generator(//genode:target)
