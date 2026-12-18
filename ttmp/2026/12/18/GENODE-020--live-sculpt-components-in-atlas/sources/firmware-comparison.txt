@@ -1,0 +1,43 @@
+[bios20]
+Bender Version 0.9-beta7-51-g77a6918-dirty
+Patching BDA with I/O port 0x3f8.
+Bender: Hello World.
+hwp config: eeo=na irq=na hwp=na epp=na epb=na
+Cpu apic_id=0x0 [0:0:0:0:0:0]
+Cpu apic_id=0x1 [0:0:0:0:1:0]
+kernel initialized
+Genode sculpt-26.10-2-gc0cc72e
+8086 MiB RAM and 64536 caps assigned to init
+[init] Warning: runtime: configured RAM exceeds available RAM, proceed with 8443449280
+[init -> runtime -> boot_fb] using boot framebuffer: 1920x1080x32 @ 0xfd000000 type=1 pitch=7680 -> 1920x1080
+[init -> runtime -> prepare -> bash] Error: unknown fd 3 passed to fcntl
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+[usb20]
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+  Booting `Genode on base-hw'
+[efi20]
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+  Booting `Genode on base-hw'
+Bender Version 0.9-beta7-51-g77a6918-dirty
+Patching BDA with I/O port 0x3f8.
+Bender: Hello World.
+hwp config: eeo=na irq=na hwp=na epp=na epb=na
+Reserved memory 800000+8000 type=4 overlaps with phdr 444000+5e4d000
+Exit with status 2.
+Rebooting...
+[high20]
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+  Booting `Genode on base-hw'
+Bender Version 0.9-beta7-51-g77a6918-dirty
+Patching BDA with I/O port 0x3f8.
+Bender: Hello World.
+hwp config: eeo=na irq=na hwp=na epp=na epb=na
+Cpu apic_id=0x0 [0:0:0:0:0:0]
+Cpu apic_id=0x1 [0:0:0:0:1:0]
+kernel initialized
+Genode sculpt-26.10-2-gc0cc72e
+8080 MiB RAM and 64536 caps assigned to init
+[init] Warning: runtime: configured RAM exceeds available RAM, proceed with 8437432256
+[init -> runtime -> boot_fb] using boot framebuffer: 1920x1080x32 @ 0x80000000 type=1 pitch=7680 -> 1920x1080
+[init -> runtime -> prepare -> bash] Error: unknown fd 3 passed to fcntl
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
