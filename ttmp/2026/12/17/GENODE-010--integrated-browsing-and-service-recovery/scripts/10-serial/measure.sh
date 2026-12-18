@@ -7,11 +7,12 @@ umask 077
 set -eu
 name=$1
 image=$2
-timeout --kill-after=10s 300s python3 -u - "$t/scripts/03-boot.sh" "$image" "$name" "$f/local/serial" <<'PY'
+cpus=${3:-2}
+timeout --kill-after=10s 300s python3 -u - "$t/scripts/03-boot.sh" "$image" "$name" "$f/local/serial" "$cpus" <<'PY'
 import sys,subprocess,time,pathlib
-boot,image,name,path=sys.argv[1:]
+boot,image,name,path,cpus=sys.argv[1:]
 start=time.monotonic_ns()
-with open(pathlib.Path(path)/(name+'.tsv'),'xb') as out,subprocess.Popen(['bash',boot,image,name],stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as p:
+with open(pathlib.Path(path)/(name+'.tsv'),'xb') as out,subprocess.Popen(['bash',boot,image,name,'',cpus],stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as p:
     seen=set()
     try:
         for line in p.stdout:

@@ -1,25 +1,48 @@
 #!/bin/bash
 # Boot in the Genode worktree. A named qcow2 overlay also permits a cold boot.
 set -euo pipefail
-# Interactive shortcut from the lab directory (try-web [vCPUs]).
-# The two/three-argument form keeps the original headless monitor interface.
+# Interactive shortcut from the lab directory (try-web [--trace] [vCPUs]).
+# Headless: IMAGE NAME [OVERLAY [CPUS]]. Use an empty overlay for a snapshot.
 cpus=2
 display=none
-runner=()
-if (( $# < 2 )); then
+machine=q35,accel=kvm
+extra=()
+ram=8192
+if (( $# < 2 )) || [[ $1 == --trace ]]; then
+    image=../desk-quiet.img
+    if [[ ${1:-} == --trace ]]; then
+        image=../desk-observed.img
+        shift
+    fi
+    (( $# <= 1 )) || exit 2
     cpus=${1:-$cpus}
     [[ $cpus =~ ^([1-9]|1[0-6])$ ]] || {
-        echo "Usage: try-web [vCPUs 1..16]" >&2
+        echo "Usage: try-web [--trace] [vCPUs 1..16]" >&2
         exit 2
     }
+    scripts=$(dirname "$(realpath "$0")")
     cd "$(dirname "$0")/source"
-    image=../desk-observed.img
-    name=web
-    display=gtk
-    runner=(tmux -L sculpt-web new-session -d -s web --)
+    test -s "$image"
+    test ! -e ../web.sock
+    exec tmux -L sculpt-web new-session -d -s web -- \
+        python3 -B "$scripts/10-serial/profile.py" web --window --image "$image" --cpus "$cpus"
 else
     image=$1
     name=$2
+    cpus=${4:-$cpus}
+    ram=${5:-$ram}
+    display=${8:-none}
+    if [[ ${6:-demand} == memfd ]]; then
+        machine+=,memory-backend=ram
+        extra+=(-object "memory-backend-memfd,id=ram,size=${ram}M")
+    fi
+    if [[ ${6:-demand} == prealloc ]]; then
+        machine+=,memory-backend=ram
+        extra+=(-object "memory-backend-ram,id=ram,size=${ram}M,prealloc=on,prealloc-threads=$cpus")
+    fi
+    if [[ -n ${7:-} ]]; then
+        extra+=(-qmp "unix:$7,server=on,wait=off")
+    fi
 fi
 test -s "$image"
 test ! -e "../$name.sock"
@@ -30,7 +53,7 @@ if [[ -n ${3:-} ]]; then
     fi
     drive="file=$3,format=qcow2"
 fi
-exec "${runner[@]}" qemu-system-x86_64 -machine q35,accel=kvm -cpu host \
-    -smp "$cpus" -m 8192 -vga none -device VGA,xres=1920,yres=1080 \
+exec qemu-system-x86_64 -machine "$machine" "${extra[@]}" -cpu host \
+    -smp "$cpus" -m "$ram" -vga none -device VGA,xres=1920,yres=1080 \
     -drive "$drive" -nic user,model=e1000 \
     -serial stdio -display "$display" -monitor unix:../"$name".sock,server=on,wait=off

@@ -782,3 +782,63 @@ The console stops for tens of seconds before the application processes exist. I 
 ### Technical details
 
 - The quiet image SHA-256 is 1e27236b0fb53ab5163dce9ad496abf7a3891a96d191e3c7a356980933bbf862. The raw captures remain in sources/local/serial.
+
+## Step 14: Record a common host, KVM and guest timeline in SQLite
+
+The quiet desktop retained all 41 deployment entries. Its first frame appeared at 133.942 seconds. A separate traced boot reached it at 133.703 seconds. Coarse timestamps rule out per-allocation logging as the sole cause.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> this is a playgroun prototype, btw. you can modify anything, hack aything, instrument anything, etc...
+
+> are you taking enough of a holistic approach? this is i think a combination of qemu + kernel + genode + services + communication / allocation ovrehead, etc...
+
+> yes, i also  don't know if qemu and such offer features to help with profiling OS code
+
+**Assistant interpretation** — Join QEMU and Linux measurements with the guest's event stream.
+
+**Inferred user intent** — Separate expensive host work from kernel or application work.
+
+**Commit (code)** — This checkpoint adds the SQLite recorder and interactive launch integration.
+
+### What I did
+
+- Read /proc/PID/stat, task scheduling delay, /proc/vmstat and QMP query-stats. Tested two paused CPUs with no disk before collecting live per-vCPU counters. Imported plain and host-stamped logs.
+
+### Why
+
+- Concurrent observations let a long serial gap retain independent evidence.
+
+### What worked
+
+- SQLite 3.45.1 handled window queries. Three automated cases checked a timestamped gap, unclocked records, invalid attribution and live recording. A two-CPU memfd trial reached init at 12.462 s and Web at 86.177 s.
+
+### What didn't work
+
+- The first preallocation sample blocked the sampler until the QMP greeting arrived. The revised code polls for readable data. A one-CPU trial and the preallocation trial both encountered mapping errors. A shell wrapper being edited during execution emitted a parse error after both trace02 markers. The timestamps and first frames preceded this error.
+
+### What I learned
+
+- The 43.6-second early pause also occurred with the trace disabled. Initial Linux system time and KVM page-fault counters warranted a VM memory backend experiment.
+
+### What was tricky to build
+
+- Use the same monotonic epoch for serial and host. Kernel guest times are already included in aggregate user ticks. Summed runqueue delay is across threads and can fall when threads exit.
+
+### What warrants a second pair of eyes
+
+- Check host-wide compaction activity against per-process counters. Preallocation can shift delay to before the first line.
+
+### What should be done in the future
+
+- Continue design and interactive inspection under GENODE-013. Repeat the backend comparison.
+
+### Code review instructions
+
+- Run python3 -B test_serial.py and sqlite3 -readonly DATABASE < inspect.sql in scripts/10-serial. The interactive launcher keeps the display and runs profile.py under tmux.
+
+### Technical details
+
+- New SQLite databases live in sources/local/serial. The GUI launch publishes latest.db. The original trace image is selected with --trace.

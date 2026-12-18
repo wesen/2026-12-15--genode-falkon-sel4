@@ -55,3 +55,7 @@ Use two vCPUs by default and document the December 17 mapping failures in the ea
 ## 2026-12-18
 
 Measure SMP startup and package a matching desktop without per-dataspace tracing.
+
+## 2026-12-18
+
+Capture host scheduling, KVM counters and Genode serial activity in a shared SQLite timeline.
