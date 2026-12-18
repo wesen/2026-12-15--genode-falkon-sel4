@@ -1,0 +1,52 @@
+Sculpt seL4 with two Genode application PDs, named qcow2 overlay, 1024x768 display.
+Diagnostic ELF from locally compiled Chromium objects. Chromium POSIX sandbox disabled.
+Serial numbers refer to split-45.log. Use proof.py <raw-serial-log> before extracting.
+The renderer did not receive a direct Gui, Nic or offer Report route.
+
+content_browser services ['CPU', 'Gui', 'LOG', 'Nic', 'PD', 'RM', 'ROM', 'Rtc', 'Timer'] VFS ['assets', 'dev', 'etc', 'fonts', 'socket', 'tmp']
+content_renderer services ['CPU', 'LOG', 'PD', 'RM', 'ROM', 'Rtc', 'Timer', 'Transport'] VFS ['assets', 'dev', 'etc', 'fonts', 'tmp']
++ start content_browser | ram: 1024M | caps: 5000
++ start content_renderer | ram: 1024M | caps: 5000
+ runtime | ram: 2052M | caps: 10100 | binary: init | config: web_browser.config
+Verified ea0ef0b56491da988559f5376d7330cce6d4b6d6759071e3e50d675178182b5a depot/lab/bin/x86_64/web_browser/local/web_browser
+Disk SHA-256 440a3736cba8afbb717131bb93319c3f71f8da51797822210a1bacca225fffbf
+
+243 5872 MiB RAM and 523288 caps assigned to init
+429 [init -> runtime -> browser -> content_browser] lwIP Nic interface up address=10.0.1.2 netmask=255.255.255.0 gateway=10.0.1.1 nameserver=10.0.2.3
+430 [init -> runtime -> browser -> content_renderer] Content native endpoint pid=2
+432 [init -> runtime -> browser -> content_browser] Content native endpoint pid=1
+436 [init -> runtime -> browser -> content_browser] Web split ContentMain role=browser pid=1 argc=12
+449 [init -> runtime -> browser -> content_browser] Web grants cumulative=4096 live=4096 peak=4096 limit=134217728
+452 [init -> runtime -> browser -> content_browser] Content dispatching renderer argc=13 bytes=260
+454 [init -> runtime -> browser -> content_renderer] Web split ContentMain role=renderer pid=2 argc=13
+459 [init -> runtime -> browser -> content_renderer] Web PD sampled peaks ram=27725824 caps=352 limits=1073339400/4909
+461 [init -> runtime -> browser -> content_renderer] Web PD sampled peaks ram=564797440 caps=402 limits=1073339400/4909
+465 [init -> runtime -> browser -> content_renderer] Genode ChildThreadImpl accepted Content invitation pipes=3
+468 [init -> runtime -> browser -> content_renderer] Warning: munmap: failed to lookup mmap region for address 0x405c1b000
+483 [init -> runtime -> browser -> content_browser] [1217/231144.692000:ERROR:nss_util.cc(361)] After loading Root Certs, loaded==false: NSS error code: -8018
+486 [init -> runtime -> browser -> content_browser] Web split browser pid=1 renderer pid=2 status=200
+487 [init -> runtime -> browser -> content_browser] web_browser navigation origin=https://genode.org committed=1 net=0
+488 [init -> runtime -> browser -> content_browser] Web split document title received, units=42
+524 [init -> runtime -> browser -> content_browser] web_browser content frame 960x580 generation=1
+577 [init -> runtime -> browser -> content_browser] Web grants cumulative=135516160 live=27983872 peak=29294592 limit=134217728
+598 [init -> runtime -> browser -> content_browser] Web split browser pid=1 renderer pid=2 status=200
+599 [init -> runtime -> browser -> content_browser] web_browser navigation origin=https://genode.org committed=1 net=0
+602 [init -> runtime -> browser -> content_browser] web_browser content frame 960x580 generation=2
+603 [init -> runtime -> browser -> content_browser] Web split document title received, units=49
+623 [init -> runtime -> browser -> content_browser] Web split browser pid=1 renderer pid=2 status=200
+624 [init -> runtime -> browser -> content_browser] web_browser navigation origin=https://genode.org committed=1 net=0
+626 [init -> runtime -> browser -> content_browser] web_browser content frame 960x580 generation=3
+634 [init -> runtime -> browser -> content_browser] Web split browser pid=1 renderer pid=2 status=200
+635 [init -> runtime -> browser -> content_browser] web_browser navigation origin=https://en.wikipedia.org committed=1 net=0
+636 [init -> runtime -> browser -> content_browser] Web split document title received, units=23
+668 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> browser -> content_renderer out of selector
+671 [init -> runtime -> browser -> content_browser] web_browser content frame 960x580 generation=4
+675 [init -> runtime -> browser -> content_browser] Web grants cumulative=269230080 live=16441344 peak=35799040 limit=134217728
+709 [init -> runtime -> browser -> content_renderer] Web PD sampled peaks ram=689901568 caps=1204 limits=1073306632/4897
+768 Warning: flush page table entries - mapping cache full - PD: init -> runtime -> browser -> content_renderer out of selector
+773 [init -> runtime -> browser -> content_browser] Web PD sampled peaks ram=115646464 caps=1056 limits=1067219166/4872
+
+PASS ordered guest events. Inspect the captured frames separately.
+A separate desktop staging manifest exposes Report offer to content_browser only.
+content_browser services ['CPU', 'Gui', 'LOG', 'Nic', 'PD', 'RM', 'ROM', 'Report', 'Rtc', 'Timer'] VFS ['assets', 'dev', 'etc', 'fonts', 'socket', 'tmp']
+content_renderer services ['CPU', 'LOG', 'PD', 'RM', 'ROM', 'Rtc', 'Timer', 'Transport'] VFS ['assets', 'dev', 'etc', 'fonts', 'tmp']

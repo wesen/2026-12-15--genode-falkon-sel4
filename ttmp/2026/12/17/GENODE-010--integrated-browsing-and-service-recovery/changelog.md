@@ -35,3 +35,7 @@ Resume the target build over SSH at five jobs and record a byte-identical V8 com
 ## 2026-12-17
 
 Verify browser and isolated renderer diagnostics in the guest and compare Amazon loading frames with resource and layout samples.
+
+## 2026-12-17
+
+Preserve the later document state and separate the two-domain diagnostic from the integrated desktop evidence.

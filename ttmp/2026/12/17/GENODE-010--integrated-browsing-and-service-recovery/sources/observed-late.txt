@@ -1,0 +1,26 @@
+[init -> runtime -> browser] probe nav=2 sample=5 event=stop ms=177380 loading=0 waiting=0 progress=0 state=-1 complete=106 failed=1 memory=0
+[init -> runtime -> browser] probe nav=2 timing_ms ready=423 finish=598 dom=9751 paint=7396 onload=176417 stop=177380 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> browser] probe nav=2 console verbose=0 info=0 warning=1 error=4
+[init -> runtime -> browser] probe nav=2 sample=6 event=snapshot ms=235892 loading=1 waiting=0 progress=0 state=0 complete=130 failed=19 memory=0
+[init -> runtime -> browser] probe nav=2 timing_ms ready=423 finish=598 dom=9751 paint=7396 onload=176417 stop=177380 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> browser] probe nav=2 console verbose=0 info=0 warning=1 error=4
+[init -> runtime -> browser] probe nav=2 sample=6 type=empty net=-15 http=0 n=2 cached=0
+[init -> runtime -> browser] probe nav=2 sample=6 type=empty net=0 http=200 n=10 cached=0
+[init -> runtime -> browser] probe nav=2 sample=6 type=document net=0 http=200 n=1 cached=0
+[init -> runtime -> browser] probe nav=2 sample=6 type=font net=-400 http=0 n=17 cached=0
+[init -> runtime -> browser] probe nav=2 sample=6 type=font net=0 http=200 n=1 cached=0
+[init -> runtime -> browser] probe nav=2 sample=6 type=iframe net=0 http=200 n=1 cached=0
+[init -> runtime -> browser] probe nav=2 sample=6 type=image net=0 http=200 n=69 cached=0
+[init -> runtime -> browser] probe nav=2 sample=6 type=script net=0 http=200 n=21 cached=0
+[init -> runtime -> browser] probe nav=2 sample=6 type=style net=0 http=200 n=8 cached=0
+[init -> runtime -> browser] probe nav=2 sample=6 done
+[init -> runtime -> browser] layout 5 requested
+[init -> runtime -> browser] layout 5 [0,1024,932,1009,1009,2658,2,151,34,0,0]
+[init -> runtime -> browser] layout 5 [1,65,65,0,17,17,0]
+[init -> runtime -> browser] layout 5 [2,108,108,108,120]
+[init -> runtime -> browser] layout 5 [3,0,0,1009,2658,14,1,0]
+[init -> runtime -> browser] layout 5 [4,0,0,1009,60,14,4,0]
+[init -> runtime -> browser] layout 5 [5,397,11,208,38,15,4,0]
+[init -> runtime -> browser] layout 5 [6,605,10,45,42,14,4,0]
+[init -> runtime -> browser] layout 5 [7,717,5,149,55,14,4,0]
+[init -> runtime -> browser] layout 5 done

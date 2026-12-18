@@ -493,3 +493,60 @@ I booted the instrumented desk-observed.img under seL4 with the five-job build c
 ### Technical details
 
 - Row zero contains viewport and document state. Row one records all and visible image counts. Row five measures the search input. Only aggregate measurements and public screenshots were retained here.
+
+## Step 9: Measure the document again after Chromium stops loading
+
+I retained the final observer window and frame to compare the initial loading state with the later document. I also separated the split-process diagnostic from the integrated desktop before writing the article.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+> Commit and push the bsidian vault when done (go-go-parc vault).
+
+**Assistant interpretation** — Write and publish the integrated browsing milestone as a technical article.
+
+**Inferred user intent** — Make the architecture, measurements and limits independently reviewable.
+
+**Commit (code)** — This evidence checkpoint precedes the article.
+
+### What I did
+
+- Read the first stop event, sent F8 again and captured observed-settled.png. Extracted only measurement records. Preserved the split public trace from GENODE-011 separately.
+
+### Why
+
+- The reader needs a comparison at a later document state and clear attribution of each image.
+
+### What worked
+
+- The first stop occurred at 177,380 ms. At 235,892 ms navigation 2 had 130 completion callbacks including 19 network errors. Layout 5 recorded 17 of 17 visible images loaded and 2,658 CSS pixels of document height.
+
+### What didn't work
+
+- The first stop was insufficient to conclude that resource accounting had ceased. The later callback still reported loading.
+
+### What I learned
+
+- The browser and document states can disagree while both observations are valid. Script counts are DOM element counts.
+
+### What was tricky to build
+
+- The diagnostic reports asynchronous layout rows. A concurrent screenshot does not identify the exact frame for a callback.
+
+### What warrants a second pair of eyes
+
+- Compare the -400 and -15 categories with the local Chromium net_error_list.h. Keep the split-process evidence outside the single-process proof.
+
+### What should be done in the future
+
+- Publish the full article alongside its source ticket and verify both remotes.
+
+### Code review instructions
+
+- Inspect observed-late.txt alongside the first record in chrome01-observations.json.
+
+### Technical details
+
+- The split trace names the two routes and shows the distinct browser and renderer roles. Its code remains experimental.
