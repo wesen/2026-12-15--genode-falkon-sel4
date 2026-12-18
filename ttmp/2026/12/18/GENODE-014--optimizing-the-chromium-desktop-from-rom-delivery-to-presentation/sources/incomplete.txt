@@ -1,0 +1,62 @@
+rom14_2a
+1295480|Bender Version 0.9-beta7-51-g77a6918-dirty
+1406241|ACPI: 2 CPU(s) detected
+1887129|Booting all finished, dropped to user space
+6955730|5870 MiB RAM and 523288 caps assigned to init
+7164265|[init -> timer] timers=3, clock 10000000fs , 64bit counter , legacy routing support vendor=0x8086
+7165139|[init -> timer] timer0 GSI options 0xff0104, supports periodic
+7166019|[init -> timer] timer1 GSI options 0xff0104, supports periodic
+7166888|[init -> timer] timer2 GSI options 0xff0104, supports periodic
+7167512|[init -> timer] time wraps after 5849 years
+7168039|[init -> timer] irqs=off legacy=off
+7169482|[init -> timer] Using timer 2 -> using GSI 2 edge triggered
+11993613|[init -> runtime -> ahci] port scan:
+17149130|[init -> runtime -> depot_rom] PERF rom=begin transfer=2 bytes=203114448 capacity=2095584
+22107516|[init -> runtime -> depot_rom] PERF rom=end transfer=2 copied=203114448 packets=97
+22133304|[init -> runtime -> depot_rom] PERF rom=begin transfer=16 bytes=126566736 capacity=2095584
+22134930|[init -> runtime -> depot_rom] PERF rom=begin transfer=17 bytes=14411632 capacity=2095584
+22653473|[init -> runtime -> depot_rom] PERF rom=end transfer=17 copied=14411632 packets=7
+23321162|[init -> runtime -> depot_rom] PERF rom=begin transfer=25 bytes=2582136 capacity=2095584
+23452676|[init -> runtime -> depot_rom] PERF rom=end transfer=25 copied=2582136 packets=2
+24047840|[init -> runtime -> depot_rom] PERF rom=begin transfer=32 bytes=2425576 capacity=2095584
+24141828|[init -> runtime -> depot_rom] PERF rom=end transfer=32 copied=2425576 packets=2
+24161822|[init -> runtime -> depot_rom] PERF rom=begin transfer=33 bytes=2735712 capacity=2095584
+24530331|[init -> runtime -> depot_rom] PERF rom=end transfer=33 copied=2735712 packets=2
+25419031|[init -> runtime -> depot_rom] PERF rom=begin transfer=47 bytes=10717680 capacity=2095584
+25622160|[init -> runtime -> depot_rom] PERF rom=end transfer=47 copied=10717680 packets=6
+27640904|[init -> runtime -> depot_rom] PERF rom=begin transfer=48 bytes=10717680 capacity=2095584
+28213042|[init -> runtime -> depot_rom] PERF rom=end transfer=48 copied=10717680 packets=6
+28400520|[init -> runtime -> depot_rom] PERF rom=begin transfer=50 bytes=9865950 capacity=2095584
+28592598|[init -> runtime -> depot_rom] PERF rom=end transfer=50 copied=9865950 packets=5
+28693834|[init -> runtime -> depot_rom] PERF rom=end transfer=16 copied=126566736 packets=61
+35780602|[init -> runtime -> depot_rom] PERF rom=begin transfer=65 bytes=10717680 capacity=2095584
+36725840|[init -> runtime -> browser] web_browser started 1024x932 single process, temporary profile
+37004825|[init -> runtime -> depot_rom] PERF rom=end transfer=65 copied=10717680 packets=6
+37282235|[init -> runtime -> panel] blink Blink ICU ready
+43691420|[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+105438963
+rom14_2b
+1172439|Bender Version 0.9-beta7-51-g77a6918-dirty
+1286763|ACPI: 2 CPU(s) detected
+1772938|Booting all finished, dropped to user space
+7173735|5870 MiB RAM and 523288 caps assigned to init
+7400932|[init -> timer] timers=3, clock 10000000fs , 64bit counter , legacy routing support vendor=0x8086
+7401867|[init -> timer] timer0 GSI options 0xff0104, supports periodic
+7402770|[init -> timer] timer1 GSI options 0xff0104, supports periodic
+7403685|[init -> timer] timer2 GSI options 0xff0104, supports periodic
+7404329|[init -> timer] time wraps after 5849 years
+7404865|[init -> timer] irqs=off legacy=off
+7406372|[init -> timer] Using timer 2 -> using GSI 2 edge triggered
+12302663|[init -> runtime -> ahci] port scan:
+17465959|[init -> runtime -> depot_rom] PERF rom=begin transfer=2 bytes=203114448 capacity=2095584
+23295310|[init -> runtime -> depot_rom] PERF rom=end transfer=2 copied=203114448 packets=97
+23323328|[init -> runtime -> depot_rom] PERF rom=begin transfer=16 bytes=126566736 capacity=2095584
+23325476|[init -> runtime -> depot_rom] PERF rom=begin transfer=17 bytes=14411632 capacity=2095584
+23827493|[init -> runtime -> depot_rom] PERF rom=end transfer=17 copied=14411632 packets=7
+24514637|[init -> runtime -> depot_rom] PERF rom=begin transfer=25 bytes=2582136 capacity=2095584
+24632059|[init -> runtime -> depot_rom] PERF rom=end transfer=25 copied=2582136 packets=2
+25264613|[init -> runtime -> depot_rom] PERF rom=begin transfer=32 bytes=2425576 capacity=2095584
+25384681|[init -> runtime -> depot_rom] PERF rom=end transfer=32 copied=2425576 packets=2
+25409052|[init -> runtime -> depot_rom] PERF rom=begin transfer=33 bytes=2735712 capacity=2095584
+25524743|[init -> runtime -> depot_rom] PERF rom=end transfer=33 copied=2735712 packets=2
+80245926

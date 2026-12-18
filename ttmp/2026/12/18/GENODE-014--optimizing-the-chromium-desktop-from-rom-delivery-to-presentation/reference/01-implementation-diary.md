@@ -135,3 +135,57 @@ I ran a 1, 2, 2, 1 vCPU series with the source-built desk-budget image. Each run
 
 - The host process has separate guest and system counters. Both may accumulate concurrently. The per-device paths are local to a QEMU instance.
 
+## Step 3: Trace multi-packet ROM fills on a private boot image
+
+A rebuilt cached_fs_rom emits begin and end records for the largest files. I reused the previous core and resources and recorded partial runs as failures. An early kernel experiment ran against the same probe image.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Time actual file delivery and attribute cache pressure to a service.
+
+**Inferred user intent** — Separate changes to the boot modules from changes to the applications.
+
+**Commit (code)** — 1ec21dc contains the analyzer. This checkpoint contains the probe and its data.
+
+### What I did
+
+- Generated a private server source in scripts/instrument.py. Staged the server with scripts/rom.inc at build_core entry using the GENODE-013 budget hook. I extended pack-reserve.sh to accept a custom include.
+
+### Why
+
+- The manifest covers deployed applications. The boot server must be staged separately. One pair per multi-packet file avoids adding synchronous output to every packet.
+
+### What worked
+
+- The stock server digest began 8383f0ad and the staged probe 03054593. The depot comparison matched all 41 inputs. rom14_2c reached both frames at 54.626 seconds. Multi-packet delivery spanned 14.395 of 29.558 seconds after clipping and merging.
+
+### What didn't work
+
+- profile.py rom14_2a reported Missing {'folio_frame'} after I stopped it at about 105 seconds. rom14_2b reported Missing {'folio_frame', 'browser_frame'} after I stopped it at 80 seconds. Transfer 16 had a begin without an end. Both have screenshots and ordered marker extracts.
+
+### What I learned
+
+- The 203114448-byte browser took 97 replies of at most 2095584 bytes. Transfer time varied from 4.958 to 6.701 seconds on the original kernel for the two trials reaching browser startup. No registry failure explained the incomplete trials.
+
+### What was tricky to build
+
+- Multiple files were in flight together. Transfer IDs are scoped to one process lifetime. Use interval union. An unfinished attempt cannot contribute a successful throughput for that transfer.
+
+### What warrants a second pair of eyes
+
+- The trace changes memory layout and execution order. The two incomplete boots warrant investigation. The clock experiment therefore needs controls on the earlier image too.
+
+### What should be done in the future
+
+- Keep the probe private. Pair the unmodified image with the experimental kernel using the same disk interface.
+
+### Code review instructions
+
+- Inspect sources/incomplete.txt, probe.csv and transfers.csv. Check that the transfer constructor logs after packet allocation and the end event follows sealing.
+
+### Technical details
+
+- The source-built runtime contents were held constant. In time14_2a and time14_2b the experimental timestamp sequence reduced measured executable fill to 1.892 and 2.064 seconds. The following checkpoint details that kernel.
+

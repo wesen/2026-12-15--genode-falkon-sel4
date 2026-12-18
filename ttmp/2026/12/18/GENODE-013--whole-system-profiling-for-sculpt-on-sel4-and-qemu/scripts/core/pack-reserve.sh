@@ -11,5 +11,5 @@ git apply "$here/reset.patch"
 trap 'git apply -R "$here/reset.patch"' EXIT
 hook=quota.inc
 if [[ ${2:-} == --caps ]]; then hook=caps.inc; fi
-bash "$dir/pack-quiet.sh" "$here/$hook" "$image" | tee "$here/../../sources/reserve-build.log"
+bash "$dir/pack-quiet.sh" "${3:-$here/$hook}" "$image" | tee "$here/../../sources/reserve-build.log"
 grep -q 'Reserved 416M' "$here/../../sources/reserve-build.log"

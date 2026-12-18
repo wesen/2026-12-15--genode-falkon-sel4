@@ -11,3 +11,7 @@ Publish the Sculpt optimization guide and document the compiler baseline
 ## 2026-12-18
 
 Audit desktop binaries and compare CPU use across paired boots
+
+## 2026-12-18
+
+Trace ROM transfer overlap and retain incomplete boot evidence
