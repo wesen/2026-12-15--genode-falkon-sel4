@@ -149,3 +149,64 @@ See Step 1, especially the question about running on bare metal.
 ### Technical details
 
 - Source and desktop inputs were the same as Step 1. The OVMF run used q35, two KVM vCPUs, 8192 MiB, e1000, xHCI with removable USB storage, disposable firmware variables and monitor-driven PS/2 input. No USB passthrough was used.
+
+## Step 3: Reinspect the disks and publish two linked textbook chapters
+
+I updated the original Atlas chapter in place and added a separate UEFI chapter. I extracted the two installed inspector images again for the report. This made it possible to attribute each measurement to the tested revision, compare the exact application payloads and compute the intersection from the installed ELF files.
+
+The articles are full copies of the project chapters with vault-relative figures and reciprocal Obsidian links. I verified the remote main branch after pushing.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+> Commit and push the bsidian vault when done (go-go-parc vault).
+>
+> (one about the HTML window manager, one abut the UEFI boot disk)
+
+**Assistant interpretation** — Publish separate chapters covering the desktop architecture and the removable-media boot investigation.
+
+**Inferred user intent** — Readers should be able to repeat the diagnostic calculations and identify which images, renderer and firmware paths the results describe.
+
+**Commit (code)** — Research `ea27ab4`, `f11b21c`, `82d4737`. Vault `e451218fcc48849078f675d5ece0db14344a4576`.
+
+### What I did
+
+- Ran `python3 -B scripts/06-inspect-images.py ../atlas-hw.img ../atlas-usb-uefi.img` using the ticket script's absolute path from the prepared Genode tree. Collected hashes, menu contents and segment ranges in `sources/installed-images.txt`. Retained the early observations from all four firmware runs in `sources/firmware-comparison.txt`. Consulted the UEFI removable-media rules, Multiboot2 specification, ELF ABI and QEMU invocation reference.
+
+### Why
+
+- An earlier report described the original image as installed. The launcher now selects the GENODE-020 inspector disk. The comparison must distinguish the archived GENODE-019 trial from the ordinary inspector and relocated inspector.
+
+### What worked
+
+- The installer images share EFI executables, Bender, five checked desktop binaries and the HTML document. The measured overlap is 32,768 bytes in the ordinary disk and zero in the candidate. The old trial hash still matched the archived copy. Both successful boots printed resource and descriptor warnings after the kernel marker.
+
+### What didn't work
+
+- The original UEFI run supplied no loader diagnostic. Its symptom remains documented alongside the diagnostic variant's error and the working relink. No new boot failure occurred during offline inspection.
+
+### What I learned
+
+- The same framebuffer format and pitch were obtained at different physical addresses. The two successful boots provide no basis for attributing a 6 MiB difference in printed init RAM to the single reserved interval.
+
+### What was tricky to build
+
+- The two articles have different ticket roots and a shared vault asset directory. Normalized Markdown bodies match after translating cross-links and asset paths. The original vault article was updated in place to retain existing links.
+
+### What warrants a second pair of eyes
+
+- Draw artifacts remain an observation without a confirmed cause. The memory-map calculation checks one reservation, and the actual firmware on a physical test PC remains unknown.
+
+### What should be done in the future
+
+- Keep the ordinary and variant artifacts distinct during the first physical boot tests. Preserve the exact memory map and serial observations from that machine.
+
+### Code review instructions
+
+- Review `Research/2026/12/18/ARTICLE - Atlas in Sculpt - Window management with Blink and independent Genode views.md` and `ARTICLE - Booting Atlas from USB - Diagnosing a UEFI memory conflict in Sculpt.md` at vault revision `e451218`. The application data route and boot evidence use pinned source links.
+
+### Technical details
+
+- Verified 63 pinned Git targets, 13 byte-identical PNG figures, YAML frontmatter, reciprocal vault links, three Python examples and one Tcl example. Ten shell blocks passed `bash -n`. Both docmgr doctor checks passed. Only the requested vault paths were staged and published.

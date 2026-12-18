@@ -15,3 +15,7 @@ Tested USB boot under BIOS and OVMF. Documented the default loader overlap and a
 ## 2026-12-18
 
 Ticket closed
+
+## 2026-12-18
+
+Published the UEFI disk chapter and linked Atlas revision in go-go-parc e451218. Added direct inspection of the installed payloads and matching firmware excerpts.

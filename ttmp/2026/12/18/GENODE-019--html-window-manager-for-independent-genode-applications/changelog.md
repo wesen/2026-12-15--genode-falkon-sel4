@@ -27,3 +27,7 @@ Published the Atlas chapter and six captures in go-go-parc af8c28f. See design-d
 ## 2026-12-18
 
 Ticket closed
+
+## 2026-12-18
+
+Expanded the full Atlas chapter with the inspector, focus trace, resource accounting and redraw diagnosis. Published to go-go-parc at e451218.
