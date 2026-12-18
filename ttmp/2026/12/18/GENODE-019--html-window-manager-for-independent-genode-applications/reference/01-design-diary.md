@@ -134,3 +134,68 @@ This followed the proposal to start GENODE-016 and test one native mount indepen
 ### Technical details
 
 - QEMU 8.2.2, KVM, two vCPUs, 8 GiB memfd. The 14,852 KiB image had SHA-256 `9d09b37855f8e30ac705a50cc0078a3abaffcc1d9311f510511eb82f7a9b0ded`. The serial excerpt removes carriage returns, blank lines and trailing spaces. No changes were made to the regular desktop image.
+
+## Step 3: Compile a privileged desktop session and a Blink shell
+
+The previous experiment used a rectangle measured on the host. The new Atlas package computes all layer positions in a guest-local document. A separate native client, Sketch, provides a resizable surface for testing. This checkpoint covers compilation and host layout behavior. The image was still packaging at commit time.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> ok, build 019, commit at appropriate intervals and keep a detailed diary as you work (using the diary format from the skill)
+
+**Additional user prompt (verbatim)**
+
+> then when done,  write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+> Commit and push the bsidian vault when done (go-go-parc vault).
+
+**Assistant interpretation** — Implement the design and validate it on the development desktop. Publish a technical account after obtaining guest evidence.
+
+**Inferred user intent** — Make the chrome editable in ordinary web technology while keeping independent application sessions.
+
+**Commit (code)** — Genode `eced5fe` and `325223a`
+
+### What I did
+
+- Factored the existing decorator association into `_mount`. The exact shell policy selects a private meaning of `associate(id, invalid_cap)`. Checked result codes prevent fallback to a decoration on a stale ID. High view IDs are for chrome. Lower IDs incorporate the allocation epoch. Added desktop focus handling and corrected layouter teardown.
+- Reused `genode.publish`, `genode.request` and `blink_state` instead of rebuilding Blink to add bindings. Extracted shared input translation. Implemented the Atlas document in React, TypeScript and Redux Toolkit. `flushSync` completes layout before exporting a full scene as Genode hierarchical data. No asynchronous network queries are involved.
+- Added Sketch, the Atlas PC definition, package staging and readback. Prepared a private build area in `/dev/shm/desk19`.
+
+### Why
+
+- The 016 compile has its own tree. The previous thin `libdocument.a` referenced 10,376 existing object members and let the shell use a separate link. The stock wm already translates input and preserves client view ownership.
+
+### What worked
+
+- `bash "$u/04-build.sh" host` linked the 135,272,304-byte ELF. `bash "$u/04-build.sh" ui` completed type checking. `node test.mjs` in the UI directory passed measured geometry, search, drag, minimize, restore, resize, removal and replacement identity in host Chrome.
+
+### What didn't work
+
+- `bash "$u/04-build.sh" wm` failed with `decltype cannot resolve address of overloaded function` in Id_space lookup. A typed Content_view_ref lambda fixed it. Sketch also reported `abs was not declared in this scope` and a pointer member warning. Use coordinate differences and fetch the mapping through an accessor. `host` failed with `call of overloaded ‘strcmp(const char*&, const char [4])’ is ambiguous`. Qualified the standard function.
+- `node test.mjs` expected focus 9 and saw focus 0. Enter both selected Sketch and reactivated the focused menu button. Preventing the default while handling menu keys fixed it.
+- The first staging attempt reported `incomplete or missing archives` for sketch and html_wm. Added source paths. `bash "$u/05-pack.sh"` then reported `missing file .../depot/lab/src/html_wm/local/used_apis`. Supplied the WM API list from the pinned release and the native client list from the GUI example.
+
+### What I learned
+
+- The earlier geometry and input tests can be retained. Native mount identity is independent of the CSS implementation. The private trusted document only needs a serial, bounded rectangles and known application names.
+
+### What was tricky to build
+
+- The decorator receives a dummy input session. Its real input stream goes to the layouter session. The shell opens both roles and paints only after returning from input dispatch. An app body must appear in the same paint order as opaque shell slices.
+
+### What warrants a second pair of eyes
+
+- Check privilege selection, the command issued after a close and the guest focus domain. The native broker consumes a typed ID through an existing RPC. Only the exact private session may use it.
+
+### What should be done in the future
+
+- Boot and inspect the image, compare order at overlapping rectangles, exercise resizing and capture screenshots. Preserve remaining differences from the long-term plan.
+
+### Code review instructions
+
+- Read `desktop_shell/src/app/desktop_shell/main.cc` and `ui/main.tsx` as a pair. Compare `wm/decorator_gui.h` and `wm/window_registry.h` to `fe65bf6`. Use `scripts/04-build.sh` with `wm`, `host` and `ui`, then `05-pack.sh` from the prepared checkout.
+
+### Technical details
+
+- The PC display is 1920 × 1080 with no scaling. The shell has no NIC. The independent browser retains its existing network route. The new image uses the existing desktop packages and an additional shell link, with a larger ROM budget. It is independent of the ongoing clean graph.
