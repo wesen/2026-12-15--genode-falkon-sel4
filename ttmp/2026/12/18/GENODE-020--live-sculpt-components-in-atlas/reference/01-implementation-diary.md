@@ -93,3 +93,59 @@ The original graph remains especially useful as a recovery surface if the shell 
 ### Technical details
 
 - Each graph column holds eight 80-pixel rows in the 640-pixel body. The directory holds thirteen 60-pixel rows. Four pages covered the 42 runtime children. Full raw build output and VM serial logs are in the ignored ticket directory `sources/local`.
+
+## Step 2: Boot the inspector from a USB device through both firmware paths
+
+I tested the next physical boot step without writing a physical drive. SeaBIOS reached the desktop with an emulated USB stick. OVMF loaded GRUB but Bender rejected the default link location. I linked the bootstrap above the observed reservation in a separate build. This UEFI guest reached the desktop and repeated the inspector replay.
+
+The tested UEFI image is `~/code/others/sculpt-lab/atlas-usb-uefi.img`. The existing `try-atlas` shortcut stays on the disk profile. The firmware-specific build is a candidate for a separate physical test.
+
+### Prompt Context
+
+See Step 1, especially the question about running on bare metal.
+
+**Assistant interpretation** — Check whether the assembled disk can boot through a removable USB path before asking the user to try a spare PC.
+
+**Inferred user intent** — Identify issues caused by the bootloader or firmware separately from hardware support.
+
+**Commit (code)** — Research `a9f7142` and Genode `0ebdac6` plus the firmware scripts in this step.
+
+### What I did
+
+- Checked `sgdisk -p`, the EFI filesystem's boot names, the OVMF files and `qemu-system-x86_64 -device usb-storage,help`. Probed Tcl procedure replacement, which returned 10 for the second definition. Ran the sequence recorded in the ticket index. The new optional pack include uses a separate staging tree.
+
+### Why
+
+- Booting through a USB controller exercises discovery of the depot after firmware exits. Comparing BIOS and UEFI independently isolates a different part of the boot sequence.
+
+### What worked
+
+- `bios20` displayed both application views. `high20` using the relocated ELF under OVMF reached kernel initialization, boot framebuffer 1920 × 1080, the third USB partition, DHCP and a Web content frame. `bash scripts/02-replay.sh high20` captured the inspector with 44 children. Escape restored focus 3 on frame 16. Verified the separate file with `sha256sum -c` and shut down the guests.
+
+### What didn't work
+
+- `bash scripts/03-usb-preflight.sh usb20 uefi` stopped after the GRUB line. The monitor showed EIP 0x1836ef inside Bender's wait routine with a return to its exit countdown. A diagnostic build using `serial_fallback` produced `Reserved memory 800000+8000 type=4 overlaps with phdr 444000+5e4d000` and `Exit with status 2.`
+
+### What I learned
+
+- A disk with working EFI boot entries can still fail before the kernel takes control. The ELF headers and the Bender diagnostic independently identify the conflict. USB discovery on SeaBIOS already worked.
+
+### What was tricky to build
+
+- The generic disk and dedicated UEFI paths use different Bender options in `tool/run/boot_dir/hw`. The separate include uses the existing bootstrap linker hook and adds the serial fallback without changing the board file or the original packaged image.
+
+### What warrants a second pair of eyes
+
+- The 10 MiB placement is derived from the measured OVMF reservation and the existing 2 MiB alignment. Verify the firmware map on any physical system. No physical graphics, USB HID, NIC, firmware policy or storage compatibility is implied by the emulation.
+
+### What should be done in the future
+
+- On a spare machine, establish stock Sculpt support from removable media and compare with the Atlas build. Leave internal storage out of the experiment.
+
+### Code review instructions
+
+- Compare `sources/default-segments.txt`, `sources/efi20.serial`, `sources/relocated-segments.txt` and `sources/high20.serial`. The resource and application screenshots are independent of the boot markers.
+
+### Technical details
+
+- Source and desktop inputs were the same as Step 1. The OVMF run used q35, two KVM vCPUs, 8192 MiB, e1000, xHCI with removable USB storage, disposable firmware variables and monitor-driven PS/2 input. No USB passthrough was used.

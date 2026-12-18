@@ -1,0 +1,6 @@
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+  Booting `Genode on base-hw'
+Bender Version 0.9-beta7-51-g77a6918-dirty
+Bender: Hello World.
+Reserved memory 800000+8000 type=4 overlaps with phdr 444000+5e4d000
+Exit with status 2.

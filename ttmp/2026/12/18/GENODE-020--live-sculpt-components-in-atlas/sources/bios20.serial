@@ -1,0 +1,10 @@
+Bender Version 0.9-beta7-51-g77a6918-dirty
+Bender: Hello World.
+kernel initialized
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> usb_host] usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd
+[init -> runtime -> usb-2-2.part] GPT Partition 3: LBA 24576 (2097152 blocks) type: '0fc63daf-8483-4772-8e79-3d69d8477de4' name: 'GENODE*'
+[init -> runtime -> panel] blink first frame panel
+[init -> runtime -> shell] DESK mounted folio id=2
+[init -> runtime -> shell] DESK mounted web id=3
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=1

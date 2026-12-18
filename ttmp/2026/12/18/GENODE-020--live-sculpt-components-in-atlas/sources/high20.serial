@@ -1,0 +1,30 @@
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+  Booting `Genode on base-hw'
+Bender Version 0.9-beta7-51-g77a6918-dirty
+Bender: Hello World.
+kernel initialized
+Genode sculpt-26.10-2-gc0cc72e
+[init -> runtime -> boot_fb] using boot framebuffer: 1920x1080x32 @ 0x80000000 type=1 pitch=7680 -> 1920x1080
+[init -> runtime -> usb_host] usb 2-1: new SuperSpeed USB device number 2 using xhci_hcd
+[init -> runtime -> usb-2-2.part] GPT Partition 3: LBA 24576 (2097152 blocks) type: '0fc63daf-8483-4772-8e79-3d69d8477de4' name: 'GENODE*'
+[init -> runtime -> network] [uplink] dynamic IP config: interface 10.0.2.15/24, gateway 10.0.2.2, P2P 0, DNS server 10.0.2.3
+[init -> runtime -> panel] blink first frame panel
+[init -> runtime -> shell] DESK frame=1 registry=1 focus=0 layers=1
+[init -> runtime -> shell] DESK mounted folio id=2
+[init -> runtime -> shell] DESK frame=2 registry=2 focus=2 layers=4
+[init -> runtime -> shell] DESK frame=3 registry=3 focus=2 layers=4
+[init -> runtime -> shell] DESK mounted web id=3
+[init -> runtime -> shell] DESK frame=4 registry=4 focus=3 layers=7
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+[init -> runtime -> shell] DESK frame=5 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=6 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=7 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=8 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=9 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=10 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=11 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=12 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=13 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=14 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=15 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=16 registry=4 focus=3 layers=7
