@@ -158,3 +158,60 @@ The service published a headless document before the UI process existed. The sec
 ### Technical details
 
 - The installed ../try-notes uses notes-hw.img SHA-256 5deada2bd8ac308ccddc58aea911d2b85e4c940ce96fd94815d33a47d848de3e, GTK and disposable writes. QEMU stopped after testing. Source-built standalone V8 and Blink were reused from the prepared development tree, independently of the clean rebuild in GENODE-016. No Qt runtime.
+
+## Step 4: Publish the measured application boundary
+
+The implementation report includes the source map, two deployments, memory observations, tests, diagrams, guest screenshots and reproduction commands.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> After reach milestone,  write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+> Commit and push the bsidian vault when done (go-go-parc vault).
+
+**Assistant interpretation** — Publish the results of GENODE-018 in the requested technical writing style.
+
+**Inferred user intent** — Make the experiment reviewable without requiring a build.
+
+**Commit (code)** — Genode 730aaab, ticket evidence 33a0133 and go-go-parc 84021fc
+
+### What I did
+
+- Created design-doc/02-saving-a-note-across-v8-and-blink-process-restarts.md and a full article in go-go-parc under Research/2026/12/18 with four guest captures.
+
+### Why
+
+- The host test and the guest tests establish different properties. The article describes the fixture copy, the service exits and the two in-guest editor replacements separately.
+
+### What worked
+
+- Verified 32 references per copy using local Git blob lookups and image existence checks. Committed only the article and its assets in the vault. Pushed main and verified its tracking status.
+
+### What didn't work
+
+- The graphical demo still emits loader and libc warnings. Recorded them in the report alongside the observed behavior.
+
+### What I learned
+
+- The actual maximum initial ASCII body was 3,787 bytes with the two full-length identifiers. The final commit record was 3,962 bytes including NUL.
+
+### What was tricky to build
+
+- The trace must show a fresh client and one continuing service. A pixel signature alone cannot establish either property.
+
+### What warrants a second pair of eyes
+
+- The test graph uses a generated note and the headless writer is trusted. The static negative configuration test is separate from guest execution.
+
+### What should be done in the future
+
+- A future ticket can replace automatic view recreation with user-controlled launch and termination.
+
+### Code review instructions
+
+- Read the vault article and compare sources/view.log and sources/verification.txt to the saved and restored frames.
+
+### Technical details
+
+- Genode and research repositories both contain the milestone commits. The Chromium clean build continues separately in browser16e.
