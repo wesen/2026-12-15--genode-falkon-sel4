@@ -98,3 +98,70 @@ before though, answer question: NOVA still active? why did sculpt move away from
 ### Technical details
 
 - QEMU used KVM, Q35, host CPU, memfd, 8192 MiB, two vCPUs and disposable disk writes. Source-built Chromium and standalone V8 came from the prepared local depot. I repackaged the already compiled application binaries. I did not rebuild either engine. Raw boot databases remain with the GENODE-010 recorder. The derived series is in sources/primary-hw.csv.
+
+## Step 2: Deliver the intern guide and inventory the actual link inputs
+
+I traced a guest boot from its physical memory allocation to the point where a user can inspect an application frame. I delivered the guide first. I also measured disk usage and expanded the observed link response file because the deployable browser depends on a much larger build tree.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+```text
+ok, let's continue with the  next ticket and Create  a detailed analysis / design / implementation guide that is for a new intern, explaining all the parts of the system needed to understand what it is, with prose paragraphs and bullet point sand pseudocode and diagrams and api references and file references. It should be very clear and technical. Store in the ticket and the nupload to remarkable.
+
+
+then, implement, commit at appropriate intervals and keep a detailed diary as you work (using the diary format from the skill)
+```
+
+- how much data did we generate withourbuilds and images and stuff?
+- what's package depos?
+- whyis it sobig ?
+- what files oes it reference?
+- did we modify upstreaam sources and in that case, did we keep track ofthepatches? did we patch inside the depot?
+
+**Assistant interpretation** — Implement the measurement plan in task order and retain reproducible controls.
+
+**Inferred user intent** — Determine what makes desktop development slow and identify changes supported by measurements.
+
+**Commit (code)** — 94cf405 supplied the ticket and initial design. The current checkpoint adds the guide and inventory.
+
+### What I did
+
+- Added the second design document and bundled it before the measurement plan. The cloud confirmed “OK: uploaded GENODE-015 - Profiling Sculpt from physical pages to visible frames.pdf -> /ai/2026/12/18/GENODE-015”. This confirms cloud delivery only.
+
+### Why
+
+- The new reader needs to separate a kernel transition, a service call, a dataspace mapping and a visible update before interpreting the timings. The build investigation also needs to distinguish runtime dependencies from link inputs.
+
+### What worked
+
+- docmgr doctor passed. One du traversal measured 99.06 GiB in sculpt-lab and 0.97 GiB in the research repository, excluding the earlier V8 checkout. A 64 KiB zero-file sparse test left the length unchanged and consumed zero allocated blocks. Applied fallocate --dig-holes only to build/x86_64/var/run/sculpt_image.img and confirmed the same SHA-256. Allocated space fell from 1.1 GiB to 485 MiB.
+
+### What didn't work
+
+- The first tar tf ... | head -4 archive probe emitted “tar: stdout: write error” after the consumer stopped. The follow-up uses a full tar comparison. Initial extension totals counted hard-linked libraries twice. Recounted by inode.
+
+### What I learned
+
+- The two depots use 43.8 GiB. The QtWebEngine build accounts for 31.4 GiB and its source for 4.74 GiB. Browser linker files include 4,345 direct objects and 1,104 thin archives pointing to other objects. The expanded set contains 12,717 unique object paths and the archives, totaling 14,999,860,338 bytes.
+
+### What was tricky to build
+
+- Static archive members are referenced by path. They can be required to link without ending up in the executable. The storage inventory uses allocated bytes, whereas the input list uses file lengths.
+
+### What warrants a second pair of eyes
+
+- The Genode tree has six existing modified files and an untracked split_browser experiment. I kept these outside the commit. The script-based patches and checkout state deserve separate treatment.
+
+### What should be done in the future
+
+- All 25 cached cproc/src archives matched their unpacked entries under tar --compare. Extra Python caches exist. Local recovery copies of the six edits and 16 untracked files are in ignored sources/local/checkout.patch and split-browser.tar. Reverse apply --check passed. Use separate build trees for private patches. Keep uncommitted checkout changes intact.
+
+### Code review instructions
+
+- Run python3 -B scripts/00-browser-inputs.py from the Genode source directory using the full script path. Inspect the TSV and the input .rsp in GENODE-010/sources/local/observed. Compare the two Markdown documents with the ordered task list.
+
+### Technical details
+
+- The 41-file desktop runtime manifest remains unchanged. The previously compiled Chromium inputs and V8 archive came from source. The framework uses prepared depot components. No new engine was compiled for this step.

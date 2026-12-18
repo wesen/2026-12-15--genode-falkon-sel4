@@ -25,7 +25,7 @@ WhenToUse: ""
 
 The default desktop is now base-hw. Keep seL4 available for paired kernel measurements. Identify which work accounts for boot time and first frames, then measure steady-state costs separately. This ticket is open. No benchmark in the six-part investigation has been marked complete.
 
-1. Start with the [measurement plan](design-doc/01-measurement-plan-for-base-hw-and-sel4-desktop-performance.md).
+1. Read the [intern guide](design-doc/02-an-intern-guide-to-profiling-sculpt-from-physical-pages-to-visible-frames.md) and the [measurement plan](design-doc/01-measurement-plan-for-base-hw-and-sel4-desktop-performance.md).
 2. Follow the [ordered tasks](tasks.md). Each task needs a reproducible control, evidence and a conclusion.
 3. Read the [diary](reference/01-investigation-diary.md) for the platform change, including the desktop test.
 4. Use [GENODE-014](../GENODE-014--optimizing-the-chromium-desktop-from-rom-delivery-to-presentation/index.md) for the existing probes and historical results.

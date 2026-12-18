@@ -1,0 +1,26 @@
+Checking expat
+Checking falkon_qt6
+Checking libc
+Checking libdrm
+Checking mesa-minimal
+Checking nss3
+Checking openssl-minimal
+Checking qt6_base
+Checking qt6_component
+Checking qt6_declarative
+Checking qt6_qt5compat
+Checking qt6_svg
+Checking qt6_webchannel
+Checking qt6_webengine
+Checking stdcxx
+Checking vfs
+Checking vfs_capture
+Checking vfs_gpu
+Checking vfs_jitterentropy
+Checking vfs_lwip
+Checking vfs_oss
+Checking vfs_pipe
+Checking vfs_qtwebengine_shm
+Checking vfs_xoroshiro
+Checking zlib
+COMPLETE
