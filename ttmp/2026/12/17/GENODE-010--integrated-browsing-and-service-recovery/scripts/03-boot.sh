@@ -9,7 +9,7 @@ machine=q35,accel=kvm
 extra=()
 ram=8192
 if (( $# < 2 )) || [[ $1 == --trace ]]; then
-    image=../desk-quiet.img
+    image=../desk-budget.img
     if [[ ${1:-} == --trace ]]; then
         image=../desk-observed.img
         shift
@@ -25,7 +25,7 @@ if (( $# < 2 )) || [[ $1 == --trace ]]; then
     test -s "$image"
     test ! -e ../web.sock
     exec tmux -L sculpt-web new-session -d -s web -- \
-        python3 -B "$scripts/10-serial/profile.py" web --window --image "$image" --cpus "$cpus"
+        python3 -B "$scripts/10-serial/profile.py" web --window --memfd --image "$image" --cpus "$cpus"
 else
     image=$1
     name=$2

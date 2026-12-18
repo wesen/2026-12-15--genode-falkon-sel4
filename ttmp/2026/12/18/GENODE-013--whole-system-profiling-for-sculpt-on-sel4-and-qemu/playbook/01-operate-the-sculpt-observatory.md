@@ -37,13 +37,13 @@ The browser integration test uses the local captures phases01 and host02, Google
 
 ## Repeating the experiment
 
-Keep the shell variables above. Run the following in a tmux shell in the prepared tree with the original observed image, manifest and matching staged depot. Choose unused image and run names. Run one guest at a time.
+Keep the shell variables above. Run the following in a tmux shell in the prepared tree with the original observed image, manifest and matching staged depot. Use an idle checkout. The reserve packer temporarily patches the manager reset budget and restores its source on exit. Choose unused image and run names. Run one guest at a time.
 
 ```bash
 cd ~/code/others/sculpt-lab/source
 bash "$p/scripts/core/build.sh"
 bash "$dir/pack-quiet.sh" "$p/scripts/core/phase-core.inc" ../control.img
-bash "$dir/pack-quiet.sh" "$p/scripts/core/quota.inc" ../reserve.img
+bash "$p/scripts/core/pack-reserve.sh" ../reserve.img
 python3 -B "$dir/profile.py" control --image ../control.img --memfd
 python3 -B "$dir/profile.py" reserve --image ../reserve.img --memfd
 ```
@@ -51,3 +51,9 @@ python3 -B "$dir/profile.py" reserve --image ../reserve.img --memfd
 The control and reserve images share a private core. Verify the reserve build prints `Reserved 416M`. Omit `--memfd` to test ordinary demand allocation. Use `--early` to stop at init. Full captures wait for both application frame markers. Interactive runs write timestamped databases accessible through the lab's web.sqlite link. For example, use `sqlite3 -readonly ../web.sqlite 'SELECT * FROM milestones'` from the source directory.
 
 Host monotonic timestamps include serial transport and scheduling delay. The KVM counters are cumulative. Host PSI and memory compaction cover all workloads. Compare the same interval and workload before drawing conclusions about a guest. The recorder samples the backup service separately. Do not treat a simultaneous stall as proof that this service caused it.
+
+## Using the desktop budget
+
+For the interactive image use the same build shell and run
+`bash "$p/scripts/core/pack-reserve.sh" ../desk-budget.img --caps`.
+This sets the service budget to 416 MiB and 464 initial capabilities. The latter is the managed maximum in the original option. Run `./try-web` in the lab directory for two CPUs and memfd, or `./try-web --trace` for the earlier RDS image with its original service quotas. The two images differ in more than logging. For a fair comparison use the control and intervention pairs in the CSV. Run `bash scripts/evidence.sh` from GENODE-013 to regenerate the extracts when all named recordings are available.

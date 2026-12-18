@@ -1,0 +1,17 @@
+run,image,cpus,backend,init_s,retype12_s,init_cpu_psi_pct,init_backup_cores,init_compaction_stalls,web_start_s,folio_s,web_frame_s,rom_ram_requests,rom_ram_flushes,rom_cap_flushes,rom_selector_flushes,map_failures,registry_ram
+demand01,desk-quiet.img,2,demand,52.523,,,,,,,,30,32,1,0,0,0
+pre01,desk-quiet.img,2,prealloc,47.22,,,,,,,,2,17,1,0,1,0
+memfd01,desk-quiet.img,2,memfd,12.462,,,,,71.064,84.023,86.177,24,50,1,0,0,0
+phases01,desk-phases.img,2,memfd,19.586,12.060463,,,,91.711,103.195,106.338,23,72,1,0,0,0
+host01,desk-phases.img,2,demand,50.139,41.034455,39.51,3.61,8867,,,,0,0,0,0,0,0
+host02,desk-phases.img,2,memfd,17.569,10.746028,38.75,2.81,0,,,,17,49,1,0,1,0
+host03,desk-phases.img,2,memfd,8.68,5.935842,0.45,,0,,,,0,0,0,0,0,0
+host04,desk-phases.img,2,demand,36.67,33.449917,1.89,,8160,,,,0,0,0,0,0,0
+map01,desk-map.img,2,memfd,10.839,7.276422,1.52,,0,,,,2,17,1,0,1,1
+map02,desk-map.img,2,memfd,8.83,6.161139,1.01,,0,,,,2,17,1,0,1,1
+quota01,desk-quota.img,2,memfd,11.141,7.567482,3.06,,0,53.305,62.701,63.704,39,47,1,0,0,0
+quota02,desk-quota.img,2,memfd,7.563,4.973213,0.5,,0,,,,2,17,1,0,1,1
+reserve01,desk-reserve.img,2,memfd,7.161,4.677309,0.61,,0,44.252,52.544,53.998,0,0,18,0,0,0
+reserve02,desk-reserve.img,2,memfd,8.365,5.521847,0.53,,0,44.226,54.273,56.134,0,0,17,0,0,0
+budget01,desk-budget.img,2,memfd,7.042,4.561298,0.33,,0,41.778,49.994,51.357,0,0,6,0,0,0
+budget02,desk-budget.img,2,memfd,8.3,5.488163,0.4,,0,41.795,49.775,51.625,0,0,6,0,0,0

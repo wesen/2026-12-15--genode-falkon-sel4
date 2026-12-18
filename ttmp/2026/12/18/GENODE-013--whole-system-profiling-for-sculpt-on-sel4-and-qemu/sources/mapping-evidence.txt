@@ -1,0 +1,65 @@
+map01
+400|22437852|[init -> runtime] child "depot_rom" requests resources: ram_quota=203118544
+410|25052429|[init -> runtime] child "depot_rom" requests resources: ram_quota=126570832
+515|35758243|Error: PERF map=map_page_table stage=registry reason=ram virt=0x17c00000 pd=init -> runtime -> depot_rom
+516|35758507|Error: _alloc_and_map failed, seL4_*_Page*_Map()
+map02
+398|20222718|[init -> runtime] child "depot_rom" requests resources: ram_quota=203118544
+415|22545946|[init -> runtime] child "depot_rom" requests resources: ram_quota=126570832
+480|29974228|Error: PERF map=map_page_table stage=registry reason=ram virt=0x17c00000 pd=init -> runtime -> depot_rom
+481|29975134|Error: _alloc_and_map failed, seL4_*_Page*_Map()
+quota01
+397|25525855|[init -> runtime] child "depot_rom" requests resources: ram_quota=203118544
+406|27782687|[init -> runtime] child "depot_rom" requests resources: ram_quota=126570832
+492|35711070|[init -> runtime] child "depot_rom" requests resources: ram_quota=262056
+510|35794572|[init -> runtime] child "depot_rom" requests resources: ram_quota=2586232
+522|36211589|[init -> runtime] child "depot_rom" requests resources: ram_quota=295608
+531|36305253|[init -> runtime] child "depot_rom" requests resources: ram_quota=295608
+540|36592820|[init -> runtime] child "depot_rom" requests resources: ram_quota=730936
+549|36755675|[init -> runtime] child "depot_rom" requests resources: ram_quota=112480
+558|36938367|[init -> runtime] child "depot_rom" requests resources: ram_quota=295608
+568|37195076|[init -> runtime] child "depot_rom" requests resources: ram_quota=2429672
+578|37421193|[init -> runtime] child "depot_rom" requests resources: ram_quota=2739808
+606|38566897|[init -> runtime] child "depot_rom" requests resources: ram_quota=450640
+616|38678993|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+626|38740109|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+636|38817330|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+646|38875627|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+656|38940746|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+666|39003058|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+676|39069921|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+686|39141360|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+696|39203236|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+706|39269740|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+716|39330878|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+726|39402392|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+736|39465129|[init -> runtime] child "depot_rom" requests resources: ram_quota=8K
+745|39532436|[init -> runtime] child "depot_rom" requests resources: ram_quota=4394
+754|39588074|[init -> runtime] child "depot_rom" requests resources: ram_quota=4394
+763|39651359|[init -> runtime] child "depot_rom" requests resources: ram_quota=4654
+784|39930917|[init -> runtime] child "depot_rom" requests resources: ram_quota=10721776
+818|42482246|[init -> runtime] child "depot_rom" requests resources: ram_quota=10721776
+838|43423613|[init -> runtime] child "depot_rom" requests resources: ram_quota=1237853
+848|43612991|[init -> runtime] child "depot_rom" requests resources: ram_quota=9870046
+872|44678805|[init -> runtime] child "depot_rom" requests resources: ram_quota=53320
+904|46402513|[init -> runtime] child "depot_rom" requests resources: ram_quota=661308
+921|52258831|[init -> runtime] child "depot_rom" requests resources: ram_quota=661284
+932|53124719|[init -> runtime] child "depot_rom" requests resources: ram_quota=618640
+942|53337470|[init -> runtime] child "depot_rom" requests resources: ram_quota=359680
+951|53472476|[init -> runtime] child "depot_rom" requests resources: ram_quota=235376
+961|53713869|[init -> runtime] child "depot_rom" requests resources: ram_quota=10721776
+1036|63704253|[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+quota02
+398|17914598|[init -> runtime] child "depot_rom" requests resources: ram_quota=203118544
+407|20061602|[init -> runtime] child "depot_rom" requests resources: ram_quota=126570832
+490|28552495|Error: PERF map=map_page_table stage=registry reason=ram virt=0x17c00000 pd=init -> runtime -> depot_rom
+491|28553563|Error: _alloc_and_map failed, seL4_*_Page*_Map()
+reserve01
+657|53997856|[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+reserve02
+507|34691901|[init -> runtime] child "depot_rom" requests resources: ram_quota=0, cap_quota=4
+647|56134266|[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+budget01
+610|51357197|[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+budget02
+636|51625439|[init -> runtime -> browser] web_browser content frame 1024x932 generation=1

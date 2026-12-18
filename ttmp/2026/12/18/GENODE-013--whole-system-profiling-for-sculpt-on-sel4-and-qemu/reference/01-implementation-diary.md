@@ -152,3 +152,57 @@ The same SQLite file now supplies the live view, the comparison table and the ev
 ### Technical details
 
 - The server maps validated run names to local database files and opens SQLite read-only. Pause stops client polling and leaves the writer active.
+
+## Step 3: Separate registry failure from kernel rejection and test service budgets
+
+I reproduced the stuck desktop in map01 and map02, instrumented the responsible branch and tested two interventions. The existing two-vCPU launcher now selects desk-budget.img with memfd. The traced image is still available for allocation research.
+
+### Prompt Context
+
+**User prompt** — “why do mappings fail in the first place...”
+
+**Assistant interpretation** — Identify the exact operation that fails, then change the resource budget on its path.
+
+**Inferred user intent** — Make the desktop start reliably and explain how much time each change saves.
+
+**Commit (code)** — Dashboard e4f0bfe. This commit contains the experiment, analysis and default launcher.
+
+### What I did
+
+- Examined the registry insertion branch in the private core. Compared map01/02 with quota01/02, reserve01/02 and budget01/02. Saved the query and extracts in scripts/evidence.sh and sources. Kept the manager change as a build-time patch so ordinary Sculpt builds retain their small default.
+
+### Why
+
+- The original message covers both a kernel call and a Genode allocation. Adjusting CPU topology would not test that allocation.
+
+### What worked
+
+- The Tcl trace probe ran at copy_config return. The temporary reset patch was reversed after packing. All 41 depot hashes matched. The final image b633eb3f8298422f1a81b2cd3b57cdff4cca7776fe966c396feabe5e32aaa76a produced Web frames at 51.357 and 51.625 seconds. The dashboard observed budget01 live. Browser integration and both dry launcher paths passed.
+
+### What didn't work
+
+- An initial grep tried to echo the log back into itself and aborted the wrapper. I verified the staged message separately. The model-only test still requested 203118544 and 126570832 bytes and failed on its second attempt. An existing desk-cap image was protected by the packer, so I used desk-budget. The initial dry invocation continued past a mocked exec and was corrected to exit.
+
+### What I learned
+
+- All three traced failures reported registry RAM at 0x17c00000 in depot_rom. Setting the reset budget to 416 MiB removed RAM flushes. Increasing initial capabilities from 200 to 464 reduced CAP flushes from 18 and 17 to six each.
+
+### What was tricky to build
+
+- The manager rewrites the generated option on reset. Checking the model file alone is insufficient. I used positive RAM requests as an independent test, excluding the zero-RAM request for four caps in reserve02.
+
+### What warrants a second pair of eyes
+
+- The evidence establishes one specific failure path. Six CAP flushes remain, the two trials do not establish long-run reliability and the final GTK path was checked without opening another guest.
+
+### What should be done in the future
+
+- Trace ROM request and reply durations, then count refaults after each flush. Keep the backup configuration unchanged when comparing runs.
+
+### Code review instructions
+
+- Read design-doc/02 and run bash scripts/check-launch.sh from the lab ticket. Use the playbook for reproduction. Inspect sources/mapping-evidence.txt against the raw databases on this machine.
+
+### Technical details
+
+- The CSV summarizes samples through init for host metrics. Complete recordings have different dashboard averages. A read-only SQLite check through web.sqlite returned budget02 frame event 636. The next interactive run replaces this link.
