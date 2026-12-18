@@ -1,0 +1,25 @@
+7f430de10b1a975dced348323b1f327969f2501f2067395a95f85034acd686cb  depot/lab/bin/x86_64/js_service/local/js_service
+351098a3042c7805a68e6b61b42bfd668f0dae9561252bb314006e756025d48b  depot/lab/bin/x86_64/blink_window/local/blink_window
+93c35af1248e11d4dec6755c4b5b0126bb88f59ac3b2702544d5e3a7710282a0  depot/lab/bin/x86_64/web_browser/local/web_browser
+e754b11fd176f388e7b5d53f67b04e9bb2c749ce0f9cfdd7787f093d291d7015  build/x86_64/var/run/sculpt_image/boot/sel4
+Kernel effective flags in command order
+-O3
+-DNDEBUG
+-O2
+Service V8 target commands
+    174 -O3
+    175 V8_JITLESS
+    175 V8_LITE_MODE
+main.o
+GNU C++20 14.2.0 -m64 -mcmodel=large -march=x86-64-v2 -g -O2 -std=gnu++20 -fno-builtin-sin -fno-builtin-cos
+main.o
+GNU C++20 14.2.0 -m64 -mcmodel=large -march=x86-64-v2 -g -O2 -std=gnu++20 -fno-builtin-sin -fno-builtin-cos
+main.o
+GNU C++20 14.2.0 -m64 -mcmodel=large -march=x86-64-v2 -g -O2 -std=gnu++20 -ffunction-sections -fno-strict-al
+api.o
+GNU C++20 14.2.0 -msse3 -m64 -mcmodel=large -march=x86-64-v2 -g2 -O3 -std=gnu++20 -fno-delete-null-pointer-c
+address_info.o
+GNU C++20 14.2.0 -msse3 -m64 -mcmodel=large -march=x86-64-v2 -gdwarf-4 -g1 -O2 -std=gnu++20 -fno-delete-null
+generated_jumbo_1.o
+GNU C++20 14.2.0 -msse3 -m64 -mcmodel=large -march=x86-64-v2 -g2 -O2 -std=gnu++20 -fno-delete-null-pointer-c
+5548 inputs, 5449 Chromium tree, 97 private headless
