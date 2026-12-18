@@ -51,3 +51,7 @@ Add the interactive Web and Folio launcher and document the CPU comparison. QEMU
 ## 2026-12-18
 
 Use two vCPUs by default and document the December 17 mapping failures in the earlier QtWebEngine experiment.
+
+## 2026-12-18
+
+Measure SMP startup and package a matching desktop without per-dataspace tracing.

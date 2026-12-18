@@ -720,3 +720,65 @@ The interactive and automated launcher now start with two vCPUs by default. A se
 ### Technical details
 
 - The original trial summary was committed as ce98840 on December 17 at 08:25 EST. No guest was started or stopped during this change.
+
+## Step 13: Time a complete SMP startup and package a control core
+
+The console stops for tens of seconds before the application processes exist. I took a partial sample of the existing session, then launched a separate headless two-vCPU snapshot to time the full sequence.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> so explain why all of these RDS browser alloc 4096 happen, and why this is so slow to start the browser. like this is not a usable system, and it shuld run faster. even just booting genode, tbh. There's huge pauses at the begnning on the console, etc...
+
+> maybe we can hhave a better cnsole mechanism so that we can import all the timing and logging data easily into sqlite for example, stuff like that?
+
+> yeah i'm not sure it's all like, v8 or chromium, certainly i would expect such a minimal system to boot in seconds not minutes.
+
+> save all your scripts and such in the scripts/ folder of the ticket, and commit at appropriate intervals and keep a detailed diary as you work (using the diary format from the skill)
+
+**Assistant interpretation** — Measure the whole startup and isolate serial overhead before changing Chromium.
+
+**Inferred user intent** — Reduce the wait for a usable desktop and make regressions measurable.
+
+**Commit (code)** — This checkpoint includes the first capture and control packaging scripts.
+
+### What I did
+
+- Used tmux pipe-pane with tap.py for a partial capture. Used measure.sh from the source checkout for trace01 and a separately packaged quiet01 with identical 41-file manifests.
+
+### Why
+
+- Only a host clock covers the loader, kernel, core, init and application stages together. The partial sample starts at attachment and cannot provide absolute boot times.
+
+### What worked
+
+- The first complete traced run reported init at 51.165 s, the browser startup marker at 131.020 s and both first frames by 146.949 s.
+
+### What didn't work
+
+- Earlier unclocked transcripts give counts but no gap durations. trace01 overlapped the background control image build and is unsuitable as an uncontended speed comparison.
+
+### What I learned
+
+- A 43.613 s gap separates two range warnings from initial_untyped_pool.h. The resource probe logs successful page-rounded dataspace events in core.
+
+### What was tricky to build
+
+- The measurement stops on two frame markers. A 300 s watchdog permits approximately twice the observed startup, with an extra 10 s for shutdown.
+
+### What warrants a second pair of eyes
+
+- Review the selector-core hook and compare depot manifests before interpreting changes. Host timestamps measure line reception.
+
+### What should be done in the future
+
+- Repeat without concurrent packaging and import observations into SQLite.
+
+### Code review instructions
+
+- See scripts/10-serial/measure.sh and pack-quiet.sh, plus GENODE-006 scripts/10-ram-dataspaces/trace.patch.
+
+### Technical details
+
+- The quiet image SHA-256 is 1e27236b0fb53ab5163dce9ad496abf7a3891a96d191e3c7a356980933bbf862. The raw captures remain in sources/local/serial.
