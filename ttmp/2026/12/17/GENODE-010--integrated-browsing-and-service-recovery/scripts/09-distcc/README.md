@@ -1,3 +1,17 @@
+---
+Title: "Resume the Genode x86-64 build on uu.local"
+Ticket: GENODE-010
+Status: active
+Topics: [genode]
+DocType: reference
+Intent: long-term
+Owners: []
+RelatedFiles: []
+ExternalSources: []
+Summary: "Resume the Genode x86-64 build on uu.local"
+LastUpdated: 2026-12-17T19:23:13-05:00
+---
+
 # Resume the Genode x86-64 build on uu.local
 
 These scripts target the existing GN output in build/blink/out, the Genode 25.05 SDK with GCC 14.2.0, Ubuntu Noble locally and Jammy on uu.local. Run from the source root. Use a trusted SSH host with an already verified host key. Source is preprocessed locally, sent to the desktop and returned as an object. Host tools, generation and linking stay local.

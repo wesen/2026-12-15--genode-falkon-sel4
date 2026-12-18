@@ -39,3 +39,7 @@ Verify browser and isolated renderer diagnostics in the guest and compare Amazon
 ## 2026-12-17
 
 Preserve the later document state and separate the two-domain diagnostic from the integrated desktop evidence.
+
+## 2026-12-17
+
+Published the integrated browsing and recovery article in go-go-parc at 4ad8703. Verified the remote revision, images, source links and executable example.

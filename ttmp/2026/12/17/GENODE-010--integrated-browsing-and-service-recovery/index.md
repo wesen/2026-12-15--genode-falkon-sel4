@@ -25,3 +25,7 @@ This milestone belongs to [GENODE-005](../GENODE-005--a-javascript-desktop-on-se
 - Exercise browser replacement and offline recovery alongside live services.
 - Run controlled sign-in and record public Amazon compatibility by actual stage.
 - Publish the integrated report and reference the earlier milestones.
+
+## Project report
+
+Read [the full report](design-doc/02-tracing-a-chromium-page-from-navigation-to-persistent-storage-on-sel4.md) or the [published article with screenshots](https://github.com/go-go-golems/go-go-parc/blob/4ad8703b4aa843897d3832e0385d426de86848e6/Research/2026/12/17/ARTICLE%20-%20Tracing%20a%20Chromium%20page%20from%20navigation%20to%20persistent%20storage%20on%20seL4.md).

@@ -1,3 +1,17 @@
+---
+Title: "Inspect a guest tab without recording page content"
+Ticket: GENODE-010
+Status: active
+Topics: [genode]
+DocType: reference
+Intent: long-term
+Owners: []
+RelatedFiles: []
+ExternalSources: []
+Summary: "Inspect a guest tab without recording page content"
+LastUpdated: 2026-12-17T19:23:13-05:00
+---
+
 # Inspect a guest tab without recording page content
 
 `prepare.py` instruments a private copy of the Chromium embedder in `repos/gems/experiments/web_browser/gn/browser.cc` or the corresponding wb04 snapshot. The anchors describe the current host and are checked individually. The source and the regular browser build remain unchanged.

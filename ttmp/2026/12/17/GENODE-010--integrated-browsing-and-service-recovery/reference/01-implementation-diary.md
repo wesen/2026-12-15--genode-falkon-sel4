@@ -550,3 +550,57 @@ I retained the final observer window and frame to compare the initial loading st
 ### Technical details
 
 - The split trace names the two routes and shows the distinct browser and renderer roles. Its code remains experimental.
+
+## Step 10: Publish the integrated desktop study in go-go-parc
+
+The [published article](https://github.com/go-go-golems/go-go-parc/blob/4ad8703b4aa843897d3832e0385d426de86848e6/Research/2026/12/17/ARTICLE%20-%20Tracing%20a%20Chromium%20page%20from%20navigation%20to%20persistent%20storage%20on%20seL4.md) and the ticket report have the same body, with the image paths adjusted to the two repositories. The article separates the successful cold boot of the genode.org note, the cancelled Amazon draft, the diagnostic renderer trial and the independent build.
+
+### Prompt Context
+
+**User prompt** — See Step 9 for the request to write, commit and push the report.
+
+**Assistant interpretation** — Publish a self-contained, evidence-based account for readers of the existing series.
+
+**Inferred user intent** — Give readers the sources to reproduce the observations and a precise description of the remaining work.
+
+**Commit (code)** — go-go-parc 4ad8703b4aa843897d3832e0385d426de86848e6. This checkpoint contains the corresponding ticket report.
+
+### What I did
+
+- Wrote the full article and copied 13 existing screenshots to the dated _assets directory. Linked the report from the ticket and checked the publication task.
+
+### Why
+
+- The public workload changes between visits. Archiving frames with the observer counters and document geometry preserves what actually happened.
+
+### What worked
+
+- Verified both YAML headers, image readability and article body equivalence. Checked all 32 links against the pinned Git objects with git cat-file. Ran the article's Python example and verified 130 callbacks including 19 network errors. Compared the pushed branch with git ls-remote.
+
+### What didn't work
+
+- docmgr doctor initially rejected missing frontmatter on the script READMEs. Added metadata. Three numeric prefix warnings remain for conventional README.md filenames. Rewrote a truncated local index link after printf interpreted URL escaping.
+
+### What I learned
+
+- The 15 pixel change in the guest search field tracks the change in client width within one document. A separate host run has additional differences.
+
+### What was tricky to build
+
+- The study combines different guest runs. Neither a separate split renderer nor the isolated sparse pool test measures the final paired browser.
+
+### What warrants a second pair of eyes
+
+- Check the resource counts against observed-late.txt and compare disk-pair.txt with the normalized projection in the article.
+
+### What should be done in the future
+
+- Repeat this sequence when the independent build, split renderer and sparse allocator are in the same desktop image.
+
+### Code review instructions
+
+- Start at design-doc/02-tracing-a-chromium-page-from-navigation-to-persistent-storage-on-sel4.md and read the renderer, persistence and allocator measurements alongside their linked sources.
+
+### Technical details
+
+- Vault revision 4ad8703 contains one article and 13 PNG files. The unrelated November files were left alone.
