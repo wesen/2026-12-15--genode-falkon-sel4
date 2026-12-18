@@ -1,0 +1,18 @@
+official141-hw.serial
+Genode sculpt-26.10-2-gc0cc72e
+8086 MiB RAM and 64536 caps assigned to init
+official142-hw.serial
+Genode sculpt-26.10-2-gc0cc72e
+8086 MiB RAM and 64536 caps assigned to init
+official143-hw.serial
+Genode sculpt-26.10-2-gc0cc72e
+8086 MiB RAM and 64536 caps assigned to init
+official141-sel4.serial
+Genode sculpt-26.10-2-gc0cc72e
+5872 MiB RAM and 523288 caps assigned to init
+official142-sel4.serial
+Genode sculpt-26.10-2-gc0cc72e
+5872 MiB RAM and 523288 caps assigned to init
+official143-sel4.serial
+Genode sculpt-26.10-2-gc0cc72e
+5872 MiB RAM and 523288 caps assigned to init

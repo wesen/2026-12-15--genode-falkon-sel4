@@ -35,6 +35,9 @@ else
     cpus=${4:-$cpus}
     ram=${5:-$ram}
     display=${8:-none}
+    if [[ -n ${9:-} ]]; then
+        extra+=(-S -gdb "unix:$9,server=on,wait=off")
+    fi
     if [[ ${6:-demand} == memfd ]]; then
         machine+=,memory-backend=ram
         extra+=(-object "memory-backend-memfd,id=ram,size=${ram}M")
