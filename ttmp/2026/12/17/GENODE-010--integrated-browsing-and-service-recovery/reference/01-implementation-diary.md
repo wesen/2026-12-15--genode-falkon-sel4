@@ -604,3 +604,59 @@ The [published article](https://github.com/go-go-golems/go-go-parc/blob/4ad8703b
 ### Technical details
 
 - Vault revision 4ad8703 contains one article and 13 PNG files. The unrelated November files were left alone.
+
+## Step 11: Stop the diagnostic guest and provide an interactive CPU comparison
+
+Stopped observed01 through the QEMU monitor. The host process list was empty after shutdown and after the launcher test. No new guest was started.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> stop qemu. how can I test this by myself, also, will this do multiprocessor , to maybe speed things up?
+
+**Assistant interpretation** — Give the user a graphical launcher and distinguish configured CPUs from measured application parallelism.
+
+**Inferred user intent** — Make it easy to repeat the existing experiment without the agent running a guest.
+
+**Commit (code)** — This checkpoint extends scripts/03-boot.sh.
+
+### What I did
+
+- Added the shortcut ~/code/others/sculpt-lab/try-web as a local symlink to scripts/03-boot.sh. The default uses the existing desk-observed.img with a disposable overlay. Pass 2 for a two-CPU trial. Both open GTK from a dedicated tmux server.
+
+### Why
+
+- The original two-argument launcher disables the display. Keeping its monitor interface lets existing automated tests continue.
+
+### What worked
+
+- Verified the host GTK backend, KVM device and the packaged libc default all-cpus placement. A stand-in recorded -smp 1 and -smp 2 in separate tmux sessions. The headless command still selected -display none.
+
+### What didn't work
+
+- No new boot or timing measurement was made. The overnight independent engine build stopped at chrome_crashpad_handler with missing crt0.o and is separate from this disk.
+
+### What I learned
+
+- The PC kernel build selects SMP and a maximum of 16 nodes. An earlier dual-window configuration had mapping failures with two CPUs.
+
+### What was tricky to build
+
+- The actual CPU affinity space available to a component may constrain pthread placement. A single main-thread task is still serial.
+
+### What warrants a second pair of eyes
+
+- Verify the ACPI CPU count and input behavior before comparing timings.
+
+### What should be done in the future
+
+- Measure the same fixed-page input and F8 samples for both CPU counts after the user starts the guest.
+
+### Code review instructions
+
+- Inspect the launch arguments in scripts/03-boot.sh, kernel-sel4-pc.mk and libc/pthread_create.cc.
+
+### Technical details
+
+- Run tmux -L sculpt-web attach -t web for the serial console. Closing the GTK window exits the snapshot. The symlink is local to this workstation.

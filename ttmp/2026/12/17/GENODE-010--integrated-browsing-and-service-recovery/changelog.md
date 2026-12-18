@@ -43,3 +43,7 @@ Preserve the later document state and separate the two-domain diagnostic from th
 ## 2026-12-17
 
 Published the integrated browsing and recovery article in go-go-parc at 4ad8703. Verified the remote revision, images, source links and executable example.
+
+## 2026-12-18
+
+Add the interactive Web and Folio launcher and document the CPU comparison. QEMU remains stopped.
