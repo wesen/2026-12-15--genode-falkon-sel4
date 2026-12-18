@@ -47,3 +47,7 @@ Published the integrated browsing and recovery article in go-go-parc at 4ad8703.
 ## 2026-12-18
 
 Add the interactive Web and Folio launcher and document the CPU comparison. QEMU remains stopped.
+
+## 2026-12-18
+
+Use two vCPUs by default and document the December 17 mapping failures in the earlier QtWebEngine experiment.

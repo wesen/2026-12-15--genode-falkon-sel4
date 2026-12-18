@@ -3,11 +3,11 @@
 set -euo pipefail
 # Interactive shortcut from the lab directory (try-web [vCPUs]).
 # The two/three-argument form keeps the original headless monitor interface.
-cpus=1
+cpus=2
 display=none
 runner=()
 if (( $# < 2 )); then
-    cpus=${1:-1}
+    cpus=${1:-$cpus}
     [[ $cpus =~ ^([1-9]|1[0-6])$ ]] || {
         echo "Usage: try-web [vCPUs 1..16]" >&2
         exit 2

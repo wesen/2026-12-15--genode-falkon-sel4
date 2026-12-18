@@ -660,3 +660,63 @@ Stopped observed01 through the QEMU monitor. The host process list was empty aft
 ### Technical details
 
 - Run tmux -L sculpt-web attach -t web for the serial console. Closing the GTK window exits the snapshot. The symlink is local to this workstation.
+
+## Step 12: Make two vCPUs the default and identify the original failures
+
+The interactive and automated launcher now start with two vCPUs by default. A separately started interactive guest was already running with one CPU when checked. I left that session untouched.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> make 2 cpus the default, we ened to handle SMP properly.
+>
+> when was that issue? long ago? • QEMU is stopped. The seL4 build supports SMP, and Genode’s libc can distribute threads across CPUs. An
+>   earlier two-vCPU guest hit mapping errors, so I’ll keep one CPU as the default and make two easy to try.
+>   I’ll check the launcher without booting another guest.
+
+**Assistant interpretation** — Exercise SMP by default and check the history of the original mapping errors.
+
+**Inferred user intent** — Keep multiprocessor problems visible during normal testing.
+
+**Commit (code)** — This checkpoint changes scripts/03-boot.sh.
+
+### What I did
+
+- Changed the shared default and made the interactive override inherit it. Checked GENODE-003 step 6 and the two original serial logs.
+
+### Why
+
+- The failure concerned an older pair of QtWebEngine windows. It warrants a test on the current desktop.
+
+### What worked
+
+- Bash syntax passed. A stand-in executable recorded two CPUs for the default GTK and headless launches and one and four for explicit GTK overrides.
+
+### What didn't work
+
+- The December 17 two-CPU 8 GiB logs ended around 08:11 and 08:15 EST with mapping failures. The 6 GiB run reported illegal reads in Alpha.
+
+### What I learned
+
+- Both mapping errors immediately followed mapping-cache and capability exhaustion warnings for ahci-0.3.fs. CPU count alone is not a proven cause.
+
+### What was tricky to build
+
+- The launcher changes future invocations only. The running VM reported ACPI: 1 CPU(s) detected.
+
+### What warrants a second pair of eyes
+
+- Compare mapping pressure and service availability on a fresh two-CPU run before making any performance claim.
+
+### What should be done in the future
+
+- Repeat the controlled page and Folio restart test with identical memory and input under both CPU counts.
+
+### Code review instructions
+
+- Compare GENODE-003 sources/startup-and-exit.txt lines 12–16 with the launcher diff.
+
+### Technical details
+
+- The original trial summary was committed as ce98840 on December 17 at 08:25 EST. No guest was started or stopped during this change.
