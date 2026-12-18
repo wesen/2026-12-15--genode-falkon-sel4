@@ -7,3 +7,4 @@ dry_launch() {
 }
 dry_launch | grep -F -- 'web --window --memfd --image ../desk-budget.img --cpus 2'
 dry_launch --trace 1 | grep -F -- 'web --window --memfd --image ../desk-observed.img --cpus 1'
+dry_launch --fast 2 | grep -F -- 'web --window --memfd --image ../desk-grow14.qcow2 --cpus 2'

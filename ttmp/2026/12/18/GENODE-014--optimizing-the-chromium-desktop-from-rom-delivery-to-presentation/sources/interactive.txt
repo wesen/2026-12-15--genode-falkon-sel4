@@ -1,0 +1,14 @@
+test14
+[init -> runtime -> panel] blink Blink first frame, paint ops 109
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+[init -> runtime -> browser] probe nav=1 timing_ms ready=453 finish=491 dom=-1 paint=-1 onload=-1 stop=-1 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=2
+[init -> runtime -> browser] probe nav=1 timing_ms ready=453 finish=491 dom=643 paint=-1 onload=644 stop=720 redirects=0 committed=1 error=0 net=0 http=200
+verify14guest
+[init -> runtime] child "depot_rom" requests resources: ram_quota=0, cap_quota=4
+growweb14
+[init -> runtime -> panel] blink Blink first frame, paint ops 109
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=1
+[init -> runtime -> browser] web_browser content frame 1024x932 generation=2
+[init -> runtime -> browser] probe nav=1 timing_ms ready=481 finish=516 dom=640 paint=-1 onload=640 stop=648 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> browser] probe nav=1 timing_ms ready=481 finish=516 dom=640 paint=-1 onload=640 stop=648 redirects=0 committed=1 error=0 net=0 http=200

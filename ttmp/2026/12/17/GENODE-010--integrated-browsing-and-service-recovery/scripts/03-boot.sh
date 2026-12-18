@@ -1,23 +1,26 @@
 #!/bin/bash
 # Boot in the Genode worktree. A named qcow2 overlay also permits a cold boot.
 set -euo pipefail
-# Interactive shortcut from the lab directory (try-web [--trace] [vCPUs]).
+# Interactive shortcut from the lab directory (try-web [--fast|--trace] [vCPUs]).
 # Headless: IMAGE NAME [OVERLAY [CPUS]]. Use an empty overlay for a snapshot.
 cpus=2
 display=none
 machine=q35,accel=kvm
 extra=()
 ram=8192
-if (( $# < 2 )) || [[ $1 == --trace ]]; then
+if (( $# < 2 )) || [[ $1 == --trace || $1 == --fast ]]; then
     image=../desk-budget.img
-    if [[ ${1:-} == --trace ]]; then
+    if [[ ${1:-} == --fast ]]; then
+        image=../desk-grow14.qcow2
+        shift
+    elif [[ ${1:-} == --trace ]]; then
         image=../desk-observed.img
         shift
     fi
     (( $# <= 1 )) || exit 2
     cpus=${1:-$cpus}
     [[ $cpus =~ ^([1-9]|1[0-6])$ ]] || {
-        echo "Usage: try-web [--trace] [vCPUs 1..16]" >&2
+        echo "Usage: try-web [--fast|--trace] [vCPUs 1..16]" >&2
         exit 2
     }
     scripts=$(dirname "$(realpath "$0")")
@@ -46,10 +49,12 @@ else
 fi
 test -s "$image"
 test ! -e "../$name.sock"
-drive="file=$image,format=raw,snapshot=on"
+format=raw
+if [[ $image == *.qcow2 ]]; then format=qcow2; fi
+drive="file=$image,format=$format,snapshot=on"
 if [[ -n ${3:-} ]]; then
     if [[ ! -f $3 ]]; then
-        qemu-img create -f qcow2 -F raw -b "$(realpath "$image")" "$3"
+        qemu-img create -f qcow2 -F "$format" -b "$(realpath "$image")" "$3"
     fi
     drive="file=$3,format=qcow2"
 fi

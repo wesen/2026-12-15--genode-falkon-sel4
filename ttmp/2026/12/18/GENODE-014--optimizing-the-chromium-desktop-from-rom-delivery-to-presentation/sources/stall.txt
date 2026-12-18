@@ -1,0 +1,8 @@
+15580801|[init -> runtime] child "depot_rom" requests resources: ram_quota=0, cap_quota=4
+15065398|Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of CAP
+14849542|Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of CAP
+14640443|Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of CAP
+14382330|Warning: flush page table entries - mapping cache full - PD: init -> runtime -> depot_rom out of CAP
+12371519|[init -> runtime -> ahci-0.3.fs] Warning: cap donation is 11 but used caps is 19, 'depot -> depot_rom -> /depot/'
+12370167|[init -> runtime -> ahci-0.3.fs] Warning: ram donation is 4245932 but used RAM is 4168KB, 'depot -> depot_rom -> /depot/'
+58220055

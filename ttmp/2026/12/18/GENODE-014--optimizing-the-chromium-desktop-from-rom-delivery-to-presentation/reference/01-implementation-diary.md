@@ -189,3 +189,57 @@ A rebuilt cached_fs_rom emits begin and end records for the largest files. I reu
 
 - The source-built runtime contents were held constant. In time14_2a and time14_2b the experimental timestamp sequence reduced measured executable fill to 1.892 and 2.064 seconds. The following checkpoint details that kernel.
 
+## Step 4: Measure and reduce the cost of the kernel utilization clock
+
+The control kernels use two CPUID instructions around a timestamp read. I tested an LFENCE, RDTSC, LFENCE sequence on KVM, leaving utilization tracking enabled. The clock-only overlay accelerated successful starts but also exposed a repeatable hang. I kept the configuration opt-in.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Localize the large asymmetry in KVM exit counts and isolate the likely cause.
+
+**Inferred user intent** — Deliver a faster desktop with explicit controls and a way to inspect failures.
+
+**Commit (code)** — b5bd3f4 recorded the server intervention. This commit adds the seL4 variant and launcher.
+
+### What I did
+
+- Built a private copy of the same kernel port under sources/local, compared generated headers, replaced the exact kernel byte ranges in an overlay and verified both ranges through QEMU. Tested control, variant, variant, control. Added --fast and checked all three launcher argument expansions.
+
+### Why
+
+- include/kernel/traps.h calls timestamp on kernel entry when tracking utilization. In include/arch/x86/arch/benchmark.h the two serializing CPUID operations occur even during frequent requests. A selector or compiler change would leave this behavior intact.
+
+### What worked
+
+- The controlled original overlays reached both frames at 51.544 and 56.456 seconds. The completed clock trial reached both at 20.670 s. Storage-to-browser exits fell from 13.98 million to 704155 in the first pair. Both ROM clock runs reached both frames. The independent host timer measured the change.
+
+### What didn't work
+
+- The first qemu-img dd readback said cannot skip to specified offset and the verifier raised kernel readback differs. I corrected count to the absolute end block and used a fresh overlay. pair14_2c stalled after cap_quota=4. verify14guest repeated this at 361717760 bytes and 583 caps. I stopped both test guests. The first live URL entry targeted the open component graph. I sent F12 and focused the browser, then corrected scripts/smoke.sh.
+
+### What I learned
+
+- Budget::wanted adds assigned and requested. Starting at the maximum of 464 prevented a four-cap increase. The new optional overlay allows up to twice the starting budget, 928. This preserves the starting assignment. Four boots took 19.311 to 21.780 seconds. None requested more capabilities, so the hypothesis remains unconfirmed.
+
+### What was tricky to build
+
+- The disk contains a 4096-byte metadata block between the first twelve data blocks and the remainder of the kernel. debugfs stat /boot/sel4 identified the split. The overlay requires exact matching of the original before writes. The linker warning about an RWX LOAD segment was also present in the control ELF.
+
+### What warrants a second pair of eyes
+
+- LFENCE does not provide every CPUID serialization property. The test changes kernel measurement semantics, and does not prove kernel-wide correctness. Additional trials should force a controlled cap request.
+
+### What should be done in the future
+
+- Measure guest-side service delays and exercise a service restart. Check why the failure occurs only on some interleavings.
+
+### Code review instructions
+
+- Follow scripts/README.md. Compare sources/kernel.csv, ceiling.csv, stall.txt and requests.txt. Verify the HTTP 200 marker and second frame in sources/interactive.txt and the screenshot growweb14-page.png.
+
+### Technical details
+
+- The extended launcher accepts disposable qcow2 backing images. Normal startup and --trace retain their raw images. The successful final smoke loaded example.org beside Folio. Some scripts on the page lack glyphs in the guest font set.
+

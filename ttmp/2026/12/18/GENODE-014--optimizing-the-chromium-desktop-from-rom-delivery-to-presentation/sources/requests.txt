@@ -1,0 +1,8 @@
+pair14_2a|0
+pair14_2b|0
+pair14_2c|1
+pair14_2d|0
+grow14_2a|0
+grow14_2b|0
+grow14_2c|0
+grow14_2d|0

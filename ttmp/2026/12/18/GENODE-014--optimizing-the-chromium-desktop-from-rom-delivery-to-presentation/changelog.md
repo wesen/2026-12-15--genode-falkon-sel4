@@ -15,3 +15,7 @@ Audit desktop binaries and compare CPU use across paired boots
 ## 2026-12-18
 
 Trace ROM transfer overlap and retain incomplete boot evidence
+
+## 2026-12-18
+
+Test a lower-overhead seL4 utilization clock and expose an opt-in fast desktop
