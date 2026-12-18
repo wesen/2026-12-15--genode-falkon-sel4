@@ -177,6 +177,7 @@ def main():
             print(*row)
         db.execute("CREATE TABLE finished(ok INTEGER)")
         db.execute("INSERT INTO finished VALUES(?)",(int(not wanted or a.window),))
+        db.commit()
         if wanted and not a.window:
             raise SystemExit("Missing "+str(wanted))
 

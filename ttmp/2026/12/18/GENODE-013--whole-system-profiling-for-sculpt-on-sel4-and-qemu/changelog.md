@@ -5,3 +5,5 @@
 - Initial workspace created
 
 - Instrument Genode memory phases and correlate VM counters with host contention
+
+- Inspect live and recorded Sculpt boots in a local dashboard

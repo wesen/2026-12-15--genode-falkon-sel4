@@ -98,3 +98,57 @@ The first boot series timed the console from QEMU launch. A second series adds s
 ### Technical details
 
 - Counter sampling uses Linux scheduler ticks and QEMU 8.2 query-stats over a private Unix socket. The four run names host01 through host04 describe demand, memfd, memfd and demand. Only host02 was a full-frame attempt in that group.
+
+## Step 2: Inspect live and recorded runs in Sculpt Observatory
+
+The same SQLite file now supplies the live view, the comparison table and the event reader. When the recorder stops, the UI requests the final snapshot and keeps failed runs visible.
+
+### Prompt Context
+
+**User prompt** — See Step 1 for the request for a minimalist live dashboard.
+
+**Assistant interpretation** — Correlate serial events with the Linux scheduler, KVM and backup activity.
+
+**Inferred user intent** — Let someone inspect a pause while the guest runs and return to the same evidence later.
+
+**Commit (code)** — This commit, under scripts/console and playbook.
+
+### What I did
+
+- Added a read-only Python HTTP endpoint and a React and RTK Query client with Overview, Compare and Events. Bound the service to loopback.
+
+### Why
+
+- Raw console output could not distinguish a busy host from a quiet guest. Live and historical data need identical units.
+
+### What worked
+
+- pnpm run build passed TypeScript and esbuild. The Chrome test selected phases01, compared host02, filtered PERF, opened a pause and checked the layout at 390 CSS pixels.
+
+### What didn't work
+
+- A failed recorder previously rolled back its final status. The UI could switch to an older successful run. The recorder now commits status before exit and the UI follows the newest capture. Automatic approval prevented an optional Prettier download.
+
+### What I learned
+
+- A missing backup counter must remain distinct from a zero delta. Pressure and guest CPU can rise simultaneously.
+
+### What was tricky to build
+
+- Polling must not reassign one run’s cached detail to a new selection. The query key includes completion status.
+
+### What warrants a second pair of eyes
+
+- Inspect polling overhead as the run catalog grows. Raw console events belong on the local machine.
+
+### What should be done in the future
+
+- Provide a small synthetic trace for testing outside this lab. The current browser test exercises actual recordings.
+
+### Code review instructions
+
+- Follow playbook/01-operate-the-sculpt-observatory.md, then run pnpm test. Compare sources/screenshots with the event table.
+
+### Technical details
+
+- The server maps validated run names to local database files and opens SQLite read-only. Pause stops client polling and leaves the writer active.
