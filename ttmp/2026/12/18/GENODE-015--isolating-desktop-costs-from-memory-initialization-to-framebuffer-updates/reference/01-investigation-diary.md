@@ -333,3 +333,59 @@ See sources/06-pixels/diary.txt for the graphics build, failed framebuffer exper
 ### Technical details
 
 - Kept the normal server, built-in V8 startup and full updates in the development image. Only the private image packer accepts the additional Tcl hook.
+
+## Step 6: Publish results and document the boundary of source recovery
+
+Published “Where the Sculpt desktop spends its time” in go-go-parc, Research/2026/12/18, commit 1929309. The vault includes the full1-r capture, verified against the ticket PNG. The ticket reference adds local reproduction commands and the inventory identifies every tracked patch and outstanding source path.
+
+The six measurement tasks are complete. Experiments with insufficient benefit remain private variants. The development desktop stays on two-vCPU base-hw.
+
+### Prompt Context
+
+**User prompt** — See Step 2.
+
+**Assistant interpretation** — Implement the measurement plan in task order and retain reproducible controls.
+
+**Inferred user intent** — Determine what makes desktop development slow and identify changes supported by measurements.
+
+**Commit (code)** — 8f2b6ff (application probes), 1929309 (vault)
+
+### What I did
+
+- Recomputed the memory, ROM, V8 and RPC tables from their inputs. Ran shell syntax checks and inspected gitlinks, symlinks, patch paths and depot manifests.
+
+### Why
+
+- The source question requires distinguishing upstream archive contents, checked-in code, generated output and uncommitted work.
+
+### What worked
+
+- All four CSV comparisons passed. Both ROM packages have identical application manifests. git apply -R --check succeeded against the local checkout, git diff --binary matches the saved SHA-256 and tar --compare matched all 16 untracked files.
+
+### What didn't work
+
+- A status listing piped to head returned 141 with pipefail after head closed the pipe. Rechecked with git ls-files --modified. The data comparisons had already succeeded.
+
+### What I learned
+
+- The lab’s depot/cproc/src points to the audited genode-26.10 tree. Its bin directory contains generated output. The local browser source entry points into the working checkout.
+
+### What was tricky to build
+
+- An archive comparison covers its members only. The audit cannot prove historical immutability, and the local backup hashes cannot restore files by themselves.
+
+### What warrants a second pair of eyes
+
+- Review the six outstanding edits and separate split_browser experiment before treating a new clone as equivalent. Their contents remain local.
+
+### What should be done in the future
+
+- Follow the outstanding transfer through queueing and loader mapping. Reassess snapshot costs with cold processes.
+
+### Code review instructions
+
+- Read reference/02-experimental-results-and-reproducibility.md alongside sources/source-audit.txt. Verify docmgr doctor and compare origins. No guest is running.
+
+### Technical details
+
+- The full article is at Research/2026/12/18/ARTICLE - Where the Sculpt desktop spends its time.md. The guide upload log confirms cloud delivery only.

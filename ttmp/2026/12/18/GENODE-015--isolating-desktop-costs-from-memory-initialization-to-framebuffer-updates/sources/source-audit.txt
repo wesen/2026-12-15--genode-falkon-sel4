@@ -1,0 +1,73 @@
+Genode gitlink in the research repository
+160000 70c179b5e3b3d60d13ce22ddbb82d6ff870fb3f7 0	genode
+Tracked experiment patch paths relative to Genode
+repos/gems/experiments/blink/patches/base/allocator/partition_allocator/src/partition_alloc/page_allocator_internals_posix.h.patch
+repos/gems/experiments/blink/patches/cc/mojom/render_frame_metadata.mojom.patch
+repos/gems/experiments/blink/patches/components/qr_code_generator/BUILD.gn.patch
+repos/gems/experiments/blink/patches/content/common/BUILD.gn.patch
+repos/gems/experiments/blink/patches/crypto/nss_util.cc.patch
+repos/gems/experiments/blink/patches/device/fido/BUILD.gn.patch
+repos/gems/experiments/blink/patches/services/on_device_model/BUILD.gn.patch
+repos/gems/experiments/blink/patches/third_party/screen-ai/BUILD.gn.patch
+repos/gems/experiments/blink/patches/ui/gl/BUILD.gn.patch
+repos/gems/experiments/mojo_renderer/patches/content/app/initialize_mojo_core.cc.patch
+repos/gems/experiments/mojo_renderer/patches/content/browser/child_process_launcher_helper.cc.patch
+repos/gems/experiments/mojo_renderer/patches/content/child/child_thread_impl.cc.patch
+repos/gems/experiments/mojo_renderer/patches/content/renderer/renderer_blink_platform_impl.cc.patch
+repos/gems/experiments/mojo_renderer/patches/include/base/genode_handle.h.patch
+repos/gems/experiments/mojo_renderer/patches/include/transport/session.h.patch
+repos/gems/experiments/mojo_renderer/patches/ipc/ipc_message_utils.cc.patch
+repos/gems/experiments/mojo_renderer/patches/mojo/core/broker_host.cc.patch
+repos/gems/experiments/mojo_renderer/patches/mojo/core/broker_posix.cc.patch
+repos/gems/experiments/mojo_renderer/patches/mojo/core/channel.cc.patch
+repos/gems/experiments/mojo_renderer/patches/mojo/core/core.cc.patch
+repos/gems/experiments/mojo_renderer/patches/mojo/core/shared_buffer_dispatcher.cc.patch
+repos/gems/experiments/mojo_renderer/patches/mojo/public/cpp/platform/platform_handle.cc.patch
+repos/gems/experiments/mojo_renderer/patches/mojo/public/cpp/platform/platform_handle.h.patch
+repos/gems/experiments/mojo_renderer/patches/mojo/public/cpp/system/platform_handle.cc.patch
+repos/gems/experiments/mojo_renderer/patches/platform/base/memory/platform_shared_memory_genode.cc.patch
+repos/gems/experiments/mojo_transport/patches/base/memory/platform_shared_memory_handle.h.patch
+repos/gems/experiments/mojo_transport/patches/base/metrics/field_trial.cc.patch
+repos/gems/experiments/mojo_transport/patches/mojo/core/core_ipcz.cc.patch
+repos/gems/experiments/mojo_transport/patches/mojo/core/ipcz_driver/base_shared_memory_service.cc.patch
+repos/gems/experiments/mojo_transport/patches/mojo/core/ipcz_driver/shared_buffer.cc.patch
+repos/gems/experiments/mojo_transport/patches/mojo/core/platform_handle_utils.cc.patch
+repos/gems/experiments/mojo_transport/patches/mojo/public/c/system/platform_handle.h.patch
+repos/gems/experiments/mojo_transport/patches/mojo/public/cpp/platform/platform_handle.cc.patch
+repos/gems/experiments/mojo_transport/patches/mojo/public/cpp/platform/platform_handle.h.patch
+repos/gems/experiments/native_html/v8-genode.patch
+Tracked patch paths relative to the research repository
+ttmp/2026/12/16/GENODE-001--run-falkon-on-sculpt-os-and-sel4/sources/sculpt-falkon.patch
+ttmp/2026/12/17/GENODE-006--blink-in-a-native-genode-window/scripts/10-ram-dataspaces/trace.patch
+ttmp/2026/12/18/GENODE-013--whole-system-profiling-for-sculpt-on-sel4-and-qemu/scripts/core/mapping.patch
+ttmp/2026/12/18/GENODE-013--whole-system-profiling-for-sculpt-on-sel4-and-qemu/scripts/core/phases.patch
+ttmp/2026/12/18/GENODE-013--whole-system-profiling-for-sculpt-on-sel4-and-qemu/scripts/core/reset.patch
+Local changes in sculpt-lab/source at audit time
+ M repos/gems/experiments/blink/configure.py
+ M repos/gems/experiments/blink/patches/base/allocator/partition_allocator/src/partition_alloc/page_allocator_internals_posix.h.patch
+ M repos/gems/experiments/blink/src/app/blink_window/main.cc
+ M repos/gems/experiments/blink/src/app/blink_window/target.mk
+ M repos/gems/experiments/web_browser/src/app/web_browser/main.cc
+ M repos/gems/experiments/web_browser/src/app/web_browser/target.mk
+?? repos/gems/experiments/split_browser/build
+?? repos/gems/experiments/split_browser/build.py
+?? repos/gems/experiments/split_browser/driver/channel_genode.cc.patch
+?? repos/gems/experiments/split_browser/driver/include/transport/ipcz.h.patch
+?? repos/gems/experiments/split_browser/driver/main.cc.patch
+?? repos/gems/experiments/split_browser/driver/platform/base/memory/platform_shared_memory_genode.cc.patch
+?? repos/gems/experiments/split_browser/generate.py
+?? repos/gems/experiments/split_browser/gn/native.gn
+?? repos/gems/experiments/split_browser/pack.py
+?? repos/gems/experiments/split_browser/patches/gn/browser.cc.patch
+?? repos/gems/experiments/split_browser/patches/gn/browser_api.h.patch
+?? repos/gems/experiments/split_browser/patches/gn/toolbar.cc.patch
+?? repos/gems/experiments/split_browser/patches/gn/toolbar.h.patch
+?? repos/gems/experiments/split_browser/patches/src/app/web_browser/main.cc.patch
+?? repos/gems/experiments/split_browser/proof.py
+?? repos/gems/experiments/split_browser/src/app/web_browser/target.mk
+Local links in sculpt-lab/source
+depot/cproc/src -> ../../../genode-26.10/depot/cproc/src
+depot/lab/src/web_browser/local -> /home/manuel/code/others/sculpt-lab/source/repos/gems/experiments/web_browser
+Recovery copies under sources/local, excluded from Git
+f5c2b1adc3ac5c8307e8e4c365ce4539bd17b76de65615c92d69855046b93538  checkout.patch
+7a026d9a33a992af5ba9d5af09fccd04595818d929661b209a1ca6bab490e2a6  split-browser.tar

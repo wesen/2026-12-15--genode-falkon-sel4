@@ -23,3 +23,7 @@ Measure raw seL4 IPC and cross-domain Genode operations
 ## 2026-12-18
 
 Trace executable delivery, benchmark V8 snapshots and test guest framebuffer updates
+
+## 2026-12-18
+
+Published six desktop performance experiments, the source audit and the go-go-parc article in 1929309.
