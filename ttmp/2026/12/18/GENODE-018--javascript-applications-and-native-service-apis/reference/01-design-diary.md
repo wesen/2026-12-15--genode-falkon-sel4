@@ -102,3 +102,59 @@ The test image boots two standalone isolates. The client generates a synthetic n
 ### Technical details
 
 - Base-hw, KVM, 2 vCPUs, 8192 MiB guest RAM. Disk SHA-256 698a3c37ec6a20a904373e07218bd7e985c344058c823bc560a97c05fe01ae34. The disposable run ended with the monitor quit command.
+
+## Step 3: Attach the local Blink editor, interrupt it and check the pixels
+
+The service published a headless document before the UI process existed. The second deployment consumed a byte-verified copy of that generated record. Two view replacements in the same graphical guest used one continuously running service.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> ok
+
+**Assistant interpretation** — Complete the graphical and lifecycle tasks in GENODE-018.
+
+**Inferred user intent** — Use a shared TypeScript model while keeping the filesystem in a standalone V8 process.
+
+**Commit (code)** — Genode 730aaab
+
+### What I did
+
+- Added a notes role in blink_window, a fixed 800 × 768 Atlas client, a local React and Redux Toolkit editor and an RTK Query mutation for one outstanding command. Kept the view in workspace/notes to reuse the existing pnpm lockfile. Ran scripts/04-relink.sh, 02-build.sh notes, 05-fixture.sh, 03-boot.sh seeded view18b, 06-replay.py view18b initial save reopen close and 10-evidence.sh view18b.
+
+### Why
+
+- A separate headless image establishes the dependency boundary. The normal image includes Atlas, Sketch and Notes. Each profile can route one writer. The original installed Atlas and UEFI images stay separate.
+
+### What worked
+
+- The normal image passed a 25-ELF audit. Ctrl-Q and the Atlas close button recreated view IDs 3 and 4 after ID 2. One service startup and one new save appear in sources/view.log. The saved, restored and titlebar screenshots match across the paper region. The intentional dirty draft has a different checksum.
+
+### What didn't work
+
+- The first screenshot displayed a missing check mark and a stale Saving label. fc-list confirmed DejaVu Sans includes U+2713. Added the font and its copyright to the Notes package. Moved completion into the synchronous state callback. A replay started before the serial log existed. Added the Atlas boot guard to log discovery and reran it.
+
+### What I learned
+
+- The guest writes /recall/notes_store/recall/note.json. The extra recall path component comes from the routed filesystem label. The 202-byte fixture was copied with debugfs from a stopped headless overlay and verified before the first view boot.
+
+### What was tricky to build
+
+- The Playwright test types back to the old body during an outstanding save. Dispatching the acknowledgment must update the authoritative record and leave that draft intact. The host test also checks interrupted saves and a late duplicate.
+
+### What warrants a second pair of eyes
+
+- The writer generation is produced by the trusted local view. The native host generates the service boot challenge. Unlike the initial parent-generation proposal, this relies on the exclusive Report route. scripts/07-check.py rejects a substituted browser label statically. No adversarial guest was run.
+
+### What should be done in the future
+
+- Qualify a real renderer crash, explicit launch on demand and abrupt power loss separately. The demo recreates a closed window automatically.
+
+### Code review instructions
+
+- Run node notes/view-test.mjs under workspace, then scripts/07-check.py against the two captured logs from the Genode root. Compare sources/notes-dirty.png with sources/notes-restored.png. scripts/09-capacity.mjs checks the actual bundled receiver.
+
+### Technical details
+
+- The installed ../try-notes uses notes-hw.img SHA-256 5deada2bd8ac308ccddc58aea911d2b85e4c940ce96fd94815d33a47d848de3e, GTK and disposable writes. QEMU stopped after testing. Source-built standalone V8 and Blink were reused from the prepared development tree, independently of the clean rebuild in GENODE-016. No Qt runtime.

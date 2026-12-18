@@ -1,0 +1,5 @@
+sample,count,command_bytes_with_nul,committed_bytes_with_nul,next_result
+ascii,3787,3930,3962,full
+cjk,1262,3929,3961,full
+astral,946,3927,3959,full
+linefeed,1893,3929,3961,full

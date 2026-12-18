@@ -1,0 +1,45 @@
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=4096 caps=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=4096 caps=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=405504 caps=14
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=23371776 caps=30
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=5120000 caps=27
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=23379968 caps=31
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=5128192 caps=28
+[init -> runtime -> notes_store] standalone V8 12.2.281.28 role=notes
+[init -> runtime -> notes_store] notes restore revision=1 seq=2
+[init -> runtime -> notes] blink starting notes 800x768
+[init -> runtime -> notes] blink notes mounted
+[init -> runtime -> shell] DESK mounted notes id=2
+[init -> runtime -> notes] blink first frame notes
+[init -> runtime -> notes_store] notes attach revision=1 seq=2
+[init -> runtime -> notes] blink notes view revision=1 seq=2
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=154832896 caps=140
+[init -> runtime -> leitzentrale -> manager] notes usage notes_store bytes=33320960 caps=60
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=155234304 caps=142
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=155717632 caps=147
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=156262400 caps=152
+[init -> runtime -> notes_store] committed bytes=271
+[init -> runtime -> notes_store] notes save revision=2 seq=1
+[init -> runtime -> notes] blink notes view revision=2 seq=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=156397568 caps=153
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=157208576 caps=159
+[init -> runtime -> notes] blink closing notes
+[init -> runtime -> leitzentrale -> manager] notes restarting notes version=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=19533824 caps=15
+[init -> runtime -> notes] blink starting notes 800x768
+[init -> runtime -> notes] blink notes mounted
+[init -> runtime -> shell] DESK mounted notes id=3
+[init -> runtime -> notes] blink first frame notes
+[init -> runtime -> notes_store] notes attach revision=2 seq=1
+[init -> runtime -> notes] blink notes view revision=2 seq=1
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=155099136 caps=141
+[init -> runtime -> shell] DESK request id=3 size=0x0
+[init -> runtime -> notes] blink closing notes
+[init -> runtime -> leitzentrale -> manager] notes restarting notes version=2
+[init -> runtime -> notes] blink starting notes 800x768
+[init -> runtime -> leitzentrale -> manager] notes usage notes bytes=49332224 caps=68
+[init -> runtime -> notes] blink notes mounted
+[init -> runtime -> shell] DESK mounted notes id=4
+[init -> runtime -> notes] blink first frame notes
+[init -> runtime -> notes_store] notes attach revision=2 seq=1
+[init -> runtime -> notes] blink notes view revision=2 seq=1
