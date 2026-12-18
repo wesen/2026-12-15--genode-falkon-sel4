@@ -84,3 +84,61 @@ A save leaves a JavaScript isolate and must come back to the Promise that initia
 ### Technical details
 
 - Packaged scripts in independent V8 isolates exchange one bounded UTF-8 JSON value in each direction. A client may have one operation in flight on each native session. Separate clients can submit concurrently. A provider may serialize its work on its entrypoint. The test deploys two independent clients. The application and database constitute the next two real users.
+
+## Step 2: Following a JavaScript promise through a Genode Report session
+
+Two independent client isolates completed two calls each in a headless base-hw guest.
+
+### Prompt Context
+
+See the [original request](../../GENODE-021--asynchronous-genode-services-for-standalone-v8/reference/01-implementation-diary.md#step-1-define-the-experiment-and-the-evidence).
+
+**Assistant interpretation** — Native request and reply sessions for V8 applications
+
+**Inferred user intent** — Connect a V8 promise to native session data and test overlapping clients and rejection
+
+**Commit (code)** — Public Sculpt Lab 22bc2d88a8a3fc19292ece2c7c8fe38e7fcb17eb
+
+### What I did
+
+- Built the shared Report provider and client, a JavaScript Promise binding and a channel profile. Ran bash scripts/01-build.sh channel and bash scripts/02-boot.sh channel rpc21a in tmux.
+
+### Why
+
+- Report already supports directed replies. A new service type would duplicate its dataspace and notification operations.
+
+### What worked
+
+- The provider saw lengths 12317, 12318, 19 and 20. Both clients rejected overlap and an oversized value and completed another request.
+
+### What didn't work
+
+- The first make failed with -Werror=non-virtual-dtor and -Werror=effc++. Added a virtual handler destructor, made the list link a member and initialized payload explicitly. GitHub returned Internal Server Error on the public push. Retried git push origin main and compared ls-remote with HEAD.
+
+### What I learned
+
+- The host must copy the request at submit time. Delaying the copy would permit mutation through the client mapping.
+
+### What was tricky to build
+
+- The completion list stores only live sessions. A token lookup removes the need for a retained native pointer.
+
+### What warrants a second pair of eyes
+
+- A forced session loss and counter wrap were not measured. The launcher uses trusted clients only.
+
+### What should be done in the future
+
+- Bind the next workload to an actual SQLite connection.
+
+### Code review instructions
+
+- Read channel.h then runtime.js. Compare the two pass markers in sources/channel.txt.
+
+### Technical details
+
+- Source development commit af24f7d, V8 12.2.281.28, 65536-byte buffers. Uploaded the guide bundle to /ai/2026/12/18/GENODE-021. Auto-review declined a broad publication with host-specific paths. Published the reviewed overlay separately and included the historical scripts after explicit approval for local paths.
+
+## Step 3: Publish the milestone
+
+Committed the full article in go-go-parc as 3460d44 and pushed main. The public implementation is 22bc2d88a8a3fc19292ece2c7c8fe38e7fcb17eb. The implementation report and evidence remain in this ticket.

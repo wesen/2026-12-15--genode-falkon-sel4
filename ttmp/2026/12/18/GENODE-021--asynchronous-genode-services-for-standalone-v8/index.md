@@ -1,7 +1,7 @@
 ---
 Title: Asynchronous Genode services for standalone V8
 Ticket: GENODE-021
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "Native request and reply sessions for V8 applications"
-LastUpdated: 2026-12-18T18:34:43.973349856-05:00
+Summary: Native request and reply sessions for V8 applications
+LastUpdated: 2026-12-18T18:51:08.326983173-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -28,3 +28,5 @@ Read the [intern guide](design-doc/01-native-request-and-reply-sessions-for-v8-a
 - [GENODE-023](../GENODE-023--serving-http-with-v8-on-sculpt/index.md) — Serving HTTP with V8 on Sculpt
 - [GENODE-024](../GENODE-024--multi-client-notes-on-atlas-and-http/index.md) — Multi-client Notes on Atlas and HTTP
 - [GENODE-025](../GENODE-025--live-inspection-for-javascript-services/index.md) — Live inspection for JavaScript services
+
+[Measured implementation report](design-doc/02-following-a-javascript-promise-through-a-genode-report-session.md) · [Public source](https://github.com/wesen/sculpt-lab/tree/22bc2d88a8a3fc19292ece2c7c8fe38e7fcb17eb) · Vault commit 3460d44
