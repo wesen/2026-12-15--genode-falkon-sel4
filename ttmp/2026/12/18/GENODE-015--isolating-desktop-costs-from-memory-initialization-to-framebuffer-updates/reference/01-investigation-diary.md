@@ -221,3 +221,59 @@ The recorder now supports preallocation with the same backing type and optional 
 ### Technical details
 
 - The measured page and demand arms use 4 KiB and 256 B reset chunks respectively. Caller-visible completion implies init was reached. Empty observations on base-hw and the control are intentional.
+
+## Step 4: Compare kernel message passing with Genode RPC and mapping
+
+A bare seL4 root task and two Genode components test different layers under the desktop virtual hardware configuration. The accounting clock explains a large part of the IPC penalty. A two MiB mapping still costs considerably more on seL4 with the experimental clock.
+
+Detailed build and investigation notes accompany both datasets in sources/02-ipc/diary.txt and sources/03-rpc/diary.txt.
+
+### Prompt Context
+
+**User prompt** — See Step 2.
+
+**Assistant interpretation** — Implement the measurement plan in task order and retain reproducible controls.
+
+**Inferred user intent** — Determine what makes desktop development slow and identify changes supported by measurements.
+
+**Commit (code)** — 3df2c96 (retype instrumentation), IPC and RPC in this commit
+
+### What I did
+
+- Tested two seL4 clock implementations with accounting before and after activation across 16 boots. Ran eight Genode boots including two pager probes.
+
+### Why
+
+- Raw synchronous IPC omits Genode capability handling and the first access to a newly attached dataspace.
+
+### What worked
+
+- The accounting-active median fell from 48,980 to 4,300 TSC ticks per empty pair. The exported RPC measurements compare byte-for-byte with the table recomputed from observations.txt.
+
+### What didn't work
+
+- RPC builds initially failed because Service was ambiguous and create_builddir rejected pre-created directories. Renamed the service type and created only the parent directory.
+
+### What I learned
+
+- A single observed pager dispatch can install hundreds of page mappings. Capability quota did not count individual transfers.
+
+### What was tricky to build
+
+- Preserved the desktop kernel configuration and used the same timestamp bracket on both microbenchmark clients. Measured pager dispatches in separate boots.
+
+### What warrants a second pair of eyes
+
+- The change in exits agrees with clock placement. QMP counts lack exit reasons. Review timestamp serialization on the intended processor.
+
+### What should be done in the future
+
+- Trace mapping and unmapping batches separately if the seL4 path is optimized.
+
+### Code review instructions
+
+- Follow sources/02-ipc/report.txt, then inspect scripts/03-rpc/include/bench.h, the test client and sources/03-rpc/measurements.csv.
+
+### Technical details
+
+- 101 groups of 1,025 measured pairs per boot. Genode reports per-operation totals divided by 97 iterations for each primitive.

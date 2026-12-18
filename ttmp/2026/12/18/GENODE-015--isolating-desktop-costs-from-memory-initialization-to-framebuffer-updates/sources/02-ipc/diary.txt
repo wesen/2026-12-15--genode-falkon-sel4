@@ -1,0 +1,56 @@
+## Same-core seL4 IPC in early and desktop accounting modes
+
+I booted a freestanding root task that runs the upstream sel4bench x86-64 empty call and reply-receive stubs on the same CPU across address spaces. The first working build made the expected calls but did not model the Genode desktop's activation of thread accounting. Inspection of the Genode platform constructor motivated a second build and an independent measurement series with full accounting active.
+
+### Prompt Context
+
+**User prompt** — See the GENODE-015 ticket diary, investigation 2 and the user's continuation request.
+
+**Assistant interpretation** — Use the desktop kernel binaries and actual QEMU launch path. Preserve kernel build identity while isolating IPC from Genode services.
+
+**Inferred user intent** — Determine how much of the apparent kernel cost is a consequence of accounting under KVM.
+
+**Commit (code)** — Parent agent will record the milestone hash when committing scripts/02-ipc and sources/02-ipc.
+
+### What I did
+
+- Inspected GENODE-013 generated seL4 headers, GENODE-014 clock probe and the original PC GRUB configuration. Fetched the upstream sel4bench x86-64 header at 18f9d5f079bc23551eccbdc2202cae95c72c69d7 and pinned its SHA-256.
+- Compiled a standalone two-VSpace program in root.cc with the Genode 14.2.0 toolchain. Copied the raw disk to tmpfs, replaced only the boot payload and trial kernel in the private copies, and read both substitutions back. Checked that kernel configurations were identical.
+- Used GENODE-010/scripts/03-boot.sh and profile.py's QMP helper in tmux. flock serialized each guest. The capture parser saved raw ticks and full-run exits in samples.csv and runs.csv.
+
+### Why
+
+- Running an ordinary RPC workload would introduce user-level dispatch. Rebuilding the complete sel4bench stack would replace the kernel recipe. Using its exact assembly stubs with a small direct root task preserves the hardware setup and both existing kernels.
+
+### What worked
+
+- The first pilot pair produced 104,549 checked replies on each kernel. A later batch mode omitted per-call server timestamp reads inside timed batches and added KVM exit sampling. The final paired data and method are in report.txt. The script checks the two active CPUs, server counter, payload bytes and kernel bytes. No browser or engine was started.
+
+### What didn't work
+
+- The C header probe with only -I"$inc" failed in sel4/config.h with "fatal error: autoconf.h: No such file or directory". Adding -I"$inc/sel4" exposed "fatal error: sel4/assert.h: No such file or directory". The release compile with -DNDEBUG exposed the Genode hook "fatal error: sel4/functions_x86_64.h: No such file or directory". Adding -Irepos/base-sel4/include led to "error: ‘nullptr’ undeclared" under C. The actual g++ probe with all three include paths, -DNDEBUG and -ffreestanding compiled cleanly.
+- The original early workload omitted the platform constructor's seL4_BenchmarkResetLog call. I retained that series as a separate pre-activation control and built the desktop variant with the call checked.
+
+### What I learned
+
+- The seL4 entry hook reads the accounting clock even when per-thread accumulation has not yet been enabled. Once enabled, the exit hook reads the clock again. Two CPUID instructions per timestamp predict four exits per pair before activation and eight after activation. The aggregate counter results follow this pattern but cannot identify each individual exit reason.
+
+### What was tricky to build
+
+- Genode's libsel4 uses FS to access the initial IPC buffer. The root task calls seL4_SetTLSBase with the BootInfo IPC pointer slot before creating objects. The other thread runs directly in its own PML4 with a private stack and one shared record. Caller and server are at equal priority and the client verifies monotonically ordered timestamps.
+
+### What warrants a second pair of eyes
+
+- Both parties share the root capability space. This workload exercises a VSpace switch but does not measure delegation into isolated capability spaces. The QMP time interval can omit initial iterations and include some UART activity. The NOP result is recorded separately, never subtracted from batch performance.
+
+### What should be done in the future
+
+- For comparisons to published bare-metal cycles, match SKIM settings, account for SMP and verify the timebase on native hardware. Do not interpret a guest TSC difference as a host CPU cycle count.
+
+### Code review instructions
+
+- Start at scripts/02-ipc/build.sh, then examine root.ld, server and run in root.cc, capture.py and summarize.py. Follow the tmux commands in report.txt. Compare the measured exit deltas and the timer code at include/kernel/traps.h and include/arch/x86/arch/benchmark.h.
+
+### Technical details
+
+- Replayed the launcher with Q35, KVM, host CPU, two vCPUs, memfd 8192 MiB, e1000 and the existing snapshot and VGA arguments. The benchmark is headless. The raw image is in tmpfs and the test replaces the Genode user payload with the benchmark root task. One group consists of a NOP control, one instrumented empty pair and a batch of 1024 empty pairs.

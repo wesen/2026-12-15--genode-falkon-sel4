@@ -15,3 +15,7 @@ Deliver the GENODE-015 profiling guide and audit Chromium link inputs
 ## 2026-12-18
 
 Separate seL4 reset and object creation from host page population
+
+## 2026-12-18
+
+Measure raw seL4 IPC and cross-domain Genode operations

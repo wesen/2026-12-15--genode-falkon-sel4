@@ -1,0 +1,63 @@
+# Same-core seL4 IPC under the desktop KVM configuration
+
+This experiment runs the exact desktop seL4 kernel binaries with a dedicated root task. It measures a synchronous empty call and the reply part of a reply-and-receive operation across two x86-64 VSpaces on vCPU 0. The guest has two active vCPUs. The client is the initial thread. The server owns a fresh stack, PML4, paging structures and ASID, and maps only the server code and a shared measurement page. Both threads use the root CSpace to address the same endpoint. Both run at the initial task's maximum priority. Sharing a CSpace is specific to this experiment. It would not isolate untrusted services.
+
+The thin task uses the [upstream sel4bench x86-64 IPC stubs](https://github.com/seL4/sel4bench/blob/18f9d5f079bc23551eccbdc2202cae95c72c69d7/libsel4benchsupport/sel4_arch_include/x86_64/sel4_arch/ipc.h). Its startup, timer, collection and aggregation are local. Running the full [upstream benchmark application](https://github.com/seL4/sel4bench/blob/18f9d5f079bc23551eccbdc2202cae95c72c69d7/apps/ipc/src/main.c) would require its support libraries and separate build configuration. Direct use of the stubs preserves both existing kernel binaries byte for byte. There is no Genode RPC, Chromium or JavaScript engine in the measured call path.
+
+## How to reproduce
+
+Use the prepared source checkout in a tmux session. Set s to the absolute path of this ticket's scripts/02-ipc directory. The following uses fresh run tags. Use different names for later runs since logs are created exclusively.
+
+```bash
+cd ~/code/others/sculpt-lab/source
+root=~/code/wesen/2026-12-15--genode-falkon-sel4
+s=$(realpath "$root"/ttmp/2026/12/18/GENODE-015--*/scripts/02-ipc)
+scratch=$(mktemp -d /dev/shm/ipc15.XXXXXXXX)
+for phase in early desktop; do
+    bash "$s/build.sh" "$scratch/$phase" "$phase"
+    bash "$s/run.sh" "$scratch/$phase" "$phase-1" ref trial
+    bash "$s/run.sh" "$scratch/$phase" "$phase-2" trial ref
+    bash "$s/run.sh" "$scratch/$phase" "$phase-3" ref trial
+    bash "$s/run.sh" "$scratch/$phase" "$phase-4" trial ref
+done
+python3 -B "$s/summarize.py" early-{1..4} desktop-{1..4}
+```
+
+The summary script validates raw captures from sources/local/ipc and writes samples.csv and runs.csv in sources/02-ipc. For the recorded series the tags were b c d e for early and f g h i for desktop. Within each phase we alternated reference-first and trial-first twice, giving two observations of each order to check for drift. Independent pairs may be interleaved. The capture wrapper serializes all lab guests with flock on /tmp/genode15-qemu.lock.
+
+## What is held constant
+
+- GENODE-010/scripts/03-boot.sh launches Q35, KVM, host CPU, two vCPUs, 8192 MiB memfd, e1000, 1920×1080 VGA request, serial stdio, disposable writes and headless display. The test preserves the GRUB and Bender options of desk-budget.img. Its raw image copy resides in tmpfs. Disk activity before the benchmark is excluded.
+- build.sh reads the reference kernel from GENODE-013 and checks its bytes against the packaged desktop. The trial is the GENODE-014 clock-only kernel. Both images use the identical payload for a given phase. The generated kernel configuration files compare equal, including SMP support, 16 compiled maximum nodes, non-MCS, fastpath enabled, SKIM window enabled, and utilization accounting compiled in. The two active nodes are also checked inside the guest. The script reads the payload and kernel back from the ext2 partition after packaging. It never modifies the desktop image.
+- Entry accounting occurs at c_entry_hook in include/kernel/traps.h even before activation. Genode's repos/base-sel4/src/core/platform.cc calls seL4_BenchmarkResetLog after allocator setup. The desktop variant performs this same call before starting the server. The kernel then takes an additional reading at c_exit_hook. Reference timestamp() contains two CPUID instructions around RDTSC. The trial uses LFENCE, RDTSC, LFENCE. These sequences have different serialization semantics. We have measured their effects on this guest, not certified the replacement clock for other processors.
+
+## Measurement contract
+
+Each run warms up one batch, then measures 101 groups of one separately timestamped pair and a batch of 1,024 pairs. The odd sample count gives an observed middle value and roughly one percentage point of empirical rank resolution. The batch length amortizes two timer reads. In the pilot a bracket took roughly 100 TSC ticks compared with over 4,000 ticks per pair. Amortized across a batch the bracket contributes about 0.1 tick per pair. All 104,549 replies including warmup are counted in shared memory and checked by the client before any sample report. There is no per-call serial output.
+
+Each group measures a no-syscall control with the sel4bench NOP macro. For the isolated pair, both sides use the same LFENCE/RDTSC/LFENCE clock. Call ticks span client-before to server-after. Reply ticks span server-before to client-after. The complete pair includes two additional server-side timestamp reads. In the batch the server omits these two timestamp reads but still checks a shared flag and updates its completed count. Across both variants the measured stubs also include register setup and stack preservation. The reported numbers are raw guest TSC ticks, without subtraction of a guessed overhead. An unhalted hardware cycle, a TSC tick and a nanosecond are different quantities.
+
+QMP query-stats reads both vCPUs around the 103,525 measured pairs. Delays between serial delivery and QMP sampling can miss the first calls and include output at the end. The total counts include interrupt, idle and serial exits. They do not classify exit reasons. A second test using the same task to compare both entry-only and fully active accounting provides a check on the predicted exit count.
+
+The [published seL4 table](https://sel4.systems/performance.html) reports 741 call and 598 reply cycles on an i7-6700 with SKIM disabled. The current i7-1165G7 KVM guest enables SKIM and accounting. Clock source, CPU, deployment and benchmark harness differ, so a numerical multiplier against that table would not measure a pure virtualization penalty.
+
+## Findings
+
+The ref kernel uses CPUID around RDTSC, while trial uses LFENCE around RDTSC. Early refers to the state during Genode memory allocator initialization, before activation. Desktop refers to the state after the same seL4_BenchmarkResetLog operation Genode invokes for its TRACE service. The stages are measured in independent boots of this microbenchmark. No complete graphical desktop is launched.
+
+Here each result is the median of the per-boot medians for the indicated group. The exit count column is the median of the per-boot ratios. Do not sum column medians to reconstruct a single measured pair. Use samples.csv to recover individual measurements.
+
+| Phase | Clock | NOP ticks | Call ticks | Reply ticks | Batch ticks per pair | KVM exits per pair |
+|---|---|---:|---:|---:|---:|---:|
+| early | ref | 59.5 | 12453.0 | 12213.0 | 25095.61 | 4.03426 |
+| early | trial | 59.5 | 2091.0 | 1913.0 | 3939.09 | 0.00475 |
+| desktop | ref | 62.0 | 23372.0 | 22844.5 | 48979.65 | 8.10300 |
+| desktop | trial | 61.5 | 2264.5 | 2060.0 | 4299.93 | 0.00502 |
+
+The early ratio of batch medians was 6.37×, with paired ratios from 5.90× to 7.30×. The desktop ratio of batch medians was 11.39×, with paired ratios from 9.63× to 17.72×.
+
+The observed order of magnitude agrees with an entry clock read on each syscall and an additional exit read after activation. At two CPUID instructions per read and two syscalls per pair, the prediction is four exits in the early configuration and eight after enabling accounting. The trial result strengthens the association in this virtual machine. We have no per-reason trace for the total exits.
+
+Each pair used the two kernels in a defined order. Other guests were serialized, but unrelated host activity and CPU clock variation were uncontrolled. Report the trial spread with the median. This is not a prediction of the speedup for the whole desktop. Guest TSC intervals include time when a vCPU is descheduled.
+
+The exact inputs and the no-difference config check are in identity.txt. The early binary predates adding the compile-time desktop option. Disassembling a rebuild of the early variant showed only three changed error-report line constants, documented in identity.txt. The pilot with server timestamps enabled on every call is excluded from both data sets.

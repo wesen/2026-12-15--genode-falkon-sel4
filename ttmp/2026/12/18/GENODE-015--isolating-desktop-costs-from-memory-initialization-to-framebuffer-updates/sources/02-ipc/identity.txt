@@ -1,0 +1,29 @@
+Genode source 70c179b5e3b3d60d13ce22ddbb82d6ff870fb3f7
+seL4 kernel from contrib/sel4-54809b28d155db2e1ab83120937bde016a56fcb9
+sel4bench 18f9d5f079bc23551eccbdc2202cae95c72c69d7
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.16)
+genode-x86-g++ (GCC) 14.2.0
+Model name:                              11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+Generated config byte comparison (reference v. trial)
+Identical
+#define CONFIG_SYSCALL  1
+#define CONFIG_KERNEL_SKIM_WINDOW  1
+#define CONFIG_FASTPATH  1
+#define CONFIG_MAX_NUM_NODES  16
+#define CONFIG_PRINTING 1
+#define CONFIG_BENCHMARK_TRACK_UTILISATION 1
+#define CONFIG_ENABLE_SMP_SUPPORT 1
+e754b11fd176f388e7b5d53f67b04e9bb2c749ce0f9cfdd7787f093d291d7015 ref-kernel
+827981741c5dcf58eac2ea2b1ba35222ea977cd9728a68469ae4281b2836688a trial-kernel
+b9733c1163ac7454259cd47e8997e0db58320f771750e581db8d6e02e67fc5e7 kernel-gen_config.h
+6da8f8ea812ec99dbd6917507199d5a10ab34a97ed04145d95743ff8189fb327  ipc64.h
+a6be0382850ad5473c8761750755025d80638946425a5a0e3f6639dc53a3ed73  ipc.elf
+82f5fd631e47eca273faf68fe07d04bb07b1b974c250fe76ec120cbd473db4e1  desktop/ipc.elf
+e107ef1f2249e33294c9da756dba92597574d45ddc193fcdc0227bc6ca574952  early-rebuilt.elf
+Recompiled early variant after adding optional activation call; differences in error reporting line numbers only.
+- 2003ea4:	be 86 00 00 00       	mov    $0x86,%esi
++ 2003ea4:	be 8b 00 00 00       	mov    $0x8b,%esi
+- 2004301:	be 76 00 00 00       	mov    $0x76,%esi
++ 2004301:	be 7b 00 00 00       	mov    $0x7b,%esi
+- 2004310:	be 8a 00 00 00       	mov    $0x8a,%esi
++ 2004310:	be 8f 00 00 00       	mov    $0x8f,%esi

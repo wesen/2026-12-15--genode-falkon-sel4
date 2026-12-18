@@ -1,0 +1,67 @@
+## Cross-component RPC, delegation and mapping
+
+Two separate Genode components ran on each kernel under the desktop’s KVM configuration. The client held the server’s session open and exercised an empty call, a scalar echo and two forms of dataspace delegation before mapping a pre-initialized shared object. Each 2 MiB map, first scan, second scan and detach cost 64.37–65.09 million guest TSC ticks on the original seL4 configuration, 6.70–8.45 million with the experimental accounting clock and 0.80–1.71 million on base-hw. These are means within individual boots. The whole batch used 97 operations, matching the number of packet replies seen in the earlier ROM study.
+
+### Prompt Context
+
+**User prompt** — See GENODE-015 diary, initial task list, item 3 and the follow-up implementation request.
+
+**Assistant interpretation** — Separate RPC, capability transfer, attachment, first touch and release. Compare the same code under base-hw and seL4.
+
+**Inferred user intent** — Find the cost that increases with the size of the mapped region, independently of browser startup.
+
+**Commit (code)** — Recorded by the ticket owner when merging scripts/03-rpc and sources/03-rpc.
+
+### What I did
+
+- Probed the ordinary run tool with a test/log component using depot core, dynamic linker and init. A private build in /dev/shm booted through the existing GENODE-010/scripts/03-boot.sh. The serial log ended in Test done.
+- Replaced the probe with a client and server built from ticket sources. Each start node has its own protection domain. Both are pinned to the first cell of the two-wide affinity space. The server initializes one word per 4096-byte page and creates all fresh identities before announcing its service. Both applications are native Genode C++ without Chromium, V8 or Qt.
+- Measured the 4 KiB page size and 2 MiB rounded transfer size separately. A complete pass reads one word per page. The caller checked the sum on every pass. Each batch measured 97 empty calls, scalar calls, repeated-capability replies and replies containing distinct preallocated dataspace capabilities. The test verified equality of the repeated identity and pairwise inequality of all fresh identities outside the measured intervals.
+- Booted normal images in base-hw, seL4, seL4, base-hw order. Also booted one fault-counting image per kernel and two clock-control images. All eight finite runs ended with the completion marker. Each invocation held /tmp/genode15-qemu.lock and used the existing two-vCPU Q35 KVM launcher with CPU host, memfd, 8192 MiB, snapshots and the normal emulated devices. Other tests could run between our boots.
+
+### Why
+
+- The initial map call can create a virtual mapping with little immediate work. A data access may later trigger guest page-table population. A single combined timer would hide this.
+- The count-only experiment isolates instrumentation cost from the main measurements. Its private core archive differs in one rebuilt region_map_component.o. The counter sees calls to Core::Rm_client::pager within the fixed virtual range used only by the client in this minimal image. A separate sentinel page flushes and resets the counter after each mapping batch.
+
+### What worked
+
+- sources/03-rpc/identity.sha256 records identical client and server .text sections and init configuration across all five variants. The ordinary seL4 kernel matched the earlier e754b11f kernel and the clock control used 82798174. Complete images and .text hashes are separate evidence.
+- Empty calls used 58,745–99,595 ticks on base-hw, 126,332–144,142 on reference seL4 and 12,668–13,022 with the clock substitution. The client reads the TSC with LFENCE on both sides of RDTSC. Consecutive reads cost 45–83 ticks in the timed runs. The CSV retains the raw cost, including the reader.
+- In the fault-counting runs the 97 mappings of 4 KiB produced 97 pager events on each kernel. The 97 2 MiB mappings produced 194 pager events on base-hw and 97 on seL4. A slower first scan on seL4 therefore cannot be attributed simply to more pager invocations. These are software pager entries over the batch, excluding the sentinel. They do not count KVM exits or host page faults.
+
+### What didn't work
+
+- The initial private build with bash "$s/build.sh" hw failed with “reference to ‘Service’ is ambiguous” because the test type collided with Genode::Service. Renamed the test type Rpc15_service.
+- The initial bash "$s/core.sh" hw and sel4 probes created the output directories too early. tool/create_builddir reported “Build directory '/dev/shm/genode15-rpc/instrument-hw' already exists.” The script now creates only the parent.
+- A new seL4 probe build reported “this ‘if’ clause does not guard... [-Werror=misleading-indentation]”. Added braces. In the corresponding base-hw probe the generic vpath selected the uninstrumented file. Reset that search rule and verified the counter string and exact archived object before booting.
+- Client Pd_session::stats().caps.used stayed at 22 on seL4. On base-hw it rose from 15 to 17 and remained 17 after dropping the references. It does not directly count received handles. The two extra quota units warrant a separate longer-lived test. No leak diagnosis follows from these snapshots.
+
+### What I learned
+
+- The original seL4 2 MiB first scan used 32.99–33.39 million ticks and detach used 31.19–31.48 million. The warm scan took only 8,732–11,783 ticks. A change to accounting alone reduced the first scan to 3.85–4.89 million and detach to 2.82–3.52 million. In contrast, the experimental clock beats base-hw on the empty RPC in these samples. Different operations have different dominant costs.
+- See repos/base-sel4/src/core/platform_pd.cc, Platform_pd::install_mapping, and repos/base-sel4/src/core/include/vm_space.h, Vm_space::map and unmap. One 2 MiB range entails 512 iterations over 4 KiB frames. The x86 mapping routine in repos/base-sel4/src/core/spec/x86/vm_space.cc uses seL4_X86_Page_Map. A pager event can require many kernel calls.
+
+### What was tricky to build
+
+- Kept the depot versioned artifacts untouched. core.sh compiles only the selected region-map translation unit and dependencies in a private copy, then replaces the object in a private archive. The run script replaces the staged archive locally by renaming a fresh file, avoiding writes through a depot link. A direct string check confirmed neither original depot archive contains the test instrumentation.
+- The benchmark uses a fixed aligned client address to make faults countable, so its behavior may differ from arbitrary placement in the browser. The 10 MiB starting RAM budget follows the Genode test/log configuration. The cap limit doubles that fixture’s 100 caps to provide the 97 additional identities. Both pilots completed within this allowance.
+
+### What warrants a second pair of eyes
+
+- Compare the normal uninstrumented rows separately from the pager variants. This is a descriptive two-boot range, not a confidence interval. The experimental clock runs followed the other runs. Host load and guest scheduling also affect these elapsed TSC ticks. Warm scans close to the reader cost are unsuitable for estimating the latency of a single load.
+- An RPC returning one capability includes validation of a caller-side capability and an assignment to a retained slot. The repeat and fresh cases share the same method but return different identity types. Do not use their difference as a constant per-capability cost.
+
+### What should be done in the future
+
+- Check whether repeated attach/detach patterns in the actual browser could reuse long-lived mappings. Count actual map and unmap calls in Vm_space before assigning the microbenchmark cost to deployment behavior. Test quota stabilization across many batches in one process.
+
+### Code review instructions
+
+- Start in scripts/03-rpc/run/rpc15.run, include/bench.h and the two src/test/rpc15 programs. From the ticket run python3 -B scripts/03-rpc/summarize.py | cmp - sources/03-rpc/measurements.csv to recompute the table from observations.txt. In tmux, from the prepared source directory run bash "$s/series.sh" newprefix using the absolute path of scripts/03-rpc for s. This combines the same build, serialized boot and analysis commands used for the recorded runs. It needs the existing GENODE-014 clock build and the prepared platform depots.
+- The shell scripts passed bash -n. The replayed CSV matched the output compiled directly from the eight serial captures. All bench guests terminated when the success marker appeared.
+
+### Technical details
+
+- measurements.csv reports raw batch totals divided by n for reader, empty, echo, repeat, fresh and all timed mapping columns. The repeated and fresh operations return one capability plus the RPC envelope. The empty control has no application payload. Echo and fetch each accept one unsigned 32-bit argument. Echo returns one unsigned 32-bit value. The counters before, held and released are point samples of client cap quota. The pager columns contain totals per batch. Blank cells denote uninstrumented images.
+- The primary experiment includes no seL4 instrumentation or changes to the desktop kernel. The two auxiliary experiments substitute the pager or the accounting clock separately.

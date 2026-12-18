@@ -1,0 +1,67 @@
+hw:rpcm1_1
+[init -> rpc15_server] RPC15 server initialized caps=120
+[init -> rpc15_client] RPC15 ipc n=97 reader=5889 empty=5698230 echo=5689388 repeat=6831220 fresh=7095115
+[init -> rpc15_client] RPC15 quota before=15 held=17 released=17
+[init -> rpc15_client] RPC15 map bytes=4096 n=97 attach=7515486 first=5164662 warm=8080 detach=18992585
+[init -> rpc15_client] RPC15 map bytes=2097152 n=97 attach=6095652 first=53337868 warm=439825 detach=18028591
+[init -> rpc15_client] RPC15 done
+
+sel4:rpcm1_2
+[init -> rpc15_server] RPC15 server initialized caps=141
+[init -> rpc15_client] RPC15 ipc n=97 reader=5905 empty=12254234 echo=10258043 repeat=15416689 fresh=12539589
+[init -> rpc15_client] RPC15 quota before=22 held=22 released=22
+[init -> rpc15_client] RPC15 map bytes=4096 n=97 attach=15213003 first=14659063 warm=20811 detach=20401603
+[init -> rpc15_client] RPC15 map bytes=2097152 n=97 attach=20086638 first=3239214334 warm=1142934 detach=3053469015
+[init -> rpc15_client] RPC15 done
+
+sel4:rpcm1_3
+[init -> rpc15_server] RPC15 server initialized caps=141
+[init -> rpc15_client] RPC15 ipc n=97 reader=7045 empty=13981808 echo=14353619 repeat=15818194 fresh=12661230
+[init -> rpc15_client] RPC15 quota before=22 held=22 released=22
+[init -> rpc15_client] RPC15 map bytes=4096 n=97 attach=16017678 first=15025310 warm=21906 detach=20052979
+[init -> rpc15_client] RPC15 map bytes=2097152 n=97 attach=18340545 first=3199800232 warm=847035 detach=3025114939
+[init -> rpc15_client] RPC15 done
+
+hw:rpcm1_4
+[init -> rpc15_server] RPC15 server initialized caps=120
+[init -> rpc15_client] RPC15 ipc n=97 reader=8061 empty=9660669 echo=12460806 repeat=12015559 fresh=11479769
+[init -> rpc15_client] RPC15 quota before=15 held=17 released=17
+[init -> rpc15_client] RPC15 map bytes=4096 n=97 attach=10707203 first=6832799 warm=10599 detach=36875665
+[init -> rpc15_client] RPC15 map bytes=2097152 n=97 attach=10686030 first=72465027 warm=665110 detach=81781027
+[init -> rpc15_client] RPC15 done
+
+hw-fault:rpcfta_hw
+[init -> rpc15_server] RPC15 server initialized caps=120
+[init -> rpc15_client] RPC15 ipc n=97 reader=7355 empty=9094879 echo=6907611 repeat=6734390 fresh=11748050
+[init -> rpc15_client] RPC15 quota before=15 held=17 released=17
+RPC15 faults count=97
+[init -> rpc15_client] RPC15 map bytes=4096 n=97 attach=6671123 first=4873771 warm=8036 detach=22685457
+RPC15 faults count=194
+[init -> rpc15_client] RPC15 map bytes=2097152 n=97 attach=10113263 first=63972507 warm=548884 detach=24297902
+[init -> rpc15_client] RPC15 done
+
+sel4-fault:rpcfta_sel4
+[init -> rpc15_server] RPC15 server initialized caps=141
+[init -> rpc15_client] RPC15 ipc n=97 reader=5534 empty=9537584 echo=9593249 repeat=11970492 fresh=10076575
+[init -> rpc15_client] RPC15 quota before=22 held=22 released=22
+RPC15 faults count=97
+[init -> rpc15_client] RPC15 map bytes=4096 n=97 attach=12515199 first=12502157 warm=18313 detach=16554071
+RPC15 faults count=97
+[init -> rpc15_client] RPC15 map bytes=2097152 n=97 attach=17361001 first=3130853812 warm=841923 detach=2952227016
+[init -> rpc15_client] RPC15 done
+
+sel4-clock:rpcck_1
+[init -> rpc15_server] RPC15 server initialized caps=141
+[init -> rpc15_client] RPC15 ipc n=97 reader=5171 empty=1263178 echo=1242750 repeat=1697300 fresh=1614499
+[init -> rpc15_client] RPC15 quota before=22 held=22 released=22
+[init -> rpc15_client] RPC15 map bytes=4096 n=97 attach=2487557 first=1934984 warm=16953 detach=2530167
+[init -> rpc15_client] RPC15 map bytes=2097152 n=97 attach=4156466 first=474116039 warm=657135 detach=341152325
+[init -> rpc15_client] RPC15 done
+
+sel4-clock:rpcck_2
+[init -> rpc15_server] RPC15 server initialized caps=141
+[init -> rpc15_client] RPC15 ipc n=97 reader=4377 empty=1228823 echo=1158074 repeat=1603558 fresh=1450599
+[init -> rpc15_client] RPC15 quota before=22 held=22 released=22
+[init -> rpc15_client] RPC15 map bytes=4096 n=97 attach=2284886 first=1830208 warm=15352 detach=2336266
+[init -> rpc15_client] RPC15 map bytes=2097152 n=97 attach=2555277 first=373380176 warm=371140 detach=273971587
+[init -> rpc15_client] RPC15 done
