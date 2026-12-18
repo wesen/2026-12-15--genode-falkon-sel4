@@ -1,0 +1,56 @@
+Bender range [0x800000, 0x808000)
+image atlas-hw.img 1087373312 458a158cca7c165ae570ef31ee9a54cbdbb1e3e2eae528e0466edc96fd1a84ba
+partition 2 first 4096 sectors 16384
+partition 3 first 24576 sectors 2097152
+efi/boot/bootia32.efi 589824 a1feb71ab95a0b29d30b4385152553719dfa8387dfd238a444e291d912c95e46
+efi/boot/bootx64.efi 880640 679922b409f0fd671d5e126eeb6407b50211510fccfe4b068af8d7744ba3ad61
+/boot/grub/grub.cfg 221 62fb9ed12c510da987700447b5672d06d997d8a5cfb6aae8aa66eadf96f65efc
+insmod font
+loadfont /boot/font.pf2
+set timeout=0
+set gfxpayload=auto
+menuentry 'Genode on base-hw' {
+ insmod multiboot2
+ multiboot2 /boot/bender serial intel_hwp_performance
+ module2 /boot/image-hw.elf.gz image-hw.elf
+}
+/boot/bender 29012 ce44d0669ab3b395d96f9ff40361192ed96e2bc2f7bab458e9bb4c2f42fe74ba
+/depot/lab/bin/x86_64/desktop_shell/local/desktop_shell 135288688 000359235439ecb0491784986a494f23981c7e3eff64276db80b9232f7212ee0
+/depot/lab/bin/x86_64/html_wm/local/wm 372056 2622ba650f9e5b5f9cf9ffc7e06310555c0e7a038801c75b7104a2052aef7c3b
+/depot/lab/bin/x86_64/web_browser/local/web_browser 203114448 93c35af1248e11d4dec6755c4b5b0126bb88f59ac3b2702544d5e3a7710282a0
+/depot/lab/bin/x86_64/blink_window/local/blink_window 126566736 351098a3042c7805a68e6b61b42bfd668f0dae9561252bb314006e756025d48b
+/depot/lab/bin/x86_64/sketch/local/sketch 97320 b6ec297df4dacf0c013a37fe69f9c1cb59633851ee8607051be71b293b2766ec
+/depot/lab/raw/desktop_shell/local/index.html 274056 9e967898acbf3ced0ae3984e888036807a4e12363c699153edee2d9f4ba181ca
+/boot/image-hw.elf.gz 38015383 dbfc4d6e5885fcaa1b47b14f6f97cd3741fcbd80bda0f9b3bba850db735374b1
+decompressed ELF 99132352 a34fddcf6c24a96f024da707bae768f39bfef8afe7b0a746a34f2d1becd23c5f
+LOAD [0x200000, 0x22a134) file=172340 memory=172340 overlap=0
+LOAD [0x22b000, 0x444000) file=68900 memory=2199552 overlap=0
+LOAD [0x444000, 0x6291000) file=98881536 memory=98881536 overlap=32768
+
+image atlas-usb-uefi.img 1087373312 5853315214582997ca356bac7aa6b63486a4b16e9880f95f7db0e59af9845de9
+partition 2 first 4096 sectors 16384
+partition 3 first 24576 sectors 2097152
+efi/boot/bootia32.efi 589824 a1feb71ab95a0b29d30b4385152553719dfa8387dfd238a444e291d912c95e46
+efi/boot/bootx64.efi 880640 679922b409f0fd671d5e126eeb6407b50211510fccfe4b068af8d7744ba3ad61
+/boot/grub/grub.cfg 237 73efffaa032a567c9add9334c947eb7e74180ce73ffba779600de95f1225ab2e
+insmod font
+loadfont /boot/font.pf2
+set timeout=0
+set gfxpayload=auto
+menuentry 'Genode on base-hw' {
+ insmod multiboot2
+ multiboot2 /boot/bender serial serial_fallback intel_hwp_performance
+ module2 /boot/image-hw.elf.gz image-hw.elf
+}
+/boot/bender 29012 ce44d0669ab3b395d96f9ff40361192ed96e2bc2f7bab458e9bb4c2f42fe74ba
+/depot/lab/bin/x86_64/desktop_shell/local/desktop_shell 135288688 000359235439ecb0491784986a494f23981c7e3eff64276db80b9232f7212ee0
+/depot/lab/bin/x86_64/html_wm/local/wm 372056 2622ba650f9e5b5f9cf9ffc7e06310555c0e7a038801c75b7104a2052aef7c3b
+/depot/lab/bin/x86_64/web_browser/local/web_browser 203114448 93c35af1248e11d4dec6755c4b5b0126bb88f59ac3b2702544d5e3a7710282a0
+/depot/lab/bin/x86_64/blink_window/local/blink_window 126566736 351098a3042c7805a68e6b61b42bfd668f0dae9561252bb314006e756025d48b
+/depot/lab/bin/x86_64/sketch/local/sketch 97320 b6ec297df4dacf0c013a37fe69f9c1cb59633851ee8607051be71b293b2766ec
+/depot/lab/raw/desktop_shell/local/index.html 274056 9e967898acbf3ced0ae3984e888036807a4e12363c699153edee2d9f4ba181ca
+/boot/image-hw.elf.gz 38015524 dcec4890aa5ed4fac7dea5a83ede3b31d0d34f8de7babdadacc1cabfd1d26df9
+decompressed ELF 99132352 0a7ce8f7f703f0bf612efd87ba31fa55326f08bef7de45c5fcdfa84b879d711e
+LOAD [0xa00000, 0xa2a134) file=172340 memory=172340 overlap=0
+LOAD [0xa2b000, 0xc44000) file=68900 memory=2199552 overlap=0
+LOAD [0xc44000, 0x6a91000) file=98881536 memory=98881536 overlap=0
