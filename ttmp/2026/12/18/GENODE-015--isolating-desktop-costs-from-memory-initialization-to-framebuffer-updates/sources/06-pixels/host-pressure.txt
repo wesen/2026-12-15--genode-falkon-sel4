@@ -1,0 +1,13 @@
+During live guest px15b, sampled manually on the host with cat /proc/pressure/io and cat /proc/pressure/memory. UTC timestamps from date -u. System-wide scope. These are not per-process attribution.
+
+2026-12-18 20:17:02 UTC after rows1 key 5, before rows2
+io some avg10=84.52 avg60=30.84 avg300=15.67 total=5398818645
+io full avg10=75.25 avg60=25.44 avg300=12.24 total=3483852112
+memory some avg10=0.89 avg60=0.97 avg300=1.46 total=698132354
+memory full avg10=0.76 avg60=0.84 avg300=1.34 total=596014224
+
+2026-12-18 20:17:11 UTC during rows2
+io some avg10=42.88 avg60=28.37 avg300=15.55 total=5398973396
+io full avg10=38.21 avg60=23.50 avg300=12.18 total=3483974754
+memory some avg10=0.40 avg60=0.85 avg300=1.42 total=698147345
+memory full avg10=0.34 avg60=0.74 avg300=1.30 total=596027162

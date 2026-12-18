@@ -17,6 +17,7 @@ ln -s "$PWD/depot" "$stage/depot"
 ln -s "$PWD/build/boot" "$PWD/build/utils" "$stage/build/"
 # Reuse the desktop's startup budgets without injecting the private seL4 core.
 printf 'set desktop_hw 1\nsource {%s/caps.inc}\n' "$obs" >"$stage/hw.inc"
+if [[ -n ${2:-} ]]; then printf 'source {%s}\n' "$(realpath "$2")" >> "$stage/hw.inc"; fi
 printf '\nRUN_OPT += --include %s/hw.inc\n' "$stage" >>"$stage/build/hw/etc/build.conf"
 git apply "$obs/reset.patch"
 trap 'git apply -R "$obs/reset.patch"; rm -rf -- "$stage"' EXIT

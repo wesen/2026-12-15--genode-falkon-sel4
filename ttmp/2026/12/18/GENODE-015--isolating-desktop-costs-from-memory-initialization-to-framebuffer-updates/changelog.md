@@ -19,3 +19,7 @@ Separate seL4 reset and object creation from host page population
 ## 2026-12-18
 
 Measure raw seL4 IPC and cross-domain Genode operations
+
+## 2026-12-18
+
+Trace executable delivery, benchmark V8 snapshots and test guest framebuffer updates

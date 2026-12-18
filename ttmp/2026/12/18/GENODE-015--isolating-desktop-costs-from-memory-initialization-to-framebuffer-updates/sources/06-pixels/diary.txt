@@ -1,0 +1,56 @@
+## Guest presentation experiment
+
+I used the staged browser link inputs for a private source build of Window::present. The test changes only the host-side Genode translation unit in the guest executable. It retains the actual Chromium compositor, GUI session, Folio, quota configuration and hardware defaults.
+
+### Prompt Context
+
+**User prompt** — See the opening GENODE-015 request, item 6, and the request to implement and maintain a diary.
+
+**Assistant interpretation** — Reproduce the sparse-write experiment inside the guest and verify both correct presentation and measured cost.
+
+**Inferred user intent** — Establish whether the host-side write reduction carries over to a real graphical application.
+
+**Commit (code)** — See the repository commit containing scripts/06-pixels and sources/06-pixels.
+
+### What I did
+
+- Started in /home/manuel/code/others/sculpt-lab/source. The scratch probe confirmed a private directory under /dev/shm, Python's loopback HTTP server and PIL 12.1.1. sgdisk -i 3 ../desk-hw.img reported sector 24576 and a 2097152-sector partition.
+- Read GENODE-014/scripts/damage.h, the existing host benchmark, the GENODE-010 link recipe and repos/os/src/test/fb_bench/main.cc. Reused the row helper and observed browser response file. Built with make -j1 inside tmux, checked the private ext2 image with debugfs readback and e2fsck -fn, and ran QEMU under flock /tmp/genode15-qemu.lock.
+- Served a deterministic canvas on loopback and captured the full browser window with QMP. Used a second, padded-stride replay against a temporary attachment to the live framebuffer. The production callback and deployment remain unchanged.
+
+### Why
+
+- A host RAM benchmark cannot measure GUI RPC cost, compositor scheduling or visual integrity. Timing the existing callback after input and observing visible pixels provide separate measurements. A single executable allows full and selective paths to use identical Chromium code in one VM.
+
+### What worked
+
+- px15b completed all four passes. check.py verified 64 measured and preparation frames after mode selection, including 24 live key-driven updates and 32 injected replay frames, with zero row mismatches. Every key produced identical content digests across the four passes. The full and selective policies wrote respectively 45,809,664 and 20,160,512 bytes across twelve live updates each. The first-row and final-row updates used 4,096 bytes per frame instead of 3,817,472. The disjoint test wrote 8,192 bytes but still refreshed all 932 rows. The unchanged padded frame emitted no refresh under the selective policy.
+- The write reduction came with a larger logical read bound, 71,458,816 to 111,779,840 bytes compared with 45,809,664. Median key-to-visible-change bounds were 48–78 ms full and 60–98 ms selective. QEMU CPU sums for the measured intervals were 1,360 and 2,400 ms. Host-wide I/O pressure was high near the first selective pass. See host-pressure.txt. The second selective pass had a median upper endpoint of 80.3 ms, close to the full passes at 79.9 and 77.2 ms. I retained every sample and cannot establish a latency benefit.
+
+### What didn't work
+
+- With a second call to gui.framebuffer.dataspace() in the initial replay, flock /tmp/genode15-qemu.lock python3 -B "$s/run.py" "$(cat "$w/old-path")" px15a completed the first pass, then the guest reported "Error: illegal WRITE at address 0x83c000 by pager_object: pd='init -> runtime -> browser' thread='ep' ip=0x10023c4". The runner ended with "RuntimeError: ('No visible change', 'r', 'rows1')". Disassembly of the private executable placed the fault at a word store. Only the subsequent complete run counts toward the comparison.
+
+### What I learned
+
+- repos/os/src/server/nitpicker/framebuffer_session.h::dataspace calls realloc_buffer. repos/os/src/server/nitpicker/gui_session.cc::realloc_buffer switches to a new texture and releases the previous mapping. The remap probe must instead obtain the original dataspace capability through Genode::Attached_dataspace::cap in repos/base/include/base/attached_dataspace.h.
+
+### What was tricky to build
+
+- The content begins at y=60 in the application's framebuffer. Its QMP rectangle begins at x=32, y=114 in the decorated desktop. Refresh rectangles use application coordinates and the exclusive changed-row end. Separate edge updates can have the same enclosing rectangle as a full repaint.
+
+### What warrants a second pair of eyes
+
+- The process CPU delta includes the entire QEMU process and capture overhead. Elapsed TSC ticks include preemption. The verification pass is outside the copy and refresh intervals but can affect cache state. A temporary second mapping exercises invalidation, not a full window resize.
+
+### What should be done in the future
+
+- Keep the full-copy default pending larger interactive traces. Validate multiple damage rectangles on a page with separated changes before trading greater refresh traffic for fewer dirty pixels.
+
+### Code review instructions
+
+- Follow scripts/06-pixels/01-reproduction.md. Check scripts/06-pixels/probe.inc, the ext2 replacement in package.sh and the assertions in check.py. Compare events.csv content hashes across the four passes and check frames.csv for empty refresh calls on unchanged updates.
+
+### Technical details
+
+- Guest base-hw, Q35, KVM, two host vCPUs, 8192 MiB memfd, 1920 by 1080 VGA. Browser display 1024 by 932 content pixels at four bytes per pixel. The prepared Chromium engine was linked from local source-built objects. The executable uses the wb04 snapshot host and GENODE-010 response file. No production image, depot, source branch or shared script was modified.

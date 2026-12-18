@@ -152,4 +152,3 @@ extern "C" [[noreturn]] void run(seL4_BootInfo *bi) {
 }
 asm(".section .entry,\"ax\"\n.global _start\n_start:\n"
     "mov $client_stack_end, %rsp\ncall run\nud2\n.previous");
-

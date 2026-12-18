@@ -1,0 +1,27 @@
+TSC kHz 2803058 verified frames 64 settled page screenshots 24
+full1 live frames 6 written 22904832 read range 22904832 22904832 refresh calls 6 median first change ms 79.9185 aggregate QEMU CPU ms 640.0
+rows1 live frames 6 written 10080256 read range 35729408 55889920 refresh calls 6 median first change ms 165.899 aggregate QEMU CPU ms 1710.0
+rows2 live frames 6 written 10080256 read range 35729408 55889920 refresh calls 6 median first change ms 80.325 aggregate QEMU CPU ms 690.0
+full2 live frames 6 written 22904832 read range 22904832 22904832 refresh calls 6 median first change ms 77.2065 aggregate QEMU CPU ms 720.0
+Combined full writes 45809664 read lower 45809664 read upper 45809664 calls 12 rows refreshed 11184 median observation ms 48.028 77.803 QEMU cpu ms 1360.0
+full narrow median callback us 3370.715 median refresh us 157.132 median capture ms 42.08 80.799
+full disjoint median callback us 3507.096 median refresh us 265.572 median capture ms 40.694 77.803
+full scroll median callback us 3850.84 median refresh us 146.451 median capture ms 64.507 102.141
+full full-colour median callback us 2673.377 median refresh us 158.809 median capture ms 45.266 70.466
+full r callbacks 2 writes 7634944 spans [932, 932] copy+refresh us [2782, 2870]
+full 1 callbacks 2 writes 7634944 spans [932, 932] copy+refresh us [4743, 2886]
+full 2 callbacks 2 writes 7634944 spans [932, 932] copy+refresh us [3855, 2484]
+full 3 callbacks 2 writes 7634944 spans [932, 932] copy+refresh us [2558, 4456]
+full 4 callbacks 2 writes 7634944 spans [932, 932] copy+refresh us [3282, 4419]
+full 5 callbacks 2 writes 7634944 spans [932, 932] copy+refresh us [2259, 2565]
+Combined rows writes 20160512 read lower 71458816 read upper 111779840 calls 12 rows refreshed 7460 median observation ms 60.323 97.664 QEMU cpu ms 2400.0
+rows narrow median callback us 11661.416 median refresh us 3518.61 median capture ms 151.163 222.394
+rows disjoint median callback us 4460.957 median refresh us 131.272 median capture ms 63.562 100.452
+rows scroll median callback us 4369.902 median refresh us 332.854 median capture ms 59.511 94.665
+rows full-colour median callback us 5595.241 median refresh us 191.841 median capture ms 90.298 148.771
+rows r callbacks 2 writes 7634944 spans [932, 932] copy+refresh us [9452, 3129]
+rows 1 callbacks 2 writes 8192 spans [1, 1] copy+refresh us [28039, 3478]
+rows 2 callbacks 2 writes 8192 spans [1, 1] copy+refresh us [19277, 4046]
+rows 3 callbacks 2 writes 16384 spans [932, 932] copy+refresh us [5740, 3182]
+rows 4 callbacks 2 writes 4857856 spans [932, 932] copy+refresh us [4994, 3745]
+rows 5 callbacks 2 writes 7634944 spans [932, 932] copy+refresh us [5178, 6012]

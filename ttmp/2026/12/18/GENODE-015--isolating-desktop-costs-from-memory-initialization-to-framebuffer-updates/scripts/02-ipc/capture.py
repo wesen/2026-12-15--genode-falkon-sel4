@@ -64,4 +64,3 @@ with path.open('xb') as out, subprocess.Popen(args,stdin=subprocess.DEVNULL,stdo
     finally:
         timer.cancel()
         vm.terminate()
-

@@ -277,3 +277,59 @@ Detailed build and investigation notes accompany both datasets in sources/02-ipc
 ### Technical details
 
 - 101 groups of 1,025 measured pairs per boot. Genode reports per-operation totals divided by 97 iterations for each primitive.
+
+## Step 5: Follow the browser executable and measure two guest workloads
+
+Four base-hw boots varied cached_fs_rom packet capacity with the same 41-file desktop manifest. Three boots exercised real V8 snapshots in the monitor service. A separate browser ran both presentation modes on the same fixture. The package helper updates one named executable in a private image and reads it back.
+
+See sources/06-pixels/diary.txt for the graphics build, failed framebuffer experiment and verification procedure. Also removed three trailing blank lines identified by git diff --check in the IPC sources.
+
+### Prompt Context
+
+**User prompt** — See Step 2.
+
+**Assistant interpretation** — Implement the measurement plan in task order and retain reproducible controls.
+
+**Inferred user intent** — Determine what makes desktop development slow and identify changes supported by measurements.
+
+**Commit (code)** — 032774e (kernel and component benchmarks), application probes in this commit
+
+### What I did
+
+- Paired normal and half-sized file-system packets in reverse order, logged QMP block counters and traced guest transfer stages. Used a private V8 service for cold and warm controls. Exercised the compiled guest presentation callback.
+
+### Why
+
+- Separate delivery waits from memcpy, JS bootstrap from execution, and framebuffer writes from visible latency.
+
+### What worked
+
+- All transfers copied 203,114,448 bytes. The 328,540-byte snapshot restored twice in every boot and every checked call returned 32,640. All 24 settled captures matched the corresponding reference state.
+
+### What didn't work
+
+- An unrestricted sel4 to hw replacement changed a path and selected an uninstrumented server. Restricted substitution to repository and kernel fields and checked the binary marker. A guest run field collided with the database name, so the exporter uses script_run. The first framebuffer readback replaced the buffer and faulted. Reused its existing capability instead.
+
+### What I learned
+
+- Packet acknowledgement accounted for 95.16–98.56% of the guest fill. The warmed built-in path beat both restores on median measured initialization. Row selection reduced writes 56% but raised reads.
+
+### What was tricky to build
+
+- Serial arrival and guest TSC brackets differ. Read the QMP boundaries and guest fractions separately. No guest reported a second browser request in this series.
+
+### What warrants a second pair of eyes
+
+- The first selective pass experienced substantial host pressure. Snapshot order is fixed. Neither treatment justifies a default change.
+
+### What should be done in the future
+
+- Measure the file-system queue below cached_fs_rom and the first executable mappings. Test cold snapshot boot in separate processes before shipping a custom blob.
+
+### Code review instructions
+
+- Compare sources/04-rom/identity.txt with the two staging records. Inspect scripts/05-v8/startup.inc and scripts/06-pixels/01-reproduction.md. Verified deploy.h is clean and QEMU has exited.
+
+### Technical details
+
+- Kept the normal server, built-in V8 startup and full updates in the development image. Only the private image packer accepts the additional Tcl hook.

@@ -1,0 +1,81 @@
+TSC 2803058 kHz / APIC 7814 kHz
+TSC 2803058 kHz / APIC 7814 kHz
+[init -> runtime -> browser] PXL 1 live 0 0 932 4096 932 60 932 7613651 1327730 0
+[init -> runtime -> browser] PXL 2 live 0 0 932 4096 932 60 932 1126946 328149 0
+[init -> runtime -> browser] PXL 3 live 0 0 932 4096 932 60 932 6628282 1588981 0
+[init -> runtime -> browser] PXL 4 live 0 0 932 4096 932 60 932 9879112 1772272 0
+[init -> runtime -> browser] PXL 5 live 0 0 932 4096 932 60 932 2094026 552370 0
+[init -> runtime -> browser] probe nav=1 timing_ms ready=72 finish=110 dom=299 paint=-1 onload=301 stop=303 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> browser] PXL 6 live 0 0 932 4096 932 60 932 11007429 399608 0
+[init -> runtime -> browser] PXL mode 0
+[init -> runtime -> browser] PXL 7 live 0 0 932 4096 932 60 932 8230182 315777 0
+[init -> runtime -> browser] PXL 8 live 0 0 932 4096 932 60 932 9881106 383258 0
+[init -> runtime -> browser] PXL 9 live 0 0 932 4096 932 60 932 7303909 494841 0
+[init -> runtime -> browser] PXL 10 live 0 0 932 4096 932 60 932 12402108 891510 0
+[init -> runtime -> browser] PXL 11 live 0 0 932 4096 932 60 932 10352120 453632 0
+[init -> runtime -> browser] PXL 12 live 0 0 932 4096 932 60 932 6787043 382477 0
+[init -> runtime -> browser] PXL 13 live 0 0 932 4096 932 60 932 8943169 257435 0
+[init -> runtime -> browser] PXL 14 live 0 0 932 4096 932 60 932 5837494 493559 0
+[init -> runtime -> browser] PXL 15 remap 0 0 932 4096 932 60 932 5393783 1026656 0
+[init -> runtime -> browser] PXL 16 same 0 0 932 4096 932 60 932 4120017 444395 0
+[init -> runtime -> browser] PXL 17 first 0 0 932 4096 932 60 932 2888661 626665 0
+[init -> runtime -> browser] PXL 18 last 0 0 932 4096 932 60 932 2734476 891200 0
+[init -> runtime -> browser] PXL 19 disjoint 0 0 932 4096 932 60 932 2651386 811916 0
+[init -> runtime -> browser] PXL 20 scroll 0 0 932 4096 932 60 932 3774765 568892 0
+[init -> runtime -> browser] PXL 21 all 0 0 932 4096 932 60 932 5022043 412101 0
+[init -> runtime -> browser] PXL 22 restore 0 0 932 4096 932 60 932 3643116 408686 0
+[init -> runtime -> browser] PXL replay done
+[init -> runtime -> browser] PXL mode 1
+[init -> runtime -> browser] PXL 23 live 1 0 932 4096 932 60 932 8687937 339391 0
+[init -> runtime -> browser] PXL 24 live 1 1 932 4096 932 60 932 10225264 416066 0
+[init -> runtime -> browser] PXL 25 live 1 1 932 4096 932 60 932 24794850 1699275 0
+[init -> runtime -> browser] PXL 26 live 1 1 932 4096 1 60 1 59314299 19280415 0
+[init -> runtime -> browser] PXL 27 live 1 1 932 4096 1 991 1 19512413 34522564 0
+[init -> runtime -> browser] PXL 28 live 1 1 932 4096 2 60 932 15738266 351996 0
+[init -> runtime -> browser] PXL 29 live 1 1 932 4096 593 60 932 12751279 1248535 0
+[init -> runtime -> browser] PXL 30 live 1 1 932 4096 932 60 932 14076615 438407 0
+[init -> runtime -> browser] PXL 31 remap 1 0 932 4096 932 60 932 4131192 20529356 0
+[init -> runtime -> browser] PXL 32 same 1 1 932 4096 0 0 0 6230031 128 0
+[init -> runtime -> browser] PXL 33 first 1 1 932 4096 1 60 1 4118293 302244 0
+[init -> runtime -> browser] PXL 34 last 1 1 932 4096 1 991 1 4433764 534543 0
+[init -> runtime -> browser] PXL 35 disjoint 1 1 932 4096 2 60 932 7032214 1542250 0
+[init -> runtime -> browser] PXL 36 scroll 1 1 932 4096 32 146 46 7233296 387241 0
+[init -> runtime -> browser] PXL 37 all 1 1 932 4096 932 60 932 2816419 805523 0
+[init -> runtime -> browser] PXL 38 restore 1 1 932 4096 932 60 932 1909291 355952 0
+[init -> runtime -> browser] PXL replay done
+[init -> runtime -> browser] PXL mode 1
+[init -> runtime -> browser] PXL 39 live 1 0 932 4096 932 60 932 5721689 307018 0
+[init -> runtime -> browser] PXL 40 live 1 1 932 4096 932 60 932 7352684 290577 0
+[init -> runtime -> browser] PXL 41 live 1 1 932 4096 932 60 932 8455614 314823 0
+[init -> runtime -> browser] PXL 42 live 1 1 932 4096 1 60 1 9537450 211433 0
+[init -> runtime -> browser] PXL 43 live 1 1 932 4096 1 991 1 10894954 445322 0
+[init -> runtime -> browser] PXL 44 live 1 1 932 4096 2 60 932 8534451 383929 0
+[init -> runtime -> browser] PXL 45 live 1 1 932 4096 593 60 932 9880877 617486 0
+[init -> runtime -> browser] PXL 46 live 1 1 932 4096 932 60 932 16215469 637080 0
+[init -> runtime -> browser] PXL 47 remap 1 0 932 4096 932 60 932 7341299 321569 0
+[init -> runtime -> browser] PXL 48 same 1 1 932 4096 0 0 0 9357672 300 0
+[init -> runtime -> browser] PXL 49 first 1 1 932 4096 1 60 1 13268446 590217 0
+[init -> runtime -> browser] PXL 50 last 1 1 932 4096 1 991 1 9420230 470917 0
+[init -> runtime -> browser] PXL 51 disjoint 1 1 932 4096 2 60 932 10138814 468262 0
+[init -> runtime -> browser] PXL 52 scroll 1 1 932 4096 32 146 46 9279851 430144 0
+[init -> runtime -> browser] PXL 53 all 1 1 932 4096 932 60 932 3830636 319101 0
+[init -> runtime -> browser] PXL 54 restore 1 1 932 4096 932 60 932 1806632 341928 0
+[init -> runtime -> browser] PXL replay done
+[init -> runtime -> browser] PXL mode 0
+[init -> runtime -> browser] PXL 55 live 0 0 932 4096 932 60 932 12871932 419308 0
+[init -> runtime -> browser] PXL 56 live 0 0 932 4096 932 60 932 7563877 348828 0
+[init -> runtime -> browser] PXL 57 live 0 0 932 4096 932 60 932 7648970 396743 0
+[init -> runtime -> browser] PXL 58 live 0 0 932 4096 932 60 932 7663599 427265 0
+[init -> runtime -> browser] PXL 59 live 0 0 932 4096 932 60 932 6643404 320005 0
+[init -> runtime -> browser] PXL 60 live 0 0 932 4096 932 60 932 11385312 1106353 0
+[init -> runtime -> browser] PXL 61 live 0 0 932 4096 932 60 932 11824069 563586 0
+[init -> runtime -> browser] PXL 62 live 0 0 932 4096 932 60 932 6854617 333896 0
+[init -> runtime -> browser] PXL 63 remap 0 0 932 4096 932 60 932 4193428 211570 0
+[init -> runtime -> browser] PXL 64 same 0 0 932 4096 932 60 932 1891525 339888 0
+[init -> runtime -> browser] PXL 65 first 0 0 932 4096 932 60 932 1888496 255879 0
+[init -> runtime -> browser] PXL 66 last 0 0 932 4096 932 60 932 2548507 15339687 0
+[init -> runtime -> browser] PXL 67 disjoint 0 0 932 4096 932 60 932 1984446 268095 0
+[init -> runtime -> browser] PXL 68 scroll 0 0 932 4096 932 60 932 1954411 325426 0
+[init -> runtime -> browser] PXL 69 all 0 0 932 4096 932 60 932 1982271 357612 0
+[init -> runtime -> browser] PXL 70 restore 0 0 932 4096 932 60 932 3304219 299651 0
+[init -> runtime -> browser] PXL replay done

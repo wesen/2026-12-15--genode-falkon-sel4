@@ -42,4 +42,3 @@ for phase in sorted({row[-1] for row in summary}):
         a,b = [median(row[i] for row in summary if row[1]==kind and row[-1]==phase)
                for kind in ('ref','trial')]
         print(phase, label, round(a,6), round(b,6), 'ratio',round(a/b,2) if b else None)
-
