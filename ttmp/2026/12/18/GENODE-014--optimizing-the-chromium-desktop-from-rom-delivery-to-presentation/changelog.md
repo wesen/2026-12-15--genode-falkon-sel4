@@ -27,3 +27,7 @@ Measure the visible menu and qualify compiler and framebuffer experiments
 ## 2026-12-18
 
 Document the official Sculpt comparison and isolation boundaries
+
+## 2026-12-18
+
+5f2394d makes the source-built base-hw desktop primary. Three boots reached both frames and a fourth loaded example.org. See GENODE-015 for the ordered follow-up and implementation diary.
