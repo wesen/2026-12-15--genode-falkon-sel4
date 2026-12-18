@@ -6,6 +6,8 @@ The primary development target is Sculpt on base-hw. From the prepared lab, run 
 
 Run `~/code/others/sculpt-lab/try-atlas` for the [Atlas HTML window manager](ttmp/2026/12/18/GENODE-019--html-window-manager-for-independent-genode-applications/design-doc/02-atlas-in-sculpt-window-management-with-blink-and-independent-genode-views.md). Press F12, click Atlas, type `ske` and press Enter to draw in Sketch. Drag its striped corner to resize. The menu restores running applications. Restart the disposable guest to bring back a closed client.
 
+Choose [Components](ttmp/2026/12/18/GENODE-020--live-sculpt-components-in-atlas/index.md) in Atlas to follow service dependencies and inspect live RAM and capability counts. Type a name and press Enter. Escape returns to the desktop.
+
 | Invocation | Target |
 |---|---|
 | `try-web` | base-hw desktop |

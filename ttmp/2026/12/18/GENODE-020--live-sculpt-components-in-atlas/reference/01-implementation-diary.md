@@ -1,0 +1,95 @@
+---
+Title: Implementation diary
+Ticket: GENODE-020
+Status: active
+Topics:
+    - genode
+DocType: reference
+Intent: long-term
+Owners: []
+RelatedFiles:
+    - Path: repo://genode/repos/gems/experiments/desktop_shell/src/app/desktop_shell/main.cc
+      Note: ROM delivery to Blink
+    - Path: repo://genode/repos/gems/experiments/desktop_shell/ui/components.tsx
+      Note: Inspector controls and graph
+    - Path: repo://genode/repos/gems/src/app/sculpt_manager/main.cc
+      Note: Sculpt projection
+    - Path: repo://ttmp/2026/12/18/GENODE-020--live-sculpt-components-in-atlas/sources/view20-wm.png
+      Note: Guest evidence
+ExternalSources: []
+Summary: Inspecting Sculpt routes and counters inside the Atlas desktop.
+LastUpdated: 2026-12-18T17:33:11.513830711-05:00
+WhatFor: Review component inspection and the USB boot trials.
+WhenToUse: When extending or reproducing the component view.
+---
+
+# Implementation diary
+
+## Step 1: Use Sculpt's own dependency model in a read-only Atlas view
+
+I added a Components control to the desktop while keeping the original system manager reachable with F12. The normal guest reported 42 children. I selected the window manager, visited Web through a client link, filtered on Atlas and verified Escape returned focus to the previous application.
+
+The original graph remains especially useful as a recovery surface if the shell disappears. Atlas has no controls for reconfiguration. It projects only dependency names and per-child resource usage into the desktop document.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> what is it good for? can we have atlas render that in html with a nice UI?
+
+**Follow-ups (verbatim)**
+
+> is draw one of our apps?
+
+> do we have HTML + JS v8 apps?
+
+> ok, I get some weird UI blits when moving windows around, I guess none of this has opengl or so, right?
+
+> so the next step to running this on baremetal would be what?
+
+**Assistant interpretation** — Make the system inspectable from the desktop and explain the ownership of graphics, applications and the physical boot path.
+
+**Inferred user intent** — Give the user a practical way to read component connections and RAM accounting while running the desktop.
+
+**Commit (code)** — Genode `dd382ac` exposes the report and `0ebdac6` implements the document and tests.
+
+### What I did
+
+- Read the manager's `Runtime_config::for_each_dependency` and original PD accounting fields and used both in `_report_components`. Only the filtered projection is published via `model_fs_report` as `child/atlas_components`. The shell consumes a read-only ROM. Its callback enters Blink only while the view is open. Added a searchable, paged two-sided inspector to the existing React/Redux document.
+
+### Why
+
+- Routing the full boot configuration to the desktop would disclose payloads unrelated to component inspection. A separate topology parser could disagree with Sculpt's route filtering. The built-in model covers direct child dependencies and hardware while omitting selected ambient services.
+
+### What worked
+
+- `node` resolved all requested lucide icons. `pnpm run check` passed. `node test.mjs` exercised search, paging, changing counters, duplicate destinations, opening, closing and restoration of client focus. GENODE-019's `04-build.sh relink`, `04-build.sh ui` and `05-pack.sh` produced the current native shell, local document and base-hw image. The preexisting lab Blink archive and Web, Folio and service packages were reused. The separate clean GENODE-016 compile had stopped at `lock_unsafe.h:31:3: error: uninitialized const member` and was not used.
+- `bash scripts/01-refresh.sh view20` installed the final asset in a private copy. `bash scripts/02-replay.sh view20` captured the four guest states from the same 2-vCPU, 8 GiB, 1920 × 1080 KVM profile. Browser PD usage of 735,465,472 bytes rounds to 701.4 MiB. Frame 15 restored focus 3. The installed `atlas-hw.img` matches the tested image and the previous file survives as `atlas-hw-019.img`.
+
+### What didn't work
+
+- The first `bash 05-pack.sh` in the 019 scripts directory reported `Sculpt::Main::_components_report’ should be initialized in the member initialization list` under `-Werror=effc++`. Explicit `{ }` initialization fixed the build. The native report and UI worked together on the first guest. I changed the opening selection from Web to wm after comparing their visible connections.
+
+### What I learned
+
+- Graph edges describe configured dependencies, not a record of IPC traffic. A child can have multiple routes to one provider. Display each destination once. Sketch is native. Folio and Atlas use separate Blink documents, and the service components have their own V8 heaps.
+
+### What was tricky to build
+
+- Publish the projection without forwarding service labels or deployment content. Input focus needs to return to the active window when the inspector closes. Asynchronous reports must not reopen it. A late update is ignored when the inspector is absent.
+
+### What warrants a second pair of eyes
+
+- Check publication overhead and update frequency. The shell still paints into a shared front buffer. `blink/renderer/document.cc` wraps pixels with Skia, clears and plays back the paint record. Web disables GL and GPU compositing. The user-reported drag artifacts were not reproduced or attributed to one confirmed cause.
+
+### What should be done in the future
+
+- Instrument window moves at paint, placement and display refresh to distinguish partial frames, latency and dirty rectangles. Use a separate test for physical PC compatibility.
+
+### Code review instructions
+
+- Compare `view20-wm.png` and `view20-web.png` with the labels in `sculpt/deploy/atlas`. Inspect the projection in `sculpt_manager/main.cc`, its routing in `leitzentrale/default` and `option/atlas_wm`, and `desktop_shell/ui/components.tsx`. Run `node test.mjs` after building the UI.
+
+### Technical details
+
+- Each graph column holds eight 80-pixel rows in the 640-pixel body. The directory holds thirteen 60-pixel rows. Four pages covered the 42 runtime children. Full raw build output and VM serial logs are in the ignored ticket directory `sources/local`.

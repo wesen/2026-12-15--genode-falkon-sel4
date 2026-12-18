@@ -1,0 +1,18 @@
+[init -> runtime -> shell] DESK frame=1 registry=1 focus=0 layers=1
+[init -> runtime -> shell] DESK mounted folio id=2
+[init -> runtime -> shell] DESK frame=2 registry=2 focus=2 layers=4
+[init -> runtime -> shell] DESK frame=3 registry=3 focus=2 layers=4
+[init -> runtime -> shell] DESK mounted web id=3
+[init -> runtime -> shell] DESK frame=4 registry=4 focus=3 layers=7
+[init -> runtime -> leitzentrale -> manager] duo browser bytes=735465472 caps=204
+[init -> runtime -> shell] DESK frame=5 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=6 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=7 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=8 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=9 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=10 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=11 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=12 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=13 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=14 registry=4 focus=0 layers=8
+[init -> runtime -> shell] DESK frame=15 registry=4 focus=3 layers=7

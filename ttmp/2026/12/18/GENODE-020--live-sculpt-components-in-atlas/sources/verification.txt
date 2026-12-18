@@ -1,0 +1,5 @@
+Components button { x: 1537.171875, y: 6, width: 129.453125, height: 30 }
+PASS inspector navigation, deduplication, paging, filtering, live counters and focus restoration
+PASS measured geometry, search, drag, minimize, restore, resize, removal, new identity
+9e967898acbf3ced0ae3984e888036807a4e12363c699153edee2d9f4ba181ca  depot/lab/raw/desktop_shell/local/index.html
+458a158cca7c165ae570ef31ee9a54cbdbb1e3e2eae528e0466edc96fd1a84ba  /dev/shm/desk19/updated.img
