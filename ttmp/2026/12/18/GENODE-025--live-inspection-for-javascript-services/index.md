@@ -1,7 +1,7 @@
 ---
 Title: Live inspection for JavaScript services
 Ticket: GENODE-025
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "Tracing a save from HTTP to SQLite and back"
-LastUpdated: 2026-12-18T18:34:57.785143156-05:00
+Summary: Tracing a save from HTTP to SQLite and back
+LastUpdated: 2026-12-18T19:15:53.022821522-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -28,3 +28,5 @@ Read the [intern guide](design-doc/01-tracing-a-save-from-http-to-sqlite-and-bac
 - [GENODE-023](../GENODE-023--serving-http-with-v8-on-sculpt/index.md) — Serving HTTP with V8 on Sculpt
 - [GENODE-024](../GENODE-024--multi-client-notes-on-atlas-and-http/index.md) — Multi-client Notes on Atlas and HTTP
 - [GENODE-025](../GENODE-025--live-inspection-for-javascript-services/index.md) — Live inspection for JavaScript services
+
+[Measured implementation report](design-doc/02-measuring-a-notebook-save-across-v8-and-sqlite.md) · [Public source](https://github.com/wesen/sculpt-lab/tree/0d17a8eb40776c253f83ef1b46f41d690a227ff3) · Vault commit 8853a6f

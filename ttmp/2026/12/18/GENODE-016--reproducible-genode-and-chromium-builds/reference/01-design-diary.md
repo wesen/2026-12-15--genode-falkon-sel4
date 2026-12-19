@@ -275,3 +275,57 @@ See the continuing clean build request in step 4.
 ### Technical details
 
 - Logs are under sources/local/browser16{e,f,g,h}.out.
+
+## Step 6: Resume the browser build through the component resource dependencies
+
+The independent full browser compile passed the previously blocked objects. The notebook experiments continue to use the already linked standalone Blink archive.
+
+### Prompt Context
+
+See the continuing build request in step 4.
+
+**Assistant interpretation** — Make the fixes part of the isolated source graph and leave the desktop compiling through distcc.
+
+**Inferred user intent** — Make compiler failures reproducible from the tracked overlay.
+
+**Commit (code)** — Genode 0bcd653, 9aa7c27, 54ff68a, 0c30e81 and 2cad207
+
+### What I did
+
+- Ran browser16h through browser16m. Added the UUID-first overload for heterogeneous unordered lookups, explicit integer and optional headers, and the missing download type and translation resources.
+
+### Why
+
+- libstdc++ instantiates the predicate with the lookup key as the first argument. Qt had commented out several GRIT parts while the full browser still referenced their IDs.
+
+### What worked
+
+- The isolated tree verifier accepted the patch copies. The compilation moved past the failing translation units into content and device code.
+
+### What didn't work
+
+- The first uuid_index.h patch failed patch --dry-run --fuzz=0 due to unbalanced context. Recut it around the final brace. The later IDR failures required restoring the GRIT entries for the existing files.
+
+### What I learned
+
+- The generated download_file_types.pb file existed. Its GRIT part was absent from the selected manifest.
+
+### What was tricky to build
+
+- Patch files are inputs to the source verification and need to agree with the bootstrap copy. Kept the resource edits together in scripts/distiller.patch.
+
+### What warrants a second pair of eyes
+
+- Check the generated resource identifiers and pack when this separate build links.
+
+### What should be done in the future
+
+- Continue the independent clean browser run. No completed clean browser link is claimed here.
+
+### Code review instructions
+
+- Review scripts/02-bootstrap.sh and 06-check-source.py together. Compare the script patches with genode/repos/gems/experiments/blink/patches/components.
+
+### Technical details
+
+- At the last sample browser16m was compiling device/fido objects. Ninja graph counts change after regeneration. Do not sum progress counts from different invocations.
