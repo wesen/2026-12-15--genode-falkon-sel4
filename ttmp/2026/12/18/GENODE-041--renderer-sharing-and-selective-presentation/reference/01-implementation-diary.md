@@ -145,3 +145,68 @@ After all six guide uploads completed, I changed the native window and the pool'
 
 - Host fixture used g++ with C++20 and -O2. The two validators compile the same pool.cc with and without BLINK_WINDOW_POOL. The Linux virtual interval is anonymous and only pages touched by bzero need writable backing.
 - The twelve paired display samples alternate order. Frame dimensions are 800 by 768, with 3,200 bytes in a packed row. The host tests compare all destination bytes after every presentation.
+
+## Step 3: Check the integrated desktop and publish the complete report
+
+The integrated GENODE-036 guest booted the relinked native window on base-hw under KVM. The guest operator exercised the original five graphical applications and deployed a sixth counter inside the running system. I preserved the presentation and pool records from those six clients, the raw child state from the operator and three unmodified screenshots. The full article is in the design-doc folder and in the Obsidian vault.
+
+### Prompt Context
+
+**User prompt** — See the opening request for the report after each ticket, screenshots, textbook prose and the vault commit.
+
+**Assistant interpretation** — Reconcile allocator snapshots, process accounting, copy coverage, submitted rectangles and measured time, preserving negative results and raw evidence.
+
+**Inferred user intent** — Determine whether the technique is worth extending to the rest of the desktop and make the analysis reproducible.
+
+**Commit (code)** — Native 6aece81, host tests and relink 65bb81a, vault d9fdafa. The coordinating agent owns the repository pushes.
+
+### What I did
+
+- Read GENODE-036's integrated image build log, screen captures and operator report. The image included the local source-built Chromium document archive through the relinked executable. The image check covered 28 ELF files and depot paths for Qt. The log recorded successful Fleet readback and image digest 585eccf76b05.
+- Selected the PRESENT and PA records from the first 1,007 lines of desk36.serial through the twelfth frame and second pool snapshot of the final measured client. Stripped carriage returns. The excerpt contains the entire first sequence for all six clients and excludes later replacements.
+- Extracted the report field from the operator inspect JSON. Used Monitor's existing TypeScript parser in the Node measurement script. A synthetic sequence verified grouping by client and a test with a skipped sequence number produced the expected assertion. The final script requires twelve frames and both allocator snapshots for every selected client.
+- Reprocessed the evidence with the script, compared output with the saved measurements and independently checked timing extrema and medians in Python.
+- Checked the three original images visually. Verified all image references and compared the article body with the corresponding docmgr document after normalizing the relative asset directories.
+
+### Why
+
+- A reduction in allocated backing and a reduction in the reported memory of the whole window are different hypotheses. Separate observations allow a reviewer to identify the cost that changed.
+- Limiting the input to a single lifetime prevents hot replacements from being counted as a continuation of the same document.
+
+### What worked
+
+- The six windows reported 72 presentations and 34 unchanged frames. Measured logical copies were 27,059,200 bytes against 176,947,200 bytes of full-image area. Submitted rectangles covered 47,344,000 byte equivalents.
+- Each initial window backed 7.5 MiB in its regular pool against a 10 MiB whole-policy model for the same occupied superpages. The additional surface cost 2.34375 MiB per window before overhead.
+- The 69,809-byte vault article includes two architecture diagrams, three guest captures, the negative results, code excerpts, reproducible commands and source references.
+
+### What didn't work
+
+- The five earlier client names together used 717.80859375 MiB and 775 caps in the new report, compared with 712.2109375 MiB and 719 caps in GENODE-035. This workload failed to demonstrate a total RAM saving. The package versions, other children and user actions differ between samples.
+- The slowest publication interval, 24,366 microseconds, belonged to unchanged Tasks frame 11 with no framebuffer copy or refresh. The instrumentation cannot separate scheduling from comparison cost. The data do not establish a visible latency improvement.
+
+### What I learned
+
+- On Monitor frame 8, 36 changed rows spanned a 549-row rectangle. A policy that minimizes writes can still request considerably more work from the compositor than the changed area requires.
+
+### What was tricky to build
+
+- Each native process starts numbering at one. The measurement script joins events using the component prefix, validates both products in the backing record, verifies that the first frame invalidates the entire image and retains unchanged frames in the denominator.
+
+### What warrants a second pair of eyes
+
+- The guest counterfactual uses the actual live page population at a single presentation. The old policy might have reached a different population at a given wall-clock time. The full-image comparison is a measure of area, not physical memory bus traffic.
+- The images capture separate Monitor refreshes. Their visible totals differ from the operator snapshot used in the comparison.
+
+### What should be done in the future
+
+- Attribute the larger allocations outside the regular pool. Repeat the same input trace with identical packages under both policies and sample thread CPU time and visible output.
+
+### Code review instructions
+
+- Read the result tables in sections 10 and 11 of the completed report. Run the two commands in section 12 from the source checkout. The diff against sources/measured.txt should be empty.
+- Check sources/presentation.txt alongside scripts/measure.mjs and review the console and monitor screenshots for the deployed counter.
+
+### Technical details
+
+- x86-64 base-hw, QEMU/KVM, two virtual CPUs, 12,288 MiB memfd. Original guest captures are 1,920 × 1,080. The Studio client buffers are 800 × 768.
+- Vault commit d9fdafa contains only the article and three named image assets. No unrelated vault changes were staged.
