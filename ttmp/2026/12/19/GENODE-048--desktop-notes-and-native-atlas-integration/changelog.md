@@ -5,3 +5,5 @@
 - Initial workspace created
 
 - Delivered the Desktop Notes intern guide to /ai/2026/12/19/GENODE-048 and verified the remote listing.
+
+- Built the original Slop page and actor in `9a37265`. Verified repeated starts, input, quick activation, counts and deletion in a host browser with native Records.
