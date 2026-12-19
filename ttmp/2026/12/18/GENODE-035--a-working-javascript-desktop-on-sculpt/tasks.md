@@ -1,0 +1,7 @@
+# Tasks
+
+## TODO
+- [x] Write and upload the intern guide <!-- t:u0ki -->
+- [ ] Connect Fleet and native storage, observation and deployment APIs <!-- t:je3u -->
+- [ ] Implement Notebook, Tasks, Files, Monitor, web, indexer and Console <!-- t:fd3w -->
+- [ ] Validate the running desktop, persistence, live changes and evidence <!-- t:7tzl -->
