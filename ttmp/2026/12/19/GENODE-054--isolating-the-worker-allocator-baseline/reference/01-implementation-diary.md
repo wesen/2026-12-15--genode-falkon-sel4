@@ -7,7 +7,13 @@ Topics:
 DocType: reference
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/19/GENODE-054--isolating-the-worker-allocator-baseline/scripts/01-libc.sh
+      Note: Rebuild the two libc variants
+    - Path: repo://ttmp/2026/12/19/GENODE-054--isolating-the-worker-allocator-baseline/scripts/02-disk.sh
+      Note: Route the library only to the workers
+    - Path: repo://ttmp/2026/12/19/GENODE-054--isolating-the-worker-allocator-baseline/scripts/03-compare.py
+      Note: Pair worker and engine counters
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-19T18:15:30.86345375-05:00
