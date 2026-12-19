@@ -267,3 +267,65 @@ I verified the normal desktop, the pressure workload and an uninstrumented build
 ### Technical details
 
 - These are two-vCPU base-hw KVM observations. 384 MiB of virtual ranges used 2.5 MiB of code backing, with 2,480 KiB accessible and 80 KiB in the allocated units outside accessible pages.
+
+## Step 5: Trace first-frame allocations to their callers
+
+I added stack capture after three native RAM requests and retained the existing libc hooks. I also built a zoomable, byte-weighted flame graph into the Observatory allocation view.
+
+**Additional user prompt (verbatim)**
+
+> can you track allocations down to the source code / stackframes and make some kind of flamegraph or so?
+
+> when you say mmap, is that libc mmap?
+
+> does mmap limit us in the memory semantics / hinder us from better utilization techniques?
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Preserve the allocation origin, guest launch and source line for real successful requests.
+
+**Inferred user intent** — Explain where memory goes and which mapping paths constrain sparse backing.
+
+**Commit (code)** — The instrumentation and viewer are in the commit containing this entry. The guest baseline remains `5b671e3`.
+
+### What I did
+
+- Probed addr2line on the retained stack51 ELF. Confirmed missing line tables. Probed -g1 on the Gin object, then compiled ten private translation units. Patched the existing diagnostic build to sample pool grants, sparse code units and the private raster. Replayed the two-vCPU desktop as flame52 and checked the packaged digest before symbolizing.
+
+### Why
+
+- The anonymous branch of repos/libports/src/lib/libc/file_operations.cc allocates and zeroes the page-aligned length. It also rejects MAP_FIXED. The direct paths use RAM dataspaces. Their sizes require independent counters.
+
+### What worked
+
+- All 482 records across seven launches passed sequence and count checks. For the first six launches, the graph contains 415 requests and 206 distinct labeled paths. Verified 42.828 MiB anonymous, 102.594 MiB file, 46.5 MiB native pool, 16.663 MiB raster and 2.5 MiB sparse code. Rechecked the previous stack51 recording. Playwright tested zoom, selection, keyboard focus, epoch changes and a 390 pixel viewport.
+
+### What didn't work
+
+- The 18-PC serial record truncated 373 of 415 outer chains. Four cache calls lack a line number. The deferred symbolizer did not start through the tmux watcher. I reran scripts/08-symbolize.py directly after the recorder reported PASS.
+
+### What I learned
+
+- 411 requests include at least one source line. The biggest file site maps ICU data. Six successful requests total 61.336 MiB, with no implication about physical duplication or retention.
+
+### What was tricky to build
+
+- Every logged code offset belongs to the image under test. For optimized inline frames, file and line identify the compiler mapping of the call instruction, which can differ from the allocation expression.
+
+### What warrants a second pair of eyes
+
+- Check that no mapping is added to its backing twice. The separate graph modes count cumulative successful requests. A native pool chunk is charged to the path that first needed it. Other clients of the chunk do not get a new record.
+
+### What should be done in the future
+
+- Extend the trace beyond a single log record and include the missing cache and HTML parser units in a second controlled build.
+
+### Code review instructions
+
+- From the roots described in the guide use GENODE-052/14-lines.py then GENODE-051/04-build.sh flame and 05-capture.sh flame52 flame. Follow with 08-symbolize.py flame52 flame and GENODE-052/17-export-stacks.py --verify-guest. Build GENODE-013/scripts/console with pnpm run build and run GENODE-052/16-flame.mjs 8749 flame52.
+
+### Technical details
+
+- The proof image SHA-256 was 340ad53b492b0009fe365abf29317cec3418faa0f9b9e12db48f78ec912c2e84. Logs, ELF files and disk images stay private. The CSV uses tags 0 file, 1 anonymous, 2 pool, 3 code, 4 raster. Folded weights count bytes.

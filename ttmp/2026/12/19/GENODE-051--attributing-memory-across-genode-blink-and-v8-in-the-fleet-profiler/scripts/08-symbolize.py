@@ -19,7 +19,7 @@ from server import files, read
 name = sys.argv[1]
 path = files()[name]
 variant = sys.argv[2] if len(sys.argv)>2 else "stack"
-assert variant in ("stack","half")
+assert variant in ("stack","half","flame")
 elf = local/(variant+".elf")
 summary = read(path, "summary", {})
 assert summary["status"] == "recorded"
@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory(dir=local) as tmp:
                  if row.endswith("/blink_window")]
     assert digest(target) == expected
 
-request = re.compile(r"MAPTRACE i=(\d+) n=(\d+) a=([01]) cut=([01])((?: [\da-fA-F]{1,8})*)")
+request = re.compile(r"MAPTRACE i=(\d+) n=(\d+) a=([0-4]) cut=([01])((?: [\da-fA-F]{1,8})*)")
 done = re.compile(r"MAPTRACE captured=(\d+) total=(\d+)")
 rows = []
 complete = {}
@@ -65,6 +65,18 @@ with sqlite3.connect(path.as_uri()+"?mode=ro",uri=True) as db:
                              anonymous=int(m[3]),truncated=int(m[4]),
                              pcs=[int(x,16) for x in m[5].split()]))
 
+def source_frame(symbol, location):
+    if variant != "flame" or "??" in location or not re.search(r":[1-9]\d*\b",location):
+        return symbol
+    path = location.split(" (discriminator")[0]
+    for marker, root in [("/tree/","chromium/"),("/repos/","repos/"),("/out/gen/","gen/")]:
+        if marker in path:
+            path = root + path.split(marker,1)[1]
+            break
+    if path.startswith("/"):
+        path = Path(path).name
+    return symbol+" @ "+path
+
 def symbolize(offsets):
     text = subprocess.check_output(["nm","-n",elf],text=True)
     base = int(re.search(r"^([a-f0-9]+) \w _prog_img_beg$",text,re.M)[1],16)
@@ -74,7 +86,7 @@ def symbolize(offsets):
     for block in re.split(r"(?m)^0x",text)[1:]:
         addr,*fields = block.splitlines()
         assert len(fields)%2==0
-        symbols[int(addr,16)-base] = [s for s in fields[::2] if s != "??"]
+        symbols[int(addr,16)-base] = [source_frame(s,loc) for s,loc in zip(fields[::2],fields[1::2]) if s != "??"]
     return symbols
 
 assert rows and complete and len(complete)==7
@@ -87,17 +99,28 @@ for row in rows:
 for (child,epoch),(logged,total) in complete.items():
     group = [r for r in rows if (r["name"],r["epoch"])==(child,epoch)]
     assert [r["idx"] for r in group] == list(range(logged)) and logged == total
-    print(child,epoch,logged,"maps",sum(r["truncated"] for r in group),"truncated")
+    print(child,epoch,logged,"requests",sum(r["truncated"] for r in group),"truncated")
     print("largest",max(group,key=lambda r:r["bytes"])["bytes"])
 print("\n".join(max(rows,key=lambda r:r["bytes"])["frames"])[:2100])
-with (out/("mapping-stacks.csv" if variant=="stack" else "half-mapping-stacks.csv")).open("w",newline="") as f:
-    writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
+dest = out/("mapping-stacks.csv" if variant=="stack" else "half-mapping-stacks.csv")
+if variant=="flame":
+    dest = next(here.parents[1].glob("GENODE-052--*"))/"sources/flame-stacks.csv"
+with dest.open("w",newline="") as f:
+    cols = list(rows[0])
+    if variant=="flame":
+        cols[cols.index("anonymous")]="tag"
+    writer=csv.DictWriter(f,fieldnames=cols,lineterminator="\n")
     writer.writeheader()
     for r in rows:
-        writer.writerow(dict(r,frames=json.dumps(r["frames"],separators=(",",":"))))
+        record=dict(r,frames=json.dumps(r["frames"],separators=(",",":")))
+        if variant=="flame":
+            record["tag"]=record.pop("anonymous")
+        writer.writerow(record)
 # Offline analysis only. Preserve the recorder's raw events and use a single transaction.
 with sqlite3.connect(path) as db:
     db.execute("BEGIN")
+    # The a field is a source tag. 0 and 1 designate file and anonymous
+    # mmap. Native probes 2..4 are decoded by the Observatory reader.
     db.execute("""CREATE TABLE IF NOT EXISTS fleet_map_stacks(
         event_id INTEGER PRIMARY KEY REFERENCES events(id),name TEXT,epoch INTEGER,idx INTEGER,
         bytes INTEGER,anonymous INTEGER,truncated INTEGER,frames TEXT)""")

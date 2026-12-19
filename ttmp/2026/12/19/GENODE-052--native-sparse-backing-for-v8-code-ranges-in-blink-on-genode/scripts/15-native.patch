@@ -1,0 +1,40 @@
+--- a/repos/gems/experiments/blink/src/app/blink_window/main.cc
++++ b/repos/gems/experiments/blink/src/app/blink_window/main.cc
+@@ -31,2 +31,2 @@
+-    bool anonymous, truncated;
+-    void capture(size_t len, int flags) {
++    unsigned anonymous; bool truncated;
++    void capture(size_t len, int flags, unsigned kind = 0) {
+@@ -34 +34 @@
+-        anonymous = (flags & MAP_ANON) != 0;
++        anonymous = kind ? kind : unsigned((flags & MAP_ANON) != 0);
+@@ -49 +49,2 @@
+-static Stack_trace traces[86];
++// Add up to 26 PA chunks, five code units and one raster for this fixture.
++static Stack_trace traces[86 + 26 + 5 + 1];
+@@ -74,0 +76,7 @@
++}
++
++extern "C" __attribute__((noinline)) void probe_native(unsigned kind, unsigned long len)
++{
++    if (!probe_env) return;
++    unsigned const i = __atomic_fetch_add(&trace_count, 1U, __ATOMIC_RELAXED);
++    if (i < sizeof(traces)/sizeof(traces[0])) traces[i].capture(len, 0, kind);
+@@ -349 +357 @@
+-        if (studio) raster.construct(env.ram(), env.rm(), bytes);
++        if (studio) { raster.construct(env.ram(), env.rm(), bytes); probe_native(4, bytes); }
+--- a/repos/gems/experiments/blink/pool/pool.cc
++++ b/repos/gems/experiments/blink/pool/pool.cc
+@@ -2,0 +3 @@
++extern "C" void probe_native(unsigned, unsigned long);
+@@ -85 +86 @@
+-                [&] (auto const &cap) { ds = cap; }, [] (auto) { });
++                [&] (auto const &cap) { ds = cap; probe_native(2, CHUNK); }, [] (auto) { });
+--- a/repos/gems/experiments/blink/pool/code_range.h
++++ b/repos/gems/experiments/blink/pool/code_range.h
+@@ -112,0 +113 @@
++            probe_native(3, UNIT);
+--- a/repos/gems/experiments/blink/src/app/blink_window/target.mk
++++ b/repos/gems/experiments/blink/src/app/blink_window/target.mk
+@@ -13,0 +14 @@
++CC_OPT_pool += -fno-omit-frame-pointer
