@@ -26,7 +26,7 @@ try {
  const flame=graph.locator('.av-fire')
  const cells=flame.locator('button')
  const shot=async name=>{await graph.screenshot({path:join(dir,name+'.png')})}
- for (const mode of ['Anonymous mmap','File mmap',...(run==='flame52'?['Native RAM']:[])]) {
+ for (const mode of ['Anonymous mmap','File mmap',...(run!=='stack51'?['Native RAM']:[])]) {
   await button(mode).click()
   const result=await cells.evaluateAll(items=>items.map(b=>[b.ariaLabel,b.style.bottom,b.style.width]))
   const width=result.reduce((sum,[,bottom,percent])=>sum+(bottom==='23px'?parseFloat(percent):0),0)
@@ -35,17 +35,36 @@ try {
   console.log(run,mode,result.length,result[0][0],result.filter(r=>r[0].includes(' @ ')).length,'locations')
   if(mode==='Anonymous mmap')await shot(run+'-anonymous')
   if(mode==='Native RAM')await shot(run+'-native')
+  if(mode==='File mmap')await shot(run+'-file')
   const frame=flame.locator('button').nth(1)
   await frame.click()
   assert.equal(await button('Reset zoom').isEnabled(),true)
   await button('Up one level').click()
   assert.equal(await button('Reset zoom').isEnabled(),false)
-  if (run==='flame52') {
+  if (run!=='stack51') {
    const target=flame.locator('button[aria-label*=" @ "]').first()
    await target.focus()
    assert.match(await graph.locator('.av-read').innerText(),/\.[a-z]+:[1-9]/)
    await target.press('Enter')
    await button('Reset zoom').click()
+  }
+ }
+ if(run!=='stack51'){
+  const search=p.getByLabel('Filter stacks')
+  await search.fill('no-such-allocation')
+  await graph.getByText(/No matching calls/).waitFor()
+  await search.fill('code_range.h')
+  await graph.locator('.match').first().waitFor()
+  await graph.locator('.match').first().focus()
+  assert.match(await graph.locator('.av-read').innerText(),/code_range.h/)
+  await shot(run+'-source')
+  await search.fill('')
+  if(run==='deep52'){
+    await button('Show nearest 18').click()
+    await button('Show full stacks').click()
+    await search.fill('html_document_parser.cc')
+    await graph.locator('.match').first().focus()
+    await shot(run+'-parser')
   }
  }
  await button('tasks allocation').click()

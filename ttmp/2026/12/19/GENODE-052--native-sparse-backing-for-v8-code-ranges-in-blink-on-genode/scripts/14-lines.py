@@ -6,6 +6,10 @@ import subprocess, shlex,sys
 out = Path(__file__).resolve().parents[1]/"sources/local/lines"
 out.mkdir(parents=True,exist_ok=True)
 targets = ["gin/gin/v8_platform_page_allocator","base/base/base_jumbo_36",
+           "base/base/base_jumbo_42",
+           "third_party/blink/renderer/core/core_hot/core_hot_jumbo_2",
+           "third_party/blink/renderer/core/core_hot/core_hot_jumbo_3",
+           "third_party/blink/renderer/core/core/core_jumbo_58",
            "base/allocator/partition_allocator/src/partition_alloc/allocator_core/page_allocator",
            "skia/skia/SkOSFile_posix","third_party/freetype/freetype_source/ftsystem",
            "third_party/fontconfig/fontconfig/fccache",

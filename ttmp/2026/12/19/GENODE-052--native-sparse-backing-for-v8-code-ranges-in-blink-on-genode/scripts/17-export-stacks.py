@@ -11,8 +11,10 @@ out=here.parent/"sources"
 sys.path.insert(0,str(next(here.parents[2].glob("18/GENODE-013--*/scripts/console"))))
 from allocations import describe_request
 
+run=sys.argv[1]
+assert run in ("flame52","deep52")
 groups=defaultdict(list)
-with (out/"flame-stacks.csv").open() as f:
+with (out/(run+"-stacks.csv")).open() as f:
     for line in csv.DictReader(f):
         tag=int(line.pop("tag"))
         rec=describe_request(dict(line,anonymous=tag))
@@ -23,7 +25,7 @@ assert len(groups)==7 and sum(name=="tasks_ui" for name,epoch in groups)==2
 # The compact CSV, folded stacks and Tap events are reproducible without the DB.
 if "--verify-guest" in sys.argv:
     from server import files, read
-    data=read(files()["flame52"],"allocations",{})
+    data=read(files()[run],"allocations",{})
     full=next(r for r in data["samples"] if r["label"]=="full")
     active={(c["name"],c["epoch"]) for c in full["children"] if c["binary"]=="blink_window"}
     assert active==set(sorted(groups,key=lambda k:k[1])[:-1])
@@ -45,12 +47,17 @@ folded=Counter()
 events=[]
 sources=Counter()
 def emit(kind,**fields):
-    events.append(json.dumps(dict(type="flame."+kind,run="flame52",data=fields),separators=(",",":")))
+    events.append(json.dumps(dict(type="flame."+kind,run=run,data=fields),separators=(",",":")))
 
+viewer={}
 for (name,epoch),calls in sorted(groups.items()):
     if name=="tasks_ui" and epoch!=min(e for n,e in groups if n==name):
         continue
     app=name.removesuffix("_ui")
+    if "--viewer" in sys.argv:
+        viewer[app]=[dict(site=c["site"],origin=c["origin"],bytes=int(c["bytes"]),
+                          truncated=int(c["truncated"]),chain=c["chain"]) for c in calls]
+        continue
     for c in calls:
         amount=int(c["bytes"])
         lane=c["origin"] if c["origin"].endswith("mmap") else "Native RAM"
@@ -65,9 +72,12 @@ for (name,epoch),calls in sorted(groups.items()):
         path=[app,lane,c["site"],*chain]
         folded[";".join(f.replace(";",",").replace("\n"," ") for f in path)]+=amount
     print(app,epoch,len(calls),"requests",sum(int(c["truncated"]) for c in calls),"depth limited")
+if "--viewer" in sys.argv:
+    print(json.dumps(viewer,separators=(",",":")))
+    sys.exit(0)
 assert sum(folded.values())==sum(sources.values())
-(out/"flame52.ndjson").write_text("\n".join(events)+"\n")
-(out/"flame52.folded").write_text("".join(f"{path} {n}\n" for path,n in sorted(folded.items())))
+(out/(run+".ndjson")).write_text("\n".join(events)+"\n")
+(out/(run+".folded")).write_text("".join(f"{path} {n}\n" for path,n in sorted(folded.items())))
 print(len(events),"requests,",len(folded),"distinct paths")
 for key,value in sorted(sources.items()):
     print(key,value,"bytes",round(value/2**20,4),"MiB")

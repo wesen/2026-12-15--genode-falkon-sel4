@@ -19,3 +19,11 @@ Published sparse code backing, lifetime checks, a release boot, and the per-wind
 ## 2026-12-19
 
 Verified release and pressure runs, published explanatory Tap panels and pushed the illustrated report to go-go-parc at 92a84c2.
+
+## 2026-12-19
+
+Verified 411 deeper first-frame stacks, published the React graph and Tap board, measured ELF placement and pushed both reports to go-go-parc.
+
+## 2026-12-19
+
+Ticket closed

@@ -329,3 +329,63 @@ I added stack capture after three native RAM requests and retained the existing 
 ### Technical details
 
 - The proof image SHA-256 was 340ad53b492b0009fe365abf29317cec3418faa0f9b9e12db48f78ec912c2e84. Logs, ELF files and disk images stay private. The CSV uses tags 0 file, 1 anonymous, 2 pool, 3 code, 4 raster. Folded weights count bytes.
+
+## Step 6: Recover outer callers and measure the private ELF copies
+
+The second recording resolves lines for the parser, character data and discardable cache. The additional frames identify Blink call paths which reached native RAM allocation. I also measured the release ELF sections to answer the follow-up questions.
+
+**Additional user prompts (verbatim)**
+
+> how much work would it be to replace libc memory stuff entirely out of our system? would that help us reduce memory usage / duplicated use?
+
+> what sharing would benefit us the most, then?
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Find a sharing opportunity whose cost can be checked against this build and graph.
+
+**Inferred user intent** — Prioritize memory savings while keeping independent graphical services.
+
+**Commit (code)** — Initial graph `acd834c`, published report `1e85636`, public source `b3170bb`, go-go-parc articles `92a84c2` and `19dd755`.
+
+### What I did
+
+- Compiled four additional objects with DWARF line tables and emitted MAPMORE continuations in the post-presentation dump. Rebuilt the fixture, verified its readback, restored the ordinary release and replayed it as deep52. Reassembled packets in 08-symbolize.py. Verified the source graph, search, zoom, reset, keyboard focus, launch selection and narrow viewport. Published the live table, coverage and heat map and added a separate article with three screenshots.
+
+### Why
+
+- The first measurement ran out of outer frames in 373 calls. Identifying the subsystem that triggered an expansion is more useful than a graph limited to arena internals.
+
+### What worked
+
+- deep52 recorded 478 requests across seven launches. The six initial launches account for 411 requests, 267 distinct paths and 21,605 displayed frames with 7,343 locations. All 411 have a line. Only one reached the depth cap. Rechecked all seven independent counters. The parser filter identifies twenty native pool chunks in Relay. Tap accepted 415 and 411 events, and all eight panels on allocation-stacks v3 passed. The renderer tested each application and both captures.
+
+### What didn't work
+
+- Tap grouped the first heat map by the event source column instead of the allocation origin. The result had six cells, misleadingly labeled as raster. I changed the SQL alias to route and added a check for the 29 nonempty window/origin combinations. Desktop Notes never needed a code unit in either startup trace.
+
+### What I learned
+
+- The staged binaries import both libc heap and mapping functions. The loader copies writable segments, including exception tables with zero relocation targets. The measured 66.2 MiB across Fleet is a possible saving. No loader change or exception tests have been performed.
+
+### What was tricky to build
+
+- Full chains can exceed a viewport. Compact mode shows the closest 18 symbolized frames. Filtering uses the whole chain and expands it. The matching percentage uses the original lane byte count. The offline file reuses the React component after a minimal esbuild in-memory bundle probe returned one output. I tested it without network access for all six windows.
+
+### What warrants a second pair of eyes
+
+- Check the allocation tags, packet completeness and per-epoch grouping. Confirm ELF segment layout and dynamic targets in sources/writable-elf.txt before considering relocation of unwind tables.
+
+### What should be done in the future
+
+- Try a local linker layout for read-only unwind metadata, then test exceptions across DSOs and remeasure Fleet. Establish actual resource sharing with VFS backing IDs.
+
+### Code review instructions
+
+- Read design-doc/03. From the prepared checkout run scripts/20-allocator-imports.sh and scripts/21-writable-elf.py. From the public copy run scripts/17-export-stacks.py deep52 and scripts/19-offline.mjs deep52 --test. The scripts are under this ticket. Open the console on 8749 or compare detail values on the allocation-stacks Tap board.
+
+### Technical details
+
+- Deep diagnostic image SHA-256 478e07f603d90062dbe69c04267abef0629e1e736581a33df9054ff79b495967. The earlier instrumented executable and image are archived in GENODE-051/sources/local/short52. The release digest is unchanged. I used a 14-object private line build and seven 18-PC packets per slot, verified against the size bound. No machine addresses are present in the CSV or the Tap payload.

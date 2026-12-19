@@ -43,7 +43,9 @@ with tempfile.TemporaryDirectory(dir=local) as tmp:
                  if row.endswith("/blink_window")]
     assert digest(target) == expected
 
-request = re.compile(r"MAPTRACE i=(\d+) n=(\d+) a=([0-4]) cut=([01])((?: [\da-fA-F]{1,8})*)")
+request = re.compile(r"MAPTRACE i=(\d+) n=(\d+) a=([0-4]) cut=([01])(?: d=(\d+))?((?: [\da-fA-F]{1,8})*)")
+more = re.compile(r"MAPMORE i=(\d+) from=(\d+) depth=(\d+)((?: [\da-fA-F]{1,8})+)")
+pending = {}
 done = re.compile(r"MAPTRACE captured=(\d+) total=(\d+)")
 rows = []
 complete = {}
@@ -52,18 +54,33 @@ with sqlite3.connect(path.as_uri()+"?mode=ro",uri=True) as db:
         SELECT e.id,e.component,l.epoch,e.line FROM events e JOIN fleet_launch l
           ON e.component=l.app || '_ui' AND e.us >= l.start_us
          AND (l.retired_us IS NULL OR e.us<l.retired_us)
-        WHERE e.line GLOB '*] MAPTRACE *' ORDER BY e.id"""):
+        WHERE e.line GLOB '*] MAPTRACE *' OR e.line GLOB '*] MAPMORE *' ORDER BY e.id"""):
         header, _, body = line.partition("] ")
         assert header == "[init -> runtime -> fleet -> " + child
-        if m := done.fullmatch(body):
+        if m := more.fullmatch(body):
+            key=child,epoch,int(m[1])
+            depth,pcs=pending[key]
+            assert int(m[2])==len(pcs) and int(m[3])==depth
+            pcs.extend(int(x,16) for x in m[4].split())
+            assert len(pcs)<=depth
+            if len(pcs)==depth:
+                del pending[key]
+        elif m := done.fullmatch(body):
             complete[child,epoch] = tuple(map(int,m.groups()))
         else:
             m = request.fullmatch(body)
             if not m:
                 raise ValueError("malformed trace event "+str(event))
+            pcs=[int(x,16) for x in m[6].split()]
+            if m[5]:
+                depth=int(m[5])
+                assert len(pcs)<=depth
+                if len(pcs)<depth:
+                    pending[child,epoch,int(m[1])]=depth,pcs
             rows.append(dict(event_id=event,name=child,epoch=epoch,idx=int(m[1]),bytes=int(m[2]),
                              anonymous=int(m[3]),truncated=int(m[4]),
-                             pcs=[int(x,16) for x in m[5].split()]))
+                             pcs=pcs))
+assert not pending, "missing MAPMORE continuation"
 
 def source_frame(symbol, location):
     if variant != "flame" or "??" in location or not re.search(r":[1-9]\d*\b",location):
@@ -104,7 +121,7 @@ for (child,epoch),(logged,total) in complete.items():
 print("\n".join(max(rows,key=lambda r:r["bytes"])["frames"])[:2100])
 dest = out/("mapping-stacks.csv" if variant=="stack" else "half-mapping-stacks.csv")
 if variant=="flame":
-    dest = next(here.parents[1].glob("GENODE-052--*"))/"sources/flame-stacks.csv"
+    dest = next(here.parents[1].glob("GENODE-052--*"))/"sources"/(name+"-stacks.csv")
 with dest.open("w",newline="") as f:
     cols = list(rows[0])
     if variant=="flame":

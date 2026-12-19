@@ -102,3 +102,11 @@
 .av-read small{display:block;font:12px var(--mono);margin-top:5px;color:var(--sub)}
 .av-flame .foot{line-height:1.6}
 @media(max-width:620px){.av-modes button{font-size:11px;padding:6px}.av-read>div:first-child{flex-basis:100%}.av-read>div+div{text-align:left}}
+
+.av-viewport{max-height:64vh;overflow-y:auto;display:flex;flex-direction:column-reverse}
+.av-fire{flex-shrink:0}
+.av-fire button.match{background:#f1be70;color:#332313}
+.av-nav input{padding:7px 10px;border:1px solid #d7dcd6;border-radius:7px;font-size:12px;width:190px}
+.av-nav button[aria-pressed]{color:var(--green);background:#eff4f1}
+.av-flame .av-nav strong{font-size:15px}
+.av-read code{white-space:normal}
