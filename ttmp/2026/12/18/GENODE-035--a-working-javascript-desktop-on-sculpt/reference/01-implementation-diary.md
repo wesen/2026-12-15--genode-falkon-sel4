@@ -89,3 +89,59 @@ I traced the earlier five-child experiment through the package compiler, broker,
 ### Technical details
 
 - The 4,288 MiB child plan uses seven 64 MiB workers and five 768 MiB views. Source-built standalone V8 and existing Blink artifacts are the intended inputs.
+
+## Step 2: Add the Fleet interfaces and isolate the native build
+
+The reMarkable cloud accepted the guide before implementation. I reused the two existing worker control sessions and the records component's filesystem. The first native build exposed an include problem, and a second pass revealed a more important initialization-order defect.
+
+I kept the first disk separate from the corrected build. The packer temporarily edits the existing Sculpt manager source and restores it from its EXIT trap. The application commit deliberately excludes that transient edit.
+
+### Prompt Context
+
+See [the original request](#step-1-plan-the-desktop).
+
+**Assistant interpretation** — Build and exercise the seven applications in one running guest.
+
+**Inferred user intent** — Make the standalone V8 desktop useful for writing, inspection and live development.
+
+**Commit (code)** — `ada42e0` — Give Fleet workers scheduled work, directory inspection and staged operator releases. Ticket guide `b431c2e`.
+
+### What I did
+
+- Added the one-shot V8 alarm in services/include/agent.h, the Files-only directory request in database.h, and observe, stage and apply operations. A Console request identifies a previously staged version. The manager repeats the normal release checks. Monitor gets observations without deployment rights.
+
+### Why
+
+- The normal operator reload already implements prepare, catalog update and activation. Reusing it prevents the in-guest and host paths from diverging. A scheduled turn allows Notebook to acknowledge a durable write while the indexer is offline.
+
+### What worked
+
+- remarquee upload bundle returned `OK: uploaded GENODE-035 Seven cooperating applications on Sculpt.pdf -> /ai/2026/12/18/GENODE-035`. scripts/03-host.sh passed the C++ storage fixture, actual Fleet bundle tests and pnpm run check. The original seven package builds ranged from 992 to 7,543 bytes.
+
+### What didn't work
+
+- `bash GENODE-021--*/scripts/01-build.sh studio stage` failed at store.o in libc/sys/types.h:393 with `error: conversion from ‘dev_t’ {aka ‘long long unsigned int’} to ‘int’ may change value [-Werror=conversion]`. Localized a diagnostic pragma around sys/stat.h. The next build warned `‘*this.Services::Agent::env’ is used uninitialized [-Wuninitialized]`. Moved alarm after env and heap in member declaration order.
+
+### What I learned
+
+- An incremental build can accept the old object if a header is edited during compilation. The first main.o timestamp was later than my correction, but the compiler had read the previous source. A warning-free no-op make was insufficient evidence.
+
+### What was tricky to build
+
+- Touched agent.h after compilation ended, then queued a clean dependency rebuild and distinct desktop35 image. The earlier desk35 image must not be used. Use scripts/01-build.sh from the corrected checkout.
+
+### What warrants a second pair of eyes
+
+- Check the derived label in Database::run and the restricted manager operations. A staged release is volatile. The administrator controls the identities that get installed.
+
+### What should be done in the future
+
+- Qualify the timer, mount, capability margin, HTTP client and real native views inside the guest.
+
+### Code review instructions
+
+- Inspect ada42e0 and the two scripts under this ticket. Compare the original control session routes with the added reserved identities.
+
+### Technical details
+
+- The guest uses the existing standalone V8 source archive and the prior Blink build. The first pass used two make jobs. Logs are under sources/local including native35.txt, native35b.txt, check35.txt and repack.txt.
