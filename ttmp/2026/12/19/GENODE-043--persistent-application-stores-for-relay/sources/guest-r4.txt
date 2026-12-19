@@ -1,0 +1,8 @@
+r4, first run
+[init -> runtime -> fleet -> relay_ui] blink G043 write docs=2 image=true revisions=2 units=9000
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=10 done
+[init -> runtime -> fleet -> relay_ui] blink G046 pdf ok revision=5 units=4792 ms=161
+[init -> runtime -> fleet -> relay_ui] blink G046 png ok revision=6 units=366 ms=68
+r4, second boot on the same disk
+[init -> runtime -> fleet -> relay_ui] blink G045 restore messages=10 branches=2 widget=true doc=true
+[init -> runtime -> fleet -> relay_ui] blink G043 restore docs=2 image=true revisions=2 units=9000

@@ -188,3 +188,59 @@ See Step 1 for the user request.
 ### Technical details
 
 - The probe stores a synthetic image and 3,000 repetitions of a three-unit Unicode string in a dedicated collection called `probe43`. To verify restoration the second run opens the same collection, reads the image from SQLite, and checks both file revisions.
+
+## Step 4: Verify private assets after a cold boot and publish the report
+
+The r4 image ran the targeted store exercise before the generated application and dashboard tests. Its second startup read a private image and two versions of a file from the preserved volume. The article combines this observation with the earlier r3 workbench exercise and the host rollback test.
+
+### Prompt Context
+
+See Step 1 for the user request.
+
+**Assistant interpretation** — Implement the private store milestone for Relay on Genode.
+
+**Inferred user intent** — Preserve the existing workbench and its data as a native desktop application, with reproducible evidence.
+
+**Commit (code)** — `d064482` in `go-go-parc`
+
+### What I did
+
+- Read `r4.serial` and `r4b.serial` in the integrated image ticket. Kept only the relevant selected lines in `sources/guest-r4.txt`. Wrote an illustrated technical report in the ticket and copied the full body with relative assets into the research vault.
+
+### Why
+
+- The r3 exercise verified chat and document persistence, while the new script compares a known image, Unicode text and two file revisions. Tracking both cases rules out treating a recovered title as proof that the full payload was recovered.
+
+### What worked
+
+- Both boots reported `docs=2 image=true revisions=2 units=9000`. The stored image reference resolved to the original PNG data URL. PDF and PNG export diagnostics in GENODE-046 also completed after the direct byte path was installed. Report YAML, relative image files and identical body text after normalizing asset paths all passed validation.
+
+### What didn't work
+
+- The original test and the new test used different transcript lengths. The additional dashboard proposal in r4 added one more user and assistant pair. Recording only the final count would have hidden that change to the exercise.
+
+### What I learned
+
+- The revised probes verify text and exact data URL comparison across a genuine guest restart. The native test harness still covers forced SQLite rollback, which the guest diagnostic avoids.
+
+### What was tricky to build
+
+- The operating system controls the lifetime of the worker, renderer and native storage service. Reusing the guest disk while starting those processes fresh makes the evidence different from browser reload alone.
+
+### What warrants a second pair of eyes
+
+- The direct data URL test demonstrates asset storage. Native file selection and decoding every possible image format are outside this result.
+
+### What should be done in the future
+
+- Measure collection query costs and image cache memory under larger workspaces. Crash consistency at arbitrary points during disk writes would require another experiment.
+
+### Code review instructions
+
+- Compare `sources/guest-r3.txt` and `sources/guest-r4.txt` with `scripts/probe.js`. The report includes the test scope, status conversion, database schema and the boundaries between individual atomic calls and independent workbench updates.
+
+### Technical details
+
+- The Obsidian path is `Research/2026/12/19/ARTICLE - GENODE-043 - Restoring Relay conversations through private SQLite stores on Sculpt.md`. The vault change is scoped to this article and two frames, with the push coordinated by the lead agent.
+
+`docmgr ticket close --ticket GENODE-043` completed. `docmgr doctor --ticket GENODE-043 --stale-after 30` reported that all checks passed.
