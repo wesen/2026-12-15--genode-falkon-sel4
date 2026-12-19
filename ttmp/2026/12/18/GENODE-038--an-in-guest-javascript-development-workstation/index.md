@@ -1,7 +1,7 @@
 ---
 Title: An in-guest JavaScript development workstation
 Ticket: GENODE-038
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "An in-guest JavaScript development workstation"
-LastUpdated: 2026-12-18T21:33:39.419391679-05:00
+Summary: An in-guest JavaScript development workstation
+LastUpdated: 2026-12-18T22:01:55.183101628-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -25,3 +25,10 @@ An in-guest JavaScript development workstation. This milestone belongs to the co
 - [Implementation diary](reference/01-implementation-diary.md)
 - [Tasks](tasks.md)
 - [Changelog](changelog.md)
+
+- [Illustrated technical report](design-doc/02-editing-a-running-v8-service-and-its-blink-window-from-inside-sculpt.md)
+- [Test observations](sources/processes.txt)
+
+## Result
+
+Both source files were edited inside Sculpt. Release 2 kept the native pair during replacement and both stored source texts reopened after reboot.

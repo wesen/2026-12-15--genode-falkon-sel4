@@ -133,3 +133,59 @@ See Step 1 for the original user messages.
 ### Technical details
 
 - Both new and changed sources use check in fleet/policy.js. Only the destination executes the factory. Syntax checks alone do not prove a valid runtime interface.
+
+## Step 3: Replace both sources through PS/2 input and reopen them after shutdown
+
+I moved the new counter into the left column and left Console visible on the right. In the exploratory run I changed the increment from one to seven and added “plus” to the button text. The two reports retained worker ID 14 and window ID 15. The first malformed input gave a compiler error with no field name, so I labeled the service and view checks independently and repeated the experiment from a fresh disk.
+
+The recorded replay now follows the guide’s one-to-five sequence, starting with invalid service text before any successful run. I published the full technical account with five full-screen captures in the vault.
+
+### Prompt Context
+
+See Step 1 for the original user messages.
+
+**Assistant interpretation** — Implement and qualify An in-guest JavaScript development workstation as one of six coordinated milestones.
+
+**Inferred user intent** — Advance the standalone V8 desktop with measured guest behavior and a reusable intern guide.
+
+**Commit (code)** — f99ac4b, c78bd53, research 7fd3952, vault efed0d9
+
+### What I did
+
+- Wrote scripts/01-editor.py for keyboard and mouse replay. It sends no package commands. Wrote scripts/02-processes.py to extract paired child IDs and activation counters from the four boots. Verified the full report body and five assets in each destination.
+
+### Why
+
+- The view label and worker log are independent evidence of the source change. Native child IDs are needed to determine whether a restart occurred.
+
+### What worked
+
+- The final replay observed service.js · Invalid or unexpected token, then release 1 with value 1 and release 2 with value 5. After shutdown the Open action returned both edited bodies and the next click again produced 5.
+
+### What didn't work
+
+- The first replay path used parents[3] and failed with StopIteration before sending any input. I corrected it to parents[2] and reran it in tmux. The first diagnostic did not identify the field until the policy revision.
+
+### What I learned
+
+- Generation changed once for activation and again for the action. The execution epoch remained 9 throughout replacement. A fresh process later started at epoch 5 with release 2.
+
+### What was tricky to build
+
+- The direct execution comparison used a Tasks inspection for the initial child list. I extracted the two named child rows instead of treating the top-level Tasks epoch as the project epoch.
+
+### What warrants a second pair of eyes
+
+- Check that the editor issues only input actions after installation. The host fixture captures graph writes but does not emulate a complete SQLite installation. The guest restart supplies the persistence evidence.
+
+### What should be done in the future
+
+- Test throwing views and power loss between durable catalog update and activation. The present experiment demonstrates compatible successful updates and compilation rejection.
+
+### Code review instructions
+
+- Read the article, inspect sources/processes.txt, compare first-release.png and second-release.png, then check open-project.png and final-desktop.png for the reset closure and recovered source.
+
+### Technical details
+
+- The host fixture reopened a service containing 8192 three-byte characters. The SDK request occupied 25020 bytes. The 65536-byte channel limit applies to serialized envelopes, not a universal source character count.

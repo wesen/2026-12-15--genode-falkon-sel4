@@ -125,18 +125,18 @@ The application list and notification history come from the manager. The geometr
 | `repos/gems/experiments/desktop_shell/src/app/desktop_shell/main.cc` | Blink request callback, trusted native labels, present and flush |
 | `repos/gems/experiments/services/include/channel.h` | Client::send, response signal, lifetime of the shared buffer |
 | `repos/gems/experiments/workspace/studio/fleet/manager.js` | restore, describe, lifecycle, broker and catalog serialization |
-| `repos/gems/experiments/workspace/build.mjs` | Shell HTML bundling and the Studio build flag |
+| `repos/gems/experiments/workspace/build.mjs` | Shell HTML bundling and the Fleet build flag |
 
 The implementation contract should cover a desktop snapshot, lifecycle commands for installed IDs, save and restore preferences, and review of a staged candidate. The native path can distinguish a JSON desktop request from an existing HID resize request at the callback, before constructing a Genode Node. Dispatch the JSON only on the desktop channel. Return the response as a separate Blink event. Parse the application data as JSON and render labels as text.
 
 ## Laboratory procedure
 
-Use the prepared Genode source checkout. The shell UI already has React, Redux Toolkit, TypeScript and a Playwright fixture. The shared shell build has different entry modes. Compile the Studio document from the shell UI directory before staging the runtime. The native shell link uses the existing source-built Blink document archive.
+Use the prepared Genode source checkout. The shell UI already has React, Redux Toolkit, TypeScript and a Playwright fixture. The shared shell build has different entry modes. Compile the Fleet document from the shell UI directory before staging the runtime. The native shell link uses the existing source-built Blink document archive.
 
 ```sh
 cd repos/gems/experiments/desktop_shell/ui
 pnpm run check
-node ../../workspace/build.mjs Studio
+node ../../workspace/build.mjs Fleet
 ```
 
 Use the GENODE-019 relink script for native changes. Check the generated HID and stage the new shell before packing the Fleet profile. The preceding experiment caught a stale Blink binary during disk readback. A successful frontend build alone supplies no evidence about which executable or HTML reached the disk.

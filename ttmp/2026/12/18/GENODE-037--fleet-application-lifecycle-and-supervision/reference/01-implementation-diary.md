@@ -133,3 +133,59 @@ See Step 1 for the original user messages.
 ### Technical details
 
 - Six views at 704 MiB plus nine 64 MiB workers fit the 5 GiB allocation. The capability envelope is 6 × 2048 + 9 × 1024 + 1024 = 22528. The outer shell gives up the additional 2048.
+
+## Step 3: Start Web from an empty graph and observe two real exits
+
+I installed seven system packages and staged Monitor through the trusted socket. The first application start named only Web. Each missing provider reached receive before the next dependent began. The first controlled worker exit caused a replacement, the next removed the failed pair. I then attempted to uninstall the stopped worker and asked Fleet to start the installed Web application again.
+
+The second run repeated the failure sequence with the revised manager. I added a host fixture to cover graph failures that should never require starting a guest.
+
+### Prompt Context
+
+See Step 1 for the original user messages.
+
+**Assistant interpretation** — Implement and qualify Fleet application lifecycle and supervision as one of six coordinated milestones.
+
+**Inferred user intent** — Advance the standalone V8 desktop with measured guest behavior and a reusable intern guide.
+
+**Commit (code)** — 0536a04, c78bd53, research 7fd3952
+
+### What I did
+
+- Captured the startup and two exit sequences in sources/guest.txt. Ran scripts/01-manager.mjs against the actual policy and manager. Exercised the package review through Atlas rather than approving from the operator.
+
+### Why
+
+- Checking the graph, child report and broker observations separately lets the test distinguish a declaration from an actual ready worker.
+
+### What worked
+
+- Web caused Indexer, Notebook, Pulse and Tasks to start before it reached ready. Tasks went from epoch 4 to 10. The first exit and next ready messages were stamped 165340140 and 165659366 microseconds in the manager clock. The difference is 319.226 ms.
+
+### What didn't work
+
+- Uninstalling stopped Tasks returned “required by web”. This was the desired outcome. Restoring an already running consumer with start web caused Tasks to return at epoch 11. A previously untested same-version restage could also change the proposal a reviewer was looking at, so the revised manager rejects that replacement until decline.
+
+### What I learned
+
+- Package release, worker epoch and native child ID answer distinct questions. Automatic recovery keeps the release and changes the executing pair.
+
+### What was tricky to build
+
+- The two child names can each generate an exit report. The epoch check protects the replacement when an old report arrives. A new manual restart also runs dependency planning.
+
+### What warrants a second pair of eyes
+
+- Check the report parser against nested init output, including the _ui case. The automatic budget is one recovery per explicit start, without a time window.
+
+### What should be done in the future
+
+- Study hung workers and interrupted activations separately. The current supervisor reacts to an explicit exit.
+
+### Code review instructions
+
+- Run the manager fixture, then use GENODE-036 scripts/05-exercise.py with install and exit on a disposable image. GENODE-036 scripts/08-save.sh repeats the exit and dependent-removal test in the integrated sequence.
+
+### Technical details
+
+- The host fixture published no graph for a missing provider, missing method, cycle or over-budget graph. It also checked candidate identity, rejection by a non-Console worker, reserved project IDs and a multibyte source body.
