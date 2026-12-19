@@ -7,7 +7,11 @@ Topics:
 DocType: reference
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/19/GENODE-055--measure-running-javascript-services-and-displayed-blink-views/scripts/04-export.py
+      Note: Checkpoint selection by child and epoch
+    - Path: repo://ttmp/2026/12/19/GENODE-055--measure-running-javascript-services-and-displayed-blink-views/scripts/07-account.py
+      Note: Native allocation accounting
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-19T18:36:17.560646204-05:00
@@ -82,3 +86,57 @@ The first complete replay reported 4.16 MiB used across the eight running worker
 ### Technical details
 
 - Engine binaries are source builds. The alternative library is rebuilt from the cproc archive. The tests use the existing fixture in a two-vCPU base-hw guest. No live model credentials are involved.
+
+## Step 2: Trace backing costs after the first frame
+
+I compared the running isolate statistics with a separate core grant capture and allocator counters. The largest measured expense was the capacity of the six separate jemalloc instances.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Account for the difference between V8 used bytes and total protection-domain charges.
+
+**Inferred user intent** — Find which costs can be reduced without changing the applications.
+
+**Commit (code)** — Genode 958a5eb and research d3ac701, followed by the accounting and publication commit.
+
+### What I did
+
+- Matched the last six full-checkpoint UI readings with CAPACITY, PA, ANON and CODE_BACKED records. Compared page-rounded writable segment sizes and raster geometry with live core grants. Published the running-heaps dashboard in sculpt-mem.
+
+### Why
+
+- A heap reading cannot tell us who provides its backing. Additional native counters expose the cost of allocator policies and private writable pages.
+
+### What worked
+
+- The full capture accounted for 311.30 MiB of window charges including a 53.97 MiB residual. All ten data panels passed checks. The browser renderer visited all nine selections. The default launcher booted to Relay from a fresh overlay and the guest stopped cleanly.
+
+### What didn't work
+
+- A simple subtraction cannot assign JS objects to individual OS mappings. The direct call wrappers miss calls that do not pass through the executable link boundary.
+
+### What I learned
+
+- The six private ELF loads alone cost 69.94 MiB. Routing slabs into the windows saved 53.37 MiB in a separate experiment with comparable JS usage.
+
+### What was tricky to build
+
+- Matching a window by name alone would merge Tasks lifetimes. The test exercises ready times and retirement across launches.
+
+### What warrants a second pair of eyes
+
+- Check the grant ordinal assumptions in 07-account.py against any changed loader. Treat the residual as signed and inspect intersections before attributing it.
+
+### What should be done in the future
+
+- Stress the window allocator with longer editing, scrolling and repeated launches. Measure tail latency and determine which writable segments could be split.
+
+### Code review instructions
+
+- Run python3 -B on GENODE-049/scripts/02-test.py. All three tests passed. Review the aggregate rows in sources/native55-backing.ndjson and compare the two full desktop screenshots.
+
+### Technical details
+
+- Eight workers plus six views at full and repeat, seven workers plus five views at held. The added probes are compile-time options. The release seed uses the buffered template.
