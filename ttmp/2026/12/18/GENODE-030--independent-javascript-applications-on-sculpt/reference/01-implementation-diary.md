@@ -190,3 +190,59 @@ See [the original request](#step-1-establish-the-system-boundary).
 ### Technical details
 
 - V8 12.2.281.28 and the existing Blink source archive were linked into the lab hosts. The image checker covered 28 ELFs. The guest uses depot init and 12 GiB with two vCPUs. The independent GENODE-016 full-browser rebuild was running concurrently. No timing value is a controlled throughput benchmark.
+
+## Step 4: Publish the evidence and close the combined ticket
+
+I reconciled the first-run trace with the manager counters and the per-child reports, then published the narrative and the five frames. This step closes the combined GENODE-030 through GENODE-034 scope.
+
+The experiment remains available in the headless fleet30 guest. I repeated the read-only operator and HTTP checks after pushing the vault.
+
+### Prompt Context
+
+See [the original request](#step-1-establish-the-system-boundary).
+
+**Assistant interpretation** — Consolidate 030 through 034 and investigate the whole path from installation to resource observation.
+
+**Inferred user intent** — Support concurrent JavaScript applications with distinct process lifetimes in Sculpt.
+
+**Commit (code)** — `fe8cbb5` in the Genode checkout, `5427632` in wesen/sculpt-lab, `e077dff` in go-go-golems/go-go-parc.
+
+### What I did
+
+- Wrote the fifteen-section [report](../design-doc/02-running-independent-javascript-applications-on-sculpt-with-genode-init-v8-and-blink.md). Compared both Markdown bodies after normalizing the asset paths. Verified all five PNGs for both copies and used git cat-file against the public snapshot for all 37 linked code and evidence files.
+
+### Why
+
+- The lifecycle claims are easiest to review when the parent reports, serial log, method results, screenshot and independent HTTP response can be checked together. The distinction between assignment and use also matters when planning another window.
+
+### What worked
+
+- The vault push advanced main from 7174881 to e077dff. The repeated studio list showed Reader 1, Tally 2 and Tasks 1 ready. curl to http://127.0.0.1:8082/ returned total 8 and clicks 0. The unrelated vault files in the November 26 directory remained untracked.
+
+### What didn't work
+
+- Closing the ticket with docmgr set the metadata to complete but left the body line saying active. Updated the human-readable status and linked the report explicitly. The separate GENODE-016 clean build was still running, so I limited the build claim to the prepared artifacts in this test.
+
+### What I learned
+
+- The sum of the first four successful Tally dispatches was 120,399 µs. The 7,032 µs inner call is already inside Reader's 14,462 µs observation. Adding the two would count the same time twice. The 1,200 µs denied call ran in Reader and never entered Tally's profile.
+
+### What was tricky to build
+
+- An initial budget from the single-window Notebook package survived in the original design. I kept that history and recorded the superseding 3,072 capabilities per renderer in the index and report. Published source and the development checkout have different revision identifiers. The report points to the public overlay revision and the parent pins the Genode revision.
+
+### What warrants a second pair of eyes
+
+- Check sources/live.txt against section 11, then scripts/06-replay.py against section 10. Pay attention to the ordering of the HTTP sample, native view notification and screenshot. The 666 ms measurement ends at the view log.
+
+### What should be done in the future
+
+- Measure repeated calls by operation and investigate termination with a job outstanding before introducing retry behavior. The larger GENODE-035 desktop exercise remains separate.
+
+### Code review instructions
+
+- Read the intern guide for structure, then compare sources/baseline.txt, live.txt, restart.txt, stopped.txt and cold.txt with sources/evidence.txt. For code, begin in workspace/studio/fleet/manager.js and policy.js. For the article, inspect the six files in go-go-parc commit e077dff.
+
+### Technical details
+
+- The comparison counted 15,056 whitespace-delimited words including examples and references. The five selected child rows total 380.59 MiB and 519 used capabilities. This excludes the surrounding desktop. The original guide was accepted by reMarkable under /ai/2026/12/18/GENODE-030.
