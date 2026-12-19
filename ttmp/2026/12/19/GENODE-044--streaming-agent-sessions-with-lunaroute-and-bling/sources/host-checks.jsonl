@@ -1,0 +1,6 @@
+{"kind":"fixture","unicodeBytes":66000,"nested":{"model":"fixture/default","elapsedMs":3,"firstEventMs":1,"firstTextMs":3,"events":13,"textPatches":2,"reasoningPatches":0,"tools":1,"input":0,"output":0,"cached":0,"rounds":2,"status":"done"},"waits":["stopped","stopped"],"peak":21889,"ops":{"limits":1,"open":14,"fragment":19,"poll":17,"next":20,"send":13,"authorize":1,"result":1,"cancel":3}}
+{"kind":"authorized","elapsedMs":9355}
+{"kind":"fast","model":"lunaroute/glm-5.3-flash","elapsedMs":2077,"firstEventMs":191,"firstTextMs":2077,"events":13,"textPatches":2,"reasoningPatches":0,"tools":1,"input":362,"output":14,"cached":0,"rounds":2,"status":"done","returnedExpected":true}
+{"kind":"balanced","model":"lunaroute/deepseek-4.1-flash","elapsedMs":5845,"firstEventMs":4,"firstTextMs":5844,"events":18,"textPatches":1,"reasoningPatches":4,"tools":1,"input":156,"output":49,"cached":256,"rounds":2,"status":"done","returnedExpected":true}
+{"kind":"deep","model":"bling/q4","elapsedMs":1132,"firstEventMs":9,"firstTextMs":1132,"events":75,"textPatches":7,"reasoningPatches":53,"tools":1,"input":403,"output":76,"cached":0,"rounds":2,"status":"done","returnedExpected":true}
+{"kind":"bridge","mode":"600","denied":3,"cliList":"passed","inference":7,"events":7,"concurrentReplies":"matched","afterLock":"fresh"}
