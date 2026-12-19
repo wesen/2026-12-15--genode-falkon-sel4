@@ -1,7 +1,7 @@
 // Trusted examples only. There is no listener, networked model or host workspace.
 import assert from 'node:assert/strict'
-import {spawn} from 'node:child_process'
-import {readFileSync} from 'node:fs'
+import {spawn,execFileSync} from 'node:child_process'
+import {readFileSync,writeFileSync,mkdtempSync,globSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {resolve} from 'node:path'
 import {createInterface} from 'node:readline'
@@ -9,49 +9,68 @@ import {base,read,fixture} from './manager.mjs'
 
 const workspace = resolve(base,'workspace')
 const relay = resolve(workspace,'studio/relay')
-const slop = resolve(process.argv[3],'apps/relay')
-const app = path => readFileSync(resolve(slop,path),'utf8')
+const slop = resolve(process.argv[3])
+const out = resolve(process.argv[4])
+const directory = mkdtempSync(resolve(out,'rom-'))
 const example = readFileSync(new URL('observatory.html',import.meta.url),'utf8')
-const {chromium} = createRequire(resolve(workspace,'package.json'))('playwright-core')
+const probe = readFileSync(new URL('probe.js',import.meta.url),'utf8')
+  .replace('__OBSERVATORY_SOURCE__',()=>JSON.stringify(example).replaceAll('<','\\u003c'))
+writeFileSync(resolve(directory,'probe.js'),probe)
+execFileSync(process.execPath,[resolve(relay,'build.mjs'),slop,directory,resolve(directory,'probe.js')],{stdio:'inherit'})
+const [ticket] = globSync(resolve(import.meta.dirname,'../../GENODE-043--*'))
+const {records} = await import(resolve(ticket,'scripts/02-records.mjs'))
+const require = createRequire(resolve(workspace,'package.json'))
+const {chromium} = require('playwright-core')
+const {buildSync} = require('esbuild')
+const compiled = buildSync({entryPoints:[resolve(relay,'service.ts')],bundle:true,format:'cjs',write:false})
+const code = compiled.outputFiles[0].text
+const factory = new Function('module',code+'\nreturn module.exports.default')({})
+const db = records(resolve(ticket,'sources/local/records'),directory,'fleet -> relay -> call')
+await db.query(read('workspace/studio/relay/schema.sql'),{},true)
 const browser = await chromium.launch({executablePath:'/usr/bin/google-chrome'})
 const provider = spawn(process.execPath,[resolve(relay,'host/agent.mjs'),'--fixture'],{stdio:['pipe','pipe','inherit']})
 const lines = createInterface({input:provider.stdout})[Symbol.asyncIterator]()
 const f = fixture()
-const errors = []
+const errors = [], markers = []
 let requests = 0, maxBytes = 0
 try {
   const page = await browser.newPage({viewport:{width:850,height:570}})
   page.on('pageerror',e=>errors.push(e.message))
-  await page.exposeFunction('relayCall',async (channel,r)=>{
-    if (channel === 'agent') {
-      provider.stdin.write(JSON.stringify(r)+'\n')
-      return JSON.parse((await lines.next()).value)
+  page.on('console',m=>{if (m.type()==='error') console.error(m.text())})
+  const service = factory({
+    query: db.query,
+    compute: async r => {
+      requests++
+      maxBytes = Math.max(maxBytes,Buffer.byteLength(JSON.stringify({op:'relay',target:'compute',payload:r})))
+      // The manager harness owns a deterministic clock. Only the real guest
+      // has the native Timer service and must wait for the full deadline.
+      if (r.op === 'poll' && markers.at(-1) === 'G046 watchdog start') f.advance(10000000)
+      const value = await f.send(r)
+      if (r.op === 'start' && r.kind === 'task') f.runTask()
+      return value
+    },
+    rpc:async (id,method,data) => {
+      assert.equal(id,'vault')
+      assert.equal(method,'run')
+      provider.stdin.write(data+'\n')
+      return (await lines.next()).value
     }
-    assert.equal(channel,'compute')
-    requests++
-    maxBytes = Math.max(maxBytes,Buffer.byteLength(JSON.stringify({op:'relay',target:channel,payload:r})))
-    const value = await f.send(r)
-    if (r.op === 'start' && r.kind === 'task') f.runTask()
-    return value
   })
-  const head = app('index.html').split('<!-- classic')[0].replace('<link rel="stylesheet" href="style.css">','')
-  await page.setContent(head + '<script type="application/json" id="relay-viewer"></script></body></html>')
-  await page.addStyleTag({content:app('style.css')})
-  for (const [,src] of app('index.html').matchAll(/<script src="(js\/[^"]+)"/g)) {
-    if (src === 'js/boot.js') break
-    await page.addScriptTag({path:resolve(slop,src)})
-    if (src === 'js/core.js') await page.addScriptTag({content:'const STARTERS=RelayCore.STARTERS'})
-  }
-  const files = await page.evaluate(()=>VIEWER_FILES)
-  await page.evaluate(data=>{document.querySelector('#relay-viewer').textContent = JSON.stringify(data)},files.map(app))
-  await page.addScriptTag({path:resolve(slop,'vendor/jspdf.umd.min.js')})
-  for (const name of ['agent.js','compute.js']) await page.addScriptTag({path:resolve(relay,name)})
+  await page.exposeFunction('wire',async text=>{
+    const {op,target,payload} = JSON.parse(text)
+    assert.equal(op,'relay')
+    try { return JSON.stringify({value:await service.relay(target,payload)}) }
+    catch (e) { return JSON.stringify({error:e.message}) }
+  })
+  await page.exposeFunction('mark',text=>{markers.push(text);console.log(text)})
+  await page.evaluate(()=>{
+    window.__manual46 = true
+    window.genode = { log:mark,async request(text){ genode.onstate('state',await wire(text)) } }
+  })
+  await page.setContent(readFileSync(resolve(directory,'relay.html'),'utf8'))
+  await page.waitForFunction(()=>window.__relay?.ready)
   assert.deepEqual(errors,[])
   const versions = await page.evaluate(async code => {
-    window.downloads = new Map()
-    window.claude = {use:name=>name === 'downloads' ? relayDownloads : null}
-    window.relayStore = {files:{async write(path,text){ downloads.set(path,text); return 1 }}}
-    await initAgent(relayAgent)
     const c = mkChat('Energy')
     window.run = new Run(c,{id:'m1',branches:[[]],bi:0})
     window.ctx = {signal:run.ctl.signal,callId:'fixture'}
@@ -61,8 +80,7 @@ try {
     await TOOLS.update_artifact(run,{id,code:next},ctx)
     const first = await TOOLS.read_artifact(run,{id,version:1})
     const second = await TOOLS.read_artifact(run,{id})
-    const view = VIEWS.artifact({ref:id})
-    document.querySelector('#dock').replaceChildren(view.el)
+    openTab('artifact',id)
     window.artifactId = id
     return [first.output.includes('06:00'),second.output.includes('09:00'),S.objs.get(id).versions.length]
   },example)
@@ -87,7 +105,7 @@ try {
     await preview.evaluate(()=>{
       window.genode = {async request(s){ genode.onstate('state',JSON.stringify(await getPreview(s))) }}
     })
-    await preview.setContent(read('workspace/studio/relay/preview.html'))
+    await preview.setContent(readFileSync(resolve(directory,'relay_preview.html'),'utf8'))
     const next = preview.getByText('Next hour',{exact:false})
     await next.waitFor()
     assert.equal(await preview.evaluate(()=>typeof genode),'undefined')
@@ -134,10 +152,10 @@ try {
     await saveFile('energy.md','# Energy')
     await saveFile('energy.pdf',await mdToPdf('Energy','# Sun'))
     await saveFile('energy.html',await exportBundle({view:'artifact',ref:artifactId}))
-    const pdf = downloads.get('exports/energy.pdf')
-    const html = downloads.get('exports/energy.html')
-    return {image:[image.w,image.h],stats:stats.output.includes(id),png:downloads.get('exports/energy.png') === image.src,
-      pdf:atob(pdf.split(',')[1]).slice(0,5),text:downloads.get('exports/energy.md'),
+    const pdf = await relayStore.files.read('exports/energy.pdf')
+    const html = await relayStore.files.read('exports/energy.html')
+    return {image:[image.w,image.h],stats:stats.output.includes(id),png:await relayStore.files.read('exports/energy.png') === image.src,
+      pdf:atob(pdf.split(',')[1]).slice(0,5),text:await relayStore.files.read('exports/energy.md'),
       html:html.includes('Observatory') && html.includes('data-relay-export="1"'),htmlUnits:html.length}
   })
   assert.deepEqual(images.image,[96,48])
@@ -154,9 +172,15 @@ try {
   assert.match(subagents.output,/Fixture 1 · West/)
   assert.equal(subagents.active,0)
   assert.deepEqual(errors,[])
+  await page.evaluate(()=>test46())
+  await page.waitForFunction(()=>!!document.querySelector('.artsc'))
+  for (const name of ['task','syntax','watchdog','artifact','preview','markdown','pdf','png'])
+    assert.ok(markers.some(s=>s.startsWith('G046 '+name+' ok ')),name)
+  await page.evaluate(()=>relayCompute.stop())
   assert.doesNotMatch(f.logs.join('\n'),/Observatory|East|West/)
   console.log(JSON.stringify({browser:browser.version(),versions,previews,tasks,requests,maxBytes,images,subagents},null,2))
 } finally {
+  db.close()
   provider.stdin.end()
   await browser.close()
 }

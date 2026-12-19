@@ -136,3 +136,59 @@ See Step 1 for the original user prompt.
 ### Technical details
 
 - Host Chrome 138.0.7204.168. The first captured run issued 48 compute requests with maximum JSON envelope size 8,298 bytes. Both subagents returned Fixture 1 answers and left zero active sessions. The image scripts ran inside Chrome. The sample solar generation data is synthetic.
+
+## Step 3: Exercise the staged document and distinguish timer expiry from worker exit
+
+I replaced the browser harness’s temporary in-memory file store with the native Records fixture from GENODE-043 and the actual TypeScript Relay service. The test now builds the complete ROM document, supplies an in-process Report transport and boots the application through its usual startup function. Request bodies and replies are encoded as JSON at the window boundary. Test data goes to a new temporary SQLite directory in the ticket.
+
+The parent requested a diagnostic script for the guest. I added a ROM-only entry point, a trusted HTML example, a syntax error, an unfinished Promise and exports. An early exit and a timer-triggered retirement previously reported the same message. Fleet now remembers the job number that actually reached the deadline so the probe can distinguish them without logging user text.
+
+### Prompt Context
+
+See Step 1 for the original user prompt.
+
+**Assistant interpretation** — Implement and test the generated applications and isolated computation milestone within the coordinated Relay port.
+
+**Inferred user intent** — Exercise real JavaScript applications with distinct authority in Sculpt and leave reproducible intern guidance and a textbook report.
+
+**Commit (code)** — 9b6719f in the Genode source repository, “GENODE-046 Distinguish an expired calculation from an early worker exit”.
+
+### What I did
+
+- Updated scripts/browser.mjs and added scripts/probe.js. Reused the records() host process from GENODE-043, the upstream classic scripts, the fixture agent, normal build.mjs and production service.ts. Preserved a narrow host run log in sources/host-test.txt.
+
+### Why
+
+- An interactive tool could work against an in-memory file map and fail on the actual SQL path. The test now checks the real export revision and reconstructs its payload by reading from the native test database.
+
+### What worked
+
+- The full staged page initialized, returned 42 with three private bindings absent, assembled 8,194 units in the probe, recognized the invalid program, reported the timed-out job, saved three revisions, created two artifact versions and started the preview. It reopened an additional 206,068-unit HTML export in the file test. The test process exited with zero.
+
+### What didn't work
+
+- The first diagnostic design used an ambiguous “Relay task exited or timed out” message. That could have reported success even after an unexpected child exit. I made expiry explicit and added an independent test. No native deadline has been observed yet.
+
+### What I learned
+
+- A manager timer does not require a busy loop to exercise. An unresolved Promise leaves the worker unable to return a result while the independent manager remains responsive.
+
+### What was tricky to build
+
+- The browser host fixture advances a deterministic clock at watchdog polling. The nine observed milliseconds are host test overhead. They do not describe an actual timeout interval. The guest must advance the native timer for the full period.
+
+### What warrants a second pair of eyes
+
+- Check both current epoch and job sequence before trusting a caller. Verify that a test script does not enter an ordinary ROM and that the serial protocol carries only operation names and measurements.
+
+### What should be done in the future
+
+- Inspect a real guest console and screenshot. Compare the observed UI state against the exact preview epoch before calling the native path complete.
+
+### Code review instructions
+
+- Run GENODE-043/scripts/04-test.sh from the source directory to build its helper. Then run the commands in Step 2. The output directory is now required. Only the static fixture in scripts/observatory.html is provided to the ROM probe.
+
+### Technical details
+
+- Host payload digest 39e81f3b3aa3d2f7ca80de1464fb32c85fa830f5603a930ee6569d4877255a2b. The full test made 69 compute exchanges and the maximum request envelope was 8,298 bytes. The Slop checkout was 8314bd07 at measurement.
