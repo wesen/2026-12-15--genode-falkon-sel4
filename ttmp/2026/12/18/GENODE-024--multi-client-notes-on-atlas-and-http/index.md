@@ -1,7 +1,7 @@
 ---
 Title: Multi-client Notes on Atlas and HTTP
 Ticket: GENODE-024
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "Sharing documents between Blink and a network client"
-LastUpdated: 2026-12-18T18:34:54.33030167-05:00
+Summary: Sharing documents between Blink and a network client
+LastUpdated: 2026-12-18T19:08:45.086440883-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -28,3 +28,5 @@ Read the [intern guide](design-doc/01-sharing-documents-between-blink-and-a-netw
 - [GENODE-023](../GENODE-023--serving-http-with-v8-on-sculpt/index.md) — Serving HTTP with V8 on Sculpt
 - [GENODE-024](../GENODE-024--multi-client-notes-on-atlas-and-http/index.md) — Multi-client Notes on Atlas and HTTP
 - [GENODE-025](../GENODE-025--live-inspection-for-javascript-services/index.md) — Live inspection for JavaScript services
+
+[Measured implementation report](design-doc/02-one-notebook-editor-in-blink-and-chrome.md) · [Public source](https://github.com/wesen/sculpt-lab/tree/9ba9cb5cbdcdf14a3c9cc855c79bf96cdbcfb6be) · Vault commit 5465f9c
