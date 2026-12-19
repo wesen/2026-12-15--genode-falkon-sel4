@@ -241,3 +241,57 @@ See [the original requests](#step-1-trace-the-worker-and-its-timer).
 ### Technical details
 
 - The desk36 run used the GENODE-036 `run1.img` development disk, a qcow2 overlay, base-hw, two virtual CPUs and 12 GiB under KVM. Existing source-built standalone V8 and Blink artifacts were reused. The service binary and the application packages were built in this experiment.
+
+## Step 5: Publish the two-worker experiment in the vault
+
+I turned the combined evidence into a technical report for a reader who wants to implement and measure another headless JavaScript service. The article traces the native timer, handler scheduling, record checks, broker data path and HTTP request. The timing section distinguishes the fixed-delay producer from the manager's measurement of provider calls.
+
+### Prompt Context
+
+See [the original requests](#step-1-trace-the-worker-and-its-timer).
+
+**Assistant interpretation** — Implement the GENODE-040 JavaScript system interfaces as one observable application path.
+
+**Inferred user intent** — Give Fleet developers native scheduling and typed interprocess communication primitives for useful JavaScript services.
+
+**Commit (code)** — `f9f64a9` in go-go-parc, with the guest evidence in lab commit `a96d1ac`.
+
+### What I did
+
+- Created `design-doc/02-reading-a-genode-timer-through-two-javascript-workers.md` with docmgr and related six source files. Copied the entire article into `Research/2026/12/18/ARTICLE - GENODE-040 - Reading a Genode timer through two JavaScript workers.md` and copied both PNG files to its `_assets` directory.
+
+### Why
+
+- A reader can verify the sum of the RPC intervals in the serial trace and the count in Monitor independently of the HTTP transcript. The full procedure belongs alongside the measurements.
+
+### What worked
+
+- Verified that the report bodies match after resolving the different relative image paths. Both asset pairs were byte-identical. All 26 link targets resolved against local source, ticket or vault files. `docmgr doctor --ticket GENODE-040` passed.
+
+### What didn't work
+
+- No new product failures. The source links use the public sculpt-lab main branch and depend on the integrated publication of that branch.
+
+### What I learned
+
+- At 68.3 seconds of manager uptime Monitor showed 31.75 MiB and 70 caps used by Pulse, 34.52 MiB and 89 caps by Web. These values describe two components and are independent of their package sizes or heap statistics.
+
+### What was tricky to build
+
+- The authoritative snapshot uses the component counters after history collection. The embedded screenshot was taken after the earlier operator inspection. Both views refer to the same Pulse and Web instances.
+
+### What warrants a second pair of eyes
+
+- Check the release's public overlay contains the linked code and ticket paths after push. The integration owner handles all pushes.
+
+### What should be done in the future
+
+- Retain the numeric and visual evidence with the implementation. Use the same profile bracketing if a future experiment changes the number of provider pulls.
+
+### Code review instructions
+
+- Read the project report in either location. Compare the summary table to the byte-identical guest Monitor image. Follow the operator script to the history JSON and profile transcript.
+
+### Technical details
+
+- The vault commit is scoped to the article and two images. I left unrelated modified files and historical GENODE-035 fixtures untouched.

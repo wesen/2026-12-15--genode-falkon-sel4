@@ -3,4 +3,4 @@
 ## TODO
 - [x] Design and deliver the intern guide <!-- t:nn97 -->
 - [x] Implement and exercise the milestone <!-- t:0b6j -->
-- [ ] Publish the illustrated technical report <!-- t:qv3o -->
+- [x] Publish the illustrated technical report <!-- t:qv3o -->
