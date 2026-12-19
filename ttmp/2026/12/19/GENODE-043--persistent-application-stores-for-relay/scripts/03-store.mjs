@@ -1,6 +1,7 @@
 import {createRequire} from 'node:module'
 import {resolve} from 'node:path'
 import {readFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
 import {runInNewContext} from 'node:vm'
 import assert from 'node:assert/strict'
 import {records} from './02-records.mjs'
@@ -110,6 +111,23 @@ try {
   assert.deepEqual(restored,{title:'Atlas',focus:'a',chats:['a','b'],count:1,status:'stopped',unicode:true,
     versions:['1','2'],asset:true,current:true,old:'v2',deleted:true})
   console.log('restored',restored,{requests,maxPage,maxSdk:api.largest()})
+  async function probe(stage) {
+    await page.addScriptTag({path:fileURLToPath(new URL('./probe.js',import.meta.url))})
+    const log = await page.evaluate(async () => {
+      window.__relay={ready:true}
+      const output=[]
+      window.genode={log:t=>output.push(t)}
+      await window.test43()
+      return output
+    })
+    assert.deepEqual(log,['G043 '+stage+' docs=2 image=true revisions=2 units=9000'])
+    console.log(log[0])
+  }
+  await probe('write')
+  await page.close()
+  api.close()
+  await open()
+  await probe('restore')
 } finally {
   await browser.close()
   api?.close()

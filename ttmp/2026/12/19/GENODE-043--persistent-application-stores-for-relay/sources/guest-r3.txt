@@ -1,0 +1,14 @@
+r3, first run
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=2 done
+[init -> runtime -> fleet -> relay_ui] blink G045 regenerate=2
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=4 done
+[init -> runtime -> fleet -> relay_ui] blink G045 widget=true
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=6 done
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=8 done
+[init -> runtime -> fleet -> relay_ui] blink G045 workbench chats=2 doc=true
+[init -> runtime -> fleet -> relay_ui] blink G046 markdown ok revision=1 units=13 ms=81
+[init -> runtime -> fleet -> relay_ui] blink G046 pdf fail Error ms=84
+[init -> runtime -> fleet -> relay_ui] blink G046 png fail Error ms=8
+[init -> runtime -> fleet -> relay_ui] blink G046 artifact ok versions=2 ms=313
+r3, second boot on the same disk
+[init -> runtime -> fleet -> relay_ui] blink G045 restore messages=8 branches=2 widget=true doc=true

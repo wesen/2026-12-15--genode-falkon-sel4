@@ -134,3 +134,57 @@ See Step 1 for the user request.
 ### Technical details
 
 - The second run sent 174 requests including readback. Maximum observed page payload was 24,661 bytes and maximum request to Records was 28,830 bytes. The private path to the transcript is `sources/local/043-test.txt`. The generated SQLite objects and Chrome data remain untracked.
+
+## Step 3: Check restoration in the guest and add a targeted image and revision test
+
+A full reboot provides a different observation from the host harness. Relay must reopen the application database after every guest process has stopped. The experiment reused the writable r3 guest overlay and re-created the desktop, agent provider and Blink windows.
+
+### Prompt Context
+
+See Step 1 for the user request.
+
+**Assistant interpretation** — Implement the private store milestone for Relay on Genode.
+
+**Inferred user intent** — Preserve the existing workbench and its data as a native desktop application, with reproducible evidence.
+
+**Commit (code)** — `6c42d6a` in `sculpt-lab/source`
+
+### What I did
+
+- Inspected the captured serial stream for the r3 image and its subsequent boot. Saved the workbench view before and after reboot and selected guest log lines in `sources/`. Added `scripts/probe.js` with `window.test43()` and exercised both its create and restore branches in `scripts/03-store.mjs`.
+
+### Why
+
+- The workbench needs working document queries independently of how an LLM arrives at a response. The fixture generated known application objects. The new probe also checks a pair of documents, a PNG data URL and two immutable revisions of one export.
+
+### What worked
+
+- The r3 guest submitted eight messages in Guest inspection. The restarted page logged `G045 restore messages=8 branches=2 widget=true doc=true`. `restored-workspace.png` shows the artifact version, two sections in a document and an empty transient event panel.
+
+### What didn't work
+
+- The first PDF and PNG probes failed while Chromium was trying to create `/shm` mappings. The records path for a text export succeeded. Preserving existing image data URLs on the page removes an unnecessary Blob conversion for this path. A separate export change belongs to GENODE-046.
+
+### What I learned
+
+- Application state survives independently of the provider connection. The second boot was able to reopen workspace state and the private notebook even though the original renderer and live provider handles no longer existed.
+
+### What was tricky to build
+
+- In the diagnostic ROM, the private file probe must finish before the generated-application probe starts. Tests must compare returned revision numbers by identity, since both suites legitimately increase the same sequence in the Relay database.
+
+### What warrants a second pair of eyes
+
+- Check that the data URL path is reserved for data that already has this representation. `upload(blob)` continues to let the source page accept an existing Blob. The guest test for direct upload does not exercise a host file picker.
+
+### What should be done in the future
+
+- Repeat the image and revision assertions in a new guest boot and distinguish them from the r3 workbench test.
+
+### Code review instructions
+
+- Run the 043 test command from Step 2. The host now prints `G043 write` and `G043 restore` after the 174-request application exercise. Inspect `sources/guest-r3.txt` for the independent guest check.
+
+### Technical details
+
+- The probe stores a synthetic image and 3,000 repetitions of a three-unit Unicode string in a dedicated collection called `probe43`. To verify restoration the second run opens the same collection, reads the image from SQLite, and checks both file revisions.

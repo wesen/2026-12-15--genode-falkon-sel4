@@ -1,0 +1,17 @@
+Database rc=19 constraint failed
+initial { requests: 152, maxPage: 24661, maxSdk: 28830 }
+restored {
+  title: 'Atlas',
+  focus: 'a',
+  chats: [ 'a', 'b' ],
+  count: 1,
+  status: 'stopped',
+  unicode: true,
+  versions: [ '1', '2' ],
+  asset: true,
+  current: true,
+  old: 'v2',
+  deleted: true
+} { requests: 174, maxPage: 24661, maxSdk: 1225 }
+G043 write docs=2 image=true revisions=2 units=9000
+G043 restore docs=2 image=true revisions=2 units=9000
