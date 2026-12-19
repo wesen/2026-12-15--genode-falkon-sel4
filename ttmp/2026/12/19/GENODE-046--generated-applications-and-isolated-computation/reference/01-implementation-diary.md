@@ -80,3 +80,59 @@ I coordinated the labels, authority and artifact loading contract with the paren
 ### Technical details
 
 - The manager has a staged 64 MiB quota. A previously full guest had no assignable capabilities left, so a preview needs room for 3072 capabilities. The calculation worker costs another 1024 while active.
+
+## Step 2: Create two temporary child graphs and exercise the original Relay tools
+
+All six guides had been delivered before implementation began. I implemented the calculation and preview operations as distinct service lifetimes. The page sends chunks of the original source or snapshot to Fleet, which determines the process identity and quotas. The native integration lives in the coordinated Fleet changes. A task service takes the prelude and workspace from its own control session. The preview UI first obtains the HTML source, removes its bridge, then loads the document.
+
+I wrote two executable host tests in the ticket. The first controls the manager clock explicitly and checks the graph, deadlines and lifecycle. The second loads the original Slop scripts in Chrome, invokes real tools and feeds their requests through the same manager and worker scripts. The only calculation and preview bodies in these tests are fixed local examples. Neither the model nor the network supplied HTML or JavaScript.
+
+### Prompt Context
+
+See Step 1 for the original user prompt.
+
+**Assistant interpretation** — Implement and test the generated applications and isolated computation milestone within the coordinated Relay port.
+
+**Inferred user intent** — Exercise real JavaScript applications with distinct authority in Sculpt and leave reproducible intern guidance and a textbook report.
+
+**Commit (code)** — 853f249 in the Genode source repository, “GENODE-046 Run Relay calculations and artifact previews as disposable Fleet children”.
+
+### What I did
+
+- Added compute-manager.js, compute.js and preview.html. Created scripts/manager.mjs, scripts/browser.mjs and scripts/observatory.html. Captured Host Chrome screenshots in sources/.
+
+### Why
+
+- A local frame would have shared the workbench lifetime. A separate service and Blink window put the preview under graph control and give the operator an independent stop action. Likewise an external timer can stop an unresponsive task.
+
+### What worked
+
+- The browser probe obtained ["Preview","undefined","data:application/pdf;base64,JVBERi0="] after document replacement and FileReader encoding. The prelude returned [undefined, undefined, undefined, 42] as three strings and a number in the initial isolated JS probe. The full test then saw two artifact versions, successful clicks, a 40,000-unit value assembled intact, a cancellation, a reused slot returning 42, a 96 by 48 PNG with exact round trip, a PDF signature, Markdown, a standalone HTML viewer and both East and West fixture subagents.
+
+### What didn't work
+
+- The upstream worker prelude reports the intentionally invalid snippet as SyntaxError: Unexpected token '}' (line 152). Its stack approximation points outside the supplied single line here. The test checks that a syntax failure reaches Relay, without asserting an exact user line. The first test summary printed the final alarm of a later job as deadlineUs. I changed that field to preserve the initial deadline.
+
+### What I learned
+
+- The canonical 10,000,000 µs deadline was still pending one microsecond beforehand. The fake clock reached it and the child disappeared. After replacement, the prior epoch was denied. The preview tests delivered 194,097 units without loss in the manager, including NULs and a pair crossing a piece boundary.
+
+### What was tricky to build
+
+- Two queues are necessary for different reasons. Relay serializes the one outstanding Report exchange, while the page queues tasks so parallel chats can share a single worker identity. A cancel from an older job must never retire the new worker.
+
+### What warrants a second pair of eyes
+
+- Check the parent’s lifecycle hook after the running map changes. Review the exit path, the owner restart test, and the native event bridge before treating the host VM as evidence of guest isolation.
+
+### What should be done in the future
+
+- Run the staged image in a real guest and capture actual worker epochs, component quotas and an interactive preview. The host screenshots are labeled separately.
+
+### Code review instructions
+
+- Run node scripts/manager.mjs GENODE_ROOT and node scripts/browser.mjs GENODE_ROOT SLOP_ROOT OUTPUT_DIR with an existing output directory. The Chromium test resolves playwright-core from the workspace and starts the agent with --fixture. It intentionally leaves application storage in memory.
+
+### Technical details
+
+- Host Chrome 138.0.7204.168. The first captured run issued 48 compute requests with maximum JSON envelope size 8,298 bytes. Both subagents returned Fixture 1 answers and left zero active sessions. The image scripts ran inside Chrome. The sample solar generation data is synthetic.
