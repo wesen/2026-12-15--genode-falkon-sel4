@@ -253,3 +253,59 @@ See Step 1 for the two user prompts.
 ### Technical details
 
 - The bridge limits operator commands to 65,536 bytes, using the same deadline of 30 seconds as studio/deploy.py. Initial readiness is queried once per second. The real program runs in tmux with node <relay>/host/bridge.mjs --socket <QEMU operator path> and optionally --fixture.
+
+## Step 5: Run the shipped document with live Bling and a real statistics widget
+
+The short lookup probe established that a callback could return a value to a model. To verify the application, I packaged Slop's Relay document, opened it in Google Chrome, and used its real sendUser, session, event reduction, persistence and widget code. The measured values from the previous test became the prompt data.
+
+The test preserved the JavaScript service boundaries by compiling the actual TypeScript modules. It replaced the low-level Report, Fleet and QEMU transports with local calls. This gives a host browser control for interpreting subsequent guest observations.
+
+### Prompt Context
+
+See Step 1 for the two user prompts.
+
+**Assistant interpretation** — Deliver GENODE-044 as part of the Relay port, with a guide, working inference path, tests and full report.
+
+**Inferred user intent** — Carry existing LunaRoute and Bling choices into a real Sculpt application, with measurable evidence at the guest boundary.
+
+**Commit (code)** — Sculpt source a3e9d85 and 43824ad. The new harness and its evidence are committed in this ticket.
+
+### What I did
+
+- Added scripts/check-browser.mjs. Reused GENODE-043 scripts/02-records.mjs and its compiled native test binary, the workspace esbuild and Playwright installation, the document builder, service.ts and vault/service.ts. Sent a generated two-by-two image to a fixture session, then exercised the original show_widget callback. Repeated the widget test through Bling only using a public prompt.
+
+### Why
+
+- The browser prepares images and owns all tool implementations. A Node-only callback could not establish that this path works. The new harness controls the application and records counts and a screenshot with the model picker visible.
+
+### What worked
+
+- The fixture completed the stats widget in 129 ms and the live model in 3,943 ms. Both produced the widget and a final text part in two rounds. The live message also had a preceding reasoning part. It reported 5,833 input tokens and 136 output tokens. The largest recorded page request was 11,322 bytes in the live run. Both tests recorded zero page errors.
+
+### What didn't work
+
+- The complete page needs an explicit storage backend. A standalone HTML renderer would bypass the actual persistence and object transactions. Reusing the Records fixture from GENODE-043 resolved this dependency.
+
+### What I learned
+
+- The request count helps interpret latency. Eighty polls occurred in the live browser run. Payload sizes were small enough to avoid fragmentation. The separate Unicode test still matters because a fresh session can send an additional large transcript.
+
+### What was tricky to build
+
+- The reported 3.94 seconds includes widget construction, the two provider calls and browser polling. It omits cold startup and provisioning. The numbers displayed inside the widget belong to the earlier, smaller host test and should not be confused with this run.
+
+### What warrants a second pair of eyes
+
+- Ensure captions distinguish Google Chrome on Linux from the Genode guest. The browser screenshot shows only a synthetic test prompt, public model metadata and an intentionally generated widget. It does not display credentials.
+
+### What should be done in the future
+
+- Compare the guest instrumented at the Report boundary with the host control. Consider measuring the cost of the eighty polls prior to replacing this simple protocol.
+
+### Code review instructions
+
+- After building the GENODE-043 Records test binary, run node scripts/check-browser.mjs <absolute-relay-path> <absolute-slop-path> fixture. Use live only when authorized. The live mode limits the model agent to Bling.
+
+### Technical details
+
+- The test uses a temporary empty database per launch. The test returns the public result and event counts and never forwards the provisioning packet into the browser. Screenshots, script and sanitized observations are in sources and scripts. Each service run took place in tmux.
