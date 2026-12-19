@@ -43,6 +43,8 @@ def event(us, raw):
     if match:
         component, seq, action, size = match.groups()
     mark = next((key for key, phrase in MILESTONES.items() if phrase in text), None)
+    if mark == "folio_frame" and " -> fleet -> " in text:
+        mark = None
     return us, text, component, seq, action, size, mark
 
 FIELD = re.compile(r"(?:^|\s)([a-zA-Z_]\w*)=(-?\d+|[a-zA-Z_]+)(?=\s|$)")

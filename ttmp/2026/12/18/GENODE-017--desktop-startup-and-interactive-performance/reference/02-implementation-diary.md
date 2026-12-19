@@ -70,3 +70,57 @@ I resumed the startup investigation with the current Fleet image. A diagnostic s
 ### Technical details
 
 - The existing source-built standalone V8 and Blink archives remain separate. This observation does not establish seL4 timings.
+
+## Step 2: Make the shell the first user of the common Blink ROM
+
+The staged desktop now starts an Atlas role of blink_window. It shares the executable object when Fleet launches Relay. A new private trace and an uninstrumented pack passed readback.
+
+### Prompt Context
+
+**User prompt** — See GENODE-049 Step 1.
+
+**Assistant interpretation** — Reduce avoidable executable delivery.
+
+**Inferred user intent** — Measure when the launch cost moves and which bytes disappear.
+
+**Commit (code)** — ec06d41 and 7742791.
+
+### What I did
+
+- Compared the release link targets and replaced only the distinct shell link. Added a unique image stem to scripts/02-trace.sh to protect existing overlay backing files.
+
+### Why
+
+- The test of cache retention is a prerequisite to deeper loader work.
+
+### What worked
+
+- cache49 showed the same object through the first Atlas reference and six application windows. The release image hash starts with 8befd2e53759.
+
+### What didn't work
+
+- See GENODE-049 Step 3 for the initial namespace compilation error and the interrupted trace49. Neither was treated as successful evidence.
+
+### What I learned
+
+- The remaining shared file still needs a cold fill at boot.
+
+### What was tricky to build
+
+- Kept the exact GUI routes. Multiple executable roles do not require a single process.
+
+### What warrants a second pair of eyes
+
+- Compare sparse backing and guest charge before interpreting RSS. This is the Fleet route, distinct from the historical browser route.
+
+### What should be done in the future
+
+- Continue the file-server queue and kernel control work under GENODE-017.
+
+### Code review instructions
+
+- Read GENODE-049's scripts and evidence. Search for PERF fill= and ROMUSE in the same diagnostic run.
+
+### Technical details
+
+- The diagnostic server reports ordinal IDs per server lifetime. The normal build omits the probe.

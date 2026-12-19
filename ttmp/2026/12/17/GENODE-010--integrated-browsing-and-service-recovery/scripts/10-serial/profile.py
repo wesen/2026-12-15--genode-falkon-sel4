@@ -153,7 +153,7 @@ def main():
             str(a.ram),backend,str(sock),"gtk" if a.window else "none"]
     if a.fleet:
         args.extend(["","fleet"])
-    with sqlite3.connect(path, check_same_thread=False) as db:
+    with sqlite3.connect(path, check_same_thread=False, timeout=30) as db:
         db.executescript((HERE/"schema.sql").read_text())
         db.execute("PRAGMA synchronous=NORMAL")
         if a.block_stats:

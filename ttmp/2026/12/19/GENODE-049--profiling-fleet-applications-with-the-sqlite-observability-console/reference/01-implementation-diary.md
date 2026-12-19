@@ -139,3 +139,57 @@ The live calibration run reached all six application windows and eight workers. 
 ### Technical details
 
 - desk49 measured the key in 39.001–61.820 ms and note submission in 467.148–490.310 ms. Its paused timeline is excluded from automatic A/B comparisons. The diagnostic SHA-256 starts with 639e2d71483d. No live model access.
+
+## Step 3: Combine the Atlas and application executables and test the live console
+
+With both components already linking the same libdocument.a, building a shared library was unnecessary for this case. I selected the shell behavior in one executable using the package configuration. The window manager still makes its decision using the exact requesting identity.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Replace a duplicate code image while keeping every protection domain.
+
+**Inferred user intent** — Make repeated launch cheaper and make the resulting data available while the replay runs.
+
+**Commit (code)** — ec06d41 — Use one Blink executable for Atlas and Fleet clients with distinct package roles. Recorder checkpoint 7742791.
+
+### What I did
+
+- Moved the shell implementation to blink/src/app/blink_window/atlas.cc and removed the separate link. Renamed the shell's Window record to Mounted_view to avoid two definitions of Local::Window. The shared target uses the existing small-chunk pool. Staged Atlas with atlas: yes and updated image audit and build scripts. Added the Fleet panel to the existing local console.
+
+### Why
+
+- One program with distinct per-process configuration reuses the existing Genode cache. Atlas now uses the window pool policy too, so resident deltas cannot be attributed exclusively to one code segment.
+
+### What worked
+
+- The unified pack checked 27 ELFs. The clean public overlay reproduced tree 3a5b87d34c4f8ff98552985a6d9e7ac3508a1d1f. pnpm run build and node scripts/04-console.mjs cache49 8749 passed. The latter exercised both the new guest and phases01, an older recording.
+
+### What didn't work
+
+- `bash .../GENODE-023--*/scripts/01-window.sh` first produced `error: reference to ‘Local’ is ambiguous` at input_session/client.h:29. Moved the early declaration to namespace Atlas. A temporary scheduling command using `bash batch.sh` hit `line 7: t: unbound variable` and was fixed before launching the run. `python3 -Bu scripts/01-replay.py trace49 .../unified.img` lost its sampler during a concurrent image pack with `sqlite3.OperationalError: database is locked` at profile.py:84 and serial_db.py:62. I excluded trace49. A closed-database read in the restricted sandbox also produced `sqlite3.OperationalError: unable to open database file`. Read closed, checkpointed databases using an immutable URI, and live ones via the local console.
+
+### What I learned
+
+- The interrupted trace's SQLite quick_check returned ok. It does not establish what held the lock. A new serial replay, cache49, successfully finished with seven Blink references and nine service references.
+
+### What was tricky to build
+
+- Aligned the second writer with the recorder's synchronous=NORMAL and used the existing Studio operation deadline for both busy timeouts. The controlled sequence excludes concurrent image packing. Real guest output uses the same first-paint message as Folio, so I removed that misleading milestone for Fleet clients.
+
+### What warrants a second pair of eyes
+
+- The role is selected by trusted config. Verify the unchanged exact-label routes before changing package policy. The guest sends sparse first-paint telemetry for twelve frames, not a complete stream of frames.
+
+### What should be done in the future
+
+- Compare repeated production images without ROM instrumentation. The single successful rerun does not prove the earlier lock cannot recur.
+
+### Code review instructions
+
+- Check the shared package archives and readelf headers. Compare the console panel with SELECT * FROM fleet_latest and group the ROM table by server and object. The browser test covers desktop, narrow width and event navigation.
+
+### Technical details
+
+- cache49 uses 2 vCPUs, 12288 MiB, demand-backed memfd, source-built Blink and standalone V8. The closed capture contained 14 children and Tasks epochs 4 and 9. No raw operator messages enter SQLite.

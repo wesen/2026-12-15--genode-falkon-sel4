@@ -66,7 +66,9 @@ def setup():
     spawn(name,["flock","-n","/tmp/genode-fleet.lock",sys.executable,"-B",serial/"profile.py",name,
         "--fleet","--image",args.image.resolve(),"--overlay",overlay,"--cpus","2","--ram","12288","--memfd","--block-stats"],log)
     wait(lambda:log.exists() and b"Fleet ready packages=" in log.read_bytes() and b"DESK frame=1 " in log.read_bytes())
-    db=sqlite3.connect(dbfile)
+    # Match the recorder WAL mode and the 30 s operator deadline.
+    db=sqlite3.connect(dbfile,timeout=30)
+    db.execute("PRAGMA synchronous=NORMAL")
     action("dismiss",lambda:hmp("sendkey f12"))
     action("install",lambda:[op("install",p) for p in [studio/"relay/vault",studio/"relay",release/"staged/desktop-notes",
         *(studio/"apps"/a for a in ["tasks","monitor","notebook","indexer","files"])]])

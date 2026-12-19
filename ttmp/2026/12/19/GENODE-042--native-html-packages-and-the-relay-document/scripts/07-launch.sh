@@ -8,11 +8,15 @@ export PATH="$PWD/build/venv/bin:$PWD/build/utils/usr/bin:/home/manuel/.local/bi
 case "${1:-fixture}" in
     fixture) flags='--fixture' ;;
     live) flags="--pi $(command -v pi) --allow lunaroute,bling"; command -v pi >/dev/null ;;
-    *) echo "usage: bash $0 [fixture|live] [gtk|none]" >&2;exit 1;;
+    *) echo "usage: bash $0 [fixture|live] [gtk|none] [image.img]" >&2;exit 1;;
 esac
 display=${2:-gtk}
 [[ "$display" == none || "$display" == gtk ]]
-test -s "$out/release.img"
+seed=$(realpath "${3:-$out/release.img}")
+[[ -s "$seed" && "$seed" == *.img ]]
+# Preserve the original desktop disk. Every other seed gets a sibling overlay.
+overlay="${seed%.img}.desktop"
+if [[ "$seed" == "$out/release.img" ]];then overlay="$out/desktop";fi
 for name in desk42 link42;do
     if tmux has-session -t "=$name" 2>/dev/null; then echo "$name already running";exit 1;fi
 done
@@ -31,7 +35,7 @@ await_guest(){
         sleep 1
     done
 }
-tmux new-session -d -s desk42 -c "$PWD" "bash '$here/02-boot.sh' desk42 desktop release $display"
+tmux new-session -d -s desk42 -c "$PWD" -- bash "$here/02-boot.sh" desk42 "$overlay" "${seed%.img}" "$display"
 await_guest desk42 test -S "$socket"
 await_guest desk42 grep -aq 'Fleet ready packages=' "$out/desk42.serial"
 catalog=$(op list)

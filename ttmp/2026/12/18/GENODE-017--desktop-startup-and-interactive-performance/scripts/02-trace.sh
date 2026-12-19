@@ -8,6 +8,8 @@ out=$(realpath "$here/../sources/local")
 g=$(realpath "$day"/GENODE-014--*)
 orig=$(realpath "$day"/GENODE-015--*/scripts/04-rom)
 b="$out/rom"
+name=${1:-trace}
+[[ $name =~ ^[a-zA-Z0-9_-]+$ && ! -e "$out/$name.img" ]]
 export PATH="$PWD/build/venv/bin:$PWD/build/utils/usr/bin:/usr/local/bin:/usr/bin:/usr/sbin:/bin"
 if [[ ! -f "$b/Makefile" ]];then ./tool/create_builddir x86_64 BUILD_DIR="$b";fi
 server=src/server/cached_fs_rom
@@ -42,5 +44,5 @@ sed "1cset probe_root {$b}" "$orig/probe.inc" > "$out/rom.inc"
 sed -e "s|^here=.*|here=$(dirname "$pack")|" \
     -e "/^if .*profile == atlas/a printf 'source {$out/rom.inc}\\\\n' >> \"\$stage/hw.inc\"" "$pack" > "$out/pack.sh"
 bash "$out/pack.sh" fleet fleet17
-cp --sparse=always "$day"/GENODE-030--*/sources/local/pack/fleet17.img "$out/trace.img"
-sha256sum "$out/trace.img"
+cp --sparse=always "$day"/GENODE-030--*/sources/local/pack/fleet17.img "$out/$name.img"
+sha256sum "$out/$name.img"
