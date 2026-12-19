@@ -249,3 +249,57 @@ See Step 1 for the user request.
 - The vault commit is scoped to this article and five images. Push is coordinated by the lead agent with the other project reports.
 
 `docmgr ticket close --ticket GENODE-048` completed and `docmgr doctor --ticket GENODE-048 --stale-after 30` reported that all checks passed.
+
+## Step 5: Deploy the application on the local Slop service
+
+I deployed the store separately from the Genode experiment. The Slop service already had its own TLS hostname, owner and live application host.
+
+### Prompt Context
+
+> can you deploy desktop notes on slop.f.scapegoat.dev as well (running locally on this machine)
+
+**Assistant interpretation** — Publish the upstream example on the designated Slop service.
+
+**Inferred user intent** — Let the owner use Desktop Notes through the existing Slop account and compare the two deployments.
+
+**Commit (code)** — Slop revision 56d6dc6c, store desktop-notes, main snapshot 2
+
+### What I did
+
+- Checked remote f against the requested origin, inspected the existing store and mount lists, validated the source plan and created an empty desktop-notes app store. Mount is [Desktop Notes](https://apps.slop.f.scapegoat.dev/desktop-notes).
+
+### Why
+
+- The server runs the other live apps under apps.slop.f.scapegoat.dev. The empty mount and unused ID allowed a new owner-only installation without altering any other service.
+
+### What worked
+
+- Snapshot 2 served nine files. App status returned an empty broken string and reported db, desktop, live page and actor. The authenticated CLI resolved the deployed plan with 21 nodes, 3 signals, 8 edges and 16 lambdas. The live endpoint answered HTTP 200 and grant count was zero.
+
+### What didn't work
+
+- The packaged CLI lacked desktop plan. I used go run -tags sqlite_fts5 ./cmd/slop desktop plan instead. Snapshot 1 contained a desktop feature the running server does not understand. App status reported unknown “widgets”. I checked the source diff and used the immediately preceding upstream revision, with --ifAt 1 to protect concurrent edits.
+
+### What I learned
+
+- The single difference was the optional macOS unread widget declaration and its desktop.js registration. The page, actor, quick window and tray operations are identical.
+
+### What was tricky to build
+
+- The HTTP status alone cannot demonstrate signed-in access. I verified the authenticated desktop plan for snapshot 2 independently and left the private store empty.
+
+### What warrants a second pair of eyes
+
+- An installation on a personal Slop Desktop still requires the owner to approve native privileges. No account grants or local desktop installation were requested.
+
+### What should be done in the future
+
+- After the server gains widgets, review 6ebd7104 and use the current store head as the push precondition.
+
+### Code review instructions
+
+- Compare git diff 56d6dc6c 6ebd7104 -- apps/examples/desktop-notes. Run slop app status desktop-notes --server f and inspect main.
+
+### Technical details
+
+- The server and proxy remained running. No changes were made to the Slop checkout or its credentials.
