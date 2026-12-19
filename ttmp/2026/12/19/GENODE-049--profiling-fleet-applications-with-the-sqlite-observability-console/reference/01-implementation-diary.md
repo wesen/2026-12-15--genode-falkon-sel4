@@ -247,3 +247,61 @@ I ran four production-image replays, with a fresh writable disk each time. I use
 ### Technical details
 
 - Compared the 5,067-word article and report bodies and verified all three PNGs byte for byte. Validated eight repository links against the overlay. The reMarkable cloud accepted the guide and report at /ai/2026/12/19/GENODE-049. The only remaining lab server from this milestone is the loopback Observatory in tmux session console49.
+
+## Step 5: Separate host residency from Genode resource accounting
+
+I replayed the combined image in wired49, a fresh fixture guest, and observed host mapping statistics concurrently with the existing Genode init reports. The full desktop occupied about 1,961 MiB of QEMU RSS. The Linux lock counters stayed at zero.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> why so much resident memory? does that mean its all wired up, or just reserved?
+
+> can we measure from within genode? wouldn't that be more informative? do we already?
+
+**Assistant interpretation** — Check which part of guest RAM is backed, identify the processes charged for it and test the limits of both measurements.
+
+**Inferred user intent** — Distinguish virtual reservations, quota, physical backing and nonpageable memory.
+
+**Commit (code)** — Source ec06d41 and harness 87c54d6. Shared image 8befd2e5 using the prepared source-built Blink and standalone V8.
+
+### What I did
+
+- Ran 01-replay.py wired49 using shared.img and 07-resident.py wired49 under tmux. The observer follows the recorder's QEMU child and aggregates only sizes and counters. It reads the latest report label for context. The preserved host CSV uses KiB and microseconds. The child CSV uses bytes, counts and microseconds.
+
+### Why
+
+- The previous recorder used the process stat RSS and could not distinguish guest mappings from other QEMU memory. Checked Linux's [proc documentation](https://docs.kernel.org/filesystems/proc.html) and the guest accounting path.
+
+### What worked
+
+- The 12,288 MiB memfd mapping averaged 1,900.59 MiB resident over the ten samples between 64,909,014 and 74,909,235 us. Process RSS averaged 1,960.78 MiB. VmLck, VmPin and smaps Locked were zero in all 85 samples. The post-interval full init report showed 842.88 MiB for six views and 254.79 MiB for eight workers.
+
+### What didn't work
+
+- A read using sqlite3.connect with mode=ro&immutable=1 on wired49.db returned `sqlite3.OperationalError: no such table: finished`. A nonempty WAL still held the final transactions. Using mode=ro without immutable gave finished=1 and quick_check=ok. No partial export was used.
+
+### What I learned
+
+- In repos/os/src/lib/sandbox/child.cc, pd.stats() supplies the RAM and capability budgets. The view uses stats.ram.used. base-hw clears newly allocated RAM dataspaces. The guest charge is distinct from the virtual address range, JavaScript liveness and Linux residency.
+
+### What was tricky to build
+
+- The host sample label names the latest published report, not the current state of the process. Fleet retired Tasks at 75,277,207 us and began restarting at 76,080,703 us. The host captures at 75,696,719 and 76,735,622 us cannot establish a stable stopped plateau. The stopped Genode report showed 925.59 MiB, down 172.08 MiB from full.
+
+### What warrants a second pair of eyes
+
+- VmPin is a process-level counter. It cannot exclude every short-lived kernel pin. No per-object liveness can be deduced from a RAM charge.
+
+### What should be done in the future
+
+- Capture outer Sculpt resource reports at the same transitions as the inner ones. Attribute private allocations through dataspace size and lifetime, native allocators and V8 heap counters. Avoid adding nested charges twice.
+
+### Code review instructions
+
+- Inspect sources/residency.csv, sources/resident-children.csv, repos/gems/src/app/sculpt_manager/main.cc::_report_components, repos/os/src/lib/sandbox/types.h and the Fleet graph in policy.js. In the guest, Monitor displays the inner children and Atlas Components displays the outer graph.
+
+### Technical details
+
+- At idle_vault the VM already averaged 866.36 MiB RSS including 807.46 MiB resident guest RAM. The full desktop therefore added about 1,094 MiB RSS. The baseline includes the vault itself. The run ended with QEMU stopped.
