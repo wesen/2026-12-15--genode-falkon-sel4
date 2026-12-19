@@ -1,0 +1,35 @@
+Samples from the lab host, 2026-12-19 EST
+14:14 QEMU RSS 1,227,428 KiB, gallery RSS 121,744 KiB. Guest then stopped.
+14:14 Firefox PSS 13,687 MiB across 80 processes. Host 62 GiB total, 10 GiB available.
+14:14 du allocated space, GiB, in /dev/shm
+genode21 11.92
+desk19 11.85
+genode18 3.53
+v8-15.danXK9lw 2.05
+14:16 After partial removal host available 22 GiB.
+14:21 After verification of eleven independent images and cleanup host available 38 GiB.
+14:21 /dev/shm used 39 MiB. 6.4 GiB swaps still allocated.
+Only project-specific scratch paths were cleared. The gallery remains available on loopback.
+preserve GENODE-018--javascript-applications-and-native-service-apis seed.qcow2 /dev/shm/genode18/notes-test.img
+verified seed.qcow2 52822016
+preserve GENODE-022--sqlite-as-a-genode-service store22b.qcow2 /dev/shm/genode21/store22b.img
+verified store22b.qcow2 53542912
+preserve GENODE-024--multi-client-notes-on-atlas-and-http a.qcow2 /dev/shm/genode21/edit24a.img
+verified a.qcow2 155844608
+preserve GENODE-025--live-inspection-for-javascript-services a.qcow2 /dev/shm/genode21/lab25a.img
+verified a.qcow2 155844608
+preserve GENODE-025--live-inspection-for-javascript-services demo.qcow2 /dev/shm/genode21/lab25a.img
+verified demo.qcow2 155844608
+preserve GENODE-026--javascript-service-sdk-and-application-packaging hot29.qcow2 /dev/shm/genode21/live29.img
+verified hot29.qcow2 155844608
+preserve GENODE-026--javascript-service-sdk-and-application-packaging life28.qcow2 /dev/shm/genode21/install28.img
+verified life28.qcow2 155844608
+preserve GENODE-026--javascript-service-sdk-and-application-packaging proof29.qcow2 /dev/shm/genode21/fixed29.img
+verified proof29.qcow2 155844608
+preserve GENODE-026--javascript-service-sdk-and-application-packaging round29.qcow2 /dev/shm/genode21/live29.img
+verified round29.qcow2 155844608
+preserve GENODE-026--javascript-service-sdk-and-application-packaging sub27.qcow2 /dev/shm/genode21/events27.img
+verified sub27.qcow2 155844608
+preserve GENODE-026--javascript-service-sdk-and-application-packaging tasks26.qcow2 /dev/shm/genode21/studio.img
+verified tasks26.qcow2 155844608
+complete

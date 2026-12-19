@@ -1,0 +1,5 @@
+[init -> runtime -> manager] Fleet ready packages=0
+[init -> runtime -> fleet -> relay_ui] blink Relay document d75e2a28c035215daec96c61c37d8321e95311736e7e39d93f1ee15ed90ba0a7
+[init -> runtime -> shell] DESK mounted fleet/relay id=2
+[init -> runtime -> fleet -> relay_ui] PRESENT frame=1 rows=900 first=0 past=900 raster_us=33113 publish_us=8749
+[init -> runtime -> fleet -> relay_ui] blink Relay ready

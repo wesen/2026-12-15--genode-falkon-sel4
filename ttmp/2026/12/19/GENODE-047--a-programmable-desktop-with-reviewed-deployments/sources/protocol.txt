@@ -1,0 +1,41 @@
+[init -> runtime -> manager] Fleet monitor start epoch=3
+[init -> runtime -> manager] Fleet monitor ready epoch=3
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=2 done
+[init -> runtime -> fleet -> relay_ui] blink G045 regenerate=2
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=4 done
+[init -> runtime -> fleet -> relay_ui] blink G045 widget=true
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=6 done
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=8 done
+[init -> runtime -> fleet -> relay_ui] blink G045 workbench chats=2 doc=true
+[init -> runtime -> fleet -> relay_ui] blink G043 write docs=2 image=true revisions=2 units=9000
+[init -> runtime -> fleet -> relay_ui] blink G047 tasks total=1
+[init -> runtime -> fleet -> relay_ui] blink G047 documents names=0
+[init -> runtime -> fleet -> relay_ui] blink G047 notebook total=0
+[init -> runtime -> fleet -> relay_ui] blink G047 monitor apps=7 report=2537
+[init -> runtime -> fleet -> relay_ui] blink G047 refused install
+[init -> runtime -> fleet -> relay_ui] blink G047 refused dashboard
+[init -> runtime -> manager] Fleet desk_metrics pending installation
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=10 done
+[init -> runtime -> fleet -> relay_ui] blink G047 proposal sent
+[init -> runtime -> fleet -> relay_ui] blink G046 start
+[init -> runtime -> fleet -> relay_ui] blink G046 task ok private=true answer=42 units=8194 ms=839
+[init -> runtime -> fleet -> relay_ui] blink G046 syntax ok rejected=true ms=490
+[init -> runtime -> fleet -> relay_ui] blink G046 watchdog start
+[init -> runtime -> fleet -> relay_ui] blink G046 watchdog ok timedOut=true ms=10172
+[init -> runtime -> fleet -> relay_ui] blink G046 markdown ok revision=4 units=13 ms=60
+[init -> runtime -> fleet -> relay_ui] blink G046 pdf ok revision=5 units=4792 ms=161
+[init -> runtime -> fleet -> relay_ui] blink G046 png ok revision=6 units=366 ms=68
+[init -> runtime -> fleet -> relay_ui] blink G046 artifact ok versions=2 ms=221
+[init -> runtime -> fleet -> relay_ui] blink G046 preview ok epoch=11 ms=69
+[init -> runtime -> fleet -> relay_ui] blink G046 done
+[init -> runtime -> manager] Fleet desk_metrics declined version=1
+[init -> runtime -> manager] Fleet desk_metrics pending installation
+[init -> runtime -> manager] Fleet desk_metrics install version=1
+[init -> runtime -> manager] Fleet desk_metrics start epoch=12
+[init -> runtime -> manager] Fleet desk_metrics ready epoch=12
+[init -> runtime -> manager] Fleet monitor start epoch=1
+[init -> runtime -> manager] Fleet monitor ready epoch=1
+[init -> runtime -> manager] Fleet desk_metrics start epoch=2
+[init -> runtime -> manager] Fleet desk_metrics ready epoch=2
+[init -> runtime -> fleet -> relay_ui] blink G045 restore messages=10 branches=2 widget=true doc=true
+[init -> runtime -> fleet -> relay_ui] blink G043 restore docs=2 image=true revisions=2 units=9000

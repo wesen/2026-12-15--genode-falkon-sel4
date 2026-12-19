@@ -16,6 +16,7 @@
     if(prior){
       if(!prior.loaded)await ST.loadMsgs(prior)
       log('restore messages='+prior.msgs.length+' branches='+prior.msgs[1]?.branches.length+' widget='+all().some(o=>o.type==='widget')+' doc='+all().some(o=>o.type==='doc'))
+      if(window.test43)await window.test43()
       return
     }
     if(!AG.available||!document.body.innerText.includes('Fixture'))return
@@ -45,6 +46,8 @@
     openTab('chat',c.id)
     log('workbench chats='+all().filter(o=>o.type==='chat').length+' doc='+!!doc)
     await sleep(1000)
+    if(window.test43)await window.test43()
+    if(window.test47)await window.test47(c,send)
     if(window.test46)await window.test46()
   }
   test().catch(e=>log('failed '+e.name+' at '+(e.stack||'').split('\n')[1]))

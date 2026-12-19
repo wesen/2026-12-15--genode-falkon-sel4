@@ -82,3 +82,57 @@ I traced the actual Relay boot, workspace initialization, session key and tool e
 ### Technical details
 
 - Use the same esbuild pipeline as GENODE-042. Producer and consumer must agree on asynchronous turns.
+
+## Step 2: Reproduce a stalled transcript and verify regeneration and restore
+
+I tested the real Slop chat reducer in the guest. The first response exposed a missed frame phase. Subsequent tests used the original workbench controls, an offline provider with named tool calls and finally real provider sessions.
+
+### Prompt Context
+
+See Step 1 for the original user messages.
+
+**Assistant interpretation** — Implement and qualify The Relay workbench on Sculpt in the Relay series.
+
+**Inferred user intent** — Run the actual workbench, preserve the model choices and establish a reproducible guest experiment.
+
+**Commit (code)** — 0b7d003, a3c073c, ticket 4c19860 and vault f72df00
+
+### What I did
+
+- Created scripts/workbench.js for diagnostic ROMs. Scheduled a first request, regeneration, a statistics widget, document creation, section replacement and a second conversation. After restart, loaded the first chat and its stored branches.
+
+### Why
+
+- Testing the page alone would not show whether the service persisted the objects and whether Atlas continued to own a native window after a new worker epoch.
+
+### What worked
+
+- In r3 I read eight messages, two versions of the first reply, one widget and a document after reboot. In r4 the extra proposal yielded ten messages on the same check. Each guest used the original document bundle and actual SQLite service.
+
+### What didn't work
+
+- The initial r2 response appeared only in the sidebar. The compositor had presented the scene. The animation callback that flushed dirty chat objects had not run. See [the failed frame](../sources/genode-045-hello.png).
+
+### What I learned
+
+- The page uses both immediate notifications and deferred batched updates. A visible model response in one element does not guarantee that every subscriber ran.
+
+### What was tricky to build
+
+- Inserting the diagnostic body at the first closing body tag could interrupt an embedded string in the export code. I selected the last closing tag. I kept the test script out of release.img.
+
+### What warrants a second pair of eyes
+
+- The default native timer ticks every 250 ms. Input and responses trigger paints sooner. Idle responsiveness and energy consumption remain open measurements.
+
+### What should be done in the future
+
+- Test more of the original form, attachment and long document interactions with native pointer events.
+
+### Code review instructions
+
+- Inspect [the repaired frame](../sources/genode-043-r3doc.png), [restored workbench](../sources/genode-043-restored-workspace.png) and the diagnostic markers in sources/guest-workbench.txt. The browser and native phases are described in the illustrated report.
+
+### Technical details
+
+- The manual live Qwen4 widget exchange took 4.90 s. DeepSeek reported 1.60 s and GLM 3.44 s on different questions. These times demonstrate working routes, with no claim about relative performance.

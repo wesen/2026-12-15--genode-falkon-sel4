@@ -1,7 +1,7 @@
 ---
 Title: The Relay workbench on Sculpt
 Ticket: GENODE-045
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "The Relay workbench on Sculpt"
-LastUpdated: 2026-12-19T13:35:06.046153158-05:00
+Summary: The Relay workbench on Sculpt
+LastUpdated: 2026-12-19T14:30:18.007211048-05:00
 WhatFor: ""
 WhenToUse: ""
 ---

@@ -136,3 +136,119 @@ See Step 1 for the original user messages.
 ### Technical details
 
 - The reference image SHA-256 is 01890dbff609441e8103f037992b96d32a8bfb28f8919d3e9bfefd8673c4c146. The first payload marker is ec6a30c3273432a1f1922cc73834641a3b57f4b958344bda8fd1db128793f74d.
+
+## Step 3: Qualify the corrected presentation path and release image
+
+I rebuilt the small Chromium embedding unit against the prepared native archive. The result ran in the application window and the desktop shell. I tested a source bundle with inline diagnostics, followed by an uninstrumented release package. The evidence separates the boots.
+
+### Prompt Context
+
+See Step 1 for the original user messages.
+
+**Assistant interpretation** — Implement and qualify Native HTML packages and the Relay document in the Relay series.
+
+**Inferred user intent** — Run the actual workbench, preserve the model choices and establish a reproducible guest experiment.
+
+**Commit (code)** — a3c073c, 7c32875, public overlay 96c2384
+
+### What I did
+
+- Inspected Page::Animate and the lifecycle methods in the local Chromium source. Added Animate before lifecycle advancement and selected the light branch of the original CSS. Compiled the native adapter from the GN command and rebuilt both executables. Booted the new image in a fresh desktop.qcow2.
+
+### Why
+
+- The inbox and the chat title had updated in r2. Their common state was correct. The remaining difference was how touch() schedules updates in the original Relay UI. Native scheduling also serves timers in the Notes page.
+
+### What worked
+
+- Frame one in the clean guest took 33,113 µs for raster and 8,749 µs for publication. The final page has 862,234 bytes. The build and guest both reported digest d75e2a28c035215daec96c61c37d8321e95311736e7e39d93f1ee15ed90ba0a7. The screenshot is [clean-desktop.png](../sources/screenshots/clean-desktop.png).
+
+### What didn't work
+
+- The broad Ninja dry run requested 1,125 operations. The prepared archive was thin. I extracted the actual compiler command with ninja -t commands and rebuilt the one adaptation object followed by the archive index and native links. scripts/04-frame.sh records the procedure.
+
+### What I learned
+
+- The first full frame of the r3 diagnostic boot took 51,836 µs for raster. The diagnostic run and the release run have different document inputs, load and timing. They cannot establish a speedup.
+
+### What was tricky to build
+
+- The bundle marker is inserted after hashing. The release disk digest is a separate check. The viewer export includes literal HTML close tags, so a diagnostic injection must select the final body closing tag.
+
+### What warrants a second pair of eyes
+
+- The native timer still requests a raster when the page may be idle. Measure the quiet cost before increasing the frequency.
+
+### What should be done in the future
+
+- Investigate scheduling on invalidation. Keep a real display test separate from host browser checks.
+
+### Code review instructions
+
+- Run scripts/07-launch.sh fixture none from the source checkout, use the operator to list packages and capture an HMP frame. Run scripts/08-stop.sh. For a full rebuild start with the prepared tree described in the article.
+
+### Technical details
+
+- The release file digest is b6a88ea1c194990bb3c15876c0d330e89ab525c849f27f35ab19dc940617b042. A fresh upstream checkout reproduced tree a57a97be0eacd3f7ad5764f947dc4fdc37ec4429. Vault article f62c0bb.
+
+## Step 4: Run the ticket gallery and release RAM-backed scratch storage
+
+A follow-up request added a local screenshot browser and rendered ticket notes. I also checked the host memory footprint with the clean guest active, then stopped the guest and preserved the historical experiments that still needed their backing data.
+
+### Prompt Context
+
+> take screenshots for the diary / reports
+
+> also run a ittle app that shows the screenshots (and updates as new ones come in), along with rendered versions of the ttmp docs
+
+> what's using all the memory?
+
+> ok why are we saving things in shm? clean it for sure
+
+> you can just delete the qemu disks if we don't need them anymore
+
+**Assistant interpretation** — Serve the local evidence, account for memory and clear unneeded QEMU build products.
+
+**Inferred user intent** — Inspect progress without opening every file and recover workstation capacity.
+
+**Commit (code)** — Gallery 9925ecc, storage and launch scripts 2f4f02f
+
+### What I did
+
+- Started the loopback gallery in relay-gallery. Traced the React crash and tested Firefox and Chrome. Scanned file usage, proportional set sizes and the qcow2 backing paths in the lab before removing scratch data.
+
+### Why
+
+- Thirty GiB of tmpfs usage was larger than the resident guest. Removing backing images from underneath saved overlays would make old experiments inaccessible.
+
+### What worked
+
+- Both browsers rendered the gallery. Firefox observed a new cold-restart capture and switched to a ticket. A separate Playwright run covered screenshots, a document with tables and code, mobile overflow and external requests. The source tree remains outside the HTTP root.
+
+### What didn't work
+
+- Firefox originally reported a null useMemo dispatcher. The external bundle had resolved two React instances. Explicit esbuild aliases fixed it. A full directory rescan also exceeded the desired polling period, so the gallery now reuses its index for unchanged files.
+
+### What I learned
+
+- Before cleanup QEMU used roughly 1.2 GiB resident and the gallery about 119 MiB. At a separate sample Firefox accounted for 13.4 GiB proportional across 80 processes. Tmpfs reported 30 GiB used. The measurements describe distinct accounting domains.
+
+### What was tricky to build
+
+- Eleven writable overlays referenced nine raw images. A one-MiB conversion probe passed. scripts/09-preserve.py converted each idle overlay into a compressed independent qcow2, checked the image and compared its virtual contents before replacement. I inspected the remaining references again before clearing the bases.
+
+### What warrants a second pair of eyes
+
+- The old benchmark scripts record historical scratch paths. The working launcher and current staging process use disk. Check historical scripts before deliberately reproducing them.
+
+### What should be done in the future
+
+- Retire disposable diagnostics promptly. Keep release.img with desktop.qcow2. A named, retained overlay always needs either its backing image or an independently verified conversion.
+
+### Code review instructions
+
+- Check sources/storage.txt and the preserved release marker. The viewer starts with scripts/gallery/start. It serves the ticket tree on loopback port 8844.
+
+### Technical details
+
+- After cleanup /dev/shm had 39 MiB used and available system memory rose from roughly 10 to 38 GiB. I also deleted the r1 through r4 diagnostic disks after retaining screenshots, the test scripts and the selected measurements. QEMU and the inference bridge were stopped.
