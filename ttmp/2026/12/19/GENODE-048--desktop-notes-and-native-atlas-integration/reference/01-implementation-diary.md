@@ -193,3 +193,59 @@ See Step 1 for the user request.
 ### Technical details
 
 - The final host build emitted 8,776 package bytes and 23,025 HTML bytes. The worker validates only `notes.md` operations for this binding. `studio/relay/store.ts` handles the revisions in the Notes database. The log of this host run is retained in `sources/host.txt`.
+
+## Step 4: Write the illustrated report and verify cross-repository links
+
+The ticket and the Obsidian research article contain the same technical narrative. The host export capture is identified separately from the four guest frames.
+
+### Prompt Context
+
+See Step 1 for the user request.
+
+**Assistant interpretation** — Run the Slop Desktop Notes page and actor as an independent application on Atlas.
+
+**Inferred user intent** — Exercise the second application with real source, persistent private data, visible unread counts and a desktop shortcut.
+
+**Commit (code)** — `c03964a` in `go-go-parc`
+
+### What I did
+
+- Wrote the report with a process diagram, API and execution paths, the SQLite mutation, a coverage table and reproducible commands. Copied five images into the research day’s asset directory and rewrote the corresponding ticket paths.
+
+### Why
+
+- A reader needs both the state transition and evidence that survives a restart. The browser harness verifies detailed behavior while guest frames show real desktop integration.
+
+### What worked
+
+- Parsed both YAML headers and matched the two article bodies after normalizing the asset paths. Verified every referenced image file and reviewed the guest badge and reboot frames.
+
+### What didn't work
+
+- The reboot frame shows Relay loading. It is useful proof of the Notes display before Relay has finished. The restored Relay workbench is documented separately in GENODE-043.
+
+### What I learned
+
+- The ordinary notes page, manager status and private snapshot have independent lifetimes. The report distinguishes each one.
+
+### What was tricky to build
+
+- The original note screenshot contains the upstream singular label “1 notes”. The current source builder corrects it to “1 note”. Preserving the raw screenshot keeps it attributable to the run.
+
+### What warrants a second pair of eyes
+
+- The article limits native claims to the guest observations. It labels the private Markdown exercise as a host test.
+
+### What should be done in the future
+
+- Test desktop file dialogs and host transfer separately if an authorized shared directory is added in a later ticket.
+
+### Code review instructions
+
+- Compare `design-doc/02-running-the-slop-desktop-notes-actor-and-tray-on-sculpt.md` and the vault article in `Research/2026/12/19/`. Inspect the two source logs with the five figures.
+
+### Technical details
+
+- The vault commit is scoped to this article and five images. Push is coordinated by the lead agent with the other project reports.
+
+`docmgr ticket close --ticket GENODE-048` completed and `docmgr doctor --ticket GENODE-048 --stale-after 30` reported that all checks passed.
