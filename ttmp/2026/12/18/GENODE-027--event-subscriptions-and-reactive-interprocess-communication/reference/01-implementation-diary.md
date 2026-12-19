@@ -74,3 +74,61 @@ See [the request for the series](../../GENODE-026--javascript-service-sdk-and-ap
 ## Delivery
 
 The reMarkable cloud accepted the guide in /ai/2026/12/18/GENODE-027. The upload returned OK.
+
+## Step 2: Replacing periodic reads with Genode signals and browser events
+
+Replaced idle reads with a separate watch on each native subscriber and one browser event stream per tab. Both idle samples recorded zero snapshot reads.
+
+### Prompt Context
+
+See the [original request](../../GENODE-026--javascript-service-sdk-and-application-packaging/reference/01-implementation-diary.md#step-1-set-the-acceptance-test-before-changing-the-runtime).
+
+**Assistant interpretation** — Delivering revision changes to Blink and HTTP subscribers
+
+**Inferred user intent** — Replace data polling with independent watches and verify idle traffic and two-way edits
+
+**Commit (code)** — Public Sculpt Lab 2481663f5268b280db03955aabfb3080215c8d3a
+
+### What I did
+
+- Implemented cf5b401. Ran 01-image.sh events27, 02-boot.sh events27 sub27 sub27 and 02-events.mjs sub27 with the native surface visible.
+
+### Why
+
+- A suspended watch on the sole request session would prevent the editor from submitting its own write. Reuse the Report session abstraction twice.
+
+### What worked
+
+- Two browser tabs saw the first change in 125 ms. Both observed a PS/2 toggle, converged on generation five after a disconnect and burst, and stayed at 22 reads in the final idle interval.
+
+### What didn't work
+
+- The intentional empty task generated Studio request: invalid task with no generation advance. The serial log also showed two native renders of generation 2. A command result and its notification can both cause a render.
+
+### What I learned
+
+- Three initial views now need no periodic application reads, though the native HTTP timer still checks sockets.
+
+### What was tricky to build
+
+- Registration compares the last seen generation on the entrypoint. Keeping the pending flag on the live session eliminates abandoned watchers.
+
+### What warrants a second pair of eyes
+
+- Two event streams are the measured deployment. The extra sessions reserve two Report buffers and heavy writes can still cause redundant reads.
+
+### What should be done in the future
+
+- Use instance identity in addition to generation for lifecycle transitions.
+
+### Code review instructions
+
+- Follow Root::watch and Root::changed through Channel::Watch into blink_state and the gateway. Read the event test beside sources/traffic.txt.
+
+### Technical details
+
+- The base-hw image reuses source-built V8 and Blink with new native clients. The separate clean Chromium compile stopped on comparison and namespace diagnostics in the password manager translation units.
+
+## Step 3: Publish the milestone
+
+Committed the full article in go-go-parc as 146ff06 and pushed main. The public implementation is 2481663f5268b280db03955aabfb3080215c8d3a. The implementation report and evidence remain in this ticket.
