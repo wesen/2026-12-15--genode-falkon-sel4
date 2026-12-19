@@ -241,3 +241,57 @@ See the [original request](#step-1-define-the-storage-boundary).
 ### Technical details
 
 - The maximum-length name and two bodies of 2,048 U+0001 characters produced a 28,900-byte operator command. The corresponding Files and Notebook snapshots occupied 17,815 and 19,727 bytes. These are measured examples. `sources/wire.txt` includes ordinary ASCII and accented text for comparison.
+
+## Step 5: Recover the saved bytes and publish the technical report
+
+After the integrated runner cold-booted the same writable overlay and restored the packages, I obtained the operator again. The second phase exported the Markdown file without importing either fixture. I completed the technical report with this result, both screenshots and the scripts that reproduce each layer.
+
+### Prompt Context
+
+See the [original request](#step-1-define-the-storage-boundary).
+
+**Assistant interpretation** — Deliver the storage platform and the GENODE-039 guide, diary and article.
+
+**Inferred user intent** — Edit and exchange real guest files across the desktop.
+
+**Commit (code)** — Initial evidence `4066ca0`, go-go-parc `a55cae5`
+
+### What I did
+
+- Ran `python3 -B "$tk/scripts/03-guest.py" desk36 recover`. Saved the output as `sources/guest-recover.txt`. Completed the full report in the ticket and copied the body and captures to `Research/2026/12/18` in go-go-parc. Sent the scoped vault commit to the coordinator for the combined push.
+
+### Why
+
+- Reading the same disk after recreating the guest distinguishes persistence from a body retained by a live worker.
+
+### What worked
+
+- The new export matched all 180 expected bytes. Files listed both 180 and 40 bytes and Notebook still had no private rows. The vault article and ticket body matched after normalizing the image paths. Both PNG copies matched byte for byte. `docmgr doctor --ticket GENODE-039 --stale-after 30` passed.
+
+### What didn't work
+
+- No unexpected failure during recovery or publication.
+
+### What I learned
+
+- The real guest retained the same body that the operator obtained after the first controlled edit. The companion text file was checked by size only.
+
+### What was tricky to build
+
+- The public source overlay and vault have distinct relative asset paths. I verified every public target against its corresponding local file, then verified the published copies of the images.
+
+### What warrants a second pair of eyes
+
+- Do not generalize the observed boot to interrupted writes or arbitrary external filesystem writers. Only the host browser test drove button interactions. The guest exercised the actual service calls and displayed the result.
+
+### What should be done in the future
+
+- Per-document delegation, larger files, explicit merges and fault-injection recovery are outside this milestone.
+
+### Code review instructions
+
+- Review the records dispatch in `3ea6799`, Studio CLI in `998e494`, editors in `434647e` and the qualified deployment traces. The article is `ARTICLE - GENODE-039 - Sharing editable documents between two V8 services on Sculpt.md`.
+
+### Technical details
+
+- The report body contains 6,534 whitespace-delimited words and 45,446 bytes in the ticket. The two embedded images are the guest captures. The article identifies the package levels, assumptions, reproduction commands and separate scopes of native, browser and guest tests.
