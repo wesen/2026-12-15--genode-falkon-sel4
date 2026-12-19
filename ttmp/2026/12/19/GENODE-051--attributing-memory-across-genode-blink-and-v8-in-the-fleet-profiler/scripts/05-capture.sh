@@ -9,7 +9,7 @@ name=${1:?recording name}
 python3 -B "$prev/07-resident.py" "$name" > "$out/$name-residency.csv" &
 sampler=$!
 trap 'kill "$sampler" 2>/dev/null || true' EXIT
-python3 -B "$prev/01-replay.py" "$name" "$out/tagged.img" --hold-stop
+python3 -B "$prev/01-replay.py" "$name" "$out/stack.img" --hold-stop
 wait "$sampler"
 trap - EXIT
 echo "PASS $name complete"

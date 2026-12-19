@@ -1,11 +1,54 @@
 --- a/repos/gems/experiments/blink/src/app/blink_window/main.cc
 +++ b/repos/gems/experiments/blink/src/app/blink_window/main.cc
-@@ -18,4 +18,100 @@
+@@ -18,4 +18,147 @@
  #include <timer_session/connection.h>
 
 +#include <sys/mman.h>
++#include <os/backtrace.h>
 +
-+// Diagnostic only. Accumulate successful requests, never addresses or contents.
++extern "C" unsigned _prog_img_beg, _prog_img_end;
++namespace {
++// 86 was the largest intercepted call count through frame 12 in alloc51.
++// 18 relative PCs fit in the 232-byte log record even with 8 hex digits
++// per PC, delimiters and the fixed record header. Count truncated chains.
++struct Stack_trace {
++    unsigned pc[18], depth, ready;
++    unsigned long length;
++    bool anonymous, truncated;
++    void capture(size_t len, int flags) {
++        length = len;
++        anonymous = (flags & MAP_ANON) != 0;
++        Genode::for_each_return_address([&] (void **p) {
++            auto const ip = Genode::addr_t(*p) - 1;
++            auto const base = Genode::addr_t(&_prog_img_beg);
++            if (ip < base || ip >= Genode::addr_t(&_prog_img_end)) return;
++            if (depth == sizeof(pc)/sizeof(pc[0])) { truncated = true; return; }
++            pc[depth++] = unsigned(ip - base);
++        });
++        __atomic_store_n(&ready, 1U, __ATOMIC_RELEASE);
++    }
++    void print(Genode::Output &out) const {
++        for (unsigned i = 0; i < depth; ++i)
++            Genode::print(out, " ", Genode::Hex(pc[i], Genode::Hex::OMIT_PREFIX));
++    }
++};
++static Stack_trace traces[86];
++static unsigned trace_count;
++static void dump_traces() {
++    unsigned complete = 0;
++    unsigned const n = __atomic_load_n(&trace_count, __ATOMIC_RELAXED);
++    for (unsigned i = 0; i < n && i < sizeof(traces)/sizeof(traces[0]); ++i) {
++        auto const &t = traces[i];
++        if (!__atomic_load_n(&t.ready, __ATOMIC_ACQUIRE)) continue;
++        Genode::log("MAPTRACE i=", i, " n=", t.length, " a=", unsigned(t.anonymous),
++                    " cut=", unsigned(t.truncated), t);
++        ++complete;
++    }
++    Genode::log("MAPTRACE captured=", complete, " total=", n);
++}
++}
++
++// Diagnostic only. Use code offsets only. No stack data or mapping addresses.
 +// Do not allocate or log from inside the wrappers.
 +namespace {
 +unsigned long anon_bytes, none_bytes, file_bytes, map_calls, unmap_calls;
@@ -25,6 +68,10 @@
 +    void *ptr = __real_mmap(addr, len, prot, flags, fd, off);
 +    if (ptr != MAP_FAILED) {
 +        add_count(map_calls, 1);
++        if (probe_env) {
++            unsigned const i = __atomic_fetch_add(&trace_count, 1U, __ATOMIC_RELAXED);
++            if (i < sizeof(traces)/sizeof(traces[0])) traces[i].capture(len, flags);
++        }
 +        if (flags & MAP_ANON) {
 +            add_count(anon_bytes, len);
 +            if (prot == PROT_NONE) add_count(none_bytes, len);
@@ -101,7 +148,7 @@
 +
  namespace Local {
 
-@@ -92,5 +148,9 @@
+@@ -92,5 +235,10 @@
                          " first=", d.rows ? d.first : 0u, " past=", d.past,
                          " raster_us=", painted - start, " publish_us=", end - painted);
 -            if (presented == 1 || presented == 12) report_chromium_pool();
@@ -109,10 +156,11 @@
 +                probe_phase(presented == 1 ? "frame1" : "frame12");
 +                report_chromium_pool();
 +                sample_engine(presented);
++                if (presented == 1) dump_traces();
 +            }
          }
      }
-@@ -198,5 +258,7 @@
+@@ -198,5 +346,7 @@
          if (fb.size() < bytes)
              throw Failure {"short GUI mapping"};
 +        probe_phase("gui");
@@ -120,13 +168,13 @@
 +        probe_phase("raster");
          if (notebook) application.construct(env,*this);
          else if (panel || notes) {
-@@ -209,4 +271,5 @@
+@@ -209,4 +359,5 @@
          }
          auto html = read("/index.html");
 +        probe_phase("html");
          if (!blink_start(&callbacks, html.data(), html.size(), "/icudtl.dat",
                           "/blink_resources.pak", area.w, area.h))
-@@ -253,4 +316,6 @@
+@@ -253,4 +404,6 @@
              // layout routes, even though all windows map this executable.
              if (atlas) return Atlas::start(env);
 +            probe_env = &env;
@@ -135,10 +183,11 @@
          }
 --- a/repos/gems/experiments/blink/src/app/blink_window/target.mk
 +++ b/repos/gems/experiments/blink/src/app/blink_window/target.mk
-@@ -11,5 +11,5 @@
+@@ -11,5 +11,6 @@
  INC_DIR += $(PRG_DIR)/../../../renderer
  CC_CXX_WARN_STRICT =
 -EXT_OBJECTS += -Wl,--no-whole-archive $(DOCUMENT) -Wl,-Map,$(BLINK)/window.map
++CC_OPT_main += -fno-omit-frame-pointer
 +EXT_OBJECTS += -Wl,--wrap=mmap,--wrap=munmap -Wl,--no-whole-archive $(DOCUMENT) -Wl,-Map,$(BLINK)/window.map
 
  $(TARGET): $(DOCUMENT)

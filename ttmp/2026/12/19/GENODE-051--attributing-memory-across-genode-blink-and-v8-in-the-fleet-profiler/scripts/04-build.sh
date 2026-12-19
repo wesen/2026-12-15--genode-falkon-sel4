@@ -10,7 +10,7 @@ work=$(mktemp -d "$out/build.XXXXXX")
 pack=$(realpath "$day"/GENODE-030--*/sources/local/pack)
 image=fleet51
 test ! -e "$pack/$image.img"
-test ! -e "$out/tagged.img"
+test ! -e "$out/stack.img"
 export PATH="$PWD/build/venv/bin:$PWD/build/utils/usr/bin:/home/manuel/.local/bin:/usr/local/bin:/usr/bin:/bin"
 bl=repos/gems/experiments/blink
 doc=build/blink/tree/third_party/blink/genode/document.cc
@@ -48,7 +48,9 @@ cp -L "$(dirname "$bin").build/bin/blink_window" "$bin"
 grep -m1 probe_v8_mmap build/blink/window.map
 grep -m1 "$work/libtagged.a" build/blink/window.map
 cp "$work/callers" "$out/callers.txt"
+cp -L "$(dirname "$bin").build/app/blink_window/blink_window" "$out/stack.elf"
+nm -n "$out/stack.elf" | grep -E ' (_prog_img_beg|__wrap_mmap)$'
 bash "$day"/GENODE-019--*/scripts/05-pack.sh fleet "$image"
-cp -p "$pack/$image.img.sha256" "$out/tagged-inputs.sha256"
-mv "$pack/$image.img" "$out/tagged.img"
-sha256sum "$out/tagged.img" > "$out/tagged.sha256"
+cp -p "$pack/$image.img.sha256" "$out/stack-inputs.sha256"
+mv "$pack/$image.img" "$out/stack.img"
+sha256sum "$out/stack.img" > "$out/stack.sha256"

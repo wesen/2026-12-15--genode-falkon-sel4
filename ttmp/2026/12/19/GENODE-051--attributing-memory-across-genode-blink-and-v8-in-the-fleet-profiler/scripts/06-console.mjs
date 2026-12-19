@@ -24,7 +24,7 @@ try {
  const inspector=p.locator('.av-inspect')
  await inspector.getByText('Platform',{exact:true}).waitFor()
  assert.match(await inspector.innerText(),/V8 used/)
- assert.equal(await p.locator('.av-list button').count(),8)
+ assert.equal(await p.locator('.av-apps .av-list button').count(),8)
  if(run!=='alloc51'){
   const choices=p.getByLabel('Mapping checkpoint')
   await choices.selectOption('platform')
@@ -34,6 +34,15 @@ try {
   await choices.selectOption('platform')
  }
  const shot=name=>p.screenshot({path:join(dir,name+'.png'),fullPage:true})
+ if(run==='stack51'){
+  const trace=p.locator('.av-stacks')
+  await trace.getByText('v8::internal::CodeRange::InitReservation',{exact:true}).waitFor()
+  await trace.getByText('Outer frames truncated',{exact:false}).waitFor()
+  await trace.getByRole('button').filter({hasText:'C++ GC pages'}).click()
+  await trace.getByLabel('Mapping request').selectOption({index:1})
+  await trace.getByText('cppgc::internal::PageBackend::TryAllocateNormalPageMemory',{exact:true}).waitFor()
+  await trace.getByRole('button').filter({hasText:'V8 code range'}).click()
+ }
  await shot('allocations')
  await button('tasks allocation').click()
  assert.match(await inspector.innerText(),/Epoch 4/)

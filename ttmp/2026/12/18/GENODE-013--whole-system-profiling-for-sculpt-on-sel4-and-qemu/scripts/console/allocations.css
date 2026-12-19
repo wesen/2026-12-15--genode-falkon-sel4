@@ -65,3 +65,17 @@
 .av-callers td,.av-callers th{padding:8px 14px}
 .av-callers td{font-size:12px;font-variant-numeric:tabular-nums}
 @media(max-width:560px){.av-callers td,.av-callers th{padding:7px 5px;font-size:10px}}
+.av-stacks{margin-bottom:18px}
+.av-traces{display:grid;grid-template-columns:1fr 1fr}
+.av-traces .av-list button{grid-template-columns:130px minmax(0,1fr) 32px 80px}
+.av-traces .av-list small{text-align:right}
+.av-chain{border-left:1px solid var(--rule);padding:18px 20px;min-width:0}
+.av-chain p{margin:5px 0;font-size:13px}
+.av-chain>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.av-chain select{font-size:12px;border:1px solid var(--rule);background:white;border-radius:4px}
+.av-chain ol{margin:12px 0 0 4px;padding:0 0 0 13px;border-left:1px solid #cedbd4;list-style:none}
+.av-chain li{position:relative;overflow-wrap:anywhere;line-height:1.65}
+.av-chain li:before{content:"";position:absolute;left:-17px;top:9px;width:5px;height:5px;border:1px solid #8aa79c;border-radius:50%;background:white}
+.av-chain .av-jump{margin:10px 0 0;padding:4px 0}
+@media(max-width:940px){.av-traces{grid-template-columns:1fr}.av-chain{border-left:none;border-top:1px solid var(--rule)}}
+@media(max-width:560px){.av-traces .av-list button{grid-template-columns:122px minmax(0,1fr) 26px 66px}.av-traces code{font-size:11px}.av-chain{padding:14px}}

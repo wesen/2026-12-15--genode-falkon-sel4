@@ -192,3 +192,65 @@ I extended the console and compared the launch, stop, held and relaunch reports 
 ### Technical details
 
 - Used the existing RTK Query store and loopback API. The screenshots under sources/screenshots show the allocations, relaunch and mobile layout. The server runs in the existing console49 tmux session on port 8749.
+
+## Step 4: Resolve first-frame mapping stacks and deploy the Tap board
+
+The next diagnostic boot captured the code paths above the PartitionAlloc page allocator. All six windows requested a 64 MiB code range through Gin while their isolates initialized. I checked that the board can compare these calls without assigning cumulative mapping traffic to the live heap.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> can you trace the alocations back to what in blink does them, and why?
+
+> use slop.f.scapegoat.dev (this machine's systemd slop, basically)
+
+> you can of course adapt the board to make it fit our undertaking
+
+The intervening user message included the Tap memory-dashboard walkthrough. It supplied the run, batch, board check, board save and contract examples used below.
+
+**Assistant interpretation** — Resolve the engine-level reason for each important request, then present the measured results using the local Slop Tap service.
+
+**Inferred user intent** — Make the same evidence independently explorable in both dashboards.
+
+**Commit (code)** — The Observatory tab shipped in 9c76a7a. This entry accompanies the stack probe and Tap integration.
+
+### What I did
+
+- Used the Genode frame-pointer walker to capture up to 18 relative program offsets per request. Kept the symbol-bearing Blink ELF on disk. Tested addr2line on the wrapper and validated the stripped executable hash against the image before resolving stacks. Added the fleet_map_stacks table after the SQLite recorder finished.
+
+### Why
+
+- Knowing the direct caller was insufficient. Gin delegates V8 page requests to PartitionAlloc. The stack distinguishes a code-range reservation, read-only snapshot pages, ordinary V8 heap chunks and cppgc allocations.
+
+### What worked
+
+- Collected every successful intercepted call through the first frame in seven lifetimes. The counts were 69, 43, 50, 49, 49, 50 and 49. Verified 310 calls against both summary counters for the six simultaneous windows. All 12 Tap panels returned data for each of the six choices on the private sculpt-mem store. The saved board is sculpt-memory version 2.
+
+### What didn't work
+
+- A malformed quotation on a symbol check interrupted packaging after the diagnostic ELF was linked. I repaired the script, staged the exact linked ELF with the strip and debuglink commands from repos/base/mk/prg.mk, repacked with the normal tool and compared the result with the retained binary. A second issue was a Python emit parameter named kind shadowing a mapping field. I renamed it event_type. The UI test selector initially counted allocation sites as applications and now scopes the count to the applications panel.
+
+### What I learned
+
+- The 64 MiB request comes from CodeRange::InitReservation. V8 requests a contiguous virtual interval. The Genode PA branch adds PROT_EXEC before mmap, so the zero raw PROT_NONE counter cannot answer the original reservation question.
+
+### What was tricky to build
+
+- The 232-byte log payload limits stack depth. 331 of 359 call chains reached the limit. The useful inner frames survived. Exported pathways mark missing outer callers. All raw stack offsets and images stay in ignored local storage.
+
+### What warrants a second pair of eyes
+
+- The dashboard explains intercepted requests. Native object accounting still needs a separate probe. Confirm allocator behavior in the packaged libc before quoting recoverable memory. Verify the independent standalone worker in another boot.
+
+### What should be done in the future
+
+- Keep native dataspace identities, teardown reconciliation and controlled backing experiments open. Compare the original and diagnostic runs in matched conditions before drawing timing conclusions.
+
+### Code review instructions
+
+- Inspect the ticket scripts in numerical order. Run 08-symbolize.py stack51 from the prepared Genode root, then 09-events.py stack51 and 06-console.mjs 8749 stack51. Run slop --server https://slop.f.scapegoat.dev on sculpt-mem board check sculpt-memory --data.
+
+### Technical details
+
+- Image aecc752a7dd237dda3d4cb9417178e86a6d71bf2b0309079eaad45ec1d9ac84e, two vCPUs, base-hw, synthetic Relay, local source engine, depot libc. Tap received 398 phase, window, request, caller and report records followed by 100 smaps observations. The API returned 401 without authentication. No console logs, user text, pointers, environment variables or credentials were exported.

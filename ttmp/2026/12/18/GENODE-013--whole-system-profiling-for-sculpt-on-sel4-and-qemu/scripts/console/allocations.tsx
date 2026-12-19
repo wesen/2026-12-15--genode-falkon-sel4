@@ -10,7 +10,7 @@ type Signal={name:string,us:number,epoch:number,id:number}&(
   {kind:'window',width:number,height:number} | {kind:'pa',backing_kib:number,chunks:number} |
   {kind:'heap',frame:number,used:number,total:number,phys:number,external:number,cpp:number,committed:number,present:number} | Phase | Caller)
 type Rds={component:string,allocs:number,frees:number,requested:number,net:number}
-export type Evidence={samples:Sample[],signals:Signal[],rds:Rds[]}
+export type Evidence={samples:Sample[],signals:Signal[],rds:Rds[],requests:Mapping[]}
 
 const fmt=new Intl.NumberFormat('en-US',{minimumFractionDigits:2, maximumFractionDigits:2})
 const mib=(v:number)=>fmt.format(v/1048576)
@@ -41,6 +41,41 @@ function grouped(c:Child[]){
   pairs.set(id,pair)
  }
  return [...pairs.values()].sort((a,b)=>b.total-a.total)
+}
+
+type Mapping={name:string,epoch:number,idx:number,event_id:number,us:number,bytes:number,anonymous:number,truncated:number,site:string,note:string,chain:string[]}
+
+function Stacks({calls,app,jump}:{calls:Mapping[],app:string,jump:(t:number)=>void}){
+ const [selection,choose]=useState('')
+ const [index,selectCall]=useState(0)
+ const groups=new Map<string,{site:string,calls:Mapping[],bytes:number}>()
+ for(const c of calls){
+  const g=groups.get(c.site)??{site:c.site,calls:[],bytes:0}
+  g.calls.push(c);g.bytes+=c.bytes
+  groups.set(c.site,g)
+ }
+ const ranked=[...groups.values()].sort((a,b)=>b.bytes-a.bytes)
+ const group=groups.get(selection)??ranked[0]
+ const call=group.calls[index]??group.calls[0]
+ return <section className="card av-stacks">
+ <div className="head"><h2><Layers3/>Allocation sites · {word(app)}</h2><small>{calls.length} successful mmap requests through frame 1</small></div>
+ <div className="av-traces">
+ <div className="av-list">{ranked.map(g=>
+ <button key={g.site} aria-pressed={group===g} onClick={()=>{choose(g.site);selectCall(0)}}>
+ <span>{g.site}</span><div className="av-track"><i style={{width:percent(g.bytes,ranked[0].bytes)}}/></div>
+ <small>×{g.calls.length}</small><code>{mib(g.bytes)} MiB</code></button>)}</div>
+ <div className="av-chain">
+ <div><b>{call.site}</b>
+ {group.calls.length>1&&<select value={call.idx} aria-label="Mapping request" onChange={e=>selectCall(group.calls.findIndex(c=>c.idx===+e.target.value))}>
+ {group.calls.map(c=><option key={c.idx} value={c.idx}>Call {c.idx+1} · {mib(c.bytes)} MiB</option>)}</select>}</div>
+ <p>{call.note}</p>
+ <small>{call.anonymous?'Anonymous':'File'} · {call.bytes.toLocaleString('en-US')} bytes · {call.truncated?'Outer frames truncated':'Captured frames'}</small>
+ <ol>{call.chain.map((s,i)=><li key={i}><code>{s}</code></li>)}</ol>
+ <button className="av-jump" onClick={()=>jump(call.us/1e6)}>View trace event <ArrowUpRight/></button>
+ </div>
+ </div>
+ <div className="foot">The bars sum request sizes by site, including requests released before the first frame. The selected stack runs from the outermost captured call toward mmap.</div>
+ </section>
 }
 
 function Operations({rows}:{rows:Rds[]}){
@@ -136,6 +171,7 @@ export function Allocations({data,live,jump}:{data:Evidence,live:boolean,jump:(t
  const pairs=grouped(selected.children)
  const pair=pairs.find(p=>p.app===app)??pairs[0]
  const signals=pair?.view?data.signals.filter(x=>x.name===pair.view!.name&&x.epoch===pair.epoch&&x.us<=selected.end_us):[]
+ const maps=pair?.view?data.requests.filter(x=>x.name===pair.view!.name&&x.epoch===pair.epoch&&x.us<=selected.end_us):[]
  return <div className="av">
  <section className="card av-history">
  <div className="head"><h2><ChartNoAxesColumn/>Fleet RAM</h2>
@@ -163,6 +199,7 @@ export function Allocations({data,live,jump}:{data:Evidence,live:boolean,jump:(t
  <Callers signals={signals}/></div>
  {pair&&<Inspector pair={pair} signals={signals} jump={jump}/>}
  </div>
+ {maps.length>0&&<Stacks key={pair.app+pair.epoch} calls={maps} app={pair.app} jump={jump}/>}
  {data.rds.length>0&&<Operations rows={data.rds}/>}
  </div>
 }

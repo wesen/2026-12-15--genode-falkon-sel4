@@ -1,4 +1,5 @@
 """Read recorded allocation evidence in the console's existing SQLite snapshot."""
+import json
 import re
 
 # Only export the known numeric measurements, keyed to the actual launch.
@@ -15,7 +16,7 @@ HEAP = re.compile(r"HEAP frame=(?P<frame>\d+) used=(?P<used>\d+) total=(?P<total
 
 
 def read_allocations(db, tables):
-    result = dict(samples=[], signals=[], rds=[])
+    result = dict(samples=[], signals=[], rds=[], requests=[])
     if "allocations" in tables:
         result["rds"] = [dict(r) for r in db.execute("""
             SELECT component, sum(allocs) AS allocs, sum(frees) AS frees,
@@ -23,6 +24,12 @@ def read_allocations(db, tables):
             FROM allocations GROUP BY component ORDER BY requested DESC""")]
     if "fleet_samples" not in tables:
         return result
+    if "fleet_map_stacks" in tables:
+        for row in db.execute("""SELECT m.*,e.us FROM fleet_map_stacks m
+                                  JOIN events e ON m.event_id=e.id ORDER BY e.id"""):
+            record = dict(row)
+            site, note, chain = stack_details(json.loads(record.pop("frames")))
+            result["requests"].append(dict(record,site=site,note=note,chain=chain))
     samples = {}
     for r in db.execute("SELECT * FROM fleet_samples ORDER BY id"):
         sample = samples[r["id"]] = dict(r, children=[])
@@ -53,3 +60,30 @@ def read_allocations(db, tables):
                                               us=r["us"], id=r["id"], **fields))
                 break
     return result
+
+# Match frames, never the allocation size. The nearest stable subsystem is
+# more informative than either the top-level application or the mmap wrapper.
+SITES = [
+    ("::CodeRange::InitReservation", "V8 code range", "Reserves a contiguous address interval for machine code."),
+    ("::GCInfoTable::GCInfoTable", "C++ GC metadata", "Stores tracing and finalization metadata for garbage-collected types."),
+    ("::PageBackend::TryAllocateNormalPageMemory", "C++ GC pages", "Provides pages for garbage-collected C++ objects."),
+    ("::MemoryAllocator::AllocateReadOnlyPage", "V8 read-only pages", "Restores shared constants from the isolate snapshot."),
+    ("::MemoryAllocator::AllocateAlignedMemory", "V8 heap pages", "Backs V8 heap chunks requested by the isolate."),
+    ("InitializeICUWithFileDescriptor", "ICU data", "Maps the internationalization data file."),
+    ("ui::DataPack::", "Resource packs", "Maps Blink resources and localized strings."),
+    ("FT_Stream_Open", "FreeType font scan", "Reads font files while Fontconfig discovers available faces."),
+    ("sk_fdmmap", "Skia file mapping", "Maps a file for Skia's stream reader."),
+    ("MadvFreeDiscardableMemoryPosix", "Discardable cache", "Allocates purgeable storage for a Chromium cache.")
+]
+
+
+def stack_details(frames):
+    site, note = next(((site, note) for pattern, site, note in SITES
+                       if any(pattern in frame for frame in frames)),
+                      ("Unclassified", "No known requesting frame in the captured stack."))
+    chain = []
+    for symbol in reversed(frames):
+        name = symbol.replace("(anonymous namespace)::", "").split("(")[0]
+        if name and (not chain or name != chain[-1]):
+            chain.append(name)
+    return site, note, chain
