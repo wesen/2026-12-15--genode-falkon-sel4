@@ -1,17 +1,17 @@
 {"units":194097,"preview":[2,3],"deadlineUs":10000000,"checks":"routes, replacement, offsets, retirement, timer, cancellation, unexpected exit and owner restart"}
-Relay 867815 bytes · payload SHA-256 01c9a9b910bfa8effc00a06b109c9d77e3dafaec46bda31d8ca76dad141b4fba
-Relay document 01c9a9b910bfa8effc00a06b109c9d77e3dafaec46bda31d8ca76dad141b4fba
+Relay 868534 bytes · payload SHA-256 f2c0a7d4f62d89f264150deb1f7e590010cae31c14028303c089d9aeb27dd96f
+Relay document f2c0a7d4f62d89f264150deb1f7e590010cae31c14028303c089d9aeb27dd96f
 Relay ready
 G046 start
-G046 task ok private=true answer=42 units=8194 ms=55
+G046 task ok private=true answer=42 units=8194 ms=40
 G046 syntax ok rejected=true ms=6
 G046 watchdog start
-G046 watchdog ok timedOut=true ms=10
-G046 markdown ok revision=8 units=13 ms=8
+G046 watchdog ok timedOut=true ms=8
+G046 markdown ok revision=8 units=13 ms=9
 G046 pdf ok revision=9 units=4792 ms=20
-G046 png ok revision=10 units=366 ms=9
-G046 artifact ok versions=2 ms=37
-G046 preview ok epoch=12 ms=9
+G046 png ok revision=10 units=366 ms=10
+G046 artifact ok versions=2 ms=43
+G046 preview ok epoch=12 ms=7
 G046 done
 {
   "browser": "138.0.7204.168",
@@ -35,7 +35,7 @@ G046 done
   "tasks": {
     "output": "Observatory\nundefined/undefined/undefined/2",
     "large": true,
-    "syntax": "SyntaxError: Unexpected token '}' (line 152)",
+    "syntax": "SyntaxError: Unexpected token '}' (line 153)",
     "cancelled": "stopped",
     "retry": 42
   },
@@ -54,7 +54,7 @@ G046 done
     "htmlUnits": 205742
   },
   "subagents": {
-    "output": "- title: A\n  chat: cj\n  status: done\n  answer: Fixture 1 · East\n- title: B\n  chat: ck\n  status: done\n  answer: Fixture 1 · West",
+    "output": "- title: A\n  chat: cs\n  status: done\n  answer: Fixture 1 · East\n- title: B\n  chat: ct\n  status: done\n  answer: Fixture 1 · West",
     "active": 0
   },
   "maxLive": 2

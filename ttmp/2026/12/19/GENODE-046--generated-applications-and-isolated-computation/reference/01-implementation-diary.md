@@ -304,3 +304,59 @@ See Step 1 for the original user prompt.
 ### Technical details
 
 - The minimal encoding probe returned true for an input of 12,292 bytes. The staged host suite accepted 24,577 bytes through Records, spanning two complete 12 KiB chunks plus one byte. Sources/host-test.txt now contains this rerun.
+
+## Step 6: Reopen the corrected exports on a second Sculpt disk and write the report
+
+The shared r4 build repeated the checks on the base-hw desktop through QEMU/KVM. It continued to use the locally linked Blink renderer and standalone V8 12.2.281.28. The computation, syntax, expiry, document, preview and three file checks all passed. I extracted only the relevant serial events from the active desk42 console into sources/guest-r4.txt. I kept the failed r3 results alongside this second measurement.
+
+I then strengthened the host test’s artifact path. Instead of calling create and update directly from the test, a fixed local agent fixture now requests them through startRun, including a blocked creation in read-only mode. The model input and the generated document remain entirely local deterministic data. The host run combines the new path with the real Records fixture, the guest’s application scripts and the timer simulation.
+
+### Prompt Context
+
+See Step 1 for the original user prompt.
+
+**Assistant interpretation** — Implement and test the generated applications and isolated computation milestone within the coordinated Relay port.
+
+**Inferred user intent** — Exercise real JavaScript applications with distinct authority in Sculpt and leave reproducible intern guidance and a textbook report.
+
+**Commit (code)** — 771dd9d in the Genode source repository, tested in the coordinated r4 disk. The host fixture changes accompany this diary entry.
+
+### What I did
+
+- Recorded the second integrated measurement, repeated the host checks after the image support changed and wrote the illustrated technical report in design-doc/02-running-a-generated-application-in-its-own-sculpt-window.md. Related six records and verified every linked source and screenshot against the local checkouts.
+
+### Why
+
+- Comparing two full guest observations isolates the changed export outcome while showing the variation in unrelated task timings. The report explains the limits of that comparison.
+
+### What worked
+
+- R4 returned answer 42 in 839 ms and syntax failure in 490 ms. The independent timer expired after 10,172 ms of page time. Markdown revision 4 was 13 units, PDF revision 5 was 4,792 units and began with the expected signature when decoded, PNG revision 6 was 366 units and matched the canvas data URL. The preview service had epoch 11.
+
+### What didn't work
+
+- The old conversion cannot run with the current shared-memory setup. The new path eliminates the failing conversion. The syntax annotation in the upstream prelude remains inaccurate on the host. The two guest builds are not controlled performance trials.
+
+### What I learned
+
+- The transfer path can carry the program and snapshot as ordinary data while the graph describes only the fixed application services. A useful file assertion must read the saved revision rather than trust the write acknowledgement.
+
+### What was tricky to build
+
+- The full browser control and the guest have distinct time bases. I used the measured guest events for elapsed times and the controlled manager clock for exact deadline transitions. The report explicitly identifies browser and guest screenshots.
+
+### What warrants a second pair of eyes
+
+- A 10-second execution budget currently includes process startup and result pickup. Rapidly finishing a calculation near expiry may still leave insufficient time to deliver the answer. The scope of snapshot reads should remain visible when granting agent access.
+
+### What should be done in the future
+
+- Compare guest-r3 and guest-r4 in the report. Any future startup benchmark should include a measured first paint of the artifact and repeated runs at a stable desktop load.
+
+### Code review instructions
+
+- In scripts/browser.mjs inspect the fixed create and update prompts, read-only guard, native SQL file reads, binary boundary and outstanding-session counter. In design-doc/02 review the four measured operations, two guest frames and exact supported domain.
+
+### Technical details
+
+- Latest host build digest f2c0a7d4f62d89f264150deb1f7e590010cae31c14028303c089d9aeb27dd96f. Host Chrome 138.0.7204.168, 69 compute messages and an 8,298-byte maximum. Guest r4 document digest f261c749fb84a9c491bb7aad6c70d33c0d829eb5c792c7879ea61348f6980e7c.

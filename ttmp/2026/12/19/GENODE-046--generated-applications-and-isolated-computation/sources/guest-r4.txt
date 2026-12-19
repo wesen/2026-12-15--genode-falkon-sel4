@@ -1,0 +1,39 @@
+Cpu apic_id=0x0 [0:0:0:0:0:0]
+Cpu apic_id=0x1 [0:0:0:0:1:0]
+Genode sculpt-26.10-2-gc0cc72e
+12182 MiB RAM and 64536 caps assigned to init
+[init -> runtime -> fleet -> relay_ui] blink Relay document f261c749fb84a9c491bb7aad6c70d33c0d829eb5c792c7879ea61348f6980e7c
+[init -> runtime -> fleet -> relay_ui] blink G046 start
+[init -> runtime -> manager] Fleet relay_task start epoch=8
+[init -> runtime -> fleet -> relay_task] standalone V8 12.2.281.28 role=svc_worker
+[init -> runtime -> manager] Fleet relay_task ready epoch=8
+[init -> runtime -> manager] Fleet relay_task retired epoch=8
+[init -> runtime -> manager] Fleet relay_task stop epoch=0
+[init -> runtime -> fleet -> relay_ui] blink G046 task ok private=true answer=42 units=8194 ms=839
+[init -> runtime -> manager] Fleet relay_task start epoch=9
+[init -> runtime -> fleet -> relay_task] standalone V8 12.2.281.28 role=svc_worker
+[init -> runtime -> manager] Fleet relay_task ready epoch=9
+[init -> runtime -> manager] Fleet relay_task retired epoch=9
+[init -> runtime -> manager] Fleet relay_task stop epoch=0
+[init -> runtime -> fleet -> relay_ui] blink G046 syntax ok rejected=true ms=490
+[init -> runtime -> fleet -> relay_ui] blink G046 watchdog start
+[init -> runtime -> manager] Fleet relay_task start epoch=10
+[init -> runtime -> fleet -> relay_task] standalone V8 12.2.281.28 role=svc_worker
+[init -> runtime -> manager] Fleet relay_task ready epoch=10
+[init -> runtime -> manager] Fleet relay_task retired epoch=10
+[init -> runtime -> manager] Fleet relay_task stop epoch=0
+[init -> runtime -> fleet -> relay_ui] blink G046 watchdog ok timedOut=true ms=10172
+[init -> runtime -> fleet -> relay_ui] blink G046 markdown ok revision=4 units=13 ms=60
+[init -> runtime -> fleet -> relay_ui] blink G046 pdf ok revision=5 units=4792 ms=161
+[init -> runtime -> fleet -> relay_ui] blink G046 png ok revision=6 units=366 ms=68
+[init -> runtime -> fleet -> relay_ui] blink G046 artifact ok versions=2 ms=221
+[init -> runtime -> manager] Fleet relay_preview start epoch=11
+[init -> runtime -> fleet -> relay_ui] blink G046 preview ok epoch=11 ms=69
+[init -> runtime -> fleet -> relay_ui] blink G046 done
+[init -> runtime -> manager] Fleet relay_preview ready epoch=11
+[init -> runtime -> fleet -> relay_preview_ui] blink starting relay_preview 800x768
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink controller and V8 initialized
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink main world bound
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink inline HTML parsed
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink first frame, paint ops 7
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink state callback ran in the original main world

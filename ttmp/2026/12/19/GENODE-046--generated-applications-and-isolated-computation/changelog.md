@@ -15,3 +15,7 @@ Implemented transient Relay applications, exercised actual Slop tools in host Ch
 ## 2026-12-19
 
 Added isolated calculation watchdog and a diagnostic ROM probe. Staged host tests now use the actual Relay document, TypeScript service and native Records database.
+
+## 2026-12-19
+
+Confirmed corrected PDF and PNG revision readback, calculation and watchdog on the r4 guest. Added the detailed illustrated report and fixture-based read-only check.

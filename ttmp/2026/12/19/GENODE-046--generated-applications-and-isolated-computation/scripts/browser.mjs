@@ -80,10 +80,20 @@ try {
     const c = mkChat('Energy')
     window.run = new Run(c,{id:'m1',branches:[[]],bi:0})
     window.ctx = {signal:run.ctl.signal,callId:'fixture'}
-    await TOOLS.create_artifact(run,{title:'Observatory',code},ctx)
-    const id = run.parts[0].aid
+    const ask = async (name,input) => {
+      await startRun(c,{prompt:'[tool:'+name+'] '+JSON.stringify(input)})
+      if (c.msgs.at(-1).status !== 'done') throw Error('fixture failed '+name)
+    }
+    const find = () => [...S.objs.values()].find(o=>o.type === 'artifact' && o.title === 'Observatory')
+    c.mode = 'read'
+    await ask('create_artifact',{title:'Observatory',code})
+    if (find() || !c.events.some(e=>e.type === 'tool_blocked')) throw Error('read-only edit')
+    c.mode = 'auto'
+    await ask('create_artifact',{title:'Observatory',code})
+    const {id} = find()
     const next = code.replace('06:00','09:00')
-    await TOOLS.update_artifact(run,{id,code:next},ctx)
+    await ask('update_artifact',{id,code:next})
+    closeSession(chatKey(c))
     const first = await TOOLS.read_artifact(run,{id,version:1})
     const second = await TOOLS.read_artifact(run,{id})
     openTab('artifact',id)
