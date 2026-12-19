@@ -11,3 +11,7 @@ Traced the existing runtime and delivered the design and implementation guide to
 ## 2026-12-18
 
 Implemented the worker, typed records, Pulse and Web. Host exercise passed. Prepared the guest test.
+
+## 2026-12-18
+
+Qualified Pulse and Web on base-hw. Three rows used three calls. Seventeen timestamps yielded sixteen measured intervals.

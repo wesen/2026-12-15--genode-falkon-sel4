@@ -187,3 +187,57 @@ See [the original requests](#step-1-trace-the-worker-and-its-timer).
 ### Technical details
 
 - The host script uses the repository's playwright-core and installed Google Chrome. The Python script imports the same Studio exchange operation used for deployment.
+
+## Step 4: Qualify Pulse and Web on Sculpt
+
+The integrated guest accepted the request and produced exactly three provider calls. The browser read the same observations in a second request. I collected the remaining retained rows through the private operator and reconciled all successful calls with the guest Monitor.
+
+### Prompt Context
+
+See [the original requests](#step-1-trace-the-worker-and-its-timer).
+
+**Assistant interpretation** — Implement the GENODE-040 JavaScript system interfaces as one observable application path.
+
+**Inferred user intent** — Give Fleet developers native scheduling and typed interprocess communication primitives for useful JavaScript services.
+
+**Commit (code)** — `6963912` supplied Pulse and Web. The GENODE-036 desktop integration included `0536a04` for dependency launch.
+
+### What I did
+
+- After receiving exclusive access to the operator, ran `bash "$tk/scripts/05-run.sh" desk36` in tmux session `pulse40` from the Genode source root. I released the socket immediately after the test. Copied the same guest's Monitor screenshot from GENODE-036, extracted the matching serial lines and retained the original JSON and browser screenshot.
+
+### Why
+
+- HTTP alone cannot establish the identity or isolation of the producer. The query's call count is observable independently in the manager, worker list, serial report and Monitor.
+
+### What worked
+
+- `GET /` returned the existing task and document summary. The unknown route returned 404. Web discovered the typed Pulse method. The profile advanced from 1 to 4 completed calls and 635 to 1,990 microseconds. The 1,355 microsecond difference matched the serial observations of 1,065, 160 and 130 microseconds. Chrome rendered the same three samples.
+
+### What didn't work
+
+- The intentionally malformed cursor raised `argument type` in the manager, so it did not reach Pulse. The initial transcript did not include Monitor, which was launched after my first inspection. The later Monitor screenshot includes 13 children compared to the earlier 11. A trailing shell separator after the prior test-script commit failed a follow-up directory listing. `git log` confirmed the commit had succeeded.
+
+### What I learned
+
+- The first 17 retained timestamps spanned 16,008,453 microseconds, with a median interval of 1,000,475.5 microseconds. The worker time domain and manager duration domain are independent. The median is descriptive for this short sequence during one launch.
+
+### What was tricky to build
+
+- An exhausted cursor costs a final call. The history scan required 18 calls for 17 records and a done marker. The total count of 25 comprises one direct successful call, three calls from the bracketed GET, 18 from the history scan and three from the Chrome request.
+
+### What warrants a second pair of eyes
+
+- The manager reports time from job assignment to reply. The observed 1,355 microseconds is not end-to-end request latency. The Monitor figures describe component-level resource use, including V8 and native state.
+
+### What should be done in the future
+
+- A longer test can examine fixed-rate scheduling under controlled load. The current production example uses fixed delay and no durable history.
+
+### Code review instructions
+
+- Review `sources/guest.txt`, `sources/history.json`, `sources/browser.txt`, `sources/serial.txt` and the two PNGs. Validate the profile delta independently of the visual output.
+
+### Technical details
+
+- The desk36 run used the GENODE-036 `run1.img` development disk, a qcow2 overlay, base-hw, two virtual CPUs and 12 GiB under KVM. Existing source-built standalone V8 and Blink artifacts were reused. The service binary and the application packages were built in this experiment.
