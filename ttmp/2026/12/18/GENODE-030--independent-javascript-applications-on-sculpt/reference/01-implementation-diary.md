@@ -82,3 +82,57 @@ I started from the single active service in GENODE-029 and compared the existing
 ## Guide delivery
 
 The reMarkable cloud accepted the intern guide in /ai/2026/12/18/GENODE-030.
+
+## Step 2: Connect the manager to init and qualify the host path
+
+I built the manager, worker and the first three packages. Host replay succeeded, but the first running desktop reported a corrupt fleet package. The distinction between a desired start and a real child caught the defect before any application could be declared ready.
+
+### Prompt Context
+
+See [the original request](#step-1-establish-the-system-boundary).
+
+**Assistant interpretation** — Consolidate 030 through 034 and investigate the whole path from installation to resource observation.
+
+**Inferred user intent** — Support concurrent JavaScript applications with distinct process lifetimes in Sculpt.
+
+**Commit (code)** — 2bf3a78, 650b784, 72b3980, bddd799, 360236a and 753f6fa
+
+### What I did
+
+- Reused Dynamic_rom_session and Static_root in graph.h. Extended the existing Agent for manager and worker roles, added a separate receive session, staged a fleet package and tested its actual bundled scripts with scripts/04-host.mjs. The CLI, per-session storage and Atlas paths were developed in separate scoped commits. The guide cloud result was OK: uploaded GENODE-030 - Independent JavaScript applications on Sculpt.pdf.
+
+### Why
+
+- Genode already owns resource accounting and child reconciliation. JavaScript generates policy and handles catalog changes. Distinct sessions let a waiting worker accept an incoming job while its outgoing service can still progress.
+
+### What worked
+
+- The CLI private socket fixture exercised all eleven verbs. The storage host test in scripts/80-storage.cc preserved different values despite conflicting names. The Atlas label, placement and Playwright tests passed. The Node probe of DatabaseSync bound ?1 and returned 7. Host replay reached 6 after a live +5 replacement and confirmed a surviving Tasks service. The guest successfully reported manager -> call and Fleet ready packages=0.
+
+### What didn't work
+
+- git diff --cached --check flagged trailing spaces on the prompt. I trimmed those. services/build studio first failed with “Database::directory should be initialized in the member initialization list” then “memset is not a member of Genode”. Added value initialization and used ::memset. The first pack said “sculpt/fleet-pc.sculpt not present in any repository”. Added the profile. The next pack captured early JS before staging finished. Readback caught “differ: byte 551, line 17”. I refreshed both programs and the HTML, then ran tool/check-sculpt-image on the derived disk. All 28 ELFs passed. The host mock initially returned raw SQLite strings, causing “Cannot read properties of null (reading 'id')”. I matched the actual response encoding. Tcl could not open /dev/stdin from a Node socket so the test writes its generated configuration before tool/hid check.
+
+### What I learned
+
+- An image can pass file readback and still fail depot package resolution. An empty report and perpetual starting state prompted a Sculpt screenshot. It said “corrupt lab/pkg/fleet/local”. Resolving every ROM against the image archives identified the missing DejaVu and Lato files. Added all remaining staged Notebook raw assets to fleet and retained the license texts.
+
+### What was tricky to build
+
+- Genode writes HID state on a one-way Report session. Normal service commands return a response. The state session must return to idle without waiting for a response reader. The operator belongs only to the manager.
+
+### What warrants a second pair of eyes
+
+- Review the database label lookup, the capability grant path in policy.js and the handling of a worker that exits with an outstanding job. The host test cannot establish the identity supplied by real nested init.
+
+### What should be done in the future
+
+- Exercise the repaired image and check actual resource reports, renderer labels, stop, restart and cold recovery.
+
+### Code review instructions
+
+- Start at fleet/stage.py and the deployment file. Run python3 -B repos/gems/experiments/workspace/studio/fleet/stage.py and node GENODE-030/scripts/04-host.mjs using the actual ticket path. Host emulation is separate from guest qualification.
+
+### Technical details
+
+- QEMU uses 12 GiB of guest memory and two vCPUs. The separate 5 GiB init allocation covers two 2 GiB renderers and the smaller service children. A single address in the lab HTTP domain explains the one-network-child admission rule. V8 and Blink are the existing source builds, the nested init comes from genodelabs 2026-10-26.
