@@ -1,0 +1,7 @@
+# Changelog
+
+## 2026-12-19
+
+- Initial workspace created
+
+- Delivered the Desktop Notes intern guide to /ai/2026/12/19/GENODE-048 and verified the remote listing.
