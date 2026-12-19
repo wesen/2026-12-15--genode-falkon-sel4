@@ -195,3 +195,59 @@ The grant ledger confirms that the charge corresponds closely to allocated RAM o
 ### Technical details
 
 - The renderer loads the same Tap DSL and renderer as Slop. These controls require a staged lab build. Replacing the manager binary in a private disk is sufficient for the two entry measurements.
+
+## Step 4: Validate the rebuilt images and publish the measurements
+
+I ran the buffered build with the Blink allocator policy, then a direct-paint build with first-frame statistics and core grants, then a clean rebuild from the checked-in source. All three completed the keyboard, pointer, stop and restart sequence. The measured full charges were 425.30 MiB, 410.38 MiB and 412.91 MiB respectively. The built-in selective path preserved partial updates. I kept both clean variants for further testing and left the default disk alone.
+
+I reviewed the loader segments, provider identities and first-frame counters alongside the observed grant histories. The final board adds the twelve-checkpoint matrix and uses a new row for a relaunched process. The user can see why 409–413 MiB is possible and why adopting full refresh has a cost.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Keep the implementation tied to measured evidence and report the first pass separately.
+
+**Inferred user intent** — Make the experiment legible to someone without access to the workstation or to the live Tap store.
+
+**Commit (code)** — 2e8ed73 (Genode), e6e0cc1 (pin), bf88fa0 and 17cd5e9 (public lab), 90de660 (go-go-parc)
+
+### What I did
+
+- Added the ELF and matched-frame audit, grant CSV, offline verification, capture gallery and measurement chapter in the one guide. Sent the revised edition to reMarkable and verified its cloud listing. Linked the separate articles in the vault.
+
+### Why
+
+- An offline replay check allows inspection without QEMU. Keeping stock, diagnostic and combined results separate avoids assigning probe overhead to the product.
+
+### What worked
+
+- 14-verify.py passed in the research and public checkouts. All 1,239 keys were unique. The first Tasks pair returned 44 and 98 grants respectively. Live Tap checked 15 of 15 panels. Local Chromium rendered all worker and detail combinations. The overlay reproduced the fork tree on a clean upstream checkout.
+
+### What didn't work
+
+- The old overlay reported 'Overlay did not reproduce TREE'. Its files matched 5b671e3, but its TREE value was stale. I updated the manifest and tested the rebuilt overlay on a fresh checkout. The two earlier relaunch stalls and the rejected allocator fault are still unexplained.
+
+### What I learned
+
+- The new writable segments save 66.24 MiB in aggregate capacity. The cost of a JS worker is dominated by its linked runtime. The memory benefit of full redraw must be weighed against 39,852 versus 2,851 reported dirty rows on 50 matching presentation ordinals.
+
+### What was tricky to build
+
+- The two phase samples and the provider reference counts are different measurements from the per-PD RAM charge. A snapshot of open grants is not a retained stack profile.
+
+### What warrants a second pair of eyes
+
+- Audit the first and last rows of meter53-grants.csv and inspect the signed discrepancy in trim53. Review the startup controls and the interval view side by side.
+
+### What should be done in the future
+
+- Investigate relaunch stalls and the client using the second ICU path. Add explicit mapping identities before presenting live allocation stacks.
+
+### Code review instructions
+
+- Run python3 -B scripts/14-verify.py. Follow section 11 of the guide for a fresh local run. The compiled images are sources/local/buffer53.img and sources/local/final53.img.
+
+### Technical details
+
+- Removed 13 GiB of obsolete trial disks and overlays after verifying the exports. Retained the two clean disks, grants template, databases, logs, hashes, selected screenshots and the underlying source. No user data or model credentials were needed for these replays.

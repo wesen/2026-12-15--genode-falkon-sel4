@@ -1,7 +1,7 @@
 ---
 Title: Reducing private memory in the Fleet desktop
 Ticket: GENODE-053
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -10,7 +10,7 @@ Owners: []
 RelatedFiles: []
 ExternalSources: []
 Summary: ""
-LastUpdated: 2026-12-19T17:34:42.91361416-05:00
+LastUpdated: 2026-12-19T18:12:03.842414455-05:00
 WhatFor: ""
 WhenToUse: ""
 ---

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reconstruct private grant lifetimes, provider objects and allocator controls."""
-import collections, json, re, sqlite3, sys
+import collections, csv, json, re, sqlite3, sys
 from pathlib import Path
 
 out = Path(__file__).resolve().parents[1] / "sources"
@@ -54,6 +54,16 @@ def record(run):
     with sqlite3.connect((serial/(run+".db")).as_uri()+"?mode=rw", uri=True) as db:
         db.execute('BEGIN')
         grants = ledger(db)
+        if run=="meter53":
+            with (out/"meter53-grants.csv").open("w",newline="") as f:
+                writer = csv.writer(f,lineterminator="\n")
+                writer.writerow(["child","epoch","object","bytes","start_event","start_us","end_event","end_us"])
+                writer.writerows(grants)
+            for sample, label, begin, end in db.execute("SELECT * FROM fleet_samples ORDER BY id"):
+                for name, epoch in db.execute("SELECT name,epoch FROM fleet_children WHERE sample=?", (sample,)):
+                    live = [g for g in grants if g[:2]==[name,epoch] and g[5]<=begin and (g[7] is None or g[7]>begin)]
+                    emit("interval",lifetime=f"{name} · {epoch}",stage=f"{sample:02d} {label}",
+                         charge=sum(g[3] for g in live),objects=len(live))
         for sample, label, begin, end in db.execute("SELECT * FROM fleet_samples WHERE label IN ('full','held','repeat')"):
             total = counted = 0
             for name, epoch, pd in db.execute("SELECT name,epoch,used_bytes FROM fleet_children WHERE sample=?", (sample,)):
