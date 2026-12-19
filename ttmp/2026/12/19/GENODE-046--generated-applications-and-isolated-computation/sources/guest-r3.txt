@@ -1,0 +1,41 @@
+Cpu apic_id=0x0 [0:0:0:0:0:0]
+Cpu apic_id=0x1 [0:0:0:0:1:0]
+Genode sculpt-26.10-2-gc0cc72e
+12182 MiB RAM and 64536 caps assigned to init
+[init -> runtime -> fleet -> relay_ui] blink Relay document 2fb86f4fd81fcaaeff9e4569dbd3f9d09b2f30087dee715e654cd6a7a60d5104
+[init -> runtime -> fleet -> relay_ui] blink G046 start
+[init -> runtime -> manager] Fleet relay_task start epoch=3
+[init -> runtime -> fleet -> relay_task] standalone V8 12.2.281.28 role=svc_worker
+[init -> runtime -> manager] Fleet relay_task ready epoch=3
+[init -> runtime -> manager] Fleet relay_task retired epoch=3
+[init -> runtime -> manager] Fleet relay_task stop epoch=0
+[init -> runtime -> fleet -> relay_ui] blink G046 task ok private=true answer=42 units=8194 ms=627
+[init -> runtime -> manager] Fleet relay_task start epoch=4
+[init -> runtime -> fleet -> relay_task] standalone V8 12.2.281.28 role=svc_worker
+[init -> runtime -> manager] Fleet relay_task ready epoch=4
+[init -> runtime -> manager] Fleet relay_task retired epoch=4
+[init -> runtime -> manager] Fleet relay_task stop epoch=0
+[init -> runtime -> fleet -> relay_ui] blink G046 syntax ok rejected=true ms=406
+[init -> runtime -> fleet -> relay_ui] blink G046 watchdog start
+[init -> runtime -> manager] Fleet relay_task start epoch=5
+[init -> runtime -> fleet -> relay_task] standalone V8 12.2.281.28 role=svc_worker
+[init -> runtime -> manager] Fleet relay_task ready epoch=5
+[init -> runtime -> manager] Fleet relay_task retired epoch=5
+[init -> runtime -> manager] Fleet relay_task stop epoch=0
+[init -> runtime -> fleet -> relay_ui] blink G046 watchdog ok timedOut=true ms=10235
+[init -> runtime -> fleet -> relay_ui] blink G046 markdown ok revision=1 units=13 ms=81
+[init -> runtime -> fleet -> relay_ui] [1219/190016.206000:ERROR:platform_shared_memory_region_posix.cc(217)] Unable to access(W_OK|X_OK) /shm: No such file or directory (2)
+[init -> runtime -> fleet -> relay_ui] blink G046 pdf fail Error ms=84
+[init -> runtime -> fleet -> relay_ui] [1219/190016.217000:ERROR:platform_shared_memory_region_posix.cc(217)] Unable to access(W_OK|X_OK) /shm: No such file or directory (2)
+[init -> runtime -> fleet -> relay_ui] blink G046 png fail Error ms=8
+[init -> runtime -> fleet -> relay_ui] blink G046 artifact ok versions=2 ms=313
+[init -> runtime -> manager] Fleet relay_preview start epoch=6
+[init -> runtime -> fleet -> relay_ui] blink G046 preview ok epoch=6 ms=88
+[init -> runtime -> fleet -> relay_ui] blink G046 done
+[init -> runtime -> manager] Fleet relay_preview ready epoch=6
+[init -> runtime -> fleet -> relay_preview_ui] blink starting relay_preview 800x768
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink controller and V8 initialized
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink main world bound
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink inline HTML parsed
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink first frame, paint ops 7
+[init -> runtime -> fleet -> relay_preview_ui] blink Blink state callback ran in the original main world

@@ -6,13 +6,15 @@
   async function run() {
     while (!window.__relay?.ready) await new Promise(resolve => setTimeout(resolve,100))
     mark('start')
+    let stage
     async function check(name,body) {
+      stage = 'begin'
       const begin = performance.now()
       try {
         const detail = await body()
         mark(name + ' ok ' + detail + ' ms=' + Math.round(performance.now()-begin))
       } catch (e) {
-        mark(name + ' fail ' + e.name + ' ms=' + Math.round(performance.now()-begin))
+        mark(name + ' fail stage=' + stage + ' ' + e.name + ' ms=' + Math.round(performance.now()-begin))
       }
     }
     await check('task',async ()=>{
@@ -35,21 +37,28 @@
       return 'timedOut=true'
     })
     async function exportFile(filename,data,verify) {
+      stage = 'save'
       const {revision} = await relayDownloads.save({filename,data})
+      stage = 'read'
       const text = await relayStore.files.read('exports/' + filename,revision)
+      stage = 'compare'
       if (!verify(text)) throw Error()
       return 'revision=' + revision + ' units=' + text.length
     }
     await check('markdown',()=>exportFile('observatory.md','# Observatory',s => s === '# Observatory'))
     await check('pdf',async ()=>{
+      stage = 'jsPDF'
       const pdf = await mdToPdf('Observatory','# Solar generation')
       return exportFile('observatory.pdf',pdf,s => atob(s.split(',')[1]).startsWith('%PDF-'))
     })
     await check('png',async ()=>{
+      stage = 'canvas'
       const [canvas_,context] = canvas(96,48)
       context.fillStyle = '#78a098'
       context.fillRect(0,0,96,48)
+      stage = 'pixels'
       const src = cvOut(canvas_,'png').src
+      if (!src.startsWith('data:image/png;base64,')) throw Error()
       return exportFile('observatory.png',dataUrlBytes(src),s => s === src)
     })
     await check('artifact',async ()=>{

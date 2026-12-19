@@ -158,6 +158,10 @@ try {
     await saveFile('energy.md','# Energy')
     await saveFile('energy.pdf',await mdToPdf('Energy','# Sun'))
     await saveFile('energy.html',await exportBundle({view:'artifact',ref:artifactId}))
+    const block = new Uint8Array(2 * 3 * 4096 + 1).map((_,i)=>i)
+    await saveFile('boundary.png',block)
+    const restored = dataUrlBytes(await relayStore.files.read('exports/boundary.png'))
+    if (restored.length !== block.length || !restored.every((v,i)=>v === block[i])) throw Error('base64 boundary')
     const pdf = await relayStore.files.read('exports/energy.pdf')
     const html = await relayStore.files.read('exports/energy.html')
     return {image:[image.w,image.h],stats:stats.output.includes(id),png:await relayStore.files.read('exports/energy.png') === image.src,

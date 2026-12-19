@@ -248,3 +248,59 @@ See Step 1 for the original user prompt.
 ### Technical details
 
 - Host payload 867,108 bytes, build digest 870dfc509d4a2d7e237162d07ca45b3ce6593f8bc6795dee7bf3e99844e6e0bd. Sixty-nine compute requests, maximum request 8,298 bytes. The agent source uses six parent runs each with up to two children plus two idle slots as its maximum.
+
+## Step 5: Observe the native watchdog and change the binary export path
+
+The first diagnostic boot ran in QEMU/KVM on base-hw with two vCPUs and 12 GiB of virtual RAM. The worker identifies itself as standalone V8 12.2.281.28. The image uses the project’s native V8 service and locally linked Blink renderer. The host control used an installed Chrome 138.0.7204.168. The artifacts in this step come from the guest unless otherwise identified.
+
+All worker and window operations reached their expected markers. Both binary exports failed immediately after Chromium reported that the guest had no /shm directory. I changed the download operation to encode the existing PDF and PNG bytes directly with btoa. The implementation handles ArrayBuffer for jsPDF and Uint8Array for images. This removes the need to construct a Blob, allocate a shared mapping and read it back into a string before sending the bytes through Records.
+
+### Prompt Context
+
+See Step 1 for the original user prompt.
+
+**Assistant interpretation** — Implement and test the generated applications and isolated computation milestone within the coordinated Relay port.
+
+**Inferred user intent** — Exercise real JavaScript applications with distinct authority in Sculpt and leave reproducible intern guidance and a textbook report.
+
+**Commit (code)** — 771dd9d in the Genode source repository, “GENODE-046 Encode Relay PDF and PNG bytes directly on Blink without POSIX shared memory”.
+
+### What I did
+
+- Reviewed the GENODE-042 r3.serial evidence and both original QEMU frame captures. Copied those captures unchanged and filtered the serial output to the relevant records. Added labeled diagnostic stages to scripts/probe.js and a 24,577-byte round trip in the browser test.
+
+### Why
+
+- The native and browser controls diverged only on exports using FileReader. Relay already produces bytes in the two formats we support. A second conversion through the DOM file API was unnecessary.
+
+### What worked
+
+- Guest runtime measured 627 ms for one 8,194-unit task including transfer, 406 ms for syntax rejection and 10,235 ms for an unfinished Promise. The serial trace showed three different V8 launches, their retirement and preview epoch 6. The screenshots show the second version changing from 09:00 and 30 kW to 10:00 and 40 kW after clicking Next hour.
+
+### What didn't work
+
+- G046 pdf fail Error ms=84 and G046 png fail Error ms=8. The accompanying platform_shared_memory_region_posix.cc messages said Unable to access(W_OK|X_OK) /shm: No such file or directory. The Markdown readback worked. This is evidence of the platform dependency and a reason to test the changed path.
+
+### What I learned
+
+- The diagnostic script observed the return of the launch request in 88 ms, before the separate preview window reported its first frame. The measurement cannot describe time to usable pixels.
+
+### What was tricky to build
+
+- Concatenating independently padded base64 chunks corrupts the stream. Every nonterminal chunk is exactly 3 × 4,096 bytes. This is a multiple of three and remains below the 16 KiB spread used by the agent client.
+
+### What warrants a second pair of eyes
+
+- Check the updated guest readback, including the PDF magic bytes and complete PNG equality. Distinguish the static Synthetic probe from input provided by any model or user.
+
+### What should be done in the future
+
+- Repeat on the integrated guest disk to establish that the changed binary export path works there.
+
+### Code review instructions
+
+- Read sources/guest-r3.txt, then inspect sources/genode-046-preview.png and sources/genode-046-next.png. Compare the fileText function to the dataUrlBytes and mdToPdf producers in Slop export.js.
+
+### Technical details
+
+- The minimal encoding probe returned true for an input of 12,292 bytes. The staged host suite accepted 24,577 bytes through Records, spanning two complete 12 KiB chunks plus one byte. Sources/host-test.txt now contains this rerun.
