@@ -1,7 +1,7 @@
 ---
 Title: Serving HTTP with V8 on Sculpt
 Ticket: GENODE-023
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "Serving bounded HTTP requests from a JavaScript component"
-LastUpdated: 2026-12-18T18:34:50.973003237-05:00
+Summary: Serving bounded HTTP requests from a JavaScript component
+LastUpdated: 2026-12-18T19:06:09.776542015-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -28,3 +28,5 @@ Read the [intern guide](design-doc/01-serving-bounded-http-requests-from-a-javas
 - [GENODE-023](../GENODE-023--serving-http-with-v8-on-sculpt/index.md) — Serving HTTP with V8 on Sculpt
 - [GENODE-024](../GENODE-024--multi-client-notes-on-atlas-and-http/index.md) — Multi-client Notes on Atlas and HTTP
 - [GENODE-025](../GENODE-025--live-inspection-for-javascript-services/index.md) — Live inspection for JavaScript services
+
+[Measured implementation report](design-doc/02-serving-http-from-a-standalone-v8-component-on-sculpt.md) · [Public source](https://github.com/wesen/sculpt-lab/tree/15a969c29c08f22ec388545ece4a5df82be7f75d) · Vault commit ce9aca3
