@@ -187,3 +187,57 @@ See the [original request](#step-1-define-the-storage-boundary).
 ### Technical details
 
 - `03-guest.py NAME initial` compares text and bytes across two writes, checks stale and out-of-directory requests, tests host destination refusal and verifies the private note count. Use `recover` on the same disk after reboot. This script needs the actual operator socket.
+
+## Step 4: Qualify the integrated desktop and measure serialized transfers
+
+I ran the first guest phase against the shared desk36 image once the operator socket was assigned to this test. Files and Notebook used the previously source-built standalone V8 and Blink components on the Genode base-hw desktop. The browser tests above used installed host Chrome separately.
+
+### Prompt Context
+
+See the [original request](#step-1-define-the-storage-boundary).
+
+**Assistant interpretation** — Deliver the storage platform and the GENODE-039 guide, diary and article.
+
+**Inferred user intent** — Edit and exchange real guest files across the desktop.
+
+**Commit (code)** — Genode `434647e`, ticket checks `87b5b75`
+
+### What I did
+
+- Ran `python3 -B "$tk/scripts/03-guest.py" desk36 initial` from the source tree. Copied both 1920 × 1080 guest screenshots from the integrated runner and checked the visible names, byte counts and association. Extracted the two session labels and view versions from the guest log.
+
+### Why
+
+- The guest test verifies the real VFS and the independent worker sessions. Its evidence complements the host test of draft handling.
+
+### What worked
+
+- The 51-byte mixed-line-ending UTF-8 file round-tripped byte for byte. Files wrote a second version. Notebook replaced it with a 180-byte version. The final export matched that new body exactly. The second import created a 40-byte text file. The private note count remained zero.
+
+### What didn't work
+
+- No unexpected failure. A duplicate create and a stale write each yielded `document changed`. A read of `../notes.db` yielded `document name`. An attempted export onto the input path was refused by the CLI.
+
+### What I learned
+
+- The active workers identified themselves as V8 12.2.281.28. Records reported `fleet -> files -> call` and `fleet -> notebook -> call`. The screenshots confirm Files version 2 and Notebook version 3.
+
+### What was tricky to build
+
+- The terminal checks used the developer socket while other tests also needed the integrated desktop. I reserved the operator for the duration of this sequence and released it before screen capture.
+
+### What warrants a second pair of eyes
+
+- Separate the guest operator-driven result from host browser automation. Both contributed evidence, and only the guest deployment exercised recall.
+
+### What should be done in the future
+
+- Reopen the same filenames from the same disk after a second guest boot and check the recorded body.
+
+### Code review instructions
+
+- Read `sources/guest-initial.txt` beside `scripts/03-guest.py`. Compare the two PNGs and look for the 180-byte count in both windows. Run `node "$tk/scripts/04-wire.mjs"` after the host browser script.
+
+### Technical details
+
+- The maximum-length name and two bodies of 2,048 U+0001 characters produced a 28,900-byte operator command. The corresponding Files and Notebook snapshots occupied 17,815 and 19,727 bytes. These are measured examples. `sources/wire.txt` includes ordinary ASCII and accented text for comparison.
