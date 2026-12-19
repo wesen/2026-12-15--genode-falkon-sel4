@@ -19,3 +19,7 @@ Added isolated calculation watchdog and a diagnostic ROM probe. Staged host test
 ## 2026-12-19
 
 Confirmed corrected PDF and PNG revision readback, calculation and watchdog on the r4 guest. Added the detailed illustrated report and fixture-based read-only check.
+
+## 2026-12-19
+
+Completed native preview, V8 watchdog, image and file experiments. Committed the illustrated article and four verified images to go-go-parc in 7d8c09c.

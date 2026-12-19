@@ -360,3 +360,59 @@ See Step 1 for the original user prompt.
 ### Technical details
 
 - Latest host build digest f2c0a7d4f62d89f264150deb1f7e590010cae31c14028303c089d9aeb27dd96f. Host Chrome 138.0.7204.168, 69 compute messages and an 8,298-byte maximum. Guest r4 document digest f261c749fb84a9c491bb7aad6c70d33c0d829eb5c792c7879ea61348f6980e7c.
+
+## Step 7: Verify the Obsidian article and its four screenshots
+
+The full technical report is in the ticket and in the go-go-parc vault. I copied the text of the technical report, changed its internal screenshot references to the vault asset directory, and added the vault article metadata. The article starts with a controlled program and traces the source version, the transfer job and the execution epoch separately. Measurements are grouped by the operation or system they actually exercise.
+
+The parent is coordinating the repository pushes. The vault commit includes only this report and four images. My final review checked the linked code paths against the source and ticket checkouts and compared the four original PNG files byte for byte with their vault copies.
+
+### Prompt Context
+
+See Step 1 for the original user prompt.
+
+**Assistant interpretation** — Implement and test the generated applications and isolated computation milestone within the coordinated Relay port.
+
+**Inferred user intent** — Exercise real JavaScript applications with distinct authority in Sculpt and leave reproducible intern guidance and a textbook report.
+
+**Commit (code)** — c95ad94 for the ticket report. The matching go-go-parc vault commit is 7d8c09c.
+
+### What I did
+
+- Created Research/2026/12/19/ARTICLE - GENODE-046 - Running a generated application in its own Sculpt window.md and four assets. Added the report and measurements to the ticket index.
+
+### Why
+
+- A reader should be able to distinguish each host simulation from the corresponding measurement on the desktop and identify the source commit responsible for the binary export fix.
+
+### What worked
+
+- The article text matched across 9,078 whitespace-separated words after normalization of the four image links. All four byte comparisons and the working-checkout URL and image checks passed.
+
+### What didn't work
+
+- The first comparison raised AssertionError because it rewrote every occurrence of ../sources/ in the reference, including a shell path in the reproduction instructions. I narrowed the normalization to ../sources/genode-046- and verified the actual article without changing the instructions.
+
+### What I learned
+
+- The report and vault copies should be compared after handling only their different front matter and asset destinations. Rewriting arbitrary text inside executable examples makes the comparison inaccurate.
+
+### What was tricky to build
+
+- The evidence has three distinct clocks. The controlled manager clock verifies exact expiry. The integrated browser exercise simulates that time advance. The guest measurement includes launch and polling overhead.
+
+### What warrants a second pair of eyes
+
+- Review the transfer limits and the separate read access implied by the task snapshot before applying this experiment to sensitive workspaces.
+
+### What should be done in the future
+
+- Future work on concurrent previews, persistent program state and startup effects is listed in the report. No live user account or arbitrary downloaded code was part of the test.
+
+### Code review instructions
+
+- Open the ticket report next to the vault copy. Inspect the preview and next-hour images at their original size. Confirm the final diagnostic readbacks using sources/guest-r4.txt.
+
+### Technical details
+
+- The vault images are genode-046-host-v1.png, genode-046-host-v2.png, genode-046-preview.png and genode-046-next.png. The page uses relative asset links for offline reading.
