@@ -18,3 +18,7 @@ extern "C" void genode_code_trace(char const *name, void *addr,
                 " len=", len, " arg=", value);
     if (!Genode::strcmp(name,"Free")) length = 0;
 }
+
+#ifdef GENODE_CODE_TEST
+#include "07-lifetime.h"
+#endif

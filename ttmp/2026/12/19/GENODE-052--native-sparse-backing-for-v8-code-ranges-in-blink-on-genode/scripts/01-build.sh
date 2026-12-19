@@ -16,7 +16,7 @@ bl=repos/gems/experiments/blink
 bin=depot/lab/bin/x86_64/blink_window/local/blink_window
 cp -p "$bin" "$work/original"
 base=$(dirname "$bin").build
-trap 'cp -p "$work/original" "$bin"; cmp "$bin" "$work/original"; echo "Restored depot binary"' EXIT
+trap 'cp -p "$work/original" "$bin"; cmp "$bin" "$work/original"; if [[ "$variant" != release ]]; then touch "$bl/pool/pool.cc"; fi; echo "Restored depot binary"' EXIT
 extra=()
 if [[ "$variant" != release ]];then
     (cd build/blink/out; python3 -B "$here/02-overlay.py" "$work" "$variant")

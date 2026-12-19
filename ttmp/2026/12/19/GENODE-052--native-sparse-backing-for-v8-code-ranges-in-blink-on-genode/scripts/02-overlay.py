@@ -30,9 +30,13 @@ for fn, size, arg in [("Allocate","length","permissions"), ("SetPermissions","le
                 '\n  };\n  void *result = allocate();\n  if (result && length == (64UL << 20)) {\n'
                 '    genode_code_trace("reserve",result,length,permissions);\n'
                 '    genode_code_trace("align",result,length,alignment);\n  }\n  return result;'+body[right:])
-    else:
+    elif mode=="control":
         left = body.index("{",start)+1
         body = body[:left]+f'\n  genode_code_trace("{fn}", address, {size}, {arg});'+body[left:]
+if mode == "stress":
+    body = 'extern "C" bool check_code_pages();\n'+body.replace(
+        '  void *result = allocate();',
+        '  if (length == (64UL << 20) && !check_code_pages()) return nullptr;\n  void *result = allocate();')
 candidate.write_text(body)
 def compile_one(original, src, candidate):
     line = subprocess.check_output(["ninja","-t","commands",original],text=True).splitlines()[-1]
@@ -43,6 +47,15 @@ def compile_one(original, src, candidate):
     subprocess.run([args[0],"-iquote",str(Path(src).parent)]+[names.get(x,x) for x in args[1:]],check=True)
     return obj
 changes = {Path(original).resolve():compile_one(original, src, candidate)}
+if mode == "stress":
+    doc = "../tree/third_party/blink/genode/document.cc"
+    target = "obj/third_party/blink/genode/document/document.o"
+    script = Path(__file__).with_name("08-hot-js.inc").read_text()
+    src_body = Path(doc).read_text()
+    assert src_body.count("  blink_focus(1);")==1
+    doc_copy = work/"document.cc"
+    doc_copy.write_text(src_body.replace("  blink_focus(1);",script+"  blink_focus(1);"))
+    changes[Path(target).resolve()] = compile_one(target,doc,doc_copy)
 archive = "obj/third_party/blink/genode/libdocument.a"
 members = [Path(path).resolve() for path in subprocess.check_output(["ar","t",archive],text=True).splitlines()]
 assert all(members.count(p)==1 for p in changes)

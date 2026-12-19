@@ -141,3 +141,67 @@ The new recording observes Gin before it translates page permissions. The consol
 ### Technical details
 
 - Control image def126cf0a2788368f71a49ea80483ded67f2098d54d65ab8f50479bb9590f4e, KVM base-hw, 12 GiB, two CPUs, local fixture. No host provider calls.
+
+## Step 3: Reserve executable addresses and commit individual V8 units
+
+I built the native allocator and booted the unmodified desktop fixture. Each of the six windows got a 64 MiB address interval. Together they held ten backing objects at the full checkpoint. The ordinary uninstrumented Gin object produced similar Fleet charges.
+
+**Additional user prompts (verbatim)**
+
+> update the tap frequently as you go, please
+
+> so here what am I looking at? what are thees 464 MiB? that sounds like a lot?
+
+> and those ar emostly bitmap buffers? thats a lot of memory
+
+The first question accompanied a screenshot of a Tap tooltip at the monitor checkpoint.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Measure and present both the reservation and its effect on the whole desktop. Explain the difference between a bar for all views and Monitor's process charge.
+
+**Inferred user intent** — Make it possible to verify the RAM saving and inspect how much paint buffers explain.
+
+**Commit (code)** — Native component and Gin patch in wesen/genode-sculpt 5b671e3. Prior diagnostic checkpoint 911aa47. This ticket commit updates the submodule and evidence.
+
+### What I did
+
+- Captured sparse52, stress52 and release52 in tmux. Changed the overlay at gin/v8_platform_page_allocator.cc and the native pool. The existing managed map for data remains non-executable. A separate executable outer attachment admits page-specific rights. The region map requests metadata only when needed. Added the SQL exporter, page test, generated-code stress test and offline renderer. Fast-forwarded the research submodule to the published revision.
+
+### Why
+
+- The control uses 256 KiB units. Supplying one dataspace per occupied unit limits the number of backing handles to 256 and still lets Genode detach single guard pages. The first frame of Desktop Notes reached zero code backing.
+
+### What worked
+
+- The native full checkpoint charged Fleet 723.80078125 MiB versus 1100.24609375 MiB initially. The ordinary source overlay boot charged 724.53125 MiB. All three boots reached full, held and repeat. Six native reservations had 2.5 MiB of RAM at full. I verified the 12 original and new checkpoint totals, then checked all six selectors in Tap's actual renderer with local exports. The original board gained explanatory tiles. The new board gained heat maps, a per-window table and a surface calculation.
+
+### What didn't work
+
+- The independent 07-resident.py sampler raced QEMU startup during sparse52. Line 29 reported “ValueError: not enough values to unpack (expected 1, got 0)”. Replay and SQLite host samples completed. I changed discovery to wait for the recorder's own QEMU using the existing startup guard. The stress and release runs captured independent samples. The first stress trace failed 05-export.py on Atlas at step 8. A later header was reported before the guard counter, 270336 mapped versus 262144 expected. I retained that trace locally and moved the diagnostic operation emission under the native lock before a fresh run. Tap rejected the kind bool and a method collision on e.data.length. The fixes use boolean and e.data.at('length').
+
+### What I learned
+
+- The monitor bar sums 463.71484375 MiB across six processes. The private rasters total 16.66259765625 MiB. A separate GUI buffer of equal payload is supplied through the GUI session. The earlier stack51 trace measured 185.09375 MiB before setting up the six GUI clients. Calendar time or import order cannot join late samples to the right instance.
+
+### What was tricky to build
+
+- The 09-configure.sh dry run would schedule 981 C++ compiles across unrelated generated dependencies. I used the real Ninja Gin target and refreshed the thin archive index using the GENODE-042 method. The normal release ELF had no CODE_REQ or CODE_RAM diagnostics in its recording. The existing munmap warning occurs eight times in the eager and sparse replays and needs its own investigation.
+
+### What warrants a second pair of eyes
+
+- V8 requests RWX for active code pages in this build. A mutex preserves native accounting but does not stop executing threads. The short fixture does not establish maximum code use. Check the page-state assumptions under concurrent compilation.
+
+### What should be done in the future
+
+- Validate the serialized stress trace and publish it separately from the ordinary desktop. Preserve the non-diagnostic depot binary and reproduce its digest. Write the detailed report.
+
+### Code review instructions
+
+- Run 05-export.py on each closed recording, then node 11-render.mjs with the Slop checkout. The SQLite extractor cross-checks the accessible page count and occupied blocks against every post-operation native sample through the selected checkpoints.
+
+### Technical details
+
+- The source engine used the packaged Genode libc for ordinary mappings. The diagnostic images carry separate Gin objects. The new board is sparse-code in sculpt-mem. Its charge and pixel tables use the active epoch at the checkpoint. The renderer uses Tap's own SQL compiler, SQLite schema, SVG and stylesheets offline. No provider credentials were consulted.
