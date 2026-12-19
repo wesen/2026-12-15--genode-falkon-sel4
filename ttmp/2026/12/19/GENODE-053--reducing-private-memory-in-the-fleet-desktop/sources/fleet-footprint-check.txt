@@ -1,0 +1,10 @@
+panel   kind       rows  shows                                             problem
+before  stat       1     725 MiB (n)
+shared  stat       1     548 MiB (n)
+entry   stat       1     12.5 MiB (n)
+runs    table      5     recording=probe53 views=470 MiB workers=255 MiB…
+curve   chart.bar  10    stage, PD, JS, step
+steps   table      10    step=0 phase=entry PD=12.5 MiB step_bytes=13,09…
+grid    heat       70    recording, process, charge
+params: app="vault" · detail="share53"
+checked 7 of 7 panels; each shows a value
