@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GENODE-035 · Sculpt desktop captures</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#14211f;color:#f3f5f3;font:15px system-ui;max-width:2050px}
+main{padding:15px 2vw}header,nav{display:flex;gap:12px;align-items:center;justify-content:space-between}header{margin-bottom:12px}
+span{color:#adc1bb}button{border-radius:6px;border:0;padding:8px 16px;color:inherit;background:#314441;cursor:pointer}
+img{display:block;max-width:100%;max-height:calc(100vh - 144px);margin:auto}nav{margin-top:12px}a{color:#bed7cf}
+</style>
+<main><header><b>GENODE-035 &nbsp; / &nbsp; Sculpt</b><span id="count"></span><a id="full" target="_blank">Full resolution ↗</a></header>
+<a id="image" target="_blank"><img alt="" id="frame"></a>
+<nav><button id="prev">← Previous</button><div id="caption"></div><button id="next">Next →</button></nav></main>
+<script>
+const images=[["post-search","Full-text search and live process inspection after reboot"],["startup","Tasks and Files during startup"],["console-stage","Console with Tasks v2 ready to deploy"],["deployed","Console after deployment"],["writing","Autosaved keyboard input in Notebook"],["full-search","A body-only match alongside the new Tasks release"],["storage","Files showing the persistent databases"],["recovered","Restored versions and documents after cold boot"],["host-notebook","Host Chrome test with a delayed save acknowledgement"]]
+let current=0
+function show(i){
+  current=(i+images.length)%images.length
+  const [file,title]=images[current],src=file+'.png'
+  document.querySelector('#frame').src=src
+  document.querySelector('#frame').alt=title
+  document.querySelector('#full').href=src
+  document.querySelector('#image').href=src
+  document.querySelector('#caption').textContent=title
+  document.querySelector('#count').textContent=(file==='host-notebook'?'Host Chrome':'QEMU / base-hw')+'   ·   '+(current+1)+' / '+images.length
+}
+document.querySelector('#prev').onclick=()=>show(current-1)
+document.querySelector('#next').onclick=()=>show(current+1)
+document.onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)}
+show(0)
+</script></html>

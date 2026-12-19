@@ -259,3 +259,63 @@ See [the original request](#step-1-plan-the-desktop).
 ### Technical details
 
 - QEMU had 12 GiB and two virtual CPUs. Native applications and the desktop reused the existing source-built V8 and Blink components. The separate clean Chromium compile remained in progress. The desk35 guest is left running.
+
+## Step 5: Publish the illustrated report and verify the source overlay
+
+I collected eight frames from the two QEMU sessions and one from the host Chrome test. I wrote the report from the actual transcripts and linked its source references to a fixed public commit. I also made a local keyboard-navigable gallery for the requested Firefox viewing session.
+
+**Additional user prompts (verbatim)**
+
+> open the screenshots in firefox with `oepn`
+
+> `open`
+
+### Prompt Context
+
+See [the original request](#step-1-plan-the-desktop).
+
+**Assistant interpretation** — Build and exercise the seven applications in one running guest.
+
+**Inferred user intent** — Make the standalone V8 desktop useful for writing, inspection and live development.
+
+**Commit (code)** — `cf19161` in the source branch, `4e78f03` in wesen/sculpt-lab, `d5a1c8c` in the ticket repository and `8733e09` in go-go-golems/go-go-parc.
+
+### What I did
+
+- Verified that applying the public changes to an isolated checkout of 04b91c7 reproduced the intended source tree. Pushed the source branch, public overlay and vault. The local gallery references the full-resolution PNGs directly.
+
+### Why
+
+- The user asked for screenshots in Firefox via open. The default PNG handler was Chrome and the default HTML browser was Firefox. One HTML file provides the requested browser and preserves the full PNGs.
+
+### What worked
+
+- `open` accepted the local gallery. All 27 source references resolved in the pinned public Git tree. The Markdown bodies compared equal after normalizing image paths. Both copies contained 6,449 words by whitespace count, ten main sections and nine PNGs.
+
+### What didn't work
+
+- Individual frames taken before the Notebook UI correction showed the missing plus glyph. I retained those frames as evidence of the earlier release and identified the change in the caption. The later search and recovery frames use the corrected release.
+
+### What I learned
+
+- The separate GENODE-016 log ended with `[2384/2384] AR obj/genode_browser/libbrowser.a` and `COMPLETE` during report writing. It did not supply the rendering object used in these boots.
+
+### What was tricky to build
+
+- The run used multiple phases to drive the actual guest. 07-first-run.sh combines the previously exercised input operations for a fresh replay. Do not conflate the consolidated wrapper with an independent additional test run.
+
+### What warrants a second pair of eyes
+
+- Review the inclusive RPC timing interpretation, the application-only memory subtotal and the distinction between physical delivery and the cloud upload receipt.
+
+### What should be done in the future
+
+- Keep the browser archive build result separate until a dedicated boot with that artifact. The working demo remains in tmux desk35.
+
+### Code review instructions
+
+- Compare the article to design-doc/02, use sources/gallery.html or the PNGs, and run scripts/08-metrics.mjs on the saved reports. Review the scope notes under the ticket index.
+
+### Technical details
+
+- The article is Research/2026/12/18/ARTICLE - GENODE-035 - Seven JavaScript applications on Sculpt from autosave to live deployment.md. The guide was the artifact requested for reMarkable.

@@ -5,4 +5,4 @@
 - [x] Connect Fleet and native storage, observation and deployment APIs <!-- t:je3u -->
 - [x] Implement Notebook, Tasks, Files, Monitor, web, indexer and Console <!-- t:fd3w -->
 - [x] Validate the running desktop, persistence, live changes and evidence <!-- t:7tzl -->
-- [ ] Publish illustrated implementation report with QEMU screenshots <!-- t:20yn -->
+- [x] Publish illustrated implementation report with QEMU screenshots <!-- t:20yn -->
