@@ -133,3 +133,57 @@ See [the original requests](#step-1-trace-the-worker-and-its-timer).
 ### Technical details
 
 - The timer split test asks for the first whole millisecond beyond one scheduler wake, a one-second retry and a maximum uint32 delay. The guest test accepts a guest basename and imports the existing deploy.exchange helper without copying the operator transport.
+
+## Step 3: Prepare a host screenshot and a history measurement
+
+I separated the browser screenshot from the three-call accounting interval. A second HTTP request would itself cause three more provider calls. The history reader also operates after the HTTP counter comparison.
+
+### Prompt Context
+
+See [the original requests](#step-1-trace-the-worker-and-its-timer).
+
+**Assistant interpretation** — Implement the GENODE-040 JavaScript system interfaces as one observable application path.
+
+**Inferred user intent** — Give Fleet developers native scheduling and typed interprocess communication primitives for useful JavaScript services.
+
+**Commit (code)** — `6963912` is still the relevant package revision. Test assets live in the ticket.
+
+### What I did
+
+- Prepared `scripts/03-browser.mjs` and `scripts/04-history.py`. The first reads an actual loopback response in host Chrome and compares the formatted JSON with the original bytes parsed as JSON. The second collects up to 60 rows via the operator, checking adjacent sequence numbers and process epoch.
+
+### Why
+
+- The HTTP endpoint has a deliberate three-row limit. More intervals from the same producer are available without adding an unbounded network route.
+
+### What worked
+
+- A local data URL probe in Chrome rendered a JSON `pre` element. Pressing Tab and Space activated its native formatting control. A test of the history calculation with 60 synthetic timestamps spaced 1,000,100 microseconds apart yielded 59 intervals, median 1,000,100 and total excess 5,900 microseconds.
+
+### What didn't work
+
+- The initial sandboxed `node --input-type=module` Chrome launch exited with `setsockopt: Operation not permitted (1)` in Crashpad. The authorized host execution succeeded. Playwright saw no ordinary checkbox in Chrome's JSON viewer. Keyboard activation worked.
+
+### What I learned
+
+- A formatted screenshot describes a second transaction. The article must use the transcript of the bracketed GET for accounting, even when both return identical data.
+
+### What was tricky to build
+
+- After one minute the first sequence in a scan can be greater than one. Only gaps after that first retained row indicate a discontinuity within the scan.
+
+### What warrants a second pair of eyes
+
+- Verify the operator remained serialized against other project checks. The history reader assumes an unchanged process and service release.
+
+### What should be done in the future
+
+- Capture the actual guest output when the shared guest session is ready.
+
+### Code review instructions
+
+- Read the two scripts, then compare the snapshot values to the matching GET in the screenshot transcript. Check that the same-workload profile comparison ends before the separate screenshot begins.
+
+### Technical details
+
+- The host script uses the repository's playwright-core and installed Google Chrome. The Python script imports the same Studio exchange operation used for deployment.
