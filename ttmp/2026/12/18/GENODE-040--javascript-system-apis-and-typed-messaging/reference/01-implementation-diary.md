@@ -77,3 +77,59 @@ I traced the existing headless service, its Report sessions and the native alarm
 ### Technical details
 
 - The planned service adds a 64 MiB worker and 1,024 assigned capabilities. The guest test reuses port 8082 and requires Pulse before Web on a fresh catalog.
+
+## Step 2: Extend the Fleet broker and worker and test two packages
+
+I changed the existing manager type check to accept exact scalar records. I then added one timer scheduler and a pull client to each worker. Pulse and Web are ordinary packaged services that exercise these additions.
+
+The worker and TypeScript declarations are shared with GENODE-039. I isolated that ticket's bindings in two small commits so that storage changes can be reviewed separately.
+
+### Prompt Context
+
+See [the original requests](#step-1-trace-the-worker-and-its-timer).
+
+**Assistant interpretation** — Implement the GENODE-040 JavaScript system interfaces as one observable application path.
+
+**Inferred user intent** — Give Fleet developers native scheduling and typed interprocess communication primitives for useful JavaScript services.
+
+**Commit (code)** — `1dbb897` (broker), `9b9d6ec` (worker and SDK), `6963912` (Pulse and Web). Shared Files and Notebook bindings in `9b7d6ce` and `7392b50`.
+
+### What I did
+
+- Extended the policy check, invocation argument check and result check. Kept the single Report request discipline and changed HTTP handling to queue the whole route operation. Added local synchronous events, one-shot callbacks and a named worker handle.
+
+### Why
+
+- Tenant isolation comes from the existing nested init graph and its routed Report sessions. Pulse only needs the existing program and a configured worker. Web obtains an additional method grant and keeps the NIC. Neither the runtime entry dispatcher nor C++ requires changes for 040.
+
+### What worked
+
+- `pnpm run check` passed from `repos/gems/experiments/workspace`. `node "$tk/scripts/01-host.mjs"` built 1,140-byte Pulse and 1,164-byte Web packages from TypeScript. A controlled clock delivered 61 events, evicting sequence one. Reading three rows fetched exactly three provider results. The shared alarm also retried a simulated unavailable indexer while a second timer waited beyond the 32-bit native limit.
+
+### What didn't work
+
+- The negative examples produced the expected rejections. A numeric cursor encoded as a string failed before dispatch. A provider with a numeric done field failed the result check. An unchanged cursor raised `cursor did not advance` after the first reply. The old GENODE-035 browser fixture supplies Web only an RPC stub. It needs worker and route registration methods to exercise the new package.
+
+### What I learned
+
+- An async generator ran inside `node:vm` using the existing runtime event wrapper. The test injects the clock and Report ports. It uses actual manager receive, dispatch and invoke functions. Host clock measurements are deterministic test inputs.
+
+### What was tricky to build
+
+- A service can register timers while preparing a candidate. A closure checks its owning release against the active release when arming the timer. Activation explicitly arms the new scheduler. A stale signal rechecks deadlines. The fixture checks that the old callback never runs and that a canceled listener stays silent.
+
+### What warrants a second pair of eyes
+
+- Read the timer loop, the same-worker prohibition implicit in waiting for another serialized operation, the precise HTTP routing and the separate service and package manifests. Scheduled callbacks run on the serialized work chain. They cannot wait for another callback on that same chain.
+
+### What should be done in the future
+
+- Exercise the guest and compare provider counters around GET /samples. Pair the output with the init report and the existing application summary.
+
+### Code review instructions
+
+- From the source root run `node "$tk/scripts/01-host.mjs"` and compare with `sources/host.txt`. The script constructs a controlled fixture and writes the temporary bundles to `sources/local/`. Use `git show` on each source commit to review the individual changes.
+
+### Technical details
+
+- The timer split test asks for the first whole millisecond beyond one scheduler wake, a one-second retry and a maximum uint32 delay. The guest test accepts a guest basename and imports the existing deploy.exchange helper without copying the operator transport.
