@@ -1,0 +1,154 @@
+--- a/repos/gems/experiments/blink/src/app/blink_window/main.cc
++++ b/repos/gems/experiments/blink/src/app/blink_window/main.cc
+@@ -18,4 +18,60 @@
+ #include <timer_session/connection.h>
+
++#include <sys/mman.h>
++
++// Diagnostic only. Accumulate successful requests, never addresses or contents.
++// Do not allocate or log from inside the wrappers.
++namespace {
++unsigned long anon_bytes, none_bytes, file_bytes, map_calls, unmap_calls;
++Genode::Env *probe_env;
++void add_count(unsigned long &n, unsigned long bytes)
++{
++    __atomic_fetch_add(&n, bytes, __ATOMIC_RELAXED);
++}
++unsigned long count(unsigned long &n) { return __atomic_load_n(&n, __ATOMIC_RELAXED); }
++}
++
++extern "C" void *__real_mmap(void *, size_t, int, int, int, off_t);
++extern "C" int __real_munmap(void *, size_t);
++
++extern "C" void *__wrap_mmap(void *addr, size_t len, int prot, int flags, int fd, off_t off)
++{
++    void *ptr = __real_mmap(addr, len, prot, flags, fd, off);
++    if (ptr != MAP_FAILED) {
++        add_count(map_calls, 1);
++        if (flags & MAP_ANON) {
++            add_count(anon_bytes, len);
++            if (prot == PROT_NONE) add_count(none_bytes, len);
++        } else add_count(file_bytes, len);
++    }
++    return ptr;
++}
++
++extern "C" int __wrap_munmap(void *addr, size_t len)
++{
++    int result = __real_munmap(addr, len);
++    if (result == 0) add_count(unmap_calls, 1);
++    return result;
++}
++
++extern "C" void probe_phase(char const *phase)
++{
++    if (!probe_env) return;
++    auto const stats = probe_env->pd().stats();
++    Genode::log("MEM phase=", phase, " pd=", stats.ram.used.value, " caps=", stats.caps.used.value,
++                " anon=", count(anon_bytes), " none=", count(none_bytes), " file=", count(file_bytes),
++                " maps=", count(map_calls), " unmaps=", count(unmap_calls));
++}
++
++extern "C" void probe_engine(unsigned long *data);
++static void sample_engine(unsigned frame)
++{
++    unsigned long v[8] = { };
++    probe_engine(v);
++    if (v[0])
++        Genode::log("HEAP frame=", frame, " used=", v[1], " total=", v[2], " phys=", v[3],
++                    " external=", v[4], " cpp=", v[5], " committed=", v[6], " present=", v[7]);
++}
++
+ namespace Local {
+
+@@ -92,5 +148,9 @@
+                         " first=", d.rows ? d.first : 0u, " past=", d.past,
+                         " raster_us=", painted - start, " publish_us=", end - painted);
+-            if (presented == 1 || presented == 12) report_chromium_pool();
++            if (presented == 1 || presented == 12) {
++                probe_phase(presented == 1 ? "frame1" : "frame12");
++                report_chromium_pool();
++                sample_engine(presented);
++            }
+         }
+     }
+@@ -198,5 +258,7 @@
+         if (fb.size() < bytes)
+             throw Failure {"short GUI mapping"};
++        probe_phase("gui");
+         if (studio) raster.construct(env.ram(), env.rm(), bytes);
++        probe_phase("raster");
+         if (notebook) application.construct(env,*this);
+         else if (panel || notes) {
+@@ -209,4 +271,5 @@
+         }
+         auto html = read("/index.html");
++        probe_phase("html");
+         if (!blink_start(&callbacks, html.data(), html.size(), "/icudtl.dat",
+                          "/blink_resources.pak", area.w, area.h))
+@@ -253,4 +316,6 @@
+             // layout routes, even though all windows map this executable.
+             if (atlas) return Atlas::start(env);
++            probe_env = &env;
++            probe_phase("start");
+             static Local::Window window(env, desktop);
+         }
+--- a/repos/gems/experiments/blink/src/app/blink_window/target.mk
++++ b/repos/gems/experiments/blink/src/app/blink_window/target.mk
+@@ -11,5 +11,5 @@
+ INC_DIR += $(PRG_DIR)/../../../renderer
+ CC_CXX_WARN_STRICT =
+-EXT_OBJECTS += -Wl,--no-whole-archive $(DOCUMENT) -Wl,-Map,$(BLINK)/window.map
++EXT_OBJECTS += -Wl,--wrap=mmap,--wrap=munmap -Wl,--no-whole-archive $(DOCUMENT) -Wl,-Map,$(BLINK)/window.map
+
+ $(TARGET): $(DOCUMENT)
+--- a/repos/gems/experiments/blink/renderer/document.cc
++++ b/repos/gems/experiments/blink/renderer/document.cc
+@@ -59,4 +59,5 @@
+ #include "ui/events/keycodes/keyboard_code_conversion.h"
+ #include "v8/include/v8.h"
++#include "v8/include/v8-cppgc.h"
+
+ namespace blink {
+@@ -331,4 +332,29 @@
+ }  // namespace
+
++extern "C" void probe_phase(const char* phase);
++
++extern "C" void probe_engine(unsigned long* fields) {
++  if (!app || !app->frame.Get())
++    return;
++  auto* script = ToScriptStateForMainWorld(app->frame.Get());
++  if (!script || !script->ContextIsValid())
++    return;
++  ScriptState::Scope scope(script);
++  auto* isolate = script->GetIsolate();
++  v8::HeapStatistics js;
++  isolate->GetHeapStatistics(&js);
++  fields[0] = 1;
++  fields[1] = js.used_heap_size();
++  fields[2] = js.total_heap_size();
++  fields[3] = js.total_physical_size();
++  fields[4] = js.external_memory();
++  if (auto* heap = isolate->GetCppHeap()) {
++    auto stats = heap->CollectStatistics(cppgc::HeapStatistics::kBrief);
++    fields[5] = stats.used_size_bytes;
++    fields[6] = stats.committed_size_bytes;
++    fields[7] = 1;
++  }
++}
++
+ extern "C" int blink_start(const Blink_callbacks* callbacks,
+                            const char* html,
+@@ -345,6 +371,10 @@
+   app->callbacks = *callbacks;
+   app->size = gfx::Size(width, height);
+-  if (!StartPlatform(icu_path, resources_path) || !InstallPage(html, length))
++  if (!StartPlatform(icu_path, resources_path))
+     return 0;
++  probe_phase("platform");
++  if (!InstallPage(html, length))
++    return 0;
++  probe_phase("document");
+   blink_focus(1);
+   blink_pump();
