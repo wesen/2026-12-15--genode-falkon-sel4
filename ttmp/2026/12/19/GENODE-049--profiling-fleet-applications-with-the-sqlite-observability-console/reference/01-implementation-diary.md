@@ -85,3 +85,57 @@ I resumed the desktop work at the current release. The manager already logs usef
 ### Technical details
 
 - The experiment uses synthetic app content. No Pi credentials are needed.
+
+## Step 2: Join the live manager, presentation, memory and cache observations
+
+The live calibration run reached all six application windows and eight workers. It demonstrated one backing object for Blink windows and a second large file for the shell. The same guest accepted a synthetic note and survived a Tasks relaunch.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Account for cached executable memory and measure a real key and a click.
+
+**Inferred user intent** — Understand the costs that survive repeated launches.
+
+**Commit (code)** — Diagnostic release from 7c32875. The exact build and collector are included with this checkpoint.
+
+### What I did
+
+- Added a Fleet mode and an observer to the GENODE-010 recorder, with checks in scripts/02-test.py. Built the GENODE-017 private cached_fs_rom probe and started desk49 from a fresh overlay. The standard source-built Blink and standalone V8 depot files remained unchanged.
+
+### Why
+
+- The server can identify a single allocation across sessions. Customer-visible feedback requires an independent framebuffer observation.
+
+### What worked
+
+- Both Fleet tests and three existing serial tests passed. The trace showed object 41 with six live references to blink_window, object 5 for desktop_shell and object 3 for js_service. Verified the note and Monitor screenshots.
+
+### What didn't work
+
+- `ls "$ll49"/*notes*` reported `No such file or directory` because the 042 HMP wrapper sets its own output directory. Copied the two calibration captures and switched to the underlying GENODE-006 --frames option. The Notes log actually says `blink Notes ready total=0 unread=0`. Fixed the observer for subsequent runs. The esbuild warning `The value for "imports" must be an object [package.json]` occurred for the staged manifest and did not prevent installation.
+
+### What I learned
+
+- The earlier reviewer rejection was resolved by checking the literal directory contained only two empty directory entries and archiving it intact under ignored sources/local. Doctor passed. A separate shell link now looks like the largest avoidable duplicate.
+
+### What was tricky to build
+
+- First measured a fresh guest to calibrate an empty Notes page at 1920x1080. The key removes the placeholder. The pointer submits a note and removes the empty-list message. Excluded caret and pointer regions. A manual pause separates calibration from unattended runs.
+
+### What warrants a second pair of eyes
+
+- The ROM reference count includes server session guards. It is not a count of unique processes. Classify it alongside the init report.
+
+### What should be done in the future
+
+- Evaluate a common Blink binary with an operator-selected Atlas role and no expansion to app capabilities.
+
+### Code review instructions
+
+- Inspect scripts/01-replay.py and 010/scripts/10-serial/fleet_db.py. Re-run python3 -B scripts/02-test.py, then inspect the trace around a Tasks restart.
+
+### Technical details
+
+- desk49 measured the key in 39.001–61.820 ms and note submission in 467.148–490.310 ms. Its paused timeline is excluded from automatic A/B comparisons. The diagnostic SHA-256 starts with 639e2d71483d. No live model access.
