@@ -1,0 +1,1 @@
+{"kind":"fixture-browser","observed":{"status":"done","model":"fixture/complex","rounds":2,"in":0,"out":0,"ms":117,"widgets":["stats"],"parts":["tool","widget","text"]},"counts":{"limits":2,"open":2,"send":2,"poll":4,"result":2},"peak":{"report":12294,"reply":1334,"agent":12252},"errors":0}

@@ -72,11 +72,14 @@ try{
   if(!live){
     phase='image'
     await page.evaluate(async()=>{
-      const img=new OffscreenCanvas(2,2)
-      img.getContext('2d').fillRect(0,0,2,2)
-      const session=await relayAgent.open('image-test')
-      const answer=await session.send('test',{images:[await img.convertToBlob()]})
-      if(!answer.text.includes('Fixture'))throw Error('image check')
+      const [cv,ctx]=canvas(2,2)
+      ctx.fillRect(0,0,2,2)
+      const src=await blobOf({src:cv.toDataURL('image/png')})
+      const session=await relayAgent.open('image-test',{tools:[{
+        name:'image', inputSchema:{type:'object'}, execute:()=>relayAgent.imageResult('sample',[src])
+      }]})
+      const answer=await session.send('[tool:image] {}',{images:[src]})
+      if(!answer.text.endsWith('image returned sample'))throw Error('image check')
     })
   }
   phase='chat'

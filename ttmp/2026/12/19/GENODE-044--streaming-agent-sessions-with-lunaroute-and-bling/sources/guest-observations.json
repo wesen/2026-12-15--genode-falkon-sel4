@@ -1,0 +1,37 @@
+{
+  "provenance": "Displayed values transcribed from original guest screenshots in GENODE-042/sources/local. The operator entered prompts through the guest PS/2 path. Counters and rounded timings are reported by the Relay UI.",
+  "platform": "Genode base-hw, QEMU, 2 vCPUs, 12288 MiB RAM, 1440 by 900 Relay window",
+  "runs": [
+    {
+      "model": "bling/q4",
+      "screenshot": "guest-bling.png",
+      "runSeconds": 4.9,
+      "input": 5998,
+      "output": 157,
+      "rounds": 2,
+      "tool": "show_widget",
+      "finalRoundMs": 1304,
+      "finalRoundInput": 3073,
+      "finalRoundOutput": 40
+    },
+    {
+      "model": "lunaroute/deepseek-4.1-flash",
+      "screenshot": "guest-lunaroute.png",
+      "runSeconds": 1.6,
+      "input": 63,
+      "output": 104,
+      "rounds": 1,
+      "finalRoundMs": 897
+    },
+    {
+      "model": "lunaroute/glm-5.3-flash",
+      "screenshot": "guest-fast.png",
+      "runSeconds": 3.44,
+      "input": 3169,
+      "output": 29,
+      "rounds": 1,
+      "finalRoundMs": 2336,
+      "note": "General interpretation of the word capability. Connectivity only."
+    }
+  ]
+}

@@ -309,3 +309,59 @@ See Step 1 for the two user prompts.
 ### Technical details
 
 - The test uses a temporary empty database per launch. The test returns the public result and event counts and never forwards the provisioning packet into the browser. Screenshots, script and sanitized observations are in sources and scripts. Each service run took place in tmux.
+
+## Step 6: Verify live guest tools and document the native image constraint
+
+The integrated guest produced live replies on all three routes. The operator entered the prompts through the guest PS/2 input path. I reviewed the complete captures from the guest run and included them in the report alongside the host browser control. Each response addressed a different task. The observations are useful evidence for integration. They do not constitute a benchmark comparison.
+
+The storage and compute investigations also found that Blob conversion in this native Blink build can involve shared memory unavailable to the page. The final application uses the stored image data URL and its own existing canvas helpers instead of fetching the image back into a Blob.
+
+### Prompt Context
+
+See Step 1 for the two user prompts.
+
+**Assistant interpretation** — Deliver GENODE-044 as part of the Relay port, with a guide, working inference path, tests and full report.
+
+**Inferred user intent** — Carry existing LunaRoute and Bling choices into a real Sculpt application, with measurable evidence at the guest boundary.
+
+**Commit (code)** — Sculpt source ff40233 with the packaged store change in 7c32875. Vault article 5dfa1e7.
+
+### What I did
+
+- Reviewed GENODE-042 guest picker, run start, Qwen4 statistics card, DeepSeek IPC answer and GLM question. Recorded the counters in sources/guest-observations.json. Revised the browser fixture to cover an incoming image plus a tool-result image. Completed the full report in design-doc/02 and the go-go-parc Research directory.
+
+### Why
+
+- The full guest route includes the operating system, manager, isolated vault and actual operator channel. A Chrome screenshot alone could not establish those boundaries. The separate Chrome fixture lets us test a generated image in a reproducible way.
+
+### What worked
+
+- Qwen4 produced an actual System specs statistics widget and final text. The guest reported 4.90 s, 5,998 input and 157 output tokens. DeepSeek answered an IPC question in 1.60 s. GLM responded in 3.44 s. Post-change Chrome testing passed user and tool image preparation and a separate statistics widget. The new maximum browser request was 12,294 bytes. The corresponding Node cancellation and Unicode checks passed again.
+
+### What didn't work
+
+- The prompt asking GLM to define a capability yielded a general description rather than the intended operating-system concept. I preserved the observation as a liveness test and identified the ambiguity in the caption. A sandboxed Node subprocess run also ended with Missing response. The authorized local check completed independently and was repeated with the original scripts.
+
+### What I learned
+
+- The guest reported an 897 ms provider interval for the 1.60 s DeepSeek message and 2,336 ms for the 3.44 s GLM message. The differences include many operations. Cross-component timing is needed to assign costs to a particular step.
+
+### What was tricky to build
+
+- Image preparation has two callers. The packaged blobOf function is used by both send and JavaScript tool callbacks. Updating only the initial attachment path would have left the tool path trying to construct a Blob. The page now reuses loadImg and canvas for both.
+
+### What warrants a second pair of eyes
+
+- Guest screenshots predate the last image adjustment. A future guest test should ask a vision-capable model about an image whose answer cannot be inferred from its filename. The demonstrated guest widget operates on values in the typed prompt, not a measurement of the hardware by the model.
+
+### What should be done in the future
+
+- Qualify image inference, cancellation under network delay and model-process replacement during an outstanding tool. Measure the event path under repeatable input before choosing a replacement for polling.
+
+### Code review instructions
+
+- Compare the six Markdown image references, the source paths in the article and the timing values with the original screenshots. Check the final asset integrity using Pillow Image.verify. Read the grant section in conjunction with GENODE-042. The host bridge and operating system operator control sensitive data.
+
+### Technical details
+
+- The vault file is Research/2026/12/19/ARTICLE - GENODE-044 - Streaming a model response into Relay on Sculpt.md. A body comparison after normalizing relative figure paths matched the ticket copy. All twelve image references resolved to valid PNGs. The coordinated repository pushes are handled at the project level.
