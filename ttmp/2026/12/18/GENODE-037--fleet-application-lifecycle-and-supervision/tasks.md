@@ -2,5 +2,5 @@
 
 ## TODO
 - [x] Design and deliver the intern guide <!-- t:vnkd -->
-- [ ] Implement and exercise the milestone <!-- t:abjq -->
-- [ ] Publish the illustrated technical report <!-- t:2fym -->
+- [x] Implement and exercise the milestone <!-- t:abjq -->
+- [x] Publish the illustrated technical report <!-- t:2fym -->
