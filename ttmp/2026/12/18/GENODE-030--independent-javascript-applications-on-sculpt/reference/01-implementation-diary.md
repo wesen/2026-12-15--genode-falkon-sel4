@@ -136,3 +136,57 @@ See [the original request](#step-1-establish-the-system-boundary).
 ### Technical details
 
 - QEMU uses 12 GiB of guest memory and two vCPUs. The separate 5 GiB init allocation covers two 2 GiB renderers and the smaller service children. A single address in the lab HTTP domain explains the one-network-child admission rule. V8 and Blink are the existing source builds, the nested init comes from genodelabs 2026-10-26.
+
+## Step 3: Prove independent lifetimes on base-hw
+
+I qualified the complete deployment on a clean writable overlay and booted a second QEMU process against that overlay. The original applications recovered with the catalog intact. The experiments used a separate monitor, UART, disk and local port from the previous demos.
+
+### Prompt Context
+
+See [the original request](#step-1-establish-the-system-boundary).
+
+**Assistant interpretation** — Consolidate 030 through 034 and investigate the whole path from installation to resource observation.
+
+**Inferred user intent** — Support concurrent JavaScript applications with distinct process lifetimes in Sculpt.
+
+**Commit (code)** — fe8cbb5 on the Genode branch
+
+### What I did
+
+- Resolved each ROM against its declared archive before packaging. Lowered fleet to 12,288 caps, assigned 3,072 to each window and kept 1,024 per service. Ran scripts/01-build.sh staged after the native and UI builds. Started scripts/02-boot.sh test30 fleet30 fleet30, then python3 -Bu scripts/06-replay.py fleet30 initial from the checkout using the ticket paths. Sent quit through 006/04-monitor.py and repeated with recover after moving the original trace aside.
+
+### Why
+
+- The original parent had 64,536 caps for the whole system. Requesting 30,000 for fleet left the shell only 3,928 and Sketch none. Reserving 3,072 per window accommodates the observed 648-cap drop between assigned and available quota and more than one service allocation beyond the observed 138 in use. The parent has 3,072 left after reserving all five target children.
+
+### What worked
+
+- All five children became visible. The live change took 666 ms to the native view log and preserved IDs 1 through 5. Restart replaced Tally IDs 3 and 4 with 6 and 7. Stopping it left 1, 2 and 5. The counter reached 8 and local clicks reset to 0 during recovery. Tasks retained three rows. Reader could call total and received grant when attempting count. The CLI reported the log and profile. The HTTP response was checked at port 8082.
+
+### What didn't work
+
+- The second boot said “pad: configured caps exceed available caps, proceed with 0”, followed by “PD session (label=\"wm\", ram_quota=196608, cap_quota=13) unavailable” and an illegal READ in runtime at 0x736e0. Adjusting the reservations removed the observed failure. The first curl to 127.0.0.1:8082 returned 400. Supplying Host 127.0.0.1:8080 to the same listener returned the correct count. I selected the validated Host port by role and rebuilt the native host. I corrected a doubled regex escape in the replay before running the replacement assertion.
+
+### What I learned
+
+- The child list and the compositor list use separate identifiers. The service's database row, closure, init epoch and React mount also have distinct lifetimes. A successful deployment command is only a desired-state change.
+
+### What was tricky to build
+
+- Using the historic 10,000-cap renderer allocation twice was too expensive in this shared parent. An initial missing font failure masked this second defect. I checked parent logs, then the live report and the disappearance of the renderer on stop. The earlier scratch-image refresh writes were temporary. The final guest comes from the fully packed disk.
+
+### What warrants a second pair of eyes
+
+- Check broker failure semantics when a worker never returns, the trusted code assumption, report freshness, and the window suffix policy. No crash recovery or hostile code execution guarantees were tested.
+
+### What should be done in the future
+
+- An external watchdog and transactional recovery for interrupted live deployment need distinct failure tests. Keep the broader 035 desktop demonstration separate.
+
+### Code review instructions
+
+- Compare sources/{baseline,live,restart,stopped,cold}.txt with scripts/06-replay.py. Follow the real guest labels in first-run.txt. The clean disk SHA-256 begins 0c51d4fa. Reproduce with a separate overlay.
+
+### Technical details
+
+- V8 12.2.281.28 and the existing Blink source archive were linked into the lab hosts. The image checker covered 28 ELFs. The guest uses depot init and 12 GiB with two vCPUs. The independent GENODE-016 full-browser rebuild was running concurrently. No timing value is a controlled throughput benchmark.
