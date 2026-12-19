@@ -94,7 +94,7 @@ Linux host        |
        LunaRoute          Bling Qwen4
 ```
 
-The manager and the operator dispatcher distinguish this service from administrative commands. The process on the host reads a line of JSON on standard input and returns a line of JSON on standard output. A diagnostic emitted on standard output would be indistinguishable from a reply, so diagnostic output belongs on standard error. Credentials, auth headers and unfiltered provider errors must remain outside both streams.
+The manager and the operator dispatcher distinguish this service from administrative commands. The process on the host reads a line of JSON on standard input and returns a line of JSON on standard output. A diagnostic emitted on standard output would be indistinguishable from a reply, so diagnostic output belongs on standard error. Keep all credentials, auth headers and unfiltered provider errors out of page messages, stdout and diagnostic streams. Only the private first authorization line on stdin may carry credentials.
 
 One channel accepts a single request at a time. If a send operation waited on that channel until the model finished, a request for human approval would cause a deadlock. The model would be waiting for the page while the page waited for its send request to finish. We use an early acknowledgement and a sequence of bounded reads. The host retains the active provider request between reads. A read with no events means there is currently nothing to display. The page can yield to its browser scheduler before asking again. It must not submit the original prompt again.
 
@@ -170,7 +170,7 @@ The page expects named objects whose payloads contain message or tool identities
 
 Never emit a second synthetic answer after a stream has already been delivered. In particular, a full assistant message that the SDK provides for context retention must not also be appended as a delta to the transcript. A successful reply can consist entirely of a tool result.
 
-## 5. Select a provider without putting credentials in the guest
+## 5. Select a provider without exposing credentials to Relay
 
 The documented Slop configuration names two LunaRoute tiers. The earlier Relay experiment used a custom Pi provider called `bling` with model `q4`. On the host used for that run it reached the Qwen4 35B-A3B service through `https://bling.tail879302.ts.net/v1`. A LAN name alone does not identify the right HTTPS endpoint. We leave endpoint resolution with the configured provider. The prior observation of an available model is historical evidence. It does not establish current reachability.
 
@@ -184,6 +184,31 @@ The documented Slop configuration names two LunaRoute tiers. The earlier Relay e
 Deep is a local lab choice. Slop's separate deployment uses an OpenAI model there. This ticket limits the provider set to the two providers requested for Sculpt. The UI must expose the actual selected model. Keep the configured model name and the supported thinking levels in each public catalog entry. Explicit choices take precedence over a tier. Reject a request for an unavailable provider in the host's model selection step with a clear diagnostic. An unavailable named provider must not quietly spend through a different provider.
 
 When using the installed Pi SDK, locate the public `ModelRuntime` export in its Node package. The local installation declares `create`, `getAvailable` and `streamSimple`. The stream receives a context with system prompt, recorded messages and tool schemas. Configure the LunaRoute agent and session headers with the same names found in `pkg/llm/gepp/backend.go`. A provider catalog can reveal models and endpoints unrelated to this project. Export only fields that the picker uses. Keep error reporting narrow enough that a provider's raw request is never returned to the guest.
+
+### Updated credential path requested after the first guide upload
+
+The approved design now includes an isolated credential service **inside Sculpt**. It makes a distinction between the guest operating system and the Relay document. The vault may handle the configured provider keys. The page and its model tools must never receive them. The earlier proposal to leave all credentials on the host would have required fewer protocol messages, but could not exercise the guest's authority to grant or withhold model access.
+
+```text
+Trusted operator                   Isolated guest vault
+    | import.mjs credentials()           |
+    |----- private provisioning ------->|
+    |                                    | check policy
+    |<---- private authorization --------|
+    |                                    |
+    +---- first line to fresh agent.mjs  |
+    |     authorize, credentials         |
+    |                                    |
+    +---- subsequent Relay operations ---+
+          limits, open, send, poll,
+          result, cancel and fragments
+```
+
+The operator calls `credentials(piPath)` on the trusted host. The function asks the installed SDK for the two configured provider credentials and returns a private object without printing its values. The operator sends this object over a private provisioning route, outside the application's requests. On an authorized start, it sends `{op: "authorize", credentials: …}` as the first direct line on a new agent's standard input. It admits ordinary page calls separately. Authorization cannot be sent inside a fragmented payload or as a later operation. The dispatcher must revoke access by ending the process when the vault locks or the grant changes. This also drops ephemeral inference history. The persisted transcript remains in Relay.
+
+For each provider call, bind the exact configured model to the key supplied by the vault. Do not let caller-specified headers, endpoints, commands or a fallback credential resolver choose an alternative destination or grant. A successful startup returns only a status. Public discovery publishes only picker fields for the approved models. Do not record private provisioning lines in command history, guest traces, screen captures or the developer console. Treat the QEMU host, operator and vault as trusted components. This is a laboratory authorization path. It cannot protect a key against an administrator with control of the VM's memory.
+
+A first probe of Pi 1.8.0 found the local Qwen4 entry through `ModelRuntime.create()`, but missed both requested LunaRoute models. The configured CLI could list them. A second probe used `createAgentSessionServices()` with ordinary interactive resources disabled. Registering provider extensions located both LunaRoute entries. The resulting provider objects supply the model stream functions without creating a coding session or enabling its shell tools. The implementation should preserve this dependency on provider registration.
 
 ## 6. Size, memory and scheduling
 
