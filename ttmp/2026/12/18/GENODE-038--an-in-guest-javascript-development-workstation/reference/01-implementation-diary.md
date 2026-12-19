@@ -79,3 +79,57 @@ I stored the guide in the ticket before implementation and delivered it to the r
 ### Technical details
 
 - The baseline used two virtual CPUs and 12 GiB with existing source-built V8 and Blink components. No new guest result claimed yet.
+
+## Step 2: Reuse the guest compiler and Studio client
+
+The editor sends service and view source as strings to Console. Fleet builds an ordinary package, assigns its version and rejects replacement of an existing non-editor application. The editor does not need a TypeScript compiler or a host filesystem.
+
+### Prompt Context
+
+See Step 1 for the original user messages.
+
+**Assistant interpretation** — Implement and qualify An in-guest JavaScript development workstation as one of six coordinated milestones.
+
+**Inferred user intent** — Advance the standalone V8 desktop with measured guest behavior and a reusable intern guide.
+
+**Commit (code)** — 8ab72cc, f99ac4b
+
+### What I did
+
+- Implemented source editing, reopening, running, restarting and log inspection. A starter counter supplies working service and view bodies.
+
+### Why
+
+- Both runtime contexts already compile JavaScript function bodies. The prototype only needs to move source to the correct context.
+
+### What worked
+
+- Workspace type checking passed. Studio built Console v2 at 6420 package bytes.
+
+### What didn't work
+
+- The initial native pack began before project handling was complete. I added GENODE-036 scripts/04-update.sh to verify a derived disk after replacing the raw scripts.
+
+### What I learned
+
+- Replacing an active package and running a saved but stopped package take different paths.
+
+### What was tricky to build
+
+- Preserving drafts requires a distinct editor key. Only a successful Open increments the revision used to remount the form.
+
+### What warrants a second pair of eyes
+
+- Inspect the fixed no-network and no-database grants, the dev_ namespace and the Console-only operation.
+
+### What should be done in the future
+
+- Use real guest clicks to create and then change a project without a host build.
+
+### Code review instructions
+
+- Read apps/console/service.ts and view.tsx, then follow worker.js project and manager.js project.
+
+### Technical details
+
+- Both new and changed sources use check in fleet/policy.js. Only the destination executes the factory. Syntax checks alone do not prove a valid runtime interface.

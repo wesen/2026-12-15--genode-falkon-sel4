@@ -79,3 +79,57 @@ I stored the guide in the ticket before implementation and delivered it to the r
 ### Technical details
 
 - The baseline used two virtual CPUs and 12 GiB with existing source-built V8 and Blink components. No new guest result claimed yet.
+
+## Step 2: Make lifecycle decisions in the manager
+
+The installed package, live epoch and proposed replacement have different lifetimes. I kept the three maps and added planning over declared imports, review for first installs, an uninstall guard, and an exit handler keyed by child name and epoch.
+
+### Prompt Context
+
+See Step 1 for the original user messages.
+
+**Assistant interpretation** — Implement and qualify Fleet application lifecycle and supervision as one of six coordinated milestones.
+
+**Inferred user intent** — Advance the standalone V8 desktop with measured guest behavior and a reusable intern guide.
+
+**Commit (code)** — 8ab72cc, 0536a04
+
+### What I did
+
+- Forwarded matching nested init reports, added a controlled worker exit and extended the Studio operator commands.
+
+### Why
+
+- An old exit report must not restart a new worker that happens to have the same name.
+
+### What worked
+
+- The service rebuild finished in tmux services36. The combined manager and worker scripts parsed during staging.
+
+### What didn't work
+
+- Sequential host starts in the previous demo did not establish any dependency behavior. The integrated test now asks to start Web first.
+
+### What I learned
+
+- Dependency readiness arrives on the worker receive path. A lifecycle wait cannot hold that path or prevent an operator stop.
+
+### What was tricky to build
+
+- Graph admission must account for the complete missing set before publishing a provider. The planner walks imports before consumers.
+
+### What warrants a second pair of eyes
+
+- Review the shape of actual init exit records and compare it with the handler before accepting the recovery claim.
+
+### What should be done in the future
+
+- Verify exit and dependency removal with the operator socket and capture the launcher review.
+
+### Code review instructions
+
+- Follow plan, launch, receive, supervise and lifecycle in manager.js. Compare shell and worker authorization in handle.
+
+### Technical details
+
+- Six views at 704 MiB plus nine 64 MiB workers fit the 5 GiB allocation. The capability envelope is 6 × 2048 + 9 × 1024 + 1024 = 22528. The outer shell gives up the additional 2048.
