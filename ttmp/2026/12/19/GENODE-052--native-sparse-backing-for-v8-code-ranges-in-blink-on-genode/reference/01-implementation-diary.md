@@ -83,3 +83,61 @@ The earlier experiment reduced V8 capacity to demonstrate a charge. This ticket 
 ### Technical details
 
 - The target is the local source-built Blink window against packaged libc in a two-vCPU base-hw desktop. Use a Relay fixture and keep disk images in ignored ticket storage.
+
+## Step 2: Record the unmodified code allocator and establish the two boards
+
+The new recording observes Gin before it translates page permissions. The console logged a 64 MiB reservation with mode 5 and 256 KiB alignment. Atlas then made two 256 KiB units partly accessible at startup. The six windows differed in how many units they used.
+
+**Additional user prompt (verbatim)**
+
+> add explanatory text / tiles to the dashbaords too, so I can understand it
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Keep the original board readable, add a separate executable memory view and distinguish request size from backing.
+
+**Inferred user intent** — Make the comparison understandable without reading the allocator sources.
+
+**Commit (code)** — Guide and delivery in 66b6787. The diagnostic builder and board sources accompany this entry.
+
+### What I did
+
+- Used 01-build.sh control eager52 and 04-capture.sh eager52 in tmux. Compiled a private Gin translation unit using the actual GN command. Captured relative offset, byte length, operation and permission. The source-built control used the existing depot libc and no new reservation path. Checked ui.heat against 12 real rows and ui.md with one live query. Created sparse-code v1, then updated sculpt-memory to v4 with reading instructions and the two compatible input runs.
+
+### Why
+
+- An ordinary mmap trace loses the original JIT permission. The native allocator needs the exact V8 sequence. New recordings have their own schema and should not move the previous board to an incompatible default.
+
+### What worked
+
+- The recorded desktop opened all windows, edited Notes, stopped and relaunched Tasks. The control charged 1100.24609375 MiB at full, 926.44140625 MiB while held and 1100.71484375 MiB after relaunch. The 105 requests include Atlas and the second Tasks instance. All 14 original and four initial new panels checked successfully.
+
+### What didn't work
+
+- 01-build.sh control eager52 first reported “fatal error: v8_platform_page_allocator.h: No such file or directory”. The private source needs -iquote pointing to its original directory. Tap rejected “unknown command \"list\"” and suggested board ls. The saved source omitted the final newline, which made diff return 1. I checked the only difference before saving.
+
+### What I learned
+
+- The 256 KiB alignment also matches the range containing a two-page header, two one-page guards and a 60-page RWX code area. Desktop Notes had no access request at startup.
+
+### What was tricky to build
+
+- The stripped program must be restored after packing. Both app roles share its bytes. I kept the image and input hashes in ignored local storage and used a unique recorder name.
+
+### What warrants a second pair of eyes
+
+- The operation trace observes calls. Compare against post-operation counters in the candidate and confirm that no interval is dropped.
+
+### What should be done in the future
+
+- Exercise partial decommit and recommit, retained data and release. Add the measured comparison to the new board.
+
+### Code review instructions
+
+- Read scripts/02-overlay.py and 03-trace.h and inspect events joined to fleet_launch by name and lifetime. The previous board source is in GENODE-051/scripts/10-memory.js.
+
+### Technical details
+
+- Control image def126cf0a2788368f71a49ea80483ded67f2098d54d65ab8f50479bb9590f4e, KVM base-hw, 12 GiB, two CPUs, local fixture. No host provider calls.
