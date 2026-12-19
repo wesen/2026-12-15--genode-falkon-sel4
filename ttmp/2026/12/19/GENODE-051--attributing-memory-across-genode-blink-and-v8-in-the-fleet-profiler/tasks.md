@@ -6,4 +6,4 @@
 - [ ] Attribute private memory at startup to the loader, native allocators, V8, Blink and GUI buffers <!-- t:k656 -->
 - [ ] Join guest memory measurements to host residency and surface attribution and uncertainty in Observatory <!-- t:tuxh -->
 - [ ] Validate with matched launches, a held stop, a controlled allocation and recorder overhead checks <!-- t:0az6 -->
-- [ ] Build an interactive allocation view and test measured process and allocator results on desktop and mobile <!-- t:2rb9 -->
+- [x] Build an interactive allocation view and test measured process and allocator results on desktop and mobile <!-- t:2rb9 -->

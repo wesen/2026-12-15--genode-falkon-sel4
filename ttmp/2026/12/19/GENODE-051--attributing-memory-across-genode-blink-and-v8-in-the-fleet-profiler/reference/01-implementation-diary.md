@@ -134,3 +134,61 @@ I built a diagnostic image from the same local Blink source. The extra measureme
 ### Technical details
 
 - Two vCPUs on base-hw, 12288 MiB memfd, fixture-only, no live model calls. The restored blink_window hash was 8076303f5bcd8932f6af82c3b04014798f787df372eec99f11ec0c756ef316b5. All images and raw logs stayed in ignored on-disk directories.
+
+## Step 3: Add the Observatory allocation inspector and distinguish direct mmap callers
+
+I extended the console and compared the launch, stop, held and relaunch reports against the Linux guest-memory mapping. I also relinked copies of the objects with direct mmap imports to measure the volume per object group.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> and then make a nice UI for visualization allocation results. do we trace mmap beecause that's we use for blink / v8? or do we wrap a more native allocator primitive? who uses libc / mmap?
+
+> can you trace the alocations back to what in blink does them, and why?
+
+**Assistant interpretation** — Add useful navigation and determine who calls the memory interface.
+
+**Inferred user intent** — Move from a high charge to a repeatable observation of the underlying calls.
+
+**Commit (code)** — Guest measurements are in 6e767ad and object attribution in ebdc6d3. The console accompanies this entry.
+
+### What I did
+
+- Added the Allocations tab to GENODE-013. All queries run in a read-only SQLite snapshot. Grouped disjoint window and worker charges by epoch and kept PA, native and heap counters separate. Added a drill-down from each phase to its console record.
+
+### Why
+
+- Grouping purely by child name would allow epoch 4 to contaminate Tasks epoch 9. The archived runs have different kinds of evidence.
+
+### What worked
+
+- The full report in alloc51 was 1097.789 MiB. The stopped report was 925.391 MiB. The ten stopped memfd_Rss observations all reported 1901.191 MiB. The private diagnostic thin archive contained 20 renamed mmap imports. The tagged51 replay identified PartitionAlloc as the direct caller for the entire 67.125 MiB anonymous volume at platform setup.
+
+### What didn't work
+
+- The first test ran while the final repeat checkpoint was arriving. I made it wait for that record. The old dashboard test expected nine launches in the incomplete trace49 run. The completed cache49 replay has all nine and passes. Editing the runner while tagged51 was finishing broke its final wait command. I confirmed the finished row, all reports and 109 sampler file lines independently.
+
+### What I learned
+
+- Genode adds PROT_EXEC before calling mmap in the generic PA page allocator. Counting literal PROT_NONE requests at this layer cannot establish the absence of earlier no-access reservations.
+
+### What was tricky to build
+
+- Both archives contain thousands of members. I tested objcopy on a copy of platform-posix.o and verified its import with nm. ar needed absolute member paths to resolve the temporary archive outside the GN directory.
+
+### What warrants a second pair of eyes
+
+- Keep the distinction between the direct object and its caller. A V8 page request can pass through Gin and be counted under PartitionAlloc.
+
+### What should be done in the future
+
+- Capture bounded call stacks to resolve the requesters and present the results in Tap.
+
+### Code review instructions
+
+- Run pnpm run build under the console directory. Run node scripts/06-console.mjs 8749 tagged51 and GENODE-049 scripts/04-console.mjs cache49 8749. Check the narrow screen and application selection.
+
+### Technical details
+
+- Used the existing RTK Query store and loopback API. The screenshots under sources/screenshots show the allocations, relaunch and mobile layout. The server runs in the existing console49 tmux session on port 8749.
