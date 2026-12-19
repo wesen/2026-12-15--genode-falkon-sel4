@@ -5,3 +5,5 @@
 - Initial workspace created
 
 - Delivered the private store guide to /ai/2026/12/19/GENODE-043 and verified docmgr metadata.
+
+- Integrated `1833768` in sculpt-lab and exercised the actual Slop storage routines across process restarts, with native Records and lab SQLite.
