@@ -1,0 +1,25 @@
+---
+Title: The Relay workbench on Sculpt
+Ticket: GENODE-045
+Status: active
+Topics:
+    - genode
+DocType: index
+Intent: long-term
+Owners: []
+RelatedFiles: []
+ExternalSources: []
+Summary: "The Relay workbench on Sculpt"
+LastUpdated: 2026-12-19T13:35:06.046153158-05:00
+WhatFor: ""
+WhenToUse: ""
+---
+
+# The Relay workbench on Sculpt
+
+I traced the actual Relay boot, workspace initialization, session key and tool execution path. The port should preserve the original UI and state transitions, with bounded service requests to the guest.
+
+- [Intern guide](design-doc/01-intern-guide-to-the-relay-workbench-on-sculpt.md)
+- [Implementation diary](reference/01-implementation-diary.md)
+- [Tasks](tasks.md)
+- [Changes](changelog.md)
