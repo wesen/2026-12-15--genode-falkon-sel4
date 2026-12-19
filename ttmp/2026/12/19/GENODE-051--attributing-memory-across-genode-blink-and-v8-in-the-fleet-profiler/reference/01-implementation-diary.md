@@ -254,3 +254,63 @@ The intervening user message included the Tap memory-dashboard walkthrough. It s
 ### Technical details
 
 - Image aecc752a7dd237dda3d4cb9417178e86a6d71bf2b0309079eaad45ec1d9ac84e, two vCPUs, base-hw, synthetic Relay, local source engine, depot libc. Tap received 398 phase, window, request, caller and report records followed by 100 smaps observations. The API returned 401 without authentication. No console logs, user text, pointers, environment variables or credentials were exported.
+
+## Step 5: Measure the code range with a second KVM boot
+
+The stack resolved the purpose of the request. The next question was whether changing the requested capacity would also change Genode's charge. I held the application fixture and probes constant and changed one isolate constraint in a separate diagnostic image.
+
+The prediction was 32 MiB per window during platform startup if the reservation required its entire size in backing. The largest difference between prediction and measurement was one page. The later full desktop is a useful second observation because it includes further activity after the first frame.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> if we were to get rid of the libc detour, and expose the genode allocator to the chromium blink v8 setup, would we be able to reduce the memory allocations? like what is the 64 MB code space for, for eac view?
+
+**Assistant interpretation** — Identify why each view asks for code space, separate capacity from physical cost and measure how much an allocator change might matter.
+
+**Inferred user intent** — Keep independent views affordable while preserving the current rendering and execution model.
+
+**Commit (code)** — The first symbolized recording is in 00bcee0. The public probe and results are in wesen/sculpt-lab at 0ebcf6c and 0e0040e. The illustrated go-go-parc article is in 6d944df. This entry accompanies the paired recording in the ticket repository.
+
+### What I did
+
+- Read the Genode branch in V8's globals.h, the heap setup and code range logic, and Gin's page allocator. Added a private build of isolate_holder.cc to 07-tag-callers.py with a 32 MiB constraint after ConfigureDefaults. Modified 04-build.sh, 05-capture.sh and 08-symbolize.py to keep each image and matching ELF distinct. Replayed half51 and exported the same six event types to Tap.
+- Added 11-compare.py to match the original child epochs at full desktop and subtract charge readings at the HTML checkpoint from those at platform completion. Wrote the results and updated 10-memory.js with two cross-run panels. Saved desktop and mobile screenshots for the baseline and a second desktop image for the modified run.
+
+### Why
+
+- Removing libc and doing pd.alloc_ram for the entire interval would still obtain and clear a backing object. Varying only the requested size tests whether the issue is large enough to justify separating address reservation from RAM allocation.
+
+### What worked
+
+- Both boots passed the window and service lifecycle fixture, with the same 254.79 MiB in worker charges at full desktop. The early sum moved by 191.996 MiB. Full views moved from 848.00 to 658.30 MiB. Stopping Tasks reduced the Fleet difference to 158.02 MiB and relaunch restored it to 189.76 MiB.
+- Tap v3 has 14 populated panels. Replayed 06-console.mjs against both recordings on desktop and mobile. The article's Python example confirmed six original requests summing to 384 MiB. The normal binary was restored. Both VMs stopped.
+
+### What didn't work
+
+- The full desktop amount differs from the exact six times 32 MiB prediction. Monitor alone saved 29.75 MiB at that later sample. The trace does not identify all intervening changes. The host difference was larger at 220.87 MiB and includes the shell outside Fleet.
+
+### What I learned
+
+- The platform growth in every window tracks the code range to within 4,096 bytes. V8 can use a contiguous range for relative code addresses without having emitted anywhere near the reservation's size. This experiment measured the PD cost. It did not measure which pages contain useful instructions.
+
+### What was tricky to build
+
+- A restarted Tasks window reuses its logical name. I used the epoch from the full report and excluded later events when pairing requests. I kept the matching stripped executable digest check for each ELF and separated host timestamps from Tap's import clock.
+
+### What warrants a second pair of eyes
+
+- Review why the port adds executable permission before anonymous mmap. Check which permission and discard transitions the specific V8 build performs before introducing sparse backing. The normal desktop still has the original limit. A short desktop fixture cannot establish safe long-term code capacity.
+
+### What should be done in the future
+
+- Instrument per-range permission changes, peak committed bytes and releases. Trace native dataspace identity and recorder overhead separately. Test long-running code generation before considering any default change.
+
+### Code review instructions
+
+- See [the paired experiment](../design-doc/02-tracing-a-64-mib-allocation-from-blink-to-genode.md) and [measurements in bytes](../sources/code-range.csv). Compare [Relay at 64 MiB](../sources/screenshots/allocations.png) and [Relay at 32 MiB](../sources/screenshots/half.png). From the Genode tree run python3 -B "$T/scripts/11-compare.py" stack51 half51 with T set to the ticket root and the two closed recordings present.
+
+### Technical details
+
+- base-hw, two virtual CPUs, KVM, 12 GiB guest. Image digests were aecc752a7dd237dda3d4cb9417178e86a6d71bf2b0309079eaad45ec1d9ac84e and 87bc9dd633f641763a8605cd76cddb44719ea8bbafe62be7856674f1a1d96265. The [Tap board](https://apps.slop.f.scapegoat.dev/sculpt-mem/#/b/sculpt-memory) has 498 events for stack51 and 495 for half51. The default selection is the latest run and Relay.

@@ -20,6 +20,7 @@ WhenToUse: Use when measuring memory across Fleet launches and shutdowns.
 Measure Fleet RAM and distinguish native backing from engine and allocator counters.
 
 - [Intern guide](design-doc/01-measuring-the-memory-cost-of-a-blink-window-from-genode-to-v8.md)
+- [Paired measurements and technical report](design-doc/02-tracing-a-64-mib-allocation-from-blink-to-genode.md)
 - [Implementation diary](reference/01-implementation-diary.md)
 - [Tasks](tasks.md)
 - [Changelog](changelog.md)

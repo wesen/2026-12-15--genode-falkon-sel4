@@ -9,8 +9,10 @@ mkdir -p "$out"
 work=$(mktemp -d "$out/build.XXXXXX")
 pack=$(realpath "$day"/GENODE-030--*/sources/local/pack)
 image=fleet51
+variant=${1:-stack}
+[[ "$variant" == stack || "$variant" == half ]]
 test ! -e "$pack/$image.img"
-test ! -e "$out/stack.img"
+test ! -e "$out/$variant.img"
 export PATH="$PWD/build/venv/bin:$PWD/build/utils/usr/bin:/home/manuel/.local/bin:/usr/local/bin:/usr/bin:/bin"
 bl=repos/gems/experiments/blink
 doc=build/blink/tree/third_party/blink/genode/document.cc
@@ -40,7 +42,7 @@ if [[ ! "$doc" -ef "$bl/renderer/document.cc" ]]; then cp "$bl/renderer/document
     command=$(ninja -t commands "$obj" | tail -n1)
     [[ "$command" == *"../tree/third_party/blink/genode/document.cc"* ]]
     bash -ec "$command"
-    python3 "$here/07-tag-callers.py" "$work" >"$work/callers"
+    python3 "$here/07-tag-callers.py" "$work" "$variant" >"$work/callers"
 )
 make -j1 -C "$(dirname "$bin").build" DOCUMENT="$work/libtagged.a" BLINK_ROOT="$PWD" \
     CROSS_DEV_PREFIX="$PWD/build/utils/usr/local/genode/tool/25.05/bin/genode-x86-"
@@ -48,9 +50,9 @@ cp -L "$(dirname "$bin").build/bin/blink_window" "$bin"
 grep -m1 probe_v8_mmap build/blink/window.map
 grep -m1 "$work/libtagged.a" build/blink/window.map
 cp "$work/callers" "$out/callers.txt"
-cp -L "$(dirname "$bin").build/app/blink_window/blink_window" "$out/stack.elf"
-nm -n "$out/stack.elf" | grep -E ' (_prog_img_beg|__wrap_mmap)$'
+cp -L "$(dirname "$bin").build/app/blink_window/blink_window" "$out/$variant.elf"
+nm -n "$out/$variant.elf" | grep -E ' (_prog_img_beg|__wrap_mmap)$'
 bash "$day"/GENODE-019--*/scripts/05-pack.sh fleet "$image"
-cp -p "$pack/$image.img.sha256" "$out/stack-inputs.sha256"
-mv "$pack/$image.img" "$out/stack.img"
-sha256sum "$out/stack.img" > "$out/stack.sha256"
+cp -p "$pack/$image.img.sha256" "$out/$variant-inputs.sha256"
+mv "$pack/$image.img" "$out/$variant.img"
+sha256sum "$out/$variant.img" > "$out/$variant.sha256"

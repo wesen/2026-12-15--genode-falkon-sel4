@@ -18,16 +18,18 @@ from server import files, read
 
 name = sys.argv[1]
 path = files()[name]
-elf = local/"stack.elf"
+variant = sys.argv[2] if len(sys.argv)>2 else "stack"
+assert variant in ("stack","half")
+elf = local/(variant+".elf")
 summary = read(path, "summary", {})
 assert summary["status"] == "recorded"
-assert Path(summary["settings"]["image"]).resolve() == (local/"stack.img").resolve()
+assert Path(summary["settings"]["image"]).resolve() == (local/(variant+".img")).resolve()
 
 def digest(file):
     with file.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
-assert digest(local/"stack.img") == (local/"stack.sha256").read_text().split()[0]
+assert digest(local/(variant+".img")) == (local/(variant+".sha256")).read_text().split()[0]
 # Match the retained ELF to the staged image using the build's exact strip rules.
 import tempfile
 cross = Path("build/utils/usr/local/genode/tool/25.05/bin/genode-x86-")
@@ -37,7 +39,7 @@ with tempfile.TemporaryDirectory(dir=local) as tmp:
     subprocess.run([str(cross)+"objcopy","--only-keep-debug",elf,debug],check=True)
     subprocess.run([str(cross)+"strip","-o",target,elf],check=True)
     subprocess.run([str(cross)+"objcopy","--add-gnu-debuglink="+debug,target],check=True)
-    expected, = [row.split()[0] for row in (local/"stack-inputs.sha256").read_text().splitlines()
+    expected, = [row.split()[0] for row in (local/(variant+"-inputs.sha256")).read_text().splitlines()
                  if row.endswith("/blink_window")]
     assert digest(target) == expected
 
@@ -88,7 +90,7 @@ for (child,epoch),(logged,total) in complete.items():
     print(child,epoch,logged,"maps",sum(r["truncated"] for r in group),"truncated")
     print("largest",max(group,key=lambda r:r["bytes"])["bytes"])
 print("\n".join(max(rows,key=lambda r:r["bytes"])["frames"])[:2100])
-with (out/"mapping-stacks.csv").open("w",newline="") as f:
+with (out/("mapping-stacks.csv" if variant=="stack" else "half-mapping-stacks.csv")).open("w",newline="") as f:
     writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
     writer.writeheader()
     for r in rows:
