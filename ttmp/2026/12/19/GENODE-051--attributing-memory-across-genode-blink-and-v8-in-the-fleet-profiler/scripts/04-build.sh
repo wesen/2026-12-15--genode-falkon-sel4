@@ -10,6 +10,7 @@ work=$(mktemp -d "$out/build.XXXXXX")
 pack=$(realpath "$day"/GENODE-030--*/sources/local/pack)
 image=fleet51
 test ! -e "$pack/$image.img"
+test ! -e "$out/tagged.img"
 export PATH="$PWD/build/venv/bin:$PWD/build/utils/usr/bin:/home/manuel/.local/bin:/usr/local/bin:/usr/bin:/bin"
 bl=repos/gems/experiments/blink
 doc=build/blink/tree/third_party/blink/genode/document.cc
@@ -33,9 +34,21 @@ restore() {
 }
 trap restore EXIT
 if [[ ! "$doc" -ef "$bl/renderer/document.cc" ]]; then cp "$bl/renderer/document.cc" "$doc"; fi
-bash "$rebuild"
-grep -m1 __wrap_mmap build/blink/window.map
+(
+    cd build/blink/out
+    obj=obj/third_party/blink/genode/document/document.o
+    command=$(ninja -t commands "$obj" | tail -n1)
+    [[ "$command" == *"../tree/third_party/blink/genode/document.cc"* ]]
+    bash -ec "$command"
+    python3 "$here/07-tag-callers.py" "$work" >"$work/callers"
+)
+make -j1 -C "$(dirname "$bin").build" DOCUMENT="$work/libtagged.a" BLINK_ROOT="$PWD" \
+    CROSS_DEV_PREFIX="$PWD/build/utils/usr/local/genode/tool/25.05/bin/genode-x86-"
+cp -L "$(dirname "$bin").build/bin/blink_window" "$bin"
+grep -m1 probe_v8_mmap build/blink/window.map
+grep -m1 "$work/libtagged.a" build/blink/window.map
+cp "$work/callers" "$out/callers.txt"
 bash "$day"/GENODE-019--*/scripts/05-pack.sh fleet "$image"
-cp -p "$pack/$image.img.sha256" "$out/inputs.sha256"
-mv "$pack/$image.img" "$out/probe.img"
-sha256sum "$out/probe.img" > "$out/probe.sha256"
+cp -p "$pack/$image.img.sha256" "$out/tagged-inputs.sha256"
+mv "$pack/$image.img" "$out/tagged.img"
+sha256sum "$out/tagged.img" > "$out/tagged.sha256"

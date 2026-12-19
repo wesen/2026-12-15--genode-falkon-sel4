@@ -1,6 +1,6 @@
 --- a/repos/gems/experiments/blink/src/app/blink_window/main.cc
 +++ b/repos/gems/experiments/blink/src/app/blink_window/main.cc
-@@ -18,4 +18,60 @@
+@@ -18,4 +18,100 @@
  #include <timer_session/connection.h>
 
 +#include <sys/mman.h>
@@ -40,6 +40,41 @@
 +    return result;
 +}
 +
++struct Calls {
++    unsigned long anon, file, largest;
++    void *map(void *addr, size_t len, int prot, int flags, int fd, off_t off) {
++        void *ptr = __wrap_mmap(addr, len, prot, flags, fd, off);
++        if (ptr == MAP_FAILED) return ptr;
++        if (flags & MAP_ANON) {
++            add_count(anon, len);
++            auto old = count(largest);
++            while (old < len && !__atomic_compare_exchange_n(&largest, &old, len, true,
++                                                               __ATOMIC_RELAXED, __ATOMIC_RELAXED)) { }
++        } else add_count(file, len);
++        return ptr;
++    }
++    void report(char const *phase, char const *name) {
++        if (count(anon) || count(file))
++            Genode::log("MAPSRC phase=", phase, " owner=", name, " anon=", count(anon),
++                        " file=", count(file), " largest=", count(largest));
++    }
++};
++static Calls calls_v8;
++extern "C" void *probe_v8_mmap(void *a, size_t l, int p, int f, int fd, off_t off)
++{ return calls_v8.map(a, l, p, f, fd, off); }
++static Calls calls_pa;
++extern "C" void *probe_pa_mmap(void *a, size_t l, int p, int f, int fd, off_t off)
++{ return calls_pa.map(a, l, p, f, fd, off); }
++static Calls calls_base;
++extern "C" void *probe_base_mmap(void *a, size_t l, int p, int f, int fd, off_t off)
++{ return calls_base.map(a, l, p, f, fd, off); }
++static Calls calls_skia;
++extern "C" void *probe_skia_mmap(void *a, size_t l, int p, int f, int fd, off_t off)
++{ return calls_skia.map(a, l, p, f, fd, off); }
++static Calls calls_other;
++extern "C" void *probe_other_mmap(void *a, size_t l, int p, int f, int fd, off_t off)
++{ return calls_other.map(a, l, p, f, fd, off); }
++
 +extern "C" void probe_phase(char const *phase)
 +{
 +    if (!probe_env) return;
@@ -47,6 +82,11 @@
 +    Genode::log("MEM phase=", phase, " pd=", stats.ram.used.value, " caps=", stats.caps.used.value,
 +                " anon=", count(anon_bytes), " none=", count(none_bytes), " file=", count(file_bytes),
 +                " maps=", count(map_calls), " unmaps=", count(unmap_calls));
++    calls_v8.report(phase, "v8");
++    calls_pa.report(phase, "pa");
++    calls_base.report(phase, "base");
++    calls_skia.report(phase, "skia");
++    calls_other.report(phase, "other");
 +}
 +
 +extern "C" void probe_engine(unsigned long *data);
