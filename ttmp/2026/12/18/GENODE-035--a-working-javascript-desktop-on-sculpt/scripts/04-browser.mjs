@@ -44,6 +44,7 @@ try{
     window.genode={log:()=>{},request:t=>window.exchange(t).then(r=>genode.onstate('state',r))}
   })
   await page.goto('file://'+ws+'/dist/studio/index.html')
+  await page.evaluate(()=>genode.onstate('changed','0'))
   await page.getByLabel('Title',{exact:true}).fill('Field notes')
   await page.getByLabel('Document text').fill('Violet station')
   for(let i=0;!unblock&&i<300;i++)await page.waitForTimeout(100)
