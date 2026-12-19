@@ -133,3 +133,57 @@ See the [original request](#step-1-define-the-storage-boundary).
 ### Technical details
 
 - The staged writer checks the byte count, calls fsync and closes before rename. A short operation produces an error. The UTF-8 checks implement the legal lead and continuation byte ranges directly because the existing JSON API cannot validate on-disk bytes.
+
+## Step 3: Connect both editors and the host transfer commands
+
+Both applications now use one file editor implementation. The packages contain separate copies of the compiled modules, so each worker owns its selection and each view owns its draft. The host operator exercises the same guarded writes as the UI.
+
+### Prompt Context
+
+See the [original request](#step-1-define-the-storage-boundary).
+
+**Assistant interpretation** — Deliver the storage platform and the GENODE-039 guide, diary and article.
+
+**Inferred user intent** — Edit and exchange real guest files across the desktop.
+
+**Commit (code)** — Genode `998e494`, `434647e`, SDK and worker support `9b7d6ce`, `7392b50`
+
+### What I did
+
+- Added Studio import and export. Extended the Files and Notebook manifests and services. Shared the worker editing logic and React editor across both packages. Added host browser and guest scripts.
+
+### Why
+
+- The existing Studio client sends explicit actions. Keeping a draft in React lets it survive a stale-write reply while Records still enforces the content check.
+
+### What worked
+
+- `node "$tk/scripts/02-browser.mjs"` in tmux passed the new file, byte limit, Markdown association, Notebook edit, stale draft, reload, private draft and plain text route checks using the actual bundled views and in-memory transport. Files v2 was 7,615 bytes and Notebook v3 was 11,124 bytes. The focused strict TypeScript check passed.
+
+### What didn't work
+
+- The first host Files screenshot showed `1 entries`. I corrected the singular label and reran the browser test.
+
+### What I learned
+
+- A Python `Path.open('xb')` probe raised `FileExistsError` for an existing output path while the UTF-8 CRLF bytes remained intact. A Node TextEncoder probe measured six bytes for a moon emoji and an accented letter. These behaviors support the CLI output policy and the byte meter.
+
+### What was tricky to build
+
+- The Notebook component needs to stay mounted during a shared edit. The integration test starts an untitled private draft, edits shared Markdown, closes that editor and compares the preserved private draft.
+
+### What warrants a second pair of eyes
+
+- Inspect external-method writes during an open local draft. The local draft keeps its own base until an explicit reload or successful save. The association changes Notebook content and has no Atlas focus grant.
+
+### What should be done in the future
+
+- Run the two-phase check on the guest after the desktop has installed both packages. Capture the directory and Notebook editor together.
+
+### Code review instructions
+
+- From `repos/gems/experiments/workspace`, run `pnpm exec tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --strict --noUnusedLocals --noUnusedParameters --jsx react-jsx --skipLibCheck studio/apps/{files,notebook}/{view.tsx,service.ts}`. From the source root, run the browser script with an existing Studio renderer under `dist/studio`.
+
+### Technical details
+
+- `03-guest.py NAME initial` compares text and bytes across two writes, checks stale and out-of-directory requests, tests host destination refusal and verifies the private note count. Use `recover` on the same disk after reboot. This script needs the actual operator socket.
