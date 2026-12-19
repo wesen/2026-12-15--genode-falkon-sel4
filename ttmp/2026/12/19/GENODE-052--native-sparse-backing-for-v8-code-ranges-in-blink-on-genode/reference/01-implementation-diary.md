@@ -7,7 +7,15 @@ Topics:
 DocType: reference
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/19/GENODE-052--native-sparse-backing-for-v8-code-ranges-in-blink-on-genode/scripts/01-build.sh
+      Note: Package the diagnostic or normal release.
+    - Path: repo://ttmp/2026/12/19/GENODE-052--native-sparse-backing-for-v8-code-ranges-in-blink-on-genode/scripts/05-export.py
+      Note: Verify recorded transitions by launch.
+    - Path: repo://ttmp/2026/12/19/GENODE-052--native-sparse-backing-for-v8-code-ranges-in-blink-on-genode/scripts/06-board.js
+      Note: Heat maps and process totals.
+    - Path: repo://ttmp/2026/12/19/GENODE-052--native-sparse-backing-for-v8-code-ranges-in-blink-on-genode/scripts/11-render.mjs
+      Note: Render both Slop dashboards with recorded events.
 ExternalSources: []
 Summary: Keep the V8 code interval while measuring and reducing its RAM cost.
 LastUpdated: 2026-12-19T16:25:56.587750311-05:00
@@ -205,3 +213,57 @@ The first question accompanied a screenshot of a Tap tooltip at the monitor chec
 ### Technical details
 
 - The source engine used the packaged Genode libc for ordinary mappings. The diagnostic images carry separate Gin objects. The new board is sparse-code in sculpt-mem. Its charge and pixel tables use the active epoch at the checkpoint. The renderer uses Tap's own SQL compiler, SQLite schema, SVG and stylesheets offline. No provider credentials were consulted.
+
+## Step 4: Measure six windows and publish the sparse backing results
+
+I verified the normal desktop, the pressure workload and an uninstrumented build separately. I published the article with the comparison, page lifetime results and screen captures.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Quantify the cost at the same workload checkpoint and explain what the charts count.
+
+**Inferred user intent** — Establish how much RAM can be saved and how much of the remaining total is attributable to visible pixels.
+
+**Commit (code)** — Genode `5b671e3`, research `f907462`, lab `6ce4a26`, go-go-parc `92a84c2`.
+
+### What I did
+
+- Ran `05-export.py hot52`, `13-verify.py` and the Tap data checks. Verified 16 panels on sparse-code v7 and 14 on sculpt-memory v5. Copied the illustrated article to design-doc/02 and pushed its vault version.
+
+### Why
+
+- The 464 MiB tooltip describes six clients at Monitor launch. The chart needed to identify the population, units, checkpoint and charges separately.
+
+### What worked
+
+- The six views at full fell from 845.457 to 469.012 MiB. The uninstrumented Fleet total was 724.531 MiB. The ordinary program staged after testing has SHA-256 `ea965430fa2db63769e060a32c0e64feeebf93c95fbcc7e57f24d662485b5c12`.
+
+### What didn't work
+
+- A comparison saw four differing debug-link bytes. A link checker parsed `functions[k](n)` in a fenced example as a relative link. I excluded code fences before checking targets. The munmap warnings remain in both runs.
+
+### What I learned
+
+- At the Monitor checkpoint 16.66 MiB of private pixel payload represent 3.59% of the combined 463.715 MiB. Other samples describe overlapping byte populations. They cannot close the account by addition.
+
+### What was tricky to build
+
+- The stress run allocates ordinary heap objects too. I kept its PD numbers separate from the six-view desktop comparison and checked 262 code operations in the rerun.
+
+### What warrants a second pair of eyes
+
+- Review the RWX permissions requested by this V8 build, lifetime tests and per-window peak versus final values.
+
+### What should be done in the future
+
+- Measure native allocation paths and preserve source lines where compiler tables exist.
+
+### Code review instructions
+
+- Read the experiment table in design-doc/02, then run scripts/13-verify.py against the retained fixtures. Compare sources/verification.txt and the annotated Tap selections with the screenshots.
+
+### Technical details
+
+- These are two-vCPU base-hw KVM observations. 384 MiB of virtual ranges used 2.5 MiB of code backing, with 2,480 KiB accessible and 80 KiB in the allocated units outside accessible pages.

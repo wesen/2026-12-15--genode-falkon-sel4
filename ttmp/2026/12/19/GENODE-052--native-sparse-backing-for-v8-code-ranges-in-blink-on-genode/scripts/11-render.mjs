@@ -36,12 +36,13 @@ try {
     await p.addStyleTag({path:join(tap,'style.css')})
     for (const file of ['verbs/lib/core.js','verbs/lib/dsl.js','verbs/lib/contract.js','verbs/lib/view.js','js/render.js'])
       await p.addScriptTag({path:join(tap,file)})
-    const show=async app=>{
-      const queries=await p.evaluate(({source,app})=>{
+    const show=async (app,detail)=>{
+      const queries=await p.evaluate(({source,app,detail})=>{
         const scope=TapDSL.create({})
-        window.ir=scope.evaluateBoard(source).build({params:{app}})
+        const idParams=(app,detail)=>detail?{app,detail}:{app}
+        window.ir=scope.evaluateBoard(source).build({params:idParams(app,detail)})
         return Object.entries(ir.queries).map(([id,q])=>[id,q.sql,q.args])
-      },{source:read(file),app})
+      },{source:read(file),app,detail})
       const data={}
       for (const [key,sql,args] of queries) {
         data[key]=db.prepare(sql).all(...args)
@@ -54,7 +55,8 @@ try {
       },data)
       assert.equal(await p.locator('.empty,.board-err,.panel-error').count(),0)
     }
-    for (const app of ['desktop_notes','files','notebook','tasks','monitor','relay']) await show(app)
+    for (const detail of (id==='sparse-code'?['hot52','sparse52']:[null]))
+     for (const app of ['desktop_notes','files','notebook','tasks','monitor','relay']) await show(app,detail)
     if(id==='sparse-code') assert.ok(await p.locator('svg.heat rect.cell').count()>=768)
     assert.ok(await p.locator('.panel-body').count()>0)
     assert.deepEqual(errors,[])

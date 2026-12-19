@@ -34,6 +34,7 @@ if [[ "$variant" != release ]];then
     grep -m1 genode_code_trace build/blink/window.map
 fi
 sha256sum "$bin" > "$out/$name.program"
+if [[ "$variant" == release ]]; then cp -p "$bin" "$out/$name.bin"; fi
 bash "$day"/GENODE-019--*/scripts/05-pack.sh fleet fleet52
 cp "$pack/fleet52.img.sha256" "$out/$name-inputs.sha256"
 mv "$pack/fleet52.img" "$out/$name.img"

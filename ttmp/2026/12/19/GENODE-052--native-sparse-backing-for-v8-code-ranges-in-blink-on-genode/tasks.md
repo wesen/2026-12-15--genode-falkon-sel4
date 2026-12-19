@@ -6,4 +6,5 @@
 - [x] Implement native sparse code backing and test page lifetimes <!-- t:vjqy -->
 - [x] Validate independent windows, code execution, stop and relaunch under KVM <!-- t:2kl0 -->
 - [x] Publish a separate Tap comparison board in sculpt-mem <!-- t:aggy -->
-- [ ] Publish measured findings and the illustrated go-go-parc article <!-- t:nqcq -->
+- [x] Publish measured findings and the illustrated go-go-parc article <!-- t:nqcq -->
+- [ ] Trace native and mmap allocations to source frames and build an interactive flame graph <!-- t:0eyj -->

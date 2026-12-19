@@ -15,3 +15,7 @@ Recorded the full-capacity control and created the private Tap board. Window mem
 ## 2026-12-19
 
 Published sparse code backing, lifetime checks, a release boot, and the per-window Tap heat map. Replaying the instrumented stress test with a corrected event sequence.
+
+## 2026-12-19
+
+Verified release and pressure runs, published explanatory Tap panels and pushed the illustrated report to go-go-parc at 92a84c2.
