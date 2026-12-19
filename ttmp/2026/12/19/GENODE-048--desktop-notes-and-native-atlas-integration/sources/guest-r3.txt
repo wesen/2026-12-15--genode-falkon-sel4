@@ -1,0 +1,7 @@
+r3, first run
+[init -> runtime -> fleet -> desktop_notes_ui] blink Notes ready total=0 unread=0
+[init -> runtime -> fleet -> desktop_notes_ui] blink Notes ready total=0 unread=0
+[init -> runtime -> fleet -> desktop_notes_ui] blink Notes ready total=1 unread=1
+r3, second boot on the same disk
+[init -> runtime -> fleet -> desktop_notes_ui] blink Notes ready total=1 unread=1
+[init -> runtime -> fleet -> desktop_notes_ui] blink Notes ready total=1 unread=1

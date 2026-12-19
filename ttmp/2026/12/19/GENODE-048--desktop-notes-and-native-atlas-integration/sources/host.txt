@@ -1,0 +1,25 @@
+desktop_notes 1 8776 package bytes
+Desktop Notes 23025 document bytes
+Notes ready total=0 unread=0
+Notes ready total=1 unread=1
+Notes ready total=1 unread=0
+Notes ready total=1 unread=0
+Notes ready total=2 unread=1
+Notes ready total=3 unread=2
+Notes ready total=4 unread=3
+Notes ready total=5 unread=4
+Notes ready total=6 unread=5
+Notes ready total=9 unread=8
+Notes ready total=9 unread=0
+Notes ready total=9 unread=0
+Notes ready total=0 unread=0
+Notes ready total=0 unread=0
+PASS {
+  maxPage: 24200,
+  maxRecords: 18226,
+  badges: [
+    0, 1, 0, 1, 2, 3,
+    4, 5, 6, 7, 8, 8,
+    0, 0, 0, 0
+  ]
+}

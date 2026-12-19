@@ -139,3 +139,57 @@ See Step 1 for the user request.
 ### Technical details
 
 - The script stores host screenshots in `sources/local/build/notes-{list,quick,export}.png` and logs in `sources/local/048-test.txt`. The active desktop binding is `window.notesChanged()` through `studio/relay/channel.js`. Ctrl+Shift+N is handled by Atlas, while Ctrl+Enter is handled by the page.
+
+## Step 3: Compare the guest tray with recovered state and save private Markdown
+
+The Atlas test used a keyboard-driven note and a desktop quick action under QEMU. A host run checked a separate change to the private export controls. I kept those results separate so the origin of each claim remains clear.
+
+### Prompt Context
+
+See Step 1 for the user request.
+
+**Assistant interpretation** — Run the Slop Desktop Notes page and actor as an independent application on Atlas.
+
+**Inferred user intent** — Exercise the second application with real source, persistent private data, visible unread counts and a desktop shortcut.
+
+**Commit (code)** — `26dd8d6` in `sculpt-lab/source`
+
+### What I did
+
+- Inspected the r3 screenshots and serial output from the integrated desktop run. Copied the note-entry, list, badge and reboot captures to the ticket. Added a private `notes.md` file, an explicit save button, and a way to reopen the saved Markdown in Import. Added a save, restart and readback test in `scripts/01-notes.mjs`.
+
+### Why
+
+- The original example asks the desktop shell for file dialogs. In this guest, delivering a Files grant would require installing and running Files, Notebook and Indexer. The private file operation already exists in GENODE-043. It can persist Markdown with only Notes and Records installed.
+
+### What worked
+
+- The Atlas button displayed the quick form, the keyboard submitted the note and the tray displayed one unread item. A second boot of the same guest disk still showed “review the solar generation chart at noon”. The worker reported `Notes ready total=1 unread=1` after initialization. On the host, a stored Markdown export matched the original string exactly across a new service and renderer.
+
+### What didn't work
+
+- The new negative test initially used `assert.rejects` for `private notes export only`. The service rejects this unsupported file name synchronously, so the test now uses `assert.throws`. The repeated-build warning disappeared after the compiled manifest moved to `desktop_notes.json` and the source directory was rebuilt separately from an old `package.json`.
+
+### What I learned
+
+- A single private path avoids a second filesystem service and keeps data private to the worker identity. A saved Markdown snapshot intentionally outlives a later change to the active notes. The original actor still applies its 2,000-unit text rule on import.
+
+### What was tricky to build
+
+- The guest page and installed service must come from the same build for the new file commands. The build produces `notes.html`, `desktop_notes.json` and a complete `desktop-notes/` path suitable for Studio installation. The existing app source directory alone does not include the upstream actor.
+
+### What warrants a second pair of eyes
+
+- The file dispatcher checks `kind`, `path` and `op` before using the store code. Inspect the scoped check and the generated SQL in `prepared/desktop-notes/schema.sql`. Both file selection and text drop are tested in host Chromium. Guest evidence covers the app, quick route and badge.
+
+### What should be done in the future
+
+- If sharing with other applications becomes a requirement, introduce a selected export action through Files. Keep the current private archive visible as a separate operation.
+
+### Code review instructions
+
+- Read `sources/guest-r3.txt`, then compare `sources/genode-048-note-badge.png` with `sources/genode-048-after-reboot.png`. Run `scripts/02-test.sh` again and compare the expected Markdown string with the reopened content.
+
+### Technical details
+
+- The final host build emitted 8,776 package bytes and 23,025 HTML bytes. The worker validates only `notes.md` operations for this binding. `studio/relay/store.ts` handles the revisions in the Notes database. The log of this host run is retained in `sources/host.txt`.
