@@ -31,7 +31,8 @@ const browser = await chromium.launch({executablePath:'/usr/bin/google-chrome'})
 const provider = spawn(process.execPath,[resolve(relay,'host/agent.mjs'),'--fixture'],{stdio:['pipe','pipe','inherit']})
 const lines = createInterface({input:provider.stdout})[Symbol.asyncIterator]()
 const f = fixture()
-const errors = [], markers = []
+const errors = [], markers = [], liveChats = new Set()
+let maxLive = 0
 let requests = 0, maxBytes = 0
 try {
   const page = await browser.newPage({viewport:{width:850,height:570}})
@@ -53,7 +54,12 @@ try {
       assert.equal(id,'vault')
       assert.equal(method,'run')
       provider.stdin.write(data+'\n')
-      return (await lines.next()).value
+      const reply = (await lines.next()).value
+      const {op,id:key} = JSON.parse(data)
+      if (op === 'send') liveChats.add(key)
+      if (op === 'poll' && JSON.parse(reply).done) liveChats.delete(key)
+      maxLive = Math.max(maxLive,liveChats.size)
+      return reply
     }
   })
   await page.exposeFunction('wire',async text=>{
@@ -95,7 +101,7 @@ try {
     await page.getByText('Open in Atlas').click()
     await page.getByText(/Preview requested/).waitFor()
     const child = f.fleet.running.get('relay_preview')
-    const preview = await browser.newPage({viewport:{width:700,height:460}})
+    const preview = await browser.newPage({viewport:{width:800,height:768}})
     await preview.exposeFunction('getPreview',async message=>{
       const {op,target,payload} = JSON.parse(message)
       assert.equal(op,'relay')
@@ -164,13 +170,14 @@ try {
   assert.equal(images.pdf,'%PDF-')
   await assert.rejects(page.evaluate(()=>relayDownloads.save({filename:'../x',data:'no'})),/single file name/)
   const subagents = await page.evaluate(async ()=>{
-    AG.budget.kids = 2
+    if (AG.budget.proto !== 'Report' || AG.budget.kids !== 2) throw Error('child session policy')
     const {output} = await TOOLS.spawn_subagents(run,{tasks:[{title:'A',prompt:'East'},{title:'B',prompt:'West'}]},ctx)
     return {output,active:AG.sessions.size}
   })
   assert.match(subagents.output,/Fixture 1 · East/)
   assert.match(subagents.output,/Fixture 1 · West/)
   assert.equal(subagents.active,0)
+  assert.equal(maxLive,2)
   assert.deepEqual(errors,[])
   await page.evaluate(()=>test46())
   await page.waitForFunction(()=>!!document.querySelector('.artsc'))
@@ -178,7 +185,7 @@ try {
     assert.ok(markers.some(s=>s.startsWith('G046 '+name+' ok ')),name)
   await page.evaluate(()=>relayCompute.stop())
   assert.doesNotMatch(f.logs.join('\n'),/Observatory|East|West/)
-  console.log(JSON.stringify({browser:browser.version(),versions,previews,tasks,requests,maxBytes,images,subagents},null,2))
+  console.log(JSON.stringify({browser:browser.version(),versions,previews,tasks,requests,maxBytes,images,subagents,maxLive},null,2))
 } finally {
   db.close()
   provider.stdin.end()

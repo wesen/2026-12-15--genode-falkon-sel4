@@ -1,17 +1,17 @@
 {"units":194097,"preview":[2,3],"deadlineUs":10000000,"checks":"routes, replacement, offsets, retirement, timer, cancellation, unexpected exit and owner restart"}
-Relay 866481 bytes · payload SHA-256 39e81f3b3aa3d2f7ca80de1464fb32c85fa830f5603a930ee6569d4877255a2b
-Relay document 39e81f3b3aa3d2f7ca80de1464fb32c85fa830f5603a930ee6569d4877255a2b
+Relay 867108 bytes · payload SHA-256 870dfc509d4a2d7e237162d07ca45b3ce6593f8bc6795dee7bf3e99844e6e0bd
+Relay document 870dfc509d4a2d7e237162d07ca45b3ce6593f8bc6795dee7bf3e99844e6e0bd
 Relay ready
 G046 start
-G046 task ok private=true answer=42 units=8194 ms=29
-G046 syntax ok rejected=true ms=5
+G046 task ok private=true answer=42 units=8194 ms=144
+G046 syntax ok rejected=true ms=46
 G046 watchdog start
-G046 watchdog ok timedOut=true ms=9
-G046 markdown ok revision=7 units=13 ms=8
-G046 pdf ok revision=8 units=4792 ms=18
-G046 png ok revision=9 units=366 ms=9
-G046 artifact ok versions=2 ms=33
-G046 preview ok epoch=12 ms=8
+G046 watchdog ok timedOut=true ms=36
+G046 markdown ok revision=7 units=13 ms=30
+G046 pdf ok revision=8 units=4792 ms=63
+G046 png ok revision=9 units=366 ms=27
+G046 artifact ok versions=2 ms=91
+G046 preview ok epoch=12 ms=64
 G046 done
 {
   "browser": "138.0.7204.168",
@@ -51,11 +51,12 @@ G046 done
     "pdf": "%PDF-",
     "text": "# Energy",
     "html": true,
-    "htmlUnits": 206068
+    "htmlUnits": 205742
   },
   "subagents": {
     "output": "- title: A\n  chat: cj\n  status: done\n  answer: Fixture 1 · East\n- title: B\n  chat: ck\n  status: done\n  answer: Fixture 1 · West",
     "active": 0
-  }
+  },
+  "maxLive": 2
 }
 0

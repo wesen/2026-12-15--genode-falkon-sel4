@@ -18,6 +18,7 @@ export function fixture() {
   const logs = [], labels = new Map([[1,'relay'], [2,'relay_task'], [3,'relay_preview']])
   function host(op,token,text) {
     if (op === 'time') return stamp
+    if (op === 'changed') return true // Atlas catalog notification
     if (op === 'source') return 'fleet -> ' + labels.get(token) + ' -> control'
     if (op === 'graph') { graph = text; return true }
     if (op === 'alarm') { alarm = stamp + token; return true }

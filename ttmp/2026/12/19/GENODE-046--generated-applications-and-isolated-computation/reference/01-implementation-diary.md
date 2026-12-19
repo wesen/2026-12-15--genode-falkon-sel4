@@ -192,3 +192,59 @@ See Step 1 for the original user prompt.
 ### Technical details
 
 - Host payload digest 39e81f3b3aa3d2f7ca80de1464fb32c85fa830f5603a930ee6569d4877255a2b. The full test made 69 compute exchanges and the maximum request envelope was 8,298 bytes. The Slop checkout was 8314bd07 at measurement.
+
+## Step 4: Account for the native transport when scheduling child sessions
+
+A review of the original tool metadata revealed two browser assumptions that survived the first port. The agent was told to expect a sandboxed frame. The session scheduler inferred an HTTP/1 connection when it could not see an HTTP/2 navigation record. In a guest page, Report is the transport. This fallback would have restricted nested chats to a single child even though the provider already supports multiple active sessions.
+
+I updated the computational extension to describe the separate 800 by 768 preview and local resources. It now retains the existing top-level budget and requests the two-child policy already supported by the host. I removed the test’s manual budget override. It now counts distinct session IDs from a send through the final poll response and asserts that both are active at once.
+
+### Prompt Context
+
+See Step 1 for the original user prompt.
+
+**Assistant interpretation** — Implement and test the generated applications and isolated computation milestone within the coordinated Relay port.
+
+**Inferred user intent** — Exercise real JavaScript applications with distinct authority in Sculpt and leave reproducible intern guidance and a textbook report.
+
+**Commit (code)** — fcdfda7 in the Genode source repository, “GENODE-046 Describe Atlas preview constraints and allow two native child sessions per run”.
+
+### What I did
+
+- Updated the script and the browser fixture, taught the native event test double about the Atlas catalog signal and recorded replacement 800 by 768 host screenshots. The task queue releases its previous result reference when returning the answer.
+
+### Why
+
+- Testing a higher budget by assigning it in the fixture would not have demonstrated the production scheduler. A measured overlap at the service entry demonstrates two outstanding child chats.
+
+### What worked
+
+- The staged document passed all probes and the service observed maxLive equal to two. The parent received two separate first-turn answers, and both sessions closed. The exported page read back as 205,742 units after the coordinated CSS adaptation.
+
+### What didn't work
+
+- The first rerun stopped at Error: unexpected manager call changed. Fleet was beginning to signal Atlas after catalog updates, so I acknowledged that signal in the host implementation. My first counting change shadowed an existing id parameter and caused SyntaxError: Identifier 'id' has already been declared. I renamed the session variable to key, checked the syntax and repeated the full run.
+
+### What I learned
+
+- An active session, a busy native channel and a provider generating tokens concurrently are three different observations. The counter establishes the first. Each command still completes on a serialized channel.
+
+### What was tricky to build
+
+- The budget originates in upstream initAgent rather than the provider. The UI test showed why defaults must be measured with every ported transport. The window size also follows the studio branch of blink_window.
+
+### What warrants a second pair of eyes
+
+- Inspect the host Sessions limit before raising either budget. Watch for upstream changes to connectionBudget and the create_artifact schema. The native calculation still has only one task identity.
+
+### What should be done in the future
+
+- Obtain a separate guest measurement of the watchdog and a real window transition.
+
+### Code review instructions
+
+- Read scripts/browser.mjs at the vault.run request counter and the two child prompts. Confirm that AG.budget.kids is asserted but never assigned by this test. Compare sources/host-test.txt with the fixture output.
+
+### Technical details
+
+- Host payload 867,108 bytes, build digest 870dfc509d4a2d7e237162d07ca45b3ce6593f8bc6795dee7bf3e99844e6e0bd. Sixty-nine compute requests, maximum request 8,298 bytes. The agent source uses six parent runs each with up to two children plus two idle slots as its maximum.
