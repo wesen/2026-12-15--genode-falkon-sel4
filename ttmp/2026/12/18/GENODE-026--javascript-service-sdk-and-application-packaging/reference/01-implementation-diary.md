@@ -82,3 +82,61 @@ A new task board should require an application package and no changes to a kerne
 ## Delivery
 
 The reMarkable cloud accepted the guide in /ai/2026/12/18/GENODE-026. The upload returned OK.
+
+## Step 2: Building a task board on the Studio JavaScript SDK
+
+Built a reusable Studio profile, created three tasks from host Chrome, toggled one using QEMU input and read it after a cold boot. Four native hashes matched after staging.
+
+### Prompt Context
+
+See the [original request](../../GENODE-026--javascript-service-sdk-and-application-packaging/reference/01-implementation-diary.md#step-1-set-the-acceptance-test-before-changing-the-runtime).
+
+**Assistant interpretation** — Building a graphical Genode application without changing native code
+
+**Inferred user intent** — Package and run a new task board in native Blink and host Chrome using private SQLite storage
+
+**Commit (code)** — Public Sculpt Lab 180180be05f352563ccb69c29acf02c4b33d5fc2
+
+### What I did
+
+- Committed 1d5fefc. Ran 01-image.sh, 02-boot.sh studio tasks26 tasks26, 03-host.mjs seed, 04-atlas.py tasks26 toggle and 03-host.mjs verify. Rebooted restore26 with the tasks26 disk and verified again.
+
+### Why
+
+- Sharing the existing document libraries keeps the application below the Report size limit. A separate database file removes task SQL from native code.
+
+### What worked
+
+- pnpm run check passed. The package measured 3483 bytes. Native hashes in sources/qualification.txt matched after workspace/studio/stage. The accepted write appeared in both clients and after reboot.
+
+### What didn't work
+
+- 04-atlas.py tasks26 open initially raised FileNotFoundError because the serial log did not exist during image packing. Added the Atlas driver startup guard and reran as test26b. The first guide commit failed git diff --cached --check at diary lines 30 and 32. Removed trailing spaces in the empty quote lines.
+
+### What I learned
+
+- One-second refresh creates six queries in three seconds for two editors. Capture this before changing the client.
+
+### What was tricky to build
+
+- Atlas retains the existing notes child label for placement. The Studio build sets its caption independently of application titles.
+
+### What warrants a second pair of eyes
+
+- The SQL interface is for trusted developer packages. Native process isolation between different dynamic packages is outside this version.
+
+### What should be done in the future
+
+- Carry the measured read count to 027. Keep the Notebook guest on its independent port.
+
+### Code review instructions
+
+- Read workspace/studio/build.mjs, supervisor.js, apps/tasks/service.ts and Database::sdk. Reproduce with the scripts in numerical order.
+
+### Technical details
+
+- The VM uses base-hw, two vCPUs, 8 GiB and existing locally built V8 and Blink archives. The separate browser build required the Autofill patches aab0a2f and d087dc5. Its first context-bearing diff failed whitespace checks, so the tracked copies use context-free hunks verified against the pinned files.
+
+## Step 3: Publish the milestone
+
+Committed the full article in go-go-parc as 8100015 and pushed main. The public implementation is 180180be05f352563ccb69c29acf02c4b33d5fc2. The implementation report and evidence remain in this ticket.
