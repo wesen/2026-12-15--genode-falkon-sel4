@@ -23,3 +23,4 @@ I traced the actual Relay boot, workspace initialization, session key and tool e
 - [Implementation diary](reference/01-implementation-diary.md)
 - [Tasks](tasks.md)
 - [Changes](changelog.md)
+- [Illustrated project report](design-doc/02-restoring-interactive-workbench-updates-in-relay-on-sculpt.md)

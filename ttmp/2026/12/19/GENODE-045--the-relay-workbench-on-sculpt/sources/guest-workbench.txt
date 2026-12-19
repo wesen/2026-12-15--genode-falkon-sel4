@@ -1,0 +1,15 @@
+r3, first run
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=2 done
+[init -> runtime -> fleet -> relay_ui] blink G045 regenerate=2
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=4 done
+[init -> runtime -> fleet -> relay_ui] blink G045 widget=true
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=6 done
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=8 done
+[init -> runtime -> fleet -> relay_ui] blink G045 workbench chats=2 doc=true
+r3, second boot on the same disk
+[init -> runtime -> fleet -> relay_ui] blink G045 restore messages=8 branches=2 widget=true doc=true
+[init -> runtime -> fleet -> relay_ui] blink G045 restore messages=8 branches=2 widget=true doc=true
+r4 with additional dashboard proposal
+[init -> runtime -> fleet -> relay_ui] blink G045 turn=10 done
+[init -> runtime -> fleet -> relay_ui] blink G047 proposal sent
+[init -> runtime -> fleet -> relay_ui] blink G045 restore messages=10 branches=2 widget=true doc=true
