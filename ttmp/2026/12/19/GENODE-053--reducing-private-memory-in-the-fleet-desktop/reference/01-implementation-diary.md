@@ -139,3 +139,59 @@ I then combined the worker change with an application-specific ELF layout and an
 ### Technical details
 
 - The scripts keep disk images, compiler output, raw serial and local state under ignored sources/local. Only aggregate records and selected screenshots go to Git.
+
+## Step 3: Reconcile core objects and measure the runtime before application startup
+
+I used small entry-only components in the manager slot to find the charge before running an application. A native component used 413,696 bytes. Linking the ordinary libc, libm and stdc++ combination raised the entry sample to 12,697,600 bytes. The real worker with the split ELF layout entered at 13,099,008. The library control accounts for most of that cost even before the engine starts.
+
+The grant ledger confirms that the charge corresponds closely to allocated RAM objects. At full, the instrumented buffered desktop used 535.19 MiB and had 530.30 MiB of live grants. The numbers come from different observations. For Monitor on repeat, the ledger exceeds the parent report by exactly 2 MiB. Keeping the signed difference makes the limitation visible.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Account for fixed application costs and test whether allocation policy improves them.
+
+**Inferred user intent** — Use direct observations wherever possible and explain every important distinction on the board.
+
+**Commit (code)** — 2e8ed73 (genode-sculpt), 6f4d649 (go-go-parc)
+
+### What I did
+
+- Built native53 and libc53. Added 08-ownership.py for opening and closing grants by epoch. Added 09-render.mjs and scripts 10–12. Resolved mallctl in cproc libc and instrumented Blink and workers.
+
+### Why
+
+- The 8 MiB group of grants exists before isolate creation. A library-only comparison separates it from JS state.
+
+### What worked
+
+- With retention enabled, one arena and no thread cache, low53 passed at 409.895 MiB full, 345.215 held and 408.871 repeat. Tap validated all ten queries. Chrome rendered all sixteen selector combinations.
+
+### What didn't work
+
+- The first script failed with 'sgdisk: command not found' until I added /usr/sbin. SQLite reported 'ambiguous column name: bytes' until I qualified fleet_rom.bytes. The first allocator override passed through CC_OPT_main did not export the symbol. trim53 therefore measures the default. After explicit export, lean53 reported retain=0, then 'Error: illegal WRITE' in Relay. I stopped that guest and discarded the retain:false setting.
+
+### What I learned
+
+- Ordinary free after a 256 KiB request left mapped capacity higher. munmap released all data pages and a second map and unmap reproduced the post-release PD reading. Provider identities are a separate ledger.
+
+### What was tricky to build
+
+- The manager controls intentionally do not start Fleet. The recorder's missing readiness markers are expected there. Full PD usage and the core grant inventory are asynchronous.
+
+### What warrants a second pair of eyes
+
+- Review the libc control dependencies and the trace of the first Tasks teardown. Peak reference counts belong to provider objects.
+
+### What should be done in the future
+
+- Avoid deploying retain:false. Rebuild the clean variant, compare direct and buffered paint and verify source delivery.
+
+### Code review instructions
+
+- Run scripts 10 and 11 in order with no other KVM trial. Use 08-ownership.py on the owner53 and trim53 databases after 06-export.py. All test data use the existing fixture bridge.
+
+### Technical details
+
+- The renderer loads the same Tap DSL and renderer as Slop. These controls require a staged lab build. Replacing the manager binary in a private disk is sufficient for the two entry measurements.
