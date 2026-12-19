@@ -193,3 +193,57 @@ With both components already linking the same libdocument.a, building a shared l
 ### Technical details
 
 - cache49 uses 2 vCPUs, 12288 MiB, demand-backed memfd, source-built Blink and standalone V8. The closed capture contained 14 children and Tasks epochs 4 and 9. No raw operator messages enter SQLite.
+
+## Step 4: Repeat the release comparison, verify a separate launcher disk and publish the evidence
+
+I ran four production-image replays, with a fresh writable disk each time. I used the diagnostic images to establish memory identity separately. The largest repeatable change is the removal of one file transfer and its cache backing.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Verify the outcome, preserve reproducible measurements and publish the full technical account.
+
+**Inferred user intent** — Let an engineer verify what improved without relying on an estimate from an ELF size.
+
+**Commit (code)** — Genode ec06d41, ticket integration c45b21c, public overlay 7825429, go-go-parc d20015f.
+
+### What I did
+
+- Ran scripts/01-replay.py against the old b6a88ea1 release (before49, again49) and the combined 8befd2e5 release (shared49, repeat49). Checked the seven CSV exports with scripts/05-extract.py. Captured the virtual display and live console. Verified the separate seed path with scripts/06-boot-test.sh.
+
+### Why
+
+- The earlier paused boot and the instrumented builds answer object identity questions. Separate uninstrumented boots reduce interference in the comparison. Each run uses source-built Blink and standalone V8 from the prepared depot, with no Qt runtime or live inference.
+
+### What worked
+
+- All six retained databases returned quick_check ok, two input intervals, nine launches and fourteen children in their last report. Both release comparisons read about 129 MiB less from the virtual drive. QEMU mean RSS in idle_monitor declined by 133.44 and 138.77 MiB. Relay's first frame averaged 1.447 versus 0.906 s. The headless launch test confirmed Relay ready, a separate backing path and a clean shutdown.
+
+### What didn't work
+
+- The data did not show a repeatable idle CPU or note-submit improvement. The second combined note submission bracket was 516–551 ms. Restic counters were unavailable, so the analysis uses host pressure and notes the uncertainty.
+
+### What I learned
+
+- The inner init report changed much less than host RSS. The charge for the executable cache falls outside that report. Atlas also adopted the smaller backing chunk policy, which remains a confounder for precise RSS attribution.
+
+### What was tricky to build
+
+- A clock skew between captures and old logs would mislabel events. I used an origin stored in the run and checked uninstrumented hashes. The console reads active WAL data, while the export requires closed checkpointed recordings. The 042 launcher now accepts an optional image and keeps the overlay and logs beside it.
+
+### What warrants a second pair of eyes
+
+- First presentation is a host-stamped log event. The HMP time brackets cover the visual transition of the chosen region. These are distinct endpoints. The Atlas frame may be behind the management overlay.
+
+### What should be done in the future
+
+- Continue the filesystem queue investigation in 017. Trace persistent note operations across the worker, Records and the timer. Implement and qualify the guest HTTPS path under 050.
+
+### Code review instructions
+
+- Read design-doc/02, then compare sources/backing.csv, runs.csv, children.csv and idle.csv. Run the Fleet and serial tests and use scripts/04-console.mjs cache49 8749 against the local server.
+
+### Technical details
+
+- Compared the 5,067-word article and report bodies and verified all three PNGs byte for byte. Validated eight repository links against the overlay. The reMarkable cloud accepted the guide and report at /ai/2026/12/19/GENODE-049. The only remaining lab server from this milestone is the loopback Observatory in tmux session console49.

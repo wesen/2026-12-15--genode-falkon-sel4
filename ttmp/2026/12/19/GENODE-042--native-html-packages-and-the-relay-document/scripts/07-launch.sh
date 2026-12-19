@@ -16,6 +16,7 @@ seed=$(realpath "${3:-$out/release.img}")
 [[ -s "$seed" && "$seed" == *.img ]]
 # Preserve the original desktop disk. Every other seed gets a sibling overlay.
 overlay="${seed%.img}.desktop"
+logs=$(dirname "$overlay")
 if [[ "$seed" == "$out/release.img" ]];then overlay="$out/desktop";fi
 for name in desk42 link42;do
     if tmux has-session -t "=$name" 2>/dev/null; then echo "$name already running";exit 1;fi
@@ -29,7 +30,7 @@ await_guest(){
     shift
     until "$@";do
         if ((SECONDS>=end)) || ! tmux has-session -t "=$session" 2>/dev/null;then
-            echo "Inspect $out/$session.serial" >&2
+            echo "Inspect $logs/$session.serial" >&2
             return 1
         fi
         sleep 1
@@ -37,7 +38,7 @@ await_guest(){
 }
 tmux new-session -d -s desk42 -c "$PWD" -- bash "$here/02-boot.sh" desk42 "$overlay" "${seed%.img}" "$display"
 await_guest desk42 test -S "$socket"
-await_guest desk42 grep -aq 'Fleet ready packages=' "$out/desk42.serial"
+await_guest desk42 grep -aq 'Fleet ready packages=' "$logs/desk42.serial"
 catalog=$(op list)
 install(){
     if ! python3 -c 'import json,sys;sys.exit(not any(a["id"]==sys.argv[1] for a in json.load(sys.stdin)))' "$1" <<<"$catalog";then
@@ -54,12 +55,13 @@ start_app(){
     fi
 }
 start_app vault
-tmux new-session -d -s link42 -c "$PWD" "node '$studio/relay/host/bridge.mjs' --socket '$socket' $flags >'$out/link42.serial' 2>&1"
+tmux new-session -d -s link42 -c "$PWD" -- bash -c 'log=$1;shift;exec "$@" >"$log" 2>&1' \
+    bridge "$logs/link42.serial" node "$studio/relay/host/bridge.mjs" --socket "$socket" $flags
 socket=$socket.ctl
 await_guest link42 test -S "$socket"
 start_app relay
 python3 -B "$here/06-input.py" desk42 'sendkey f12'
-await_guest desk42 grep -aq 'blink Relay ready' "$out/desk42.serial"
+await_guest desk42 grep -aq 'blink Relay ready' "$logs/desk42.serial"
 echo "Relay running in ${1:-fixture} mode. Atlas Quick note opens Desktop Notes."
 echo "Operator: $studio/studio --socket $socket list"
 echo "Stop: bash $here/08-stop.sh"

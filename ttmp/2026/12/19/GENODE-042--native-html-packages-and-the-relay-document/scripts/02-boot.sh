@@ -8,5 +8,6 @@ image=${3:-release}
 overlay=$2
 [[ $image = /* ]] || image="$logs/$image"
 [[ $overlay = /* ]] || overlay="$logs/$overlay"
+logs=$(dirname "$overlay")
 umask 077
 exec flock -n /tmp/genode-fleet.lock bash "$boot" "$image.img" "$1" "$overlay.qcow2" 2 12288 memfd "" "${4:-none}" "" fleet >"$logs/$1.serial" 2>&1

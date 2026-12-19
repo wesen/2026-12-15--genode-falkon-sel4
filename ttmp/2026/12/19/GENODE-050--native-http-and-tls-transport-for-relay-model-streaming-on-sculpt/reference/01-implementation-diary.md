@@ -74,3 +74,7 @@ I followed the code from the page to the provider. The Linux dependency includes
 ### Technical details
 
 - This milestone is a design request. No TLS client or guest-provider test is claimed.
+
+### Delivery
+
+- The reMarkable cloud accepted `GENODE-050 Native HTTP and TLS for Relay.pdf` under `/ai/2026/12/19/GENODE-050`. The design is in research commit 6e47cae and public commit 7825429. The three implementation tasks remain open.
