@@ -1,0 +1,6 @@
+    COMPILE  main.o
+    COMPILE  pool.o
+    LINK     blink_window
+PASS
+c674ec5e0a174793858caf73a5c0aa52a931798c324a00b81d8e3b13d0b718c8  depot/lab/bin/x86_64/blink_window/local/blink_window
+ 2d2:	48 c7 44 24 38 00 00 	movq   $0x80000,0x38(%rsp)
