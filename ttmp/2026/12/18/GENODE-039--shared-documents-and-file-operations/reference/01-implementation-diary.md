@@ -79,3 +79,57 @@ The requested guide was delivered before any implementation changes.
 ### Technical details
 
 - Node encoded a worst-case write with JSON.stringify({op:'call',id:'files',method:'write',args:JSON.stringify({expected:'\x01'.repeat(2048),body:'\x01'.repeat(2048),name:'a.md'})}). The Report dataspace holds 65,536 bytes.
+
+## Step 2: Implement guarded native document operations
+
+Records already has the required mount and one request entrypoint. I added document operations there and exercised them against the same SQLite object used for the earlier storage tests. A probe revealed a data-loss case that warranted an explicit test.
+
+### Prompt Context
+
+See the [original request](#step-1-define-the-storage-boundary).
+
+**Assistant interpretation** — Deliver the storage platform and the GENODE-039 guide, diary and article.
+
+**Inferred user intent** — Edit and exchange real guest files across the desktop.
+
+**Commit (code)** — Genode `3ea6799`
+
+### What I did
+
+- Added Files and Notebook label checks, one directory, name and text validation, native reads and guarded replacements.
+
+### Why
+
+- Keeping the compare and replacement in Records makes them one serialized operation among the two clients.
+
+### What worked
+
+- `bash "$tk/scripts/check-native.sh"` passed the earlier manager database check and the new document suite with `-Wconversion -Werror`. Native checks included the empty file case, nonempty replacement, stale write, orphan staging file, links, malformed UTF-8, supported byte limit and unrelated service labels.
+
+### What didn't work
+
+- A minimal `SELECT hex(json_extract('{"a":"x\u0000Y"}','$.a'))` on SQLite 3.44.2 produced `78` instead of `780059`. A separate lone high surrogate returned `EDA080`. I now reject escaped NUL before extraction while allowing a literal backslash. I validate decoded UTF-8 in Records because the JSON library permits surrogate bytes and a local file may have been written outside the desktop.
+
+### What I learned
+
+- The fixed staging name can be reclaimed after an interrupted write because application names never begin with a dot and the handler is serialized.
+
+### What was tricky to build
+
+- An empty file and an absent file must compare differently. The request uses an empty expected string for the former and null for the latter.
+
+### What warrants a second pair of eyes
+
+- Look at the assumption that only Records mutates this directory while the applications run. This implementation does not defend against racing filesystem clients.
+
+### What should be done in the future
+
+- Test guest libc and the actual recall filesystem through the integrated desktop image.
+
+### Code review instructions
+
+- Read `Database::run`, `document` and `document_text` in `repos/gems/experiments/services/include/database.h`. Re-run the native script from the Genode root with the existing GENODE-022 SQLite object.
+
+### Technical details
+
+- The staged writer checks the byte count, calls fsync and closes before rename. A short operation produces an error. The UTF-8 checks implement the legal lead and continuation byte ranges directly because the existing JSON API cannot validate on-disk bytes.
