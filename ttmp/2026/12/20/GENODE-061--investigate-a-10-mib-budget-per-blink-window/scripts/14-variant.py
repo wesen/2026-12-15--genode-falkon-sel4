@@ -123,6 +123,8 @@ def replacements(args, tmp, sources):
         path = tmp / 'document.cc'
         path.write_text(code)
         flags = ['-DFLEET_HEAP', '-iquote', str(repo / 'services/include')] if args.measure else []
+        if args.pressure:
+            flags.append('-DFLEET_PRESSURE')
         changes['document'] = compile_copy('document', path, flags)
     if args.inside:
         # Replace the two actual Blink initialization units in their GN batch.
@@ -246,6 +248,8 @@ def link(args, tmp, lib, sources):
     flags = '-DFLEET_TRIM -DFLEET_NATIVE -DFLEET_PAGED_TABLES -DFLEET_RECLAIM -DFLEET_FINE_PA'
     if args.measure:
         flags += ' -DFLEET_HEAP -DFLEET_CAPACITY'
+    if args.pressure:
+        flags += ' -DFLEET_PRESSURE'
     if args.data:
         flags += ' -DFLEET_DATA'
     if args.inside:
@@ -349,6 +353,7 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('name')
     cli.add_argument('--objects-only', action='store_true')
+    cli.add_argument('--pressure', action='store_true', help='one existing GENODE-059 pressure request per UI')
     cli.add_argument('--measure', action='store_true', help='inside Blink and the native UI')
     cli.add_argument('--static', action='store_true', help='no main-world script permitted')
     cli.add_argument('--threads', action='store_true', help='use libc default stacks for default requests')
@@ -373,7 +378,7 @@ if __name__ == '__main__':
         args.rom_script = True
     if args.unit and args.detail:
         args.slots = True
-    if args.inside or args.detail:
+    if args.inside or args.detail or args.pressure:
         args.measure = True
     if args.vtables:
         args.fixed = True

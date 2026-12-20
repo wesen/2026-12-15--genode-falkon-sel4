@@ -1,0 +1,12 @@
+compactapp/A1 after parent=36909056 idle at request=None at response=29
+  28 child 36909056 V8 sample PD 36909056 PA 3014656 anon 8007680 diff 0
+  29 child 34779136 V8 sample PD 34844672 PA 2260992 anon 6696960 diff 2129920
+compactapp/A1 before parent=36765696 idle at request=None at response=11
+  10 child 36765696 V8 sample PD 36765696 PA 3014656 anon 7876608 diff 0
+  11 child 36765696 V8 sample PD 36765696 PA 3014656 anon 7876608 diff 0
+compactapp/A1 restore parent=38875136 idle at request=None at response=53
+  52 child 38875136 V8 sample PD 38875136 PA 2260992 anon 6696960 diff 0
+  53 child 38875136 V8 sample PD 38875136 PA 2260992 anon 6696960 diff 0
+compactapp/A1 zoom parent=39120896 idle at request=None at response=41
+  40 child 39120896 V8 sample PD 39120896 PA 2260992 anon 6959104 diff 0
+  41 child 39120896 V8 sample PD 39120896 PA 2260992 anon 6959104 diff 0

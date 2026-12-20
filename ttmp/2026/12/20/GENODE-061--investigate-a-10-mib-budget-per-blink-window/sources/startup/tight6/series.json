@@ -1,0 +1,34 @@
+{
+  "options": {
+    "zoom": false,
+    "views": true,
+    "static": false,
+    "series": "tight6",
+    "window": "tight61",
+    "bad_pack_size": false,
+    "allocator": null,
+    "probe_libc": false,
+    "vera": false,
+    "native_control": null,
+    "rows": 128,
+    "script_free": false,
+    "cases": [
+      "studio1"
+    ],
+    "packs": true,
+    "rom_script": true,
+    "script": {
+      "offset": 15329,
+      "length": 341251,
+      "sha256": "1504a15095724f0a6179bdcd498250bda9e305d28a4632e49f08d11ea00a515a"
+    }
+  },
+  "files": {
+    "bin/x86_64/blink_window/local/blink_window": "2a23440ca97bd5cb40123650e3f95a096def4e5cf9c13ef1d16379bc98009d1e",
+    "raw/blink_window/local/blink_resources.pak": "6f54cbaf187116f7afe90285734442b36762d3dcaa4bb5aec6db80a635a6fc1a",
+    "raw/blink_window/local/blink_strings_en-US.pak": "d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34",
+    "raw/blink_window/local/icudtl.dat": "7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9",
+    "raw/fleet/local/notes.config": "61e667287c53d8243009d20b6ecf1c12b3cb3876226c6c58c3367e082e7efcd8",
+    "raw/desktop_shell/local/desktop_shell.config": "2ee0df80688428404ba4714960adbeda7cec3cde9abf7d2ea533c0ebe6c535ff"
+  }
+}

@@ -218,13 +218,16 @@ def trial(tag, pkg, zoom, case=None, views=None):
 
     def evidence(stage):
         time.sleep(12)  # match GENODE-060 14-memory.sh
+        start = serial.stat().st_size
         inspection = op(op='inspect', id='tasks')
         assert inspection['state'] == 'ready'
         report = inspection['report']
         if args.series:
             # The last complete idle sample before the parent response is
             # associated with this checkpoint. This is not an atomic snapshot.
-            (target / (stage + '.offset')).write_text(str(serial.stat().st_size))
+            end = serial.stat().st_size
+            (target / (stage + '.offset')).write_text(str(end))
+            (target / (stage + '.begin')).write_text(str(start))
         (target / (stage + '.report')).write_text(report)
         print(tag, stage, list(children(report)))
         screen('shot:' + tagname + stage)

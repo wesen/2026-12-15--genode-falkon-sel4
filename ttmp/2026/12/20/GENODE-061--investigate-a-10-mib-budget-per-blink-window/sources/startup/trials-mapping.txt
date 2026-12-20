@@ -1,0 +1,6 @@
+series       entry KiB  after KiB  saved KiB   zoom KiB   back KiB  caps  full matches
+slotsapp          6428      41004       -328      43348      43348   209   4/4   interiors 4/4
+decommitapp       6428      37728       2948      38728      38728   182   4/4   interiors 4/4
+groupsapp         6524      40576        100      43240      43240   392   4/4   interiors 4/4
+compact2          6524      36044       4632      37944      37944   240   4/4   interiors 4/4
+copyapp           6432      35560       5116      38168      38168   161   4/4   interiors 4/4

@@ -44,6 +44,10 @@ def take(root):
         if offset.exists():
             prefix = messages(serial[:int(offset.read_text())])
             checkpoints[report.stem]['idle'] = sum(s.startswith('PD61 stage=idle ') for s in prefix)
+            begin = report.with_suffix('.begin')
+            if begin.exists():
+                start = messages(serial[:int(begin.read_text())])
+                checkpoints[report.stem]['idle_at_request'] = sum(s.startswith('PD61 stage=idle ') for s in start)
     if name.startswith('H'):
         assert set(checkpoints) == {'static'}
     else:
@@ -57,7 +61,7 @@ def take(root):
     warnings = dict(munmap=sum('munmap: failed to lookup' in s for s in lines),
                     weak_symbols=sorted(re.findall("symbol not found: '([^']+)'", '\n'.join(lines))),
                     rejected=sum('notebook request refused' in s for s in lines))
-    selected = ('MAP61 ', 'STORE61 ', 'RASTER61 ', 'PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
+    selected = ('PRESS59 ', 'MAP61 ', 'STORE61 ', 'RASTER61 ', 'PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
                 'CODE_BACKED ', 'RET59 ', 'PAGER56 ', 'CAPACITY ', 'REQUEST59 ', 'PRESENT ', 'blink resized', 'blink first frame',
                 'blink Blink ', 'blink starting', 'PA61 ', 'SITE61 ', 'ROW61 ', 'VM61 ')
     return dict(inputs=json.loads((root / 'inputs.json').read_text()), checkpoints=checkpoints,
@@ -73,7 +77,9 @@ def collect(series):
     if info['options'].get('rom_script'):
         for target in targets:
             log = (target / 'boot.serial').read_text(errors='replace')
-            assert log.count('tasks_ui] blink Studio ran the external source in the main world') == 1
+            copied = info['options'].get('recipe', {}).get('copy_script')
+            route = 'copied' if copied else 'external'
+            assert log.count(f'tasks_ui] blink Studio ran the {route} source in the main world') == 1
     if info['options'].get('script_free'):
         for target in targets:
             log = (target / 'boot.serial').read_text(errors='replace')

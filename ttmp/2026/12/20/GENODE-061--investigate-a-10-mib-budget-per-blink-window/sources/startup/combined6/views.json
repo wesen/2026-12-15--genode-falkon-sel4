@@ -1,0 +1,986 @@
+{
+  "split": {
+    "id": "Vsplit1",
+    "html_override": {
+      "desktop_shell": "f266a03ac8721288b5df85bc4553d47e30eb118650f2c97b9aa3e6e9c7d76e61",
+      "fleet": "f9b258f702703a0c260e2e4317dc3b21db4a4a19b70995e572e4127ade89dc86"
+    },
+    "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+    "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b",
+    "events": [
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=1 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=2 registry=2 focus=0 layers=0",
+      "DESK JS M61 scene step=0 n=1 layers=0",
+      "DESK frame=3 registry=3 focus=0 layers=0",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=1 layers=1",
+      "DESK mounted fleet/tasks id=2",
+      "DESK frame=4 registry=4 focus=0 layers=1",
+      "DESK JS M61 scene step=0 n=1 layers=1",
+      "DESK frame=5 registry=5 focus=0 layers=1",
+      "DESK JS M61 scene step=0 n=2 layers=1",
+      "DESK frame=6 registry=6 focus=0 layers=1",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=2 layers=2",
+      "DESK mounted fleet/task1 id=3",
+      "DESK frame=7 registry=7 focus=0 layers=2",
+      "DESK JS M61 scene step=0 n=2 layers=2",
+      "DESK frame=8 registry=8 focus=0 layers=2",
+      "DESK JS M61 scene step=0 n=3 layers=2",
+      "DESK frame=9 registry=9 focus=0 layers=2",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=3 layers=3",
+      "DESK mounted fleet/task2 id=4",
+      "DESK frame=10 registry=10 focus=0 layers=3",
+      "DESK JS M61 scene step=0 n=3 layers=3",
+      "DESK frame=11 registry=11 focus=0 layers=3",
+      "DESK JS M61 scene step=0 n=4 layers=3",
+      "DESK frame=12 registry=12 focus=0 layers=3",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=4 layers=4",
+      "DESK mounted fleet/task3 id=5",
+      "DESK frame=13 registry=13 focus=0 layers=4",
+      "DESK JS M61 scene step=0 n=4 layers=4",
+      "DESK frame=14 registry=14 focus=0 layers=4",
+      "DESK JS M61 scene step=0 n=5 layers=4",
+      "DESK frame=15 registry=15 focus=0 layers=4",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=5 layers=5",
+      "DESK mounted fleet/task4 id=6",
+      "DESK frame=16 registry=16 focus=0 layers=5",
+      "DESK JS M61 scene step=0 n=5 layers=5",
+      "DESK frame=17 registry=17 focus=0 layers=5",
+      "DESK JS M61 scene step=0 n=6 layers=5",
+      "DESK frame=18 registry=18 focus=0 layers=5",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=6 layers=6",
+      "DESK mounted fleet/task5 id=7",
+      "DESK frame=19 registry=19 focus=0 layers=6"
+    ],
+    "stages": [
+      {
+        "step": 0,
+        "count": 0,
+        "layers": 0,
+        "samples": [
+          [
+            0,
+            5476352,
+            29,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "dde043435ae487443339c4c7d1a2e0685ad65959f6aa855d778ab72e87df770f",
+        "screen": "d931ef33451b65de6906c6710003acc66cb7b417f70a4a3a35a422e15e8e9f89",
+        "tiles": []
+      },
+      {
+        "step": 1,
+        "count": 1,
+        "layers": 1,
+        "samples": [
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ]
+        ],
+        "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "951cca3cae4d663fb9d2a976fea3f27a98ef2d688ba466cc5d0a674bf9532da3",
+        "screen": "d43c1d984e257e6c38951eebbd2953ac63a8fced73e17230df52d74e1ca2a957",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 2,
+        "count": 2,
+        "layers": 2,
+        "samples": [
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ]
+        ],
+        "report": "state\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "9cf16be4f04377b4cd7441a5c35adba9a5f553f5fb77e566c856d9864dda5736",
+        "screen": "26507fc7de0780b5c667d76b8f553d850d70ebae9ec7cf1d8bf7897c3f9c8758",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 3,
+        "count": 4,
+        "layers": 4,
+        "samples": [
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            995328,
+            66
+          ],
+          [
+            0,
+            24342528,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ]
+        ],
+        "report": "state\n+ child task3_ui | binary: blink_window | version: 4 | id: 8\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child task3 | binary: js_service | version: 4 | id: 7\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task2_ui | binary: blink_window | version: 3 | id: 6\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child task2 | binary: js_service | version: 3 | id: 5\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "2a17683ff8b465457eeb252effb02732e88f2ae3c4aca80f2596a1e9b2164083",
+        "screen": "46607a8ec8eae5572045a5a1103f1ac119fce11d4580ba9e0ce5a3592d30bb70",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 4,
+        "count": 6,
+        "layers": 6,
+        "samples": [
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ]
+        ],
+        "report": "state\n+ child task5_ui | binary: blink_window | version: 6 | id: 12\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child task5 | binary: js_service | version: 6 | id: 11\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task4_ui | binary: blink_window | version: 5 | id: 10\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child task4 | binary: js_service | version: 5 | id: 9\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task3_ui | binary: blink_window | version: 4 | id: 8\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child task3 | binary: js_service | version: 4 | id: 7\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task2_ui | binary: blink_window | version: 3 | id: 6\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child task2 | binary: js_service | version: 3 | id: 5\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730608648 | used: 14380K | avail: 715883528\n  + caps | assigned: 2048 | quota: 1378      | used: 123    | avail: 1255\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "07aaa9c0b207d43edf31ec9204f7ad77d8770adef268f5a397bd8c3f8449e53b",
+        "screen": "ba1c41b580f82b4534102f7bf88997a24ab7e8f2ff024dfa1c02d8da62d25000",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "f950358df2f0e6a8c35b95c62e68262f63306accf0243ef14d078100bdd58e40",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      }
+    ]
+  },
+  "studio": {
+    "id": "Vstudio1",
+    "html_override": {
+      "desktop_shell": "f266a03ac8721288b5df85bc4553d47e30eb118650f2c97b9aa3e6e9c7d76e61"
+    },
+    "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+    "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b",
+    "events": [
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=1 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=2 registry=2 focus=0 layers=0",
+      "DESK JS M61 scene step=0 n=1 layers=0",
+      "DESK frame=3 registry=3 focus=0 layers=0",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=1 layers=1",
+      "DESK mounted fleet/tasks id=2",
+      "DESK frame=4 registry=4 focus=0 layers=1",
+      "blink Studio view tasks instance=1 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=1 layers=1",
+      "DESK frame=5 registry=5 focus=0 layers=1",
+      "DESK JS M61 scene step=0 n=2 layers=1",
+      "DESK frame=6 registry=6 focus=0 layers=1",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=2 layers=2",
+      "DESK mounted fleet/task1 id=3",
+      "DESK frame=7 registry=7 focus=0 layers=2",
+      "blink Studio view task1 instance=2 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=2 layers=2",
+      "DESK frame=8 registry=8 focus=0 layers=2",
+      "DESK JS M61 scene step=0 n=3 layers=2",
+      "DESK frame=9 registry=9 focus=0 layers=2",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=3 layers=3",
+      "DESK mounted fleet/task2 id=4",
+      "DESK frame=10 registry=10 focus=0 layers=3",
+      "blink Studio view task2 instance=3 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=3 layers=3",
+      "DESK frame=11 registry=11 focus=0 layers=3",
+      "DESK JS M61 scene step=0 n=4 layers=3",
+      "DESK frame=12 registry=12 focus=0 layers=3",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=4 layers=4",
+      "DESK mounted fleet/task3 id=5",
+      "DESK frame=13 registry=13 focus=0 layers=4",
+      "blink Studio view task3 instance=4 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=4 layers=4",
+      "DESK frame=14 registry=14 focus=0 layers=4",
+      "DESK JS M61 scene step=0 n=5 layers=4",
+      "DESK frame=15 registry=15 focus=0 layers=4",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=5 layers=5",
+      "DESK mounted fleet/task4 id=6",
+      "DESK frame=16 registry=16 focus=0 layers=5",
+      "blink Studio view task4 instance=5 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=5 layers=5",
+      "DESK frame=17 registry=17 focus=0 layers=5",
+      "DESK JS M61 scene step=0 n=6 layers=5",
+      "DESK frame=18 registry=18 focus=0 layers=5",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=6 layers=6",
+      "DESK mounted fleet/task5 id=7",
+      "DESK frame=19 registry=19 focus=0 layers=6",
+      "blink Studio view task5 instance=6 version=2 generation=0"
+    ],
+    "stages": [
+      {
+        "step": 0,
+        "count": 0,
+        "layers": 0,
+        "samples": [
+          [
+            0,
+            5476352,
+            29,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "3fc2cc62bacc6ee6f09cf8aa7801bce746da0ab0eaced37125f92d75af80d5d4",
+        "screen": "d931ef33451b65de6906c6710003acc66cb7b417f70a4a3a35a422e15e8e9f89",
+        "tiles": []
+      },
+      {
+        "step": 1,
+        "count": 1,
+        "layers": 1,
+        "samples": [
+          [
+            0,
+            21794816,
+            110,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            43
+          ]
+        ],
+        "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "79983d39ce3858b524294bb490101e72f232e47bf45549f26d2769047c125033",
+        "screen": "4b3f498a4b92b8da350148727ac5019876925b020fa055c5b1da5ab6723293fc",
+        "tiles": [
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec"
+        ]
+      },
+      {
+        "step": 2,
+        "count": 2,
+        "layers": 2,
+        "samples": [
+          [
+            0,
+            21794816,
+            110,
+            667648,
+            39,
+            708608,
+            47
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            22859776,
+            115,
+            667648,
+            39,
+            774144,
+            53
+          ]
+        ],
+        "report": "state\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "e31fc1ee6a157dd4e05e7d0cb714a46d4b0609c431159535b7c34c616fe963e0",
+        "screen": "6c64213a5626a29f0f36c8b51ed3ff7042332b1f301e75dedc718cb345c3cec8",
+        "tiles": [
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec"
+        ]
+      },
+      {
+        "step": 3,
+        "count": 4,
+        "layers": 4,
+        "samples": [
+          [
+            0,
+            23003136,
+            116,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24342528,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1105920,
+            81
+          ]
+        ],
+        "report": "state\n+ child task3_ui | binary: blink_window | version: 4 | id: 8\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child task3 | binary: js_service | version: 4 | id: 7\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task2_ui | binary: blink_window | version: 3 | id: 6\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child task2 | binary: js_service | version: 3 | id: 5\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730575880 | used: 29512K | avail: 700355592\n  + caps | assigned: 2048 | quota: 1370      | used: 195    | avail: 1175\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "7d904f6ddcd1e25608d62b6aa3fde1360e3fa611b9e06330ef27dfdc05752c62",
+        "screen": "df49e41ee7f2803b2b80112544e13d68f4fad8f10def8434715e1898b1a73257",
+        "tiles": [
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec"
+        ]
+      },
+      {
+        "step": 4,
+        "count": 6,
+        "layers": 6,
+        "samples": [
+          [
+            0,
+            24346624,
+            124,
+            704512,
+            42,
+            1196032,
+            93
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            24346624,
+            124,
+            716800,
+            43,
+            1527808,
+            105
+          ]
+        ],
+        "report": "state\n+ child task5_ui | binary: blink_window | version: 6 | id: 12\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child task5 | binary: js_service | version: 6 | id: 11\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task4_ui | binary: blink_window | version: 5 | id: 10\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child task4 | binary: js_service | version: 5 | id: 9\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task3_ui | binary: blink_window | version: 4 | id: 8\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child task3 | binary: js_service | version: 4 | id: 7\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task2_ui | binary: blink_window | version: 3 | id: 6\n  + ram  | assigned: 704M | quota: 730575880 | used: 30596K | avail: 699245576\n  + caps | assigned: 2048 | quota: 1372      | used: 200    | avail: 1172\n+ child task2 | binary: js_service | version: 3 | id: 5\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730575880 | used: 29512K | avail: 700355592\n  + caps | assigned: 2048 | quota: 1370      | used: 195    | avail: 1175\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730575880 | used: 29512K | avail: 700355592\n  + caps | assigned: 2048 | quota: 1370      | used: 195    | avail: 1175\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "6efd8a4a58fe8226dedf9eb7a2ce7c2fc58efb7c8a7711befdf9b07cb274d442",
+        "screen": "13199bf138c0eb49cfee6a7d60162fcdd2aceb13345a9fac56c9db4f6f2f66fe",
+        "tiles": [
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "587e7f36362e4c36a030a6b01a6957e6ab00a9940a55b4cc73e39f4202a88552",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec"
+        ]
+      }
+    ]
+  }
+}
