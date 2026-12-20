@@ -131,3 +131,57 @@ The link map for GENODE-057 identifies the function that calls mmap. I needed th
 ### Technical details
 
 - The installed depot and active browser build tree remain unchanged. Both .patch files are applied to copies under the ticket. The hooks use existing allocator entry points.
+
+## Step 3: Account for active reservations and return the last backing unit
+
+The Gin integration reuses Genode_code::apply to receive existing permission, shrink, decommit and free operations. The independent PA experiment keeps the virtual address geometry fixed and changes the RAM allocation unit.
+
+### Prompt Context
+
+**User prompts** — See Step 1.
+
+**Assistant interpretation** — Extend real backing and reclamation through known owners.
+
+**Inferred user intent** — Find which policy lowers the charge paid by the whole process.
+
+**Commit (code)** — genode-sculpt `008557b`, earlier classification in `080eb02`
+
+### What I did
+
+- Factored the code-range page state machine into a window parameterized by backing size and executable permission. The data instance uses 64 KiB blocks and 512 KiB slots. It accepts unplaced non-JIT reservations and falls back before ownership for other requests. Built control59, data59, fine59 and both59. Reused the 056 ELF checker on every binary.
+
+### Why
+
+- The largest observed direct extent is 512 KiB. Packing 128 such slots in an arena the size of the existing code reservation covers the observed 62 mappings and limits metadata. A 64 KiB block can divide both the 128 and 256 KiB observed requests. The 128 KiB PA unit tests a fourfold cap tradeoff.
+
+### What worked
+
+- A complete Fleet run in each variant reached the held and replacement checkpoints. The test window exercised two complete release cycles across all three owners. A retained neighbor survived, all 4096 bytes of the recommitted page were zero and the last release dropped one capability. Used RAM increased by one page on the first cycle only.
+
+### What didn't work
+
+- `05-owner.sh both59 data fine test` initially failed with `deducing from brace-enclosed initializer list requires #include <initializer_list>`. The base target needs no new library for this. I used a local two-element array. The sparse data build also failed its cost objective. The full checkpoint grew by 1.43 MiB and 468 capabilities against control.
+
+### What I learned
+
+- The V8 data-only build routed 41.31 MiB of native backing at the full sample and left 0.58 MiB of direct anonymous mappings. Its 8 MiB of cumulative returns could be reallocated. It cannot be subtracted from a snapshot.
+
+### What was tricky to build
+
+- The code and data windows must route releases independently of the current allocation policy. Both reject access beyond a shrunk prefix. Only code accepts executable rights. A full native slot table falls back for future allocations without moving existing ones.
+
+### What warrants a second pair of eyes
+
+- The test run is provisioned. The last successful page change in a multi-page request cannot guarantee atomic rollback on a quota failure. The 128 KiB route does not cover all 512 MiB at the current quota.
+
+### What should be done in the future
+
+- Use owner-driven pressure to see whether the best checkpoint result can be improved without migrating ordinary V8 data. Preserve the current default until testing larger workloads.
+
+### Code review instructions
+
+- Compare pool/code_range.h, pool/reclaim_test.h and the Gin patch. `CHECK59` is intentionally isolated to both59. Inspect `checks.txt` and the per-build ELF reports. The underlying worker application and base-hw template were fixed.
+
+### Technical details
+
+- The first, full, held and replacement aggregate charges in MiB were 274.37, 285.57, 236.29, 285.40 for control, and 267.23, 276.82, 229.24, 277.09 for fine. A single build launcher now replaces the three intermediate build scripts. Use `02-build.sh <label> control|request|fine|data|both|pressure|auto`.
