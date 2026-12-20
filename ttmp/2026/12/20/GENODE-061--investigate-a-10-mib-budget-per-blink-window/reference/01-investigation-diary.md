@@ -34,7 +34,7 @@ I checked the merged Atlas desktop before estimating another allocator saving. T
 
 **Inferred user intent** — Distinguish costs that scale with the app from costs imposed by each process. Keep measurements and decisions recoverable.
 
-**Commit (code)** — The first ticket commit records scope and the image survey.
+**Commit (code)** — `ec01557` records scope and the image survey.
 
 ### What I did
 
@@ -89,7 +89,7 @@ I ran two pilots to verify the read path, visibility and operator request. One s
 
 **Inferred user intent** — Identify whether a 10 MiB goal should drive a new view, a new client or a deeper change.
 
-**Commit (code)** — `ec01557` contains the initial survey and runner. The following commit adds the corrected probe and collection checks.
+**Commit (code)** — `ec01557` contains the initial survey and runner. `d9411ef` adds the corrected probe and collection checks.
 
 ### What I did
 
@@ -146,7 +146,7 @@ Zooming supplied a second test of the accounting model. After restoring the orig
 
 **Inferred user intent** — Give an engineer enough evidence to reject attractive changes that cannot deliver a 10 MiB view by themselves.
 
-**Commit (code)** — `d9411ef` recorded the client controls. The next commit records the completed series, zoom evidence and budget calculator.
+**Commit (code)** — `d9411ef` recorded the client controls. `8530f67` records the completed series, zoom evidence and budget calculator.
 
 ### What I did
 
@@ -203,7 +203,7 @@ I reviewed the draft against the loader, GUI session interface, damage compariso
 
 **Inferred user intent** — Allow a new engineer to repeat the calculation offline and understand the cost of moving away from isolated windows.
 
-**Commit (code)** — `8530f67` contains the guest records and budget script. The guide and its ticket relations are in the following documentation commit.
+**Commit (code)** — `8530f67` contains the guest records and budget script. `e489454` records the guide, review and delivery.
 
 ### What I did
 

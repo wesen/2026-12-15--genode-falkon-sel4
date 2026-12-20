@@ -1,7 +1,7 @@
 ---
 Title: Investigate a 10 MiB budget per Blink window
 Ticket: GENODE-061
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "Reproduce and account for RAM charged to a visible Tasks view."
-LastUpdated: 2026-12-20T14:19:15.990888359-05:00
+Summary: Reproduce and account for RAM charged to a visible Tasks view.
+LastUpdated: 2026-12-20T14:41:45.03642453-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -34,7 +34,7 @@ The reMarkable upload was acknowledged for `/ai/2026/12/20/GENODE-061/GENODE-061
 
 ## Status
 
-Current status: **active**
+Current status: **complete**
 
 ## Topics
 
