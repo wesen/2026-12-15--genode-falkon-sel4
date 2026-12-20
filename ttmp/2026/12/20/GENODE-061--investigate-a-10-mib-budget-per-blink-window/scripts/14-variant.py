@@ -165,6 +165,33 @@ def archive(changes, tmp):
     return lib
 
 
+def codec_layout(layout, reference, header, tmp):
+    # Extend GENODE-056's private page-fault handler. Only these measured
+    # NOBITS tables are late users. The pool itself must be available at startup.
+    names = ['.lbss.' + n for n in ('dav1d_masks', 'smooth_interintra_mask_buf',
+                                    'wedge_mask_buf', 'ff_table_4_3_value')]
+    text = sp.check_output(['readelf', '-SW', reference], text=True)
+    lengths = {}
+    for sec in ['.ff_tables', *names]:
+        row, = [line for line in text.splitlines() if '] ' + sec + ' ' in line]
+        _, kind, _, _, n, _, flags, *_ = row.split(']')[1].split()
+        assert kind == 'NOBITS' and 'WA' in flags
+        lengths[sec] = int(n, 16)
+    # Align each new table to its own page. The original boundary is already
+    # aligned. The linker assertion catches any difference from the input list.
+    extra = sum((lengths[n] + 4095)//4096 for n in names)
+    size = lengths['.ff_tables'] + extra * 4096
+    insert = ''.join('    *(' + n + ')\n    . = ALIGN(4096);\n' for n in names)
+    updated = edit(layout.read_text(),
+                   ('    __tables_end = .;', insert + '    __tables_end = .;'),
+                   ('SIZEOF(.ff_tables) == ' + str(lengths['.ff_tables']),
+                    'SIZEOF(.ff_tables) == ' + str(size)))
+    script = tmp / 'codecs.ld'
+    script.write_text(updated)
+    print('codec extents', lengths, 'new pages', extra, 'total bytes', size, flush=True)
+    return script, edit(header, ('/page + 1;', '/page + 1 + ' + str(extra) + ';')), size
+
+
 def link(args, tmp, lib, sources):
     dst = local / args.name
     dst.mkdir(exist_ok=True)
@@ -195,6 +222,11 @@ def link(args, tmp, lib, sources):
         sources[app] = host(sources[app])
     changed = {k: (blink / k).read_text() for k in sources
                if (k == app or args.bands or args.packs) and k != 'renderer/document.cc'}
+    if args.codecs:
+        tables = 'src/app/blink_window/table_pages.h'
+        changed[tables] = (blink / tables).read_text()
+        layout, sources[tables], expected = codec_layout(layout, local / 'stock61/blink_window',
+                                                        changed[tables], tmp)
     if args.no_nss:
         # Only this packaged local document target. Leave the browser and
         # the depot contents alone. Require the resulting ELF to confirm it.
@@ -221,6 +253,20 @@ def link(args, tmp, lib, sources):
         assert '.fixed61' in elf
         assert re.search(r'LOAD .* R E .*', elf)
         assert re.search(r'^ +\d+ +\.text .* \.fixed61 ', elf, re.M)
+    if args.codecs:
+        section, = [line for line in elf.splitlines() if '] .ff_tables ' in line]
+        _, kind, start, _, size, *_ = section.split(']')[1].split()
+        base = int(start, 16)
+        assert kind == 'NOBITS' and int(size, 16) == expected and base == 0x18000000
+        assert '] .lbss.' not in elf
+        for line in elf.splitlines():
+            if line.lstrip().startswith('LOAD '):
+                parts = line.split()
+                assert int(parts[2], 16) + int(parts[5], 16) <= base
+        # Nothing should require a dynamic relocation before the pager starts.
+        for line in sp.check_output(['readelf', '-rW', binary], text=True).splitlines():
+            if 'R_X86_64_' in line:
+                assert not base <= int(line.split()[0], 16) < base + expected
     for line in elf.splitlines():
         if 'LOAD ' in line or re.search(r'\] \.(fixed61|data.rel.ro) ', line):
             print(line)
@@ -241,6 +287,7 @@ if __name__ == '__main__':
     cli.add_argument('--static', action='store_true', help='no main-world script permitted')
     cli.add_argument('--threads', action='store_true', help='use libc default stacks for default requests')
     cli.add_argument('--data', action='store_true', help='use GENODE-059 native V8 data pages')
+    cli.add_argument('--codecs', action='store_true', help='defer the four additional NOBITS codec tables')
     cli.add_argument('--fixed', action='store_true', help='share local pointer tables')
     cli.add_argument('--direct', action='store_true', help='existing direct-paint control')
     cli.add_argument('--bands', action='store_true', help='bound scratch with raster_rows from the UI config')

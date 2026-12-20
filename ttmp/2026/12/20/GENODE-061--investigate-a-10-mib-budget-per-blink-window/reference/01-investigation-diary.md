@@ -666,3 +666,63 @@ The finding concerns the very first reading. The difference in page-rounded writ
 ### Technical details
 
 - The first complete draft and review notes stayed under ignored `sources/local` during the review. The revision moves the scope of the comparison to the beginning, explains the shared loader and separates the pending probes from measured guest results. `remarquee upload bundle` returned `OK: uploaded GENODE-061 - Blink startup and the native control.pdf -> /ai/2026/12/20/GENODE-061`. The remote main on the wesen lab repository matched the comparison commit after the push.
+
+## Step 12: Resume distributed compilation and try resource packs without file descriptors
+
+The user cleared the local pause. I resumed the suspended process group and continued the same incremental build. I verified the scheduler’s affinity and then checked the small V8 page allocator change separately. A second experiment replaces the two Chromium resource file readers without changing how the application reads HTML, uses fonts or initializes ICU.
+
+The experiment is an implementation of the first resource step in the new GENODE-062 guide. It can isolate dependency removal from memory reduction. A shared mmap already reaches a VFS dataspace in this guest. A direct ROM attachment removes the descriptor and its extra open handle. Whether that saves any private RAM needs a controlled run.
+
+### Prompt Context
+
+**Question posed during the pause** — When should I resume local compilation? The build is suspended, and the guide can proceed without it.
+
+**User prompt (verbatim)**
+
+> you good now
+
+**Assistant interpretation** — Resume the existing local work and keep the distributed build on the same resource limits.
+
+**Inferred user intent** — Continue without throwing away compiled output, check the cost of the existing renderer and test meaningful opportunities for removing individual runtime dependencies.
+
+**Commit (code)** — `35b6eaa` — GENODE-061 route both Blink packs through native ROMs and match symbols to actual load segments. Related GENODE-062 design commit `82d5ebd`.
+
+### What I did
+
+- Issued `python3 -B "$S/18-local-build.py" resume gen61-build2` from the Genode checkout. Confirmed state R for the scheduler and all eight local compiler processes that had been stopped. The job progressed beyond 20,450 of 21,193 steps. Verified `taskset -cp 1763402` still reported cores 0 through 4. A subsequent snapshot showed 29 distcc jobs, three active local cc1plus processes and 42 GiB available on this host.
+
+### Why
+
+- The existing build had produced most of the required objects. Starting a second Ninja would put both jobs in the same output tree. The seven earlier failures must be retried after the graph traversal finishes.
+
+### What worked
+
+- The V8 data allocator unit compiled as `ginprobe --objects-only --data`. SHA-256 was `b76c170cb9dd043240a87f29276fd386975a48b480b1704d62fc00fad252289b`. The isolated `packobj --objects-only --packs --measure` compiled the actual resource buffer APIs and returned document object SHA-256 `4a2f08e46c953a49a0bd78d8c295d265136ecf4929d975357f1aa86651814760`. GENODE-062’s final design has thirteen sections. Its arithmetic replay, shell examples and relative links passed. I reviewed the independent guide before delivery and pushed both tickets to the requested wesen GitHub project.
+
+### What didn't work
+
+- The existing unstripped Genode host program in the original checkout is from another link. The load headers differed from the running image. I rejected it for symbol attribution. It still allowed a positive test of the matcher using the adjacent stripped version. The full rebuild is needed before making symbol claims for the new image.
+
+### What I learned
+
+- The Chromium read-only file path uses MAP_SHARED. `Libc::Fs::mmap` duplicates an open file and requests a VFS dataspace. The new path borrows two attached spans from application-owned ROMs and passes them into `ResourceBundle::InitSharedInstanceWithBuffer` and `AddDataPackFromBuffer`. The label check and existing HTML stylesheet check independently exercise the two data sources. No networked browser source changed.
+
+### What was tricky to build
+
+- The deployed desktop shell and the UI use the same binary with different config ROMs. The private harness removes both VFS pack nodes from both configs. It computes logical lengths from the exact new files, preserving the whole-ROM labels. The compiler output’s `variant.json` binds the selected layout to the installed program digest. A separate bounds test sets the client length to the first byte beyond the rounded mapping, leaving Atlas intact.
+
+### What warrants a second pair of eyes
+
+- The marker for a rejected size must be matched within the client line, because the Genode logger adds terminal colors to errors. Test the shell and child markers independently. Confirm that the new code retains the two mappings for as long as the bundle may read them. Test combined band and resource changes only after the independent controls.
+
+### What should be done in the future
+
+- After the main link, use the stock image, no-NSS, direct resources, interior startup probes and bounded painting controls. The fixed section variant must preserve the RW mappings for relocation targets. The extra NOBITS trial extends the existing GENODE-056 pager only to four identified codec tables, keeping allocator state eager.
+
+### Code review instructions
+
+- Read `packs.patch` and run `python3 -B "$S/20-packs.py"` in the lab. It confirmed English resource ID 38965 as Reset and printed matching lengths of 231,280 and 4,279 bytes. Both HID configs and the deliberate 233,473-byte length passed structural validation. This checks syntax only. Run the negative guest control separately.
+
+### Technical details
+
+- `21-segments.py` checks every loadable byte before using symbols. Neither a matching file name nor an adjacent debug build is sufficient. A test against two correctly paired files passed. Using the old symbols on mem62 produced the expected `load program headers differ`. I also confirmed the stock deployed ELF contains the four extra codec sections totaling 488,496 bytes. The generated linker experiment allows 121 pages with per-table alignment. No conclusion about their use is possible until a guest exercises the program.

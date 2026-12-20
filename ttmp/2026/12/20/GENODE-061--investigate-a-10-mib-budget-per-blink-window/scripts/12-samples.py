@@ -49,7 +49,7 @@ def take(root):
         assert checkpoints['before']['interior'] != checkpoints['after']['interior']
         assert any(re.search(r'generation=[1-9]', s) for s in lines)
     selected = ('RASTER61 ', 'PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
-                'CODE_BACKED ', 'RET59 ', 'REQUEST59 ', 'PRESENT ', 'blink resized', 'blink first frame',
+                'CODE_BACKED ', 'RET59 ', 'PAGER56 ', 'CAPACITY ', 'REQUEST59 ', 'PRESENT ', 'blink resized', 'blink first frame',
                 'blink Blink ', 'blink starting', 'PA61 ', 'SITE61 ', 'ROW61 ', 'VM61 ')
     return dict(inputs=json.loads((root / 'inputs.json').read_text()), checkpoints=checkpoints,
                 trace=[s for s in lines if s.startswith(selected)])
@@ -60,6 +60,11 @@ def collect(series):
     info = json.loads((folder / 'series.json').read_text())
     targets = [p for p in sorted(folder.iterdir()) if p.is_dir()]
     assert len(targets) == len(info['options']['cases'])
+    if info['options'].get('packs'):
+        for run in targets:
+            log = (run / 'boot.serial').read_text(errors='replace')
+            assert log.count('DESK JS Blink native packs en-US ready') == 1
+            assert log.count('tasks_ui] blink Blink native packs en-US ready') == 1
     result = dict(**info, runs={path.name: take(path) for path in targets})
     dst = sources / 'startup'
     dst.mkdir(exist_ok=True)
