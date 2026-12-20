@@ -36,8 +36,10 @@ def take(root):
         # Same tile interior as script 06, excluding the frame and pointer.
         with Image.open(root / ('probe61' + name + report.stem + '.png')) as img:
             assert img.size == (1920, 1080)
-            pixels = img.convert('RGB').crop((970, 56, 1910, 1070)).tobytes()
-        checkpoints[report.stem] = dict(report=text, interior=sha256(pixels).hexdigest())
+            rgb = img.convert('RGB')
+            pixels = rgb.crop((970, 56, 1910, 1070)).tobytes()
+            frame = sha256(rgb.tobytes()).hexdigest()
+        checkpoints[report.stem] = dict(report=text, interior=sha256(pixels).hexdigest(), screen=frame)
         offset = report.with_suffix('.offset')
         if offset.exists():
             prefix = messages(serial[:int(offset.read_text())])
@@ -48,10 +50,18 @@ def take(root):
         assert {'before', 'after'} <= set(checkpoints)
         assert checkpoints['before']['interior'] != checkpoints['after']['interior']
         assert any(re.search(r'generation=[1-9]', s) for s in lines)
-    selected = ('RASTER61 ', 'PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
+    if 'zoom' in checkpoints:
+        assert [s for s in lines if s.startswith('blink resized ')] == [
+            'blink resized 952x1023', 'blink resized 1918x1031', 'blink resized 952x1023']
+        assert checkpoints['after']['interior'] == checkpoints['restore']['interior']
+    warnings = dict(munmap=sum('munmap: failed to lookup' in s for s in lines),
+                    weak_symbols=sorted(re.findall("symbol not found: '([^']+)'", '\n'.join(lines))),
+                    rejected=sum('notebook request refused' in s for s in lines))
+    selected = ('STORE61 ', 'RASTER61 ', 'PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
                 'CODE_BACKED ', 'RET59 ', 'PAGER56 ', 'CAPACITY ', 'REQUEST59 ', 'PRESENT ', 'blink resized', 'blink first frame',
                 'blink Blink ', 'blink starting', 'PA61 ', 'SITE61 ', 'ROW61 ', 'VM61 ')
     return dict(inputs=json.loads((root / 'inputs.json').read_text()), checkpoints=checkpoints,
+                warnings=warnings,
                 trace=[s for s in lines if s.startswith(selected)])
 
 
@@ -60,6 +70,11 @@ def collect(series):
     info = json.loads((folder / 'series.json').read_text())
     targets = [p for p in sorted(folder.iterdir()) if p.is_dir()]
     assert len(targets) == len(info['options']['cases'])
+    if info['options'].get('script_free'):
+        for target in targets:
+            log = (target / 'boot.serial').read_text(errors='replace')
+            assert log.count('tasks_ui] blink Static document has no main world binding') == 1
+            assert 'tasks_ui] blink Blink main world bound' not in log
     if info['options'].get('packs'):
         for run in targets:
             log = (run / 'boot.serial').read_text(errors='replace')

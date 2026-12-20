@@ -782,3 +782,59 @@ I also built an unmodified renderer from the pinned source. It reached the first
 ### Technical details
 
 - `gen61-remote` ran 16:25:16 to 16:29:10 EST. Only the last 298 edges and stock link are included in this elapsed time. After the successful link I removed the private 42 MiB host toolchain from uu and verified that its unique path no longer existed. The shared GENODE-010 compiler remains installed. The disposable tree stays on disk for the following links.
+
+## Step 14: Measure startup inside Blink and identify shareable C++ tables
+
+I compared a rebuild with the deployed application, followed by a second link with probes inside Blink itself. The stock and instrumented links reproduced the three minimal documents down to the byte of charged RAM and the hash of the tile. They also produced identical Tasks pixels on all four displays. Data from every measured phase are in the ticket.
+
+These observations isolate several costs that appear before an application can run much JavaScript. The initial writable program data, pthread stack requests, virtual machine, document engine and private drawing surface all contribute. The V8 heap is a nested observation. Adding it as an independent charge would double count pages.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8 and 12 for the request to trace initial memory, exercise different documents, use Blink instrumentation and resume compilation.
+
+**Assistant interpretation** — Measure the transition from process entry to visible output and record a way to check every result.
+
+**Inferred user intent** — Find costs that can be removed at their source and distinguish them from a complex JavaScript program.
+
+**Commit (code)** — The reproducible source build is in `6682735`. Phase records, link trials and comparison checks are in the commit containing this step.
+
+### What I did
+
+- Ran `stockapp` and `stock` on the fresh stock build with the diagnostic libc. Built `trace61 --inside` from a thin archive containing four private replacement objects. Ran `trace` on empty, text and grid documents and `traceapp` on Tasks and the small color application. Every start used a new two-vCPU base-hw guest and the same 12 GiB memfd limit. Measured the guest PD, libc heap, live allocation classes, anonymous ranges, stack requests, native backing and raster at named transitions. The screenshot checks now cover resize order and retain a second digest for the entire 1920 × 1080 RGB frame.
+
+### Why
+
+- The old process-entry experiment stopped before app code. A reading just after isolate creation or the first presented frame misses both tiling and the worker’s first reply. The parent report was taken twelve seconds after each state change, the same interval as the previous protocol.
+
+### What worked
+
+- The eleven displayed checkpoints in the instrumented series matched the preceding child sample in bytes. The blank tile used 21,804 KiB. Its 6,428 KiB at entry, 2,152 KiB of malloc backing, 4,612 KiB of managed anonymous mappings, 2,016 KiB in requested pthread stacks, 1,536 KiB of native PA backing and 3,808 KiB of raster leave 1,252 KiB. The grid increased total RAM by 9,076 KiB with the same measured JS usage. In Tasks after the update the UI used 40,676 KiB. The worker was a separate 5,892 KiB.
+
+### What didn't work
+
+- The instrumented zoom and restore measured 53,248 bytes more than the uninstrumented renderer. Stock and trace also differed by one capability on Tasks. Both log the existing missing optional symbols and one failed munmap lookup. The four unresolved names were WEAK in the stock ELF. Preserve these observations and avoid claiming that every counter is exact in time or that the warning causes the full anonymous balance.
+
+### What I learned
+
+- Binding only the local pointer tables moved 1,444,272 bytes to read-only storage. The separately booted `fixedapp` saved 1,445,888 bytes, exactly the rounded ELF prediction. In the remaining pointer data 3,334 dynamic relocations pointed at the same pure virtual call handler. A link map paired with the pack variant found 1,153,168 bytes of named vtable sections without dynamic targets and 162,024 bytes requiring only that handler. V8’s 128-byte OFStreamBase table needs methods imported from the C++ library.
+
+### What was tricky to build
+
+- Verified binutils section exclusion with a two-object thin archive. The linker placed only the selected object in the read-only section and left no dynamic write. In `--vtables` I used Genode’s actual `__cxa_pure_virtual` definition from `repos/base/src/lib/cxx/misc.cc`, excluded `*ostreams.o`, and rejected any TEXTREL or dynamic write into the read-only load segment. The result rounded to 1,964 KiB writable. This is a link result until the controlled guest verifies it.
+
+### What warrants a second pair of eyes
+
+- The `rest` field in `profiles.txt` includes all initial program and library data. It also includes runtime metadata, other heaps, file activity and differences between requested stack bytes and allocator accounting. Subtract entry only once. The grid’s extra 4,780 KiB of anonymous mappings do not imply 4,780 KiB more live JavaScript. Tag 255 alone cannot assign them to a specific V8 space.
+
+### What should be done in the future
+
+- Test the larger shared table set, direct pack access, default worker stacks, deferred codec tables, native V8 backing and bounded painting separately before combining them. Compare the cost of the underlying Genode heap with its returned space.
+
+### Code review instructions
+
+- From the prepared checkout use `python3 -B "$S/16-ledger.py" --profile trace traceapp | cmp - "$S/../sources/startup/profiles.txt"` and `python3 -B "$S/16-ledger.py" entry entryapp stock stockapp trace traceapp`. Read the phase edits in `phases.py` and the library counters in `10-libc.py`. Review the real section map with `24-vtables.py` before the next link overwrites `build/blink/window.map`.
+
+### Technical details
+
+- Stock A1 before and after were 41,508,864 and 41,652,224 bytes. The trace matched these two values. At the second point V8 used 3,441,632 bytes and reported 6,115,328 physical heap bytes. The libc store held 6,533,120 bytes for 1,917,717 bytes of rounded allocations. Separate PA backing was 7,864,320 bytes. The raw `REQUEST59` events describe requests. The actual live mapping counter is `LIB61 anon`.

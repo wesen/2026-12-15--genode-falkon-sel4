@@ -35,3 +35,7 @@ Uploaded the measured startup study as `GENODE-061 - Blink startup and the nativ
 ## 2026-12-20
 
 Resumed compilation, verified the Linux V8 compiler on uu and finished the source build. Matched every loadable byte before attributing the new Blink program’s writable memory to symbols. Preserved the compiler probe, hashes and section breakdown.
+
+## 2026-12-20
+
+Captured five instrumented renderer starts with eleven parent checkpoints. The blank view used 21,804 KiB including 1,238 KiB of live JavaScript. A first link with read-only local tables saved 1,412 KiB in Tasks.

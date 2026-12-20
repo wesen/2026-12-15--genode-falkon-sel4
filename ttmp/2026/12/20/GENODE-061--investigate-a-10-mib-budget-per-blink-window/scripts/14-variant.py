@@ -80,13 +80,28 @@ def replacements(args, tmp, sources):
     changes = {}
     if args.measure or args.static or args.bands or args.packs or args.v8:
         code = sources['renderer/document.cc']
+        if args.static:
+            # Atlas and Tasks use one program. Only opt the child out of JS.
+            name = 'renderer/document.h'
+            sources[name] = edit(sources[name], ('  const char *(*paste)(void *, size_t *);',
+                                                '  const char *(*paste)(void *, size_t *);\n  int script_free;'))
+            name = 'src/app/blink_window/main.cc'
+            sources[name] = edit(sources[name], ('        if (!blink_start(&callbacks,',
+                                                '        callbacks.script_free = 1;\n        if (!blink_start(&callbacks,'))
         (tmp / 'document.h').write_text(sources['renderer/document.h'])
         if args.measure:
             code = renderer(code)
         if args.static:
-            code = edit(code, ('settings.SetScriptEnabled(true);', 'settings.SetScriptEnabled(false);'),
-                        ('if (app->api.IsEmpty()) {', 'if (!app->api.IsEmpty()) {'),
-                        ('Blink document did not create a script context', 'Static document created a script context'))
+            code = edit(code,
+                        ('settings.SetScriptEnabled(true);',
+                         'settings.SetScriptEnabled(!app->callbacks.script_free);'),
+                        ('  if (app->api.IsEmpty()) {', '''  if (app->callbacks.script_free) {
+    if (!app->api.IsEmpty()) {
+      app->Log("Static document unexpectedly bound the main world");
+      return false;
+    }
+    app->Log("Static document has no main world binding");
+  } else if (app->api.IsEmpty()) {'''))
         if args.v8:
             flag = {'size': '--optimize-for-size', 'single': '--single-threaded',
                     'lite': '--lite-mode', 'together': '--optimize-for-size,--single-threaded'}[args.v8]
@@ -201,7 +216,13 @@ def link(args, tmp, lib, sources):
         # only those sections through the normal read-only ROM load.
         rules = layout.read_text()
         fields = '*(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)'
-        rules = edit(rules, (fields, ''), ('  .rodata1 ', '  .fixed61 (READONLY) : { ' + fields + ' } : ro\n  .rodata1 '))
+        extra = ''
+        if args.vtables:
+            # See 24-vtables.py. The OFStreamBase vtable in ostreams.o has
+            # external C++ methods. All other candidates are locally bound
+            # once we link the same pure call handler as Genode's loader.
+            extra = ' *(EXCLUDE_FILE (*ostreams.o) .data.rel.ro._ZTV*)'
+        rules = edit(rules, (fields, ''), ('  .rodata1 ', '  .fixed61 (READONLY) : { ' + fields + extra + ' } : ro\n  .rodata1 '))
         layout = tmp / 'fixed.ld'
         layout.write_text(rules)
     pool = blink / 'pool/pool.cc'
@@ -220,8 +241,16 @@ def link(args, tmp, lib, sources):
     app = 'src/app/blink_window/main.cc'
     if args.measure:
         sources[app] = host(sources[app])
+    if args.vtables:
+        # Take the handler verbatim from the pinned Genode tree. Leave its
+        # logging and std::terminate intact. The rest of misc.cc overrides
+        # unrelated C++ runtime symbols and must stay out of the executable.
+        misc = (work / 'repos/base/src/lib/cxx/misc.cc').read_text()
+        start = misc.index('extern "C" void __cxa_pure_virtual()')
+        stop = misc.index('\n}', start) + 2
+        sources[app] += '\n#include <exception>\n' + misc[start:stop] + '\n'
     changed = {k: (blink / k).read_text() for k in sources
-               if (k == app or args.bands or args.packs) and k != 'renderer/document.cc'}
+               if (k == app or args.bands or args.packs or args.static) and k != 'renderer/document.cc'}
     if args.codecs:
         tables = 'src/app/blink_window/table_pages.h'
         changed[tables] = (blink / tables).read_text()
@@ -253,6 +282,15 @@ def link(args, tmp, lib, sources):
         assert '.fixed61' in elf
         assert re.search(r'LOAD .* R E .*', elf)
         assert re.search(r'^ +\d+ +\.text .* \.fixed61 ', elf, re.M)
+        # Check each dynamic write against the real read-only segment.
+        rx, = (line.split() for line in elf.splitlines() if 'LOAD ' in line and ' R E ' in line)
+        first, length = int(rx[2], 16), int(rx[5], 16)
+        relocs = sp.check_output(['readelf', '-rW', binary], text=True)
+        for row in relocs.splitlines():
+            if 'R_X86_64_' in row:
+                assert not first <= int(row.split()[0], 16) < first+length, row
+        if args.vtables:
+            assert '__cxa_pure_virtual' not in relocs
     if args.codecs:
         section, = [line for line in elf.splitlines() if '] .ff_tables ' in line]
         _, kind, start, _, size, *_ = section.split(']')[1].split()
@@ -289,6 +327,7 @@ if __name__ == '__main__':
     cli.add_argument('--data', action='store_true', help='use GENODE-059 native V8 data pages')
     cli.add_argument('--codecs', action='store_true', help='defer the four additional NOBITS codec tables')
     cli.add_argument('--fixed', action='store_true', help='share local pointer tables')
+    cli.add_argument('--vtables', action='store_true', help='--fixed plus the verified local C++ dispatch tables')
     cli.add_argument('--direct', action='store_true', help='existing direct-paint control')
     cli.add_argument('--bands', action='store_true', help='bound scratch with raster_rows from the UI config')
     cli.add_argument('--packs', action='store_true', help='give ResourceBundle both packs as native ROM spans')
@@ -298,6 +337,8 @@ if __name__ == '__main__':
     args = cli.parse_args()
     if args.inside:
         args.measure = True
+    if args.vtables:
+        args.fixed = True
     assert re.fullmatch('[a-zA-Z0-9_-]+', args.name) and args.name != 'stock61'
     tmp = work / 'build/variants61' / args.name
     tmp.mkdir(parents=True, exist_ok=True)
