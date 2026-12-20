@@ -293,3 +293,64 @@ The separate pressure image has the F6 binding and omits the automatic replay tr
 ### Technical details
 
 - The final owner-reclaim board on sculpt-mem has five builds, four checkpoints and a pressure table spanning seven launches. The public source overlay reproduces the pinned tree.
+
+## Step 6: Distinguishing a possible saving from a difference between counters
+
+I revisited the claim that a small amount of JavaScript left substantial room to reduce RAM. The earlier comparison of two libc builds for windows supplied a testable prediction. I used the existing fine-grained PartitionAlloc build to separate that prediction from the earlier experiments on V8 and graphics.
+
+The parent reports also let me answer a different question about stopping Tasks. A drop in the total includes twelve surviving children. I kept the signed change for every survivor.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill).
+> Commit and push the bsidian vault when done (go-go-parc vault).
+
+> why do you think there is substantial room for improvement?
+
+**Assistant interpretation** — Write the vault report, and justify or qualify the claim about remaining savings.
+
+**Inferred user intent** — Identify an intervention that makes a measurable difference for a functioning desktop. Preserve the distinction between a smaller allocation request and lower total RAM.
+
+**Commit (code)** — The synthesis and comparison scripts accompany this entry. The only guest change was a private Fleet manager ROM. No package or default was replaced.
+
+### What I did
+
+- Read the earlier 049 and 052–059 exports, diaries and source. Added `10-synthesis.py` to compare the existing view export with the raw parent reports, reassemble fourteen-child totals and join each view to its latest allocator sample. Reviewed the private libc recipe and the previous `apps55` and `view55` boots. Created `11-compare.sh` and ran it in tmux session `compare59` using the saved `fine59.img`. Only the UI branch in the manager gained a ROM route.
+
+### Why
+
+- A 46 MiB charge and roughly 3 MiB of used JavaScript describe different levels of accounting. The earlier 53.37 MiB difference across windows warranted a replication on the newer layout. Reversing the order for the second pair gives each treatment the same mean place in the four-boot sequence.
+
+### What worked
+
+- Checked the renderer against the saved build with `cmp` and both actual libc binaries with `readelf`. The stock library in the image also matched its staged version. The recorder schema probe confirmed that the existing ready-window view filters by launch and presentation. The first pair of boots completed input, stop and restart.
+
+### What didn't work
+
+- In the sandbox a plain SQLite `mode=ro` open of `slab59a.db` yielded `sqlite3.OperationalError: unable to open database file`. An immutable read of the finished database worked. The first `python3 -B "$s59/12-compare.py"` invocation stopped at `AssertionError: jem59b` because its WAL was still present. Wait for the recorder to finish. A live database cannot be inspected this way.
+
+### What I learned
+
+- For the original 128 KiB experiment Tasks held 50.879 MiB, the survivors contracted by 2.453 MiB, and the net drop was 53.332 MiB. For the combined path the survivors grew instead. Separating both terms makes the sign and the effect size explicit.
+
+### What was tricky to build
+
+- The staged package can differ from what was actually booted. The script reads the private image partition to recover the exact manager, renderer and both libraries. A missing mallctl on the slab run produces zero placeholders. The compact export stores a null for those statistics.
+
+### What warrants a second pair of eyes
+
+- Check that the two images change only the manager route at the package level. A replacement library changes the ELF load and allocator internals together. They cannot be treated as independent measurements.
+
+### What should be done in the future
+
+- Compare the charges again after the desktop returns to six windows. Use the paired boot results to decide how strongly to describe the evidence.
+
+### Code review instructions
+
+- Read `scripts/10-synthesis.py` through `12-compare.py` and the `full`, `held`, `repeat` samples. Inspect `sources/local/routing/{control,view}.js` locally. The raw guest disks and recorder files remain local.
+
+### Technical details
+
+- Private x86-64 base-hw replay, two vCPUs, 12,288 MiB guest RAM, fixture bridge. Trial order was slab59a, jem59a, jem59b, slab59b. Each session used its own overlay. The isolated worker library has the weak malloc symbol and the stock cproc library has the global definition.
