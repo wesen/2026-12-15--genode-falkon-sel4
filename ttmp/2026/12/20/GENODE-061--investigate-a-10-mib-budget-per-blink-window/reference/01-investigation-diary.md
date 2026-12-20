@@ -726,3 +726,59 @@ The experiment is an implementation of the first resource step in the new GENODE
 ### Technical details
 
 - `21-segments.py` checks every loadable byte before using symbols. Neither a matching file name nor an adjacent debug build is sufficient. A test against two correctly paired files passed. Using the old symbols on mem62 produced the expected `load program headers differ`. I also confirmed the stock deployed ELF contains the four extra codec sections totaling 488,496 bytes. The generated linker experiment allows 121 pages with per-table alignment. No conclusion about their use is possible until a guest exercises the program.
+
+## Step 13: Finish the V8 host graph and match the new executable to its symbols
+
+After resuming the interrupted build, the remaining work shifted to a Linux host program. This stage builds the V8 snapshot generator. The existing Genode cross-compiler cannot produce that program. I moved the remaining V8 Linux C++ compilation to uu and kept preprocessing and linking local.
+
+I also built an unmodified renderer from the pinned source. It reached the first Tasks display and accepted the change to “First light”. Matching the debug symbols to the actual loadable bytes now permits per-section accounting for this build.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8, 10 and 12 for the local concurrency preference, permission to use uu, and the explicit pause and resume.
+
+**Assistant interpretation** — Keep the machine usable during compilation and check the result before assigning memory to particular C++ symbols.
+
+**Inferred user intent** — Obtain a rebuild that can serve as the reference for small, controlled changes.
+
+**Commit (code)** — See the commit containing this step and the matched pair in `sources/startup/build.txt` and `elf-stock.txt`.
+
+### What I did
+
+- Resumed the original graph, reduced local concurrency when it reached the Linux host tools and compiled a single Linux V8 object twice. Added `22-host-stage.sh` and `23-host-graph.py` beside the existing ticket scripts. Kept completed local compilation edges unchanged. Built and linked `stock61` from Genode `e9d3b36147b8a225de9b015bdb1a540d7165bd02`.
+
+### Why
+
+- CPU affinity alone left 32 local front ends holding approximately 18,936 MiB of aggregate RSS. RSS can include shared pages more than once. Stopping the scheduler via SIGINT left the finished outputs available. The five-job pass retained 20,521 edges and had 672 left. The second cut left 298 edges.
+
+### What worked
+
+- The same V8 object was 43,488 bytes, with matching SHA-256 `db845da794700bd960f64c06cd4388a235a797f58b4c45f871152980966a1812`. The final graph froze 155 local V8 objects and routed 120 potential Linux C++ rules to uu. The selected targets executed 118 of those compiles. The snapshot generator linked at step 137. Step 298 archived the complete local document library. The stock program linked in 27 seconds after the compile script returned.
+
+### What didn't work
+
+- The original target dispatcher did not handle Linux host compilers. uu had GCC 11.4 and this checkout had GCC 13.3. The first host probe used a command list that lacked distcc’s canonical `x86_64-linux-gnu-g++` name. The next attempt hit the previous connection backoff. I verified the compiler bytes against that name, restricted the new dispatcher to that driver and used a fresh state directory.
+
+### What I learned
+
+- The rebuilt executable digest is `223f382f8d198d7ea40d4b6d78c252643fb2918b7d314eee464aca6acdcf2702`. It differs from the deployed binary. Its writable load spans 4,771,568 bytes and rounds to 4,771,840 bytes. Within it, `.data.rel.ro` contains 2,965,832 bytes, of which 1,783,048 bytes are C++ virtual tables. This identifies candidate storage. Some addresses can still require loader relocation.
+
+### What was tricky to build
+
+- Kept preprocessing at five slots and used sixteen remote slots, half the desktop’s 32 CPUs. The temporary Linux GCC driver uses the local loader, assembler and libraries verified by SHA-256 on uu. The dispatcher runs the existing distccd through the SSH pipe. It opens no network listener. A later stage must pass the byte comparison again.
+
+### What warrants a second pair of eyes
+
+- The matching load test uses the unstripped and stripped programs from the same link. Do this before starting another variant because Genode reuses its link directory. Count unique occupied symbol intervals, including explicit handling of aliases and unclassified spans.
+
+### What should be done in the future
+
+- Test whether local relocation targets can actually be shared. Compare every new child with the rebuilt control in an identical tile. Preserve both failed controls and successful applications.
+
+### Code review instructions
+
+- From the prepared checkout run `bash "$S/09-build.sh" compile 5` in tmux after preparation. The optional acceleration path requires a completed local `torque_generated_definitions_jumbo_1.o`. While Ninja is stopped, run `bash "$S/22-host-stage.sh" stage` then `check` and `bash "$S/09-build.sh" compile-host`. Finish with `bash "$S/09-build.sh" link stock61` and `bash "$S/22-host-stage.sh" clean`.
+
+### Technical details
+
+- `gen61-remote` ran 16:25:16 to 16:29:10 EST. Only the last 298 edges and stock link are included in this elapsed time. After the successful link I removed the private 42 MiB host toolchain from uu and verified that its unique path no longer existed. The shared GENODE-010 compiler remains installed. The disposable tree stays on disk for the following links.

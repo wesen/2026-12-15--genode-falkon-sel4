@@ -1,0 +1,22 @@
+Genode e9d3b36147b8a225de9b015bdb1a540d7165bd02
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+GNU assembler (GNU Binutils for Ubuntu) 2.42
+local host/obj/v8/torque_generated_definitions/torque_generated_definitions_jumbo_1.o 43488 db845da794700bd960f64c06cd4388a235a797f58b4c45f871152980966a1812
+remote host/obj/v8/torque_generated_definitions/torque_generated_definitions_jumbo_1.o 43488 db845da794700bd960f64c06cd4388a235a797f58b4c45f871152980966a1812
+V8 host objects match
+Sun Dec 20 04:25:16 PM EST 2026
+probe objects match
+V8 Linux host C++ rules, frozen local 155 remote 120
+[298/298] AR obj/third_party/blink/genode/libdocument.a
+[137/298] LINK host/mksnapshot
+COMPLETE
+Sun Dec 20 04:28:43 PM EST 2026
+6f54cbaf187116f7afe90285734442b36762d3dcaa4bb5aec6db80a635a6fc1a  blink_resources.pak
+d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34  blink_strings_en-US.pak
+223f382f8d198d7ea40d4b6d78c252643fb2918b7d314eee464aca6acdcf2702  blink_window
+7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9  icudtl.dat
+Sun Dec 20 04:29:10 PM EST 2026
+PASS
+Host/obj/v8 compile commands completed in that run 118
+Original mem62 deployment
+bc7292e6ed5ab378a75eef45c1d556ca24c97b94e3e6da02a18d48a7cb4b0a86  blink_window

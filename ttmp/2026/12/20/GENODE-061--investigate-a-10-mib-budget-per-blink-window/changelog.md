@@ -31,3 +31,7 @@ Recorded five diagnostic starts and three font controls. The native ROM and Time
 ## 2026-12-20
 
 Uploaded the measured startup study as `GENODE-061 - Blink startup and the native control.pdf` to `/ai/2026/12/20/GENODE-061`. The rebuild and guest tests of the new renderer remain open.
+
+## 2026-12-20
+
+Resumed compilation, verified the Linux V8 compiler on uu and finished the source build. Matched every loadable byte before attributing the new Blink program’s writable memory to symbols. Preserved the compiler probe, hashes and section breakdown.
