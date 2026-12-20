@@ -245,3 +245,64 @@ I reviewed the draft against the loader, GUI session interface, damage compariso
 ### Technical details
 
 - The upload used `remarquee upload bundle <guide> --name "GENODE-061 - A 10 MiB Blink window" --remote-dir "/ai/2026/12/20/GENODE-061" --toc-depth 2 --non-interactive`. Guide SHA-256 is `40bac1047c7f3d219af73a4ad8c4c5b8b99f00b9228712f54b2fcfdbd7e39a86`. Evidence is the uploader acknowledgement. No independent device sync check.
+
+## Step 5: Separate the cost of markup, style rules and the required script context
+
+The follow-up questions added two hypotheses to the completed study. I reopened GENODE-061 to keep the scripts and results with their baseline. The first experiment asked whether an otherwise empty HTML document would run without JavaScript. The second asked how the same raster behaves when its document and stylesheet increase in size.
+
+The true script-free case failed in InstallPage. I preserved the failed input and both startup attempts, then added only a constant expression to all successful fixtures. The 1,024-cell case grew by 8.121 MiB relative to one cell. The final 1,024 CSS rules added another 1.242 MiB without changing the sampled image.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> did you also try with like, bare html, increasing amounts of css and html? can a single UI process btw do multiple "windows"?
+
+> ok, also benchmark memory growth when doing multiple views.
+
+**Assistant interpretation** — Run a document complexity experiment and a separate view-count experiment.
+
+**Inferred user intent** — Distinguish the cost of changing a document from the cost of opening another view or starting another renderer.
+
+**Commit (code)** — `f1b17e0` closed the original scope. The next commit adds the static workload and Atlas test fixtures.
+
+### What I did
+
+- Reused the ticket runner for fixed geometry and fresh overlays. Added scripts/documents.py and scripts/06-static.py. Captured raw reports, HTML digests, first-paint counters and client image digests in sources/static.json.
+- Inspected Gui::Top_level_view, the wm session list, Desktop::present and the shell components report. Built a TypeScript diagnostic scene using the existing esbuild pipeline.
+
+### Why
+
+- The initial 21.29 MiB probe also listened for state changes. A blank control and explicit CSS changes check whether that bridge work accounted for the high starting charge.
+
+### What worked
+
+- Seven successful layouts reached 952 by 1023 and were sampled after 12 seconds. The 32 and 1,024 rule cases had the same client-region digest as the unmodified grid. No scripted mutation was necessary.
+
+### What didn't work
+
+- `python3 -B -u scripts/02-run.py --static empty` initially reached `Blink document did not create a script context`, `Error: local document: renderer startup` and then `RuntimeError: Sempty: tile, exit=None`. Fleet attempted startup twice. `06-static.py` initially expected only one pair of error records and stopped at `assert len(errors) == 2`. Updated it to verify every pair.
+
+### What I learned
+
+- The native entry requires a main-world API. `<script>0</script>` was sufficient. The empty document's 21.293 MiB agrees with the state-driven color probe. A small markup payload can still create many layout and paint objects.
+
+### What was tricky to build
+
+- The grid must fit entirely in the tile while the geometry, row count and final colors stay fixed for CSS comparisons. The common rules cover 32 cells per row with a 28 px square in a fixed 896 px body.
+
+### What warrants a second pair of eyes
+
+- The visible content is deliberately repetitive. A 1,024-cell run is one sample and not a general bytes-per-node coefficient. The screenshot digest is for the interior excluding dividers.
+
+### What should be done in the future
+
+- Separate same-document GUI views from independent workers and independent renderer PDs. Keep the full-screen Atlas charge visible even when its additional cost is small.
+
+### Code review instructions
+
+- Compare scripts/documents.py with the inputs in sources/static.json and review the failed startup in blink/renderer/document.cc::InstallPage. Read the layout checks in scripts/06-static.py.
+
+### Technical details
+
+- Order was empty, plain, one, row, grid, rules32, rules1024. The first blank has a short script for context creation only. The shared test uses Desktop::present's ID-zero chrome views. The renderer's singleton app pointer and EmptyLocalFrameClient::CreateFrame returning null preclude a claim of independent embedded pages.

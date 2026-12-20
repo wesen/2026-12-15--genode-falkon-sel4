@@ -19,6 +19,8 @@ studio = Path('repos/gems/experiments/workspace/studio').resolve()
 sys.path[:0] = [str(studio), str(ten / '10-serial')]
 from deploy import build_package, exchange
 from fleet_db import children
+from documents import CASES, document
+import multiview
 
 base = old / 'sources/local/mem62.img'
 local = here.parent / 'sources/local'
@@ -30,13 +32,23 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def variant(mode, work):
+def variant(mode, work, case=None):
+    if case:
+        return with_document(document(case).encode(), work)
     if mode in 'AB':
         return base, None
     script = sp.check_output([studio.parent / 'node_modules/.bin/esbuild', here / '01-document.ts',
                               '--define:TEXT_MODE=' + str(mode == 'C').lower(), '--minify'])
+    return with_document(b'<!doctype html><meta charset=utf-8><body><script>' + script + b'</script>', work)
+
+
+def with_document(content, work):
     html = work / 'index.html'
-    html.write_bytes(b'<!doctype html><meta charset=utf-8><body><script>' + script + b'</script>')
+    html.write_bytes(content)
+    return with_files({'fleet': html}, work)
+
+
+def with_files(files, work):
     # GENODE-060 derives its output path from the script's location. Relocate that
     # helper to keep the original image and other experiments untouched.
     dest = work / 'sources/local'
@@ -49,11 +61,13 @@ def variant(mode, work):
     stop = original.index('    debugfs -w -R "rm ', start)
     tool.write_text((original[:start] + original[stop:]).replace(
         'e2fsck -fn "$work/volume" >/dev/null 2>&1', 'e2fsck -fn "$work/volume"'))
-    sp.run(['bash', tool, base, 'subset', 'raw/fleet/local/index.html=' + str(html)], check=True)
-    return dest / 'subset.img', digest(html.read_bytes())
+    replacements = [f'raw/{app}/local/index.html={path}' for app, path in files.items()]
+    sp.run(['bash', tool, base, 'subset', *replacements], check=True)
+    hashes = {app: digest(path.read_bytes()) for app, path in files.items()}
+    return dest / 'subset.img', hashes['fleet'] if len(hashes) == 1 and 'fleet' in hashes else hashes
 
 
-def trial(tag, pkg, zoom):
+def trial(tag, pkg, zoom, case=None, views=None):
     mode = tag[0]
     target = local / tag
     target.mkdir()
@@ -95,7 +109,10 @@ def trial(tag, pkg, zoom):
 
     with tempfile.TemporaryDirectory(dir=target) as tmp:
         work = Path(tmp)
-        image, html = variant(mode, work)
+        if views:
+            image, html = with_files(multiview.pages(views, here, studio, work), work)
+        else:
+            image, html = variant(mode, work, case)
         (target / 'inputs.json').write_text(json.dumps({
             'id': tag, 'html_override': html, 'view_sha256': digest(package['view'].encode()),
             'package_sha256': digest(json.dumps(package, sort_keys=True).encode())
@@ -106,9 +123,20 @@ def trial(tag, pkg, zoom):
                               '', 'none', '', 'fleet'], stdout=output, stderr=sp.STDOUT)
         try:
             wait('boot', lambda: 'Fleet ready packages=' in log() and 'DESK frame=1 ' in log())
+            if views:
+                return multiview.run(views, target, tagname, package, screen, op, log, wait)
             op(op='install', package=package)
             op(op='start', id='tasks')
             wait('worker', lambda: op(op='inspect', id='tasks')['state'] == 'ready')
+            if case == 'noscript':
+                wait('context failure', lambda: 'local document: renderer startup' in log())
+                assert 'Blink document did not create a script context' in log()
+                return
+            if case:
+                wait('tile', lambda: 'tasks_ui] blink resized 952x1023' in log())
+                screen('sendkey f12')
+                evidence('static')
+                return
             token = 'PROBE61 generation=' if html else r'Studio view tasks instance=\d+ version=\d+ generation='
             wait('initial state', lambda: re.search(token + r'0\b', log()))
             screen('sendkey f12')
@@ -138,9 +166,25 @@ if __name__ == '__main__':
     pkg = build_package(studio / 'apps/tasks', quiet=True)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--zoom', action='store_true')
+    cli.add_argument('--views', action='store_true', help='one or more Atlas cases')
+    cli.add_argument('--static', action='store_true', help='case names in documents.py')
     cli.add_argument('cases', nargs='+')
     args = cli.parse_args()
     for tag in args.cases:
+        if args.views:
+            kind = tag.rstrip('0123456789')
+            if kind not in multiview.MODES:
+                raise SystemExit('unknown view case')
+            trial('V' + tag, pkg, False, views=kind)
+            continue
+        if args.static:
+            if tag == 'noscript':
+                trial('Sempty', pkg, False, tag)
+                continue
+            if tag not in CASES:
+                raise SystemExit('unknown static document')
+            trial('H' + tag, pkg, False, tag)
+            continue
         if not re.fullmatch('[ABCD][0-9]+', tag):
             raise SystemExit('expected a case letter followed by a run number')
         trial(tag, pkg, args.zoom)

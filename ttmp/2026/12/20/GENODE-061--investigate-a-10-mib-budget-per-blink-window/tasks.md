@@ -5,3 +5,5 @@
 - [x] Reconcile the available per-view measurements and test at least one new memory-reduction hypothesis. <!-- t:d3rz -->
 - [x] Write and review the source-level analysis, design, implementation and validation guide. <!-- t:a6m5 -->
 - [x] Validate the ticket, publish the guide to reMarkable and record the delivery. <!-- t:p5h2 -->
+- [x] Measure minimal markup and larger HTML and CSS payloads in a fixed tile. <!-- t:u5oq -->
+- [ ] Measure multiple Genode views from a single Blink document against independent Fleet windows and publish the follow-up. <!-- t:bh0a -->

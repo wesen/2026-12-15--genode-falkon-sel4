@@ -1,0 +1,137 @@
+{
+  "failed_html": "<!doctype html><meta charset=utf-8><body></body>",
+  "failed_trace": [
+    "[init -> runtime -> fleet -> tasks_ui] blink Blink document did not create a script context",
+    "[init -> runtime -> fleet -> tasks_ui] \u001b[31mError: local document: renderer startup\u001b[0m",
+    "[init -> runtime -> fleet -> tasks_ui] blink Blink document did not create a script context",
+    "[init -> runtime -> fleet -> tasks_ui] \u001b[31mError: local document: renderer startup\u001b[0m"
+  ],
+  "measurements": [
+    {
+      "case": "empty",
+      "cells": 0,
+      "extra_rules": 0,
+      "html_bytes": 66,
+      "sha256": "eb1db200f92b5168454a9c2bbf2ca0e215decfe6aed7ce176a9405b3f8b227b2",
+      "interior": "720c3f94273d8a4f29d223dea3301683046a01b38afea1d377c6febc8670fd14",
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729164520 | used: 21804K | avail: 706837224\n  + caps | assigned: 2048 | quota: 1375      | used: 122    | avail: 1253\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "trace": [
+        "blink starting studio 800x768",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=25625 publish_us=1818",
+        "CODE_BACKED 0",
+        "PA backing_kib=1536 whole_kib=6144 chunks=12 supers=3",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=6462 publish_us=44408",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=1294 publish_us=2039"
+      ]
+    },
+    {
+      "case": "plain",
+      "cells": 1,
+      "extra_rules": 0,
+      "html_bytes": 77,
+      "sha256": "d789bbed48186350c3345171e5a2e2f8784c0c4c724168350502b648a8360dbb",
+      "interior": "febdd6c32b47c687ddf7951d8fcedc8e428aa917d8b9f4da3c7874de1fb20847",
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729164520 | used: 22564K | avail: 706058984\n  + caps | assigned: 2048 | quota: 1375      | used: 123    | avail: 1252\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "trace": [
+        "blink starting studio 800x768",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=25919 publish_us=2140",
+        "CODE_BACKED 0",
+        "PA backing_kib=1536 whole_kib=6144 chunks=12 supers=3",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=9423 publish_us=16511",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=1287 publish_us=2978"
+      ]
+    },
+    {
+      "case": "one",
+      "cells": 1,
+      "extra_rules": 0,
+      "html_bytes": 260,
+      "sha256": "6bea2f62d66f1307fdc10628d79d407ddfa4147827b2ae4f9d319dff43703b98",
+      "interior": "0c09b819fafba00670364d810203ec34b7a633a7d5db5cb9e99aaef08166fca5",
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729164520 | used: 22564K | avail: 706058984\n  + caps | assigned: 2048 | quota: 1375      | used: 123    | avail: 1252\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "trace": [
+        "blink starting studio 800x768",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=29245 publish_us=7161",
+        "CODE_BACKED 0",
+        "PA backing_kib=1536 whole_kib=6144 chunks=12 supers=3",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=2677 publish_us=10928",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=800 publish_us=1759"
+      ]
+    },
+    {
+      "case": "row",
+      "cells": 32,
+      "extra_rules": 0,
+      "html_bytes": 840,
+      "sha256": "d92f7b8b154a5ae6c942fd8579476370b346b78b6e92ae5b636d5260fcaf11a5",
+      "interior": "b8af38955dab7fdccc91ed4e389b82cfbedbef37f4aa76044d2212833d6a289b",
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729164520 | used: 22820K | avail: 705796840\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "trace": [
+        "blink starting studio 800x768",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=73933 publish_us=5117",
+        "CODE_BACKED 0",
+        "PA backing_kib=1664 whole_kib=6144 chunks=13 supers=3",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=9667 publish_us=13729",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=2195 publish_us=5927"
+      ]
+    },
+    {
+      "case": "grid",
+      "cells": 1024,
+      "extra_rules": 0,
+      "html_bytes": 20636,
+      "sha256": "a76fd61deb996f39807f1d93d76579bf17539bfc356c8d7c5c0e268f1832d903",
+      "interior": "3f5fcb3df9a9b26982f60746901c96bfdd91d1b8190e9bc47501d55edc8f08b0",
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729164520 | used: 30880K | avail: 697543400\n  + caps | assigned: 2048 | quota: 1373      | used: 181    | avail: 1192\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "trace": [
+        "blink starting studio 800x768",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=112942 publish_us=1576",
+        "CODE_BACKED 0",
+        "PA backing_kib=2560 whole_kib=6144 chunks=20 supers=3",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=40224 publish_us=8480",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=14454 publish_us=2069"
+      ]
+    },
+    {
+      "case": "rules32",
+      "cells": 1024,
+      "extra_rules": 32,
+      "html_bytes": 21234,
+      "sha256": "c6b2050573ca450c9f15b3732e0c39f91a45c87e65ad1b05a64b464a8fdc21dc",
+      "interior": "3f5fcb3df9a9b26982f60746901c96bfdd91d1b8190e9bc47501d55edc8f08b0",
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729164520 | used: 30880K | avail: 697543400\n  + caps | assigned: 2048 | quota: 1373      | used: 181    | avail: 1192\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "trace": [
+        "blink starting studio 800x768",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=124213 publish_us=2732",
+        "CODE_BACKED 0",
+        "PA backing_kib=2560 whole_kib=6144 chunks=20 supers=3",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=57689 publish_us=12074",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=12528 publish_us=1914"
+      ]
+    },
+    {
+      "case": "rules1024",
+      "cells": 1024,
+      "extra_rules": 1024,
+      "html_bytes": 41030,
+      "sha256": "ad39e63cb1aee1fe5545d31a49222de961651c51bbe4b0e166d742f0499d7053",
+      "interior": "3f5fcb3df9a9b26982f60746901c96bfdd91d1b8190e9bc47501d55edc8f08b0",
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729164520 | used: 32152K | avail: 696240872\n  + caps | assigned: 2048 | quota: 1373      | used: 194    | avail: 1179\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "trace": [
+        "blink starting studio 800x768",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=97336 publish_us=5420",
+        "CODE_BACKED 0",
+        "PA backing_kib=2944 whole_kib=6144 chunks=23 supers=3",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=40594 publish_us=2890",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=11554 publish_us=5253"
+      ]
+    }
+  ]
+}
