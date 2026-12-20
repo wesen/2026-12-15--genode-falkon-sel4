@@ -894,3 +894,57 @@ I kept the first experiments distinct and added a separate data source to the ex
 ### Technical details
 
 - Created [Inside one Blink window](https://apps.slop.f.scapegoat.dev/sculpt-mem/#/b/blink-startup) in `sculpt-mem`. `slop tap` has no alias on this host. I used `slop --server https://slop.f.scapegoat.dev on sculpt-mem`. The store accepted 265 initial events and five more, sequences 5235–5504. Batch ingestion gave the new run its ID without opening a global run. The saved source in `27-board.js` passed eight of eight data checks including 43 named stages, 12 launch configurations and the two store rows.
+
+## Step 16: Separate Studio parsing, engine usage and pages that remain accessible
+
+The largest individual change so far is in the way our window installs the existing Studio script. The same task package and resource archives now render with 6,804 KiB less RAM. I also tested the permission transitions in Chromium's allocator and compared the bitmap in our native pool with actual backing charges. These tests use the rebuilt Blink engine on base-hw in QEMU/KVM, two virtual CPUs, and the existing packaged Sculpt services.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8, 10 and 12.
+
+**Assistant interpretation** — Follow the repeated per-process charge down to source paths inside Blink, with stripped-down controls. Keep ordinary desktop behavior available.
+
+**Inferred user intent** — Find the cheapest independent client that still renders a real task list and accepts an edit.
+
+**Commit (code)** — `502b041` in the lab repository. The external script path itself first landed in `dccac63`.
+
+### What I did
+
+- Ran `band64`, `band256`, `scriptapp`, `tightapp`, `singleapp`, `sizeapp`, `liteapp`, `slotsapp` and `decommitapp` using `02-run.py` and `--probe-libc --zoom A1`. Preserved the four matching RGB hashes per case, parent snapshots and child statistics with `12-samples.py`. `28-detail.py` reads Blink partition roots, the C++ garbage-collected heap, each V8 space and the PA map. I added a copied-script control and two private malloc store variants for the next tests.
+
+### Why
+
+- Blink parses the 341,251 ASCII bytes as part of the original document before V8 executes it. Holding a reference to those bytes and installing a short script changes both parser work and string ownership. A separate test will distinguish these two effects.
+
+### What worked
+
+- `scriptapp` used 33,872 KiB compared with 40,676 KiB for stock. `tightapp` added the script change to the six earlier changes and used 25,544 KiB, with 157 capabilities. Screen matches were 4/4 for every new Tasks build. The three script-free interiors also matched. The blank document went from 21,804 to 20,552 KiB when main-world script was omitted.
+
+### What didn't work
+
+- V8 size optimization increased the measured charge by 120 KiB. Single-threaded V8 saved 1,280 KiB on this launch. Lite mode saved 920 KiB and removed the executable code charge. I left these flags out of the current combined build. `slotsapp` cost 328 KiB more than stock despite the same 7,680 KiB of backing. Only compare the bitmap experiment to its corresponding marked control.
+
+### What I learned
+
+- With the page groups instrumented, exactly 7,057,408 bytes remained accessible after editing. Forcing both decommit and recommit to update permissions dropped that to 2,334,720. The 128 KiB backing fell from 7,864,320 to 4,849,664 bytes. Both builds reported exactly 1,308,000 active bytes and 2,260,992 committed bytes across the three named Blink roots. These are byte totals. No object count is implied.
+
+### What was tricky to build
+
+- `Bit_array::get(offset, width)` returns true for any set bit. At a given power of two I count each occupied group once, including its unused tail, then confirm that the projection at the actual granularity equals the count of real RAM capabilities. I kept discard-only hints unchanged because callers can still access those addresses. The probe uses the existing lock in `pool/pool.cc`.
+
+### What warrants a second pair of eyes
+
+- Check whether `PageAccessibilityDisposition::kRequireUpdate` is paired on both recommit paths. Check the fixed Studio hash and delimiters before changing the shell. `app->callbacks` and the ROM owner have process lifetime in this test. The external source is limited to the packaged document and the current main world.
+
+### What should be done in the future
+
+- Test real groups smaller than 128 KiB. At 16 KiB the measured post-decommit map predicts 2,555,904 bytes plus a larger table and new capabilities. Compare real per-window charges and keep the six-client test separate from the single edit.
+
+### Code review instructions
+
+- From the ticket run `python3 -B scripts/26-results.py trials stockapp detailapp scriptapp tightapp slotsapp decommitapp` and `python3 -B scripts/28-detail.py detail detailapp scriptapp tightapp slotsapp decommitapp`. Compare with `sources/startup/trials-script.txt` and `sources/startup/engines.txt`.
+
+### Technical details
+
+- Added Tap events 5505–5518 to the existing explicit `startup61` stream. The CLI warned that this label had no `run start`. The server accepted all 14 events and returned the corresponding rows. Board version 3 displayed all 9 checked panels including the engine counters. The native heap tests use the Genode implementation under an isolated lab-only name because `Heap` is normally supplied by the runtime loader. They cannot affect the worker or any other component.

@@ -43,3 +43,7 @@ Captured five instrumented renderer starts with eleven parent checkpoints. The b
 ## 2026-12-20
 
 Measured the first combined independent renderer. The edited Tasks UI used 30,804 KiB and the empty document used 13,448 KiB. All four Tasks displays matched the stock screenshot bytes in RGB. Added the startup dashboard to sculpt-mem and quantified the extra allocations and capability demand of Sliced_heap.
+
+## 2026-12-20
+
+Measured the same Tasks edit at 25,544 KiB using the script directly from ROM. Separated mapped bytes from 128 KiB backing and observed a 2,944 KiB backing reduction with paired decommit and recommit operations. Preserved the four matching displays and published per-engine statistics on Tap.
