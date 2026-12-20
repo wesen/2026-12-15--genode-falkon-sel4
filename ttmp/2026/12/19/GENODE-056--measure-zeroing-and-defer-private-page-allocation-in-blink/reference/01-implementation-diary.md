@@ -78,3 +78,57 @@ when done,  write a detailed project report for the obsidian vault as a deep div
 ### Technical details
 
 - The Chromium and V8 binaries are local source builds with staged Genode and cproc packages. The experiment uses fixture traffic and two x86-64 vCPUs on base-hw.
+
+## Step 2: Boot the timing control and prove the fault path
+
+The instrumented core completed the normal Fleet replay. I then sent a read to an empty map, wrote through a protected alias and touched the bounds of the linked FFmpeg section in an isolated control. Relay resumed after all three checks.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Measure actual elapsed clearing time and demonstrate the difference between sparse and eager backing.
+
+**Inferred user intent** — Keep a usable path for rare table access and quantify the cost of the first fault.
+
+**Commit (code)** — Lab f585b86, Genode 7f7105d.
+
+### What I did
+
+- Built the private core, recorded eager56 and exported its data. Added the optional pager, linker layout and the probe-only exercise in table_pages.h. Checked the cross linker on a miniature NOBITS input before linking Blink.
+
+### Why
+
+- The linker probe left a four-byte PT_LOAD at 0x01000000 while retaining 65,540 bytes of addressable NOBITS at 0x18000000. This PC layout is outside the 350 MiB linker area and below the stack area. The actual guest attach provides the runtime collision test.
+
+### What worked
+
+- The first six eager windows cleared 293.68 MiB in a cumulative 816.807 ms of TSC intervals. TEST56 PASS follows 17 read faults, one COW write and two boundary faults. The latter accesses were forced only in the positive control.
+
+### What didn't work
+
+- bash 01-core.sh failed with -Werror=misleading-indentation in ram_dataspace_factory.cc at the trace if. Added braces. bash 05-build.sh probe56 probe reported a stray backslash in program at table_pages.h:214 from a literal newline escape. Replaced it with the closing brace. python3 -B 06-export.py eager56 produced StopIteration at the serial path. Corrected the parent index and reran. Tap requires slop on sculpt-mem on this host.
+
+### What I learned
+
+- Timing the client while core prints an allocation record also measures serial I/O. The ordinary grant trace alone cannot give the cost of a page fault without logging.
+
+### What was tricky to build
+
+- Sequence numbers restart for Tasks. Clock association uses the child, factory generation and sequence number. Host and KVM observations have different sample timestamps.
+
+### What warrants a second pair of eyes
+
+- Verify the nested write-protection path in region_map_component.h and confirm the template remained unchanged byte for byte. Inspect the use of a separate signal EP.
+
+### What should be done in the future
+
+- Run the untouched pager build and compare against eager56. Recheck costs with the ordinary core.
+
+### Code review instructions
+
+- Run 04-link.py with the linked candidate and inspect the recorded read and write counts. Compare the 03-run.sh launch with GENODE-049.
+
+### Technical details
+
+- The linked range occupies 1,009 PC pages. The probe uses a separate 17-page anonymous range matching the smallest selected table rounded to pages. The source and destination of the COW test are views in the same address space.
