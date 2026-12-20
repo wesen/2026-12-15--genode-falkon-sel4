@@ -190,3 +190,57 @@ The ordinary paged windows did not request any of the 1,009 selected pages throu
 ### Technical details
 
 - Saved 27 pair and control events into tables56. Source-built Blink and V8 use the same document archive in all cases. Both measured builds use jemalloc in the window and slabs in the worker. Quiet uses the release core.
+
+## Step 4: Repeat the measurements and publish the complete article
+
+I replayed the original disk images on fresh overlays in reverse order. The fixed-size change in Blink's writable data was identical. The whole-window measurements varied, as did the host scheduler observations. The article preserves the two pairs instead of attributing the entirety of the wall-time difference to clearing.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Finish the technical analysis with a reproducible comparison and make the report available in the vault.
+
+**Inferred user intent** — Separate observations that survive replication from a timing result confounded by host load.
+
+**Commit (code)** — Experiment 693556f, source 7f7105d, public overlay d1a0afb, go-go-parc 7167c4e.
+
+### What I did
+
+- Ran 12-repeat.sh, exported the reversed pair and compared five complete grant histories offline. Updated the First touch Tap board to version 2 with a separate four-boot table. Published the guide, code and observations to wesen/sculpt-lab. Wrote the report with two figures and committed and pushed only these vault files.
+
+### Why
+
+- Repeated observations help distinguish stable differences in object sizes from variations in timing. The staged capability and clock counters make that distinction reviewable after the guests shut down.
+
+### What worked
+
+- The two full-window differences were 22.80078125 MiB and 25.30859375 MiB. The individual ELF grants fell by 4,116,480 bytes in every observed window. Both paged boots reported zero bytes in all 325 and 364 complete Fleet records. The previously omitted browser argument now reaches Tap, with five rows and no Tasks at held, six rows with Tasks epoch 9 at repeat. The live board passed 8/8. The verified public tree is 3ac7f4444971926af90ef2091ada26db681158f5.
+
+### What didn't work
+
+- python3 -B 09-controls.py paged56r raised AssertionError on event 7848 ending in PAGER56 window pages=1009 reads=0 write. The monitor quit during the last line after the last sample. Check the last event identity and terminal timestamp, exclude that fragment and retain strict in-interval tests. Ran bash 12-repeat.sh eager56 to finish the other half. Existing munmap lookup warnings occurred eight times in each first-pair and forced-control capture. Tap created the two named runs from the submitted events and warned that no run-start command had been sent.
+
+### What I learned
+
+- The reverse eager trial had 14.269 seconds of accumulated runnable delay across QEMU threads. This cannot be assigned to a specific window. The application charge reduction survives the reversal, while the elapsed differences are not suitable for a speedup claim.
+
+### What was tricky to build
+
+- The terminal record is intentionally excluded and the shell produces only an install marker. Positive controls, regular application samples and per-VM observations have different scopes.
+
+### What warrants a second pair of eyes
+
+- The optional pager has a fixed PC interval, a separate EP and finite resources. Check actual media output, simultaneous faults and full capability demand before general deployment. The quiet trial uses an already constructed pager.
+
+### What should be done in the future
+
+- Investigate broad native-page utilization and relocation behavior in a separate study. Leave the ordinary desktop image unchanged.
+
+### Code review instructions
+
+- Follow design-doc/02 and run python3 -B scripts/08-verify.py. Confirm images exist next to the ticket and in the vault. Compare the two published bodies after normalizing relative image locations. docmgr doctor --ticket GENODE-056 reported All checks passed.
+
+### Technical details
+
+- The source revision for this experiment is 7f7105d on sculpt-source. Both repetitions reuse identical image hashes. The raw databases and QEMU images remain in ignored local storage. The two unrelated untracked files in the November vault directory were left untouched.

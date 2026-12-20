@@ -14,7 +14,14 @@ for run in sys.argv[1:]:
     if run.startswith('paged56'):
         assert not controls
         counts={}
-        for child,line in db.execute("""SELECT component,line FROM events WHERE line LIKE '%] PAGER56 %'"""):
+        end,=db.execute("SELECT max(id) FROM events").fetchone()
+        last_checkpoint,=db.execute("SELECT max(end_us) FROM fleet_samples").fetchone()
+        for eid,us,child,line in db.execute("""SELECT id,us,component,line FROM events WHERE line LIKE '%] PAGER56 %'"""):
+            # A forced monitor quit can cut off the final serial line. Never
+            # count a fragment or accept one inside the measurement interval.
+            if eid==end and us>last_checkpoint and 'handler_ticks=' not in line:
+                print("Unobserved terminal fragment", eid, line)
+                continue
             assert re.search(r'pages=1009 reads=0 writes=0 bytes=0 handler_ticks=0$',line),line
             counts[child]=counts.get(child,0)+1
         # Atlas uses this ELF but has no Fleet heap timer. Its sole record

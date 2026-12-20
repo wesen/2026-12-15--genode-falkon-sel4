@@ -27,3 +27,16 @@ for run in ['probe56','quiet56']:
            for k,v in re.findall(r'(\w+)=(\d+)',s)}
         send('cost',core=run,mode=kind,**{k:round(d[k+'_ticks']/khz,6) for k in ['setup','edge','fill','repeat']})
 (out/'pairs.ndjson').write_text('\n'.join(rows)+'\n')
+# Separate summary of both orders. Keep it independent of the control run.
+boot=[]
+for run in ['eager56','paged56','paged56r','eager56r']:
+    phases=check(run)
+    context,=[r['data'] for r in map(json.loads,(out/(run+'.ndjson')).read_text().splitlines()) if r['type']=='page.host']
+    full=phases['full']
+    first=[phases['first'][k] for k in full]
+    data=dict(trial=run,charge=sum(r['pd'] for r in full.values()),
+              firstCleared=sum(r['cleared'] for r in first),
+              frontMs=round(sum(r['clear_ms'] for r in first),3),
+              waitSeconds=context['runqueue_s'],minor=context['minor'],kvm=context['pf_taken'])
+    boot.append(json.dumps(dict(run="recheck56",type="paging.boot",data=data),separators=(',',':')))
+(out/'boots.ndjson').write_text('\n'.join(boot)+'\n')

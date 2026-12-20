@@ -4,7 +4,9 @@ set -euo pipefail
 here=$(dirname "$(realpath "$0")")
 out=$(realpath "$here/../sources/local")
 replay=$(realpath "$here"/../../GENODE-049--*/scripts/01-replay.py)
-for trial in paged56 eager56;do
+if [[ $# == 0 ]];then set -- paged56 eager56; fi
+for trial do
+    [[ "$trial" == paged56 || "$trial" == eager56 ]]
     name=${trial}r
     sha256sum "$out/$trial.img"
     python3 -B "$replay" "$name" "$out/$trial.img" --hold-stop

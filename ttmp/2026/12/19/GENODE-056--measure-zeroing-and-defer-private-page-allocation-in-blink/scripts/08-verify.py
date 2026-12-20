@@ -46,5 +46,5 @@ def check(trial):
     return stages
 
 if __name__=='__main__':
-    for run in sys.argv[1:] or ['eager56','probe56','paged56']:
+    for run in sys.argv[1:] or ['eager56','probe56','paged56','paged56r','eager56r']:
         check(run)

@@ -5,6 +5,7 @@ const match=tap.type('paging.match',{doc:'GENODE-056. A pair of observations for
  eagerMs:ms,pagedMs:ms,eagerInit:ms,pagedInit:ms}})
 const costs=tap.type('paging.cost',{doc:'17-page guest control. Time in milliseconds for four successive phases.',fields:{
  core:'string',mode:'string',setup:ms,edge:ms,fill:ms,repeat:ms}})
+const boot=tap.type('paging.boot',{doc:'Order check, sum of six application windows. Host counters cover the entire VM during the run from Relay to full.',fields:{trial:'string',charge:B,firstCleared:B,frontMs:ms,waitSeconds:'number',minor:'int',kvm:'int'}})
 const phase=param.select('stage',['first','full','held','repeat'],{default:'full'})
 const paired=tap.events(match).run('tables56')
 const windows=paired.where((e,p)=>e.data.stage.eq(p.stage))
@@ -20,5 +21,7 @@ dash('first-touch').title('Sculpt · The cost of a first touch').group('Genode')
  ui.md('Fixed observations below. The core timer includes temporary mappings, zero stores, unmapping and scheduling waits. The frame interval includes serial tracing. These runs measure elapsed work and cannot establish a speedup.').title('03   Before the first frame').span(3),
  ui.table(start.select(e=>({view:e.data.child,clear_eager_ms:e.data.eagerMs,clear_paged_ms:e.data.pagedMs,frame_eager_ms:e.data.eagerInit,frame_paged_ms:e.data.pagedInit})).order('clear_eager_ms','desc')).title('Startup intervals · milliseconds').span(3).id('times'),
  ui.md('**probe56** logs every grant. **quiet56** uses the normal core. After setup the test touches both ends of an anonymous range, fills the remaining 15 pages and rereads all 17. Each phase has a separate timer. The lazy case reuses an existing pager thread.').title('04   What happens on a busy range?').span(3),
- ui.table(tap.events(costs).run('tables56').select(e=>({core:e.data.core,mode:e.data.mode,setup_ms:e.data.setup,edge_ms:e.data.edge,fill_ms:e.data.fill,reread_ms:e.data.repeat}))).title('Controlled anonymous range · milliseconds').span(3).id('cost')
+ ui.table(tap.events(costs).run('tables56').select(e=>({core:e.data.core,mode:e.data.mode,setup_ms:e.data.setup,edge_ms:e.data.edge,fill_ms:e.data.fill,reread_ms:e.data.repeat}))).title('Controlled anonymous range · milliseconds').span(3).id('cost'),
+ ui.md('The second pair ran in reverse order on the same images with fresh overlays. **Charge** is the full desktop window total. Cleared bytes and elapsed milliseconds sum the six windows up to their own first presentations. Host delay, minor faults and KVM faults cover the VM from Relay launch to the full desktop. Host delay includes all QEMU threads.').title('05   Repeating the measurement').span(3),
+ ui.table(tap.events(boot).run('recheck56').select(e=>({trial:e.data.trial,charge:e.data.charge,cleared:e.data.firstCleared,clear_ms:e.data.frontMs,wait_s:e.data.waitSeconds,minor:e.data.minor,KVM:e.data.kvm}))).unit('charge','B').unit('cleared','B').title('Run order · eager, paged, paged56r, eager56r').span(3).id('boots')
 ).cols(3)).register()
