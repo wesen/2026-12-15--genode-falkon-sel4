@@ -131,3 +131,57 @@ The native PD extension is available only in the instrumented PC core. I used on
 ### Technical details
 
 - F7 reads, F8 reads and clears, F9 toggles periodic summaries and F10 selects a cadence of four or sixteen 250 ms pulses. The normal build omits these controls.
+
+## Step 3: Factor the sparse service and check the measurement offline
+
+I kept the policy experiment on the ordinary base-hw kernel. Its controlled writes provide a check independent of the optional hardware observer.
+
+### Prompt Context
+
+**User prompts** — See Step 1.
+
+**Assistant interpretation** — Measure the observer and implement broader demand allocation.
+
+**Inferred user intent** — Make the precision and cost of the measurements inspectable alongside the policy tests.
+
+**Commit (code)** — genode-sculpt `219e169` and `4783776`, lab pin `4ea7ec7`
+
+### What I did
+
+- Moved managed ranges to `services/include/sparse_memory.h`, added shared-zero reads, protected templates, bounded runs of adjacent writes and explicit complete-unit discard. Replayed `sparse57` with the ordinary kernel and reran the same activity executable as `skip57` after coalescing absent descriptors.
+
+### Why
+
+- A source dataspace can be retained unchanged while a writable alias is substituted in exactly one subregion. Releasing partial units could affect a live neighbor, so that operation is declined.
+
+### What worked
+
+- Both alias controls observed zero private bytes on the reads, 8192 after writes and 4096 after a release and a read. Six faults supplied the same 17 written pages as seventeen single faults. Median summary latency over twelve non-detail samples moved from 49.3418 to 5.6267 ms.
+
+### What didn't work
+
+- `04-sparse.sh sparse57` initially reported `reference to Service is ambiguous`. I qualified Sparse_memory::Service. The singleton template also elicited an array bounds warning about the consecutive run loop, so the final source makes the pages>1 condition explicit. The build for the next ticket exercises the revised header. Slop warned that pages57 was never started. The 231 records carry an explicit run name. The resulting board check returned five populated panels.
+
+### What I learned
+
+- The interval sample of Relay had 4,850 accessed translations. Its raw per-cell counts and anonymous subranges reconcile independently to the summaries. The mode without automatic calls emitted zero AD records.
+
+### What was tricky to build
+
+- There are two Tasks instances. SQLite joins select the last launch of the same component before each log record. Host CPU seconds vary with scheduling and the recording interval.
+
+### What warrants a second pair of eyes
+
+- Review cleanup after a failed grant. The prototype assumes adequate provisioned quota and reports the error on the pager thread. It cannot yet resolve a suspended client after resource exhaustion.
+
+### What should be done in the future
+
+- Classify the allocator request before the Genode port widens its access mask. GENODE-059 owns that experiment.
+
+### Code review instructions
+
+- Run `python3 -B scripts/08-verify.py` in this ticket and compare `controls.txt` with `table_pages.h`. Inspect `06-board.js` with each phase. All nine panels rendered including 96 heat cells in each phase.
+
+### Technical details
+
+- The first core is built at 44ea82e. Preserve its image as initial.img before rebuilding at 4783776. Use the access57 executable on both cores. The app-specific map is local. Raw logs stay in the GENODE-010 recorder and GENODE-049 working directory.
