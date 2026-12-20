@@ -34,7 +34,11 @@ def digest(data):
 
 def variant(mode, work, case=None):
     if case:
-        return with_document(document(case).encode(), work)
+        data = document(case)
+        if args.script_free:
+            data = data.replace('<script>0</script>', '')
+            assert '<script>' not in data
+        return with_document(data.encode(), work)
     if mode in 'AB':
         return base, None
     script = sp.check_output([studio.parent / 'node_modules/.bin/esbuild', here / '01-document.ts',
@@ -49,6 +53,12 @@ def with_document(content, work):
 
 
 def with_files(files, work):
+    image, _ = replace_files({f'raw/{app}/local/index.html': path for app, path in files.items()}, work)
+    hashes = {app: digest(path.read_bytes()) for app, path in files.items()}
+    return image, hashes['fleet'] if len(hashes) == 1 and 'fleet' in hashes else hashes
+
+
+def replace_files(files, work):
     # GENODE-060 derives its output path from the script's location. Relocate that
     # helper to keep the original image and other experiments untouched.
     dest = work / 'sources/local'
@@ -61,10 +71,31 @@ def with_files(files, work):
     stop = original.index('    debugfs -w -R "rm ', start)
     tool.write_text((original[:start] + original[stop:]).replace(
         'e2fsck -fn "$work/volume" >/dev/null 2>&1', 'e2fsck -fn "$work/volume"'))
-    replacements = [f'raw/{app}/local/index.html={path}' for app, path in files.items()]
+    replacements = [f'{name}={path}' for name, path in files.items()]
     sp.run(['bash', tool, base, 'subset', *replacements], check=True)
-    hashes = {app: digest(path.read_bytes()) for app, path in files.items()}
-    return dest / 'subset.img', hashes['fleet'] if len(hashes) == 1 and 'fleet' in hashes else hashes
+    return dest / 'subset.img', {name: digest(path.read_bytes()) for name, path in files.items()}
+
+
+def prepare_series(args, work):
+    files = {}
+    if args.window:
+        window = local / args.window
+        files['bin/x86_64/blink_window/local/blink_window'] = window / 'blink_window'
+        for name in ['blink_resources.pak', 'blink_strings_en-US.pak', 'icudtl.dat']:
+            files['raw/blink_window/local/' + name] = window / name
+    if args.probe_libc:
+        files['raw/fleet/local/worker_libc.lib.so'] = local / 'probe_libc/worker_libc.lib.so'
+    if args.vera:
+        config = 'raw/fleet/local/notes.config'
+        part = sp.check_output(['sgdisk', '-i', '3', base], text=True)
+        start = int(re.search(r'First sector: (\d+)', part)[1])
+        src = sp.check_output(['debugfs', '-R', 'cat /depot/lab/' + config,
+                               f'{base}?offset={512 * start}'], text=True)
+        src, n = re.subn(r'(?m)^    \+ rom (?:Inter|Lato|DejaVu).*\n', '', src)
+        assert n == 7 and 'Vera.ttf' in src and 'VeraMono.ttf' in src
+        files[config] = work / 'notes.config'
+        files[config].write_text(src)
+    return replace_files(files, work) if files else (base, {})
 
 
 def trial(tag, pkg, zoom, case=None, views=None):
@@ -128,7 +159,7 @@ def trial(tag, pkg, zoom, case=None, views=None):
             op(op='install', package=package)
             op(op='start', id='tasks')
             wait('worker', lambda: op(op='inspect', id='tasks')['state'] == 'ready')
-            if case == 'noscript':
+            if case == 'noscript' and not args.script_free:
                 wait('context failure', lambda: 'local document: renderer startup' in log())
                 assert 'Blink document did not create a script context' in log()
                 return
@@ -168,23 +199,41 @@ if __name__ == '__main__':
     cli.add_argument('--zoom', action='store_true')
     cli.add_argument('--views', action='store_true', help='one or more Atlas cases')
     cli.add_argument('--static', action='store_true', help='case names in documents.py')
+    cli.add_argument('--series', help='new evidence subdirectory under sources/local')
+    cli.add_argument('--window', help='build directory from 09-build.sh under sources/local')
+    cli.add_argument('--probe-libc', action='store_true', help='use the counters built by 10-libc.py')
+    cli.add_argument('--vera', action='store_true', help='expose only the two Vera fonts to the app')
+    cli.add_argument('--script-free', action='store_true', help='exercise a renderer that accepts static HTML')
     cli.add_argument('cases', nargs='+')
     args = cli.parse_args()
-    for tag in args.cases:
-        if args.views:
-            kind = tag.rstrip('0123456789')
-            if kind not in multiview.MODES:
-                raise SystemExit('unknown view case')
-            trial('V' + tag, pkg, False, views=kind)
-            continue
-        if args.static:
-            if tag == 'noscript':
-                trial('Sempty', pkg, False, tag)
+    if args.script_free and not args.static:
+        cli.error('--script-free requires --static')
+    if not args.series and (args.window or args.probe_libc or args.vera or args.script_free):
+        cli.error('experimental runs require a new --series')
+    with tempfile.TemporaryDirectory(dir=local) as scratch:
+        if args.series:
+            if not re.fullmatch('[A-Za-z0-9_-]+', args.series):
+                cli.error('expected a simple series name')
+            series = local / args.series
+            series.mkdir()
+            base, overrides = prepare_series(args, Path(scratch))
+            local = series
+            (series / 'series.json').write_text(json.dumps(dict(options=vars(args), files=overrides), indent=2) + '\n')
+        for tag in args.cases:
+            if args.views:
+                kind = tag.rstrip('0123456789')
+                if kind not in multiview.MODES:
+                    raise SystemExit('unknown view case')
+                trial('V' + tag, pkg, False, views=kind)
                 continue
-            if tag not in CASES:
-                raise SystemExit('unknown static document')
-            trial('H' + tag, pkg, False, tag)
-            continue
-        if not re.fullmatch('[ABCD][0-9]+', tag):
-            raise SystemExit('expected a case letter followed by a run number')
-        trial(tag, pkg, args.zoom)
+            if args.static:
+                if tag == 'noscript':
+                    trial('Sempty', pkg, False, tag)
+                    continue
+                if tag not in CASES:
+                    raise SystemExit('unknown static document')
+                trial('H' + tag, pkg, False, tag)
+                continue
+            if not re.fullmatch('[ABCD][0-9]+', tag):
+                raise SystemExit('expected a case letter followed by a run number')
+            trial(tag, pkg, args.zoom)

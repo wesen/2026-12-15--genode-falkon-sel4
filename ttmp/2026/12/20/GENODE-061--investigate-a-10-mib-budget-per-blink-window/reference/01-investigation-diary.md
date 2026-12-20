@@ -364,3 +364,63 @@ I kept workers separate in the results. The shared cards contain repeated static
 ### Technical details
 
 - The first draft and private revision notes are in ignored sources/local. Seven file relations were added. `remarquee upload bundle` acknowledged `OK: uploaded GENODE-061 - HTML CSS and multiple views.pdf -> /ai/2026/12/20/GENODE-061`. Markdown SHA-256 is `d44f55ad51b268da63cf9795ea3f2f0d80809b0f11b82beba14d4c207d374dcb`. All test guests exited. The Fleet lock was available, no disposable disks remained, and 143 GiB was free.
+
+## Step 7: Reopen the study and build at the boundaries of the renderer
+
+The earlier 21.29 MiB floor includes Blink, a main-world script context and the enlarged raster. It does not measure initial process creation. I reopened the ticket to find the first charge at each boundary and to try lower-cost configurations with a real display.
+
+I kept the retained image and the developer checkout intact. The pinned detached worktree owns the build tree, the ticket owns scripts and serial evidence, and the existing distcc setup on uu handles cross-compilation.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> so is there no way to reduce the initial ram allocations a new process does? wy is it so much?
+
+> feel free to instrument blink itself if that provides betterinformation, btw.
+
+**Assistant interpretation** — Measure the allocations that occur even without application behavior. Include stages inside Blink and test changes that could reduce the fixed costs.
+
+**Inferred user intent** — Understand how far an independent renderer can move toward 10 MiB and which costs are specific to this implementation.
+
+**Commit (code)** — This entry accompanies the isolated-build driver and experimental image harness. The previous comparison ended at `25097aa`.
+
+### What I did
+
+- Verified the local CPU affinity list 0–7, 143 GiB free, a writable KVM device outside the filesystem sandbox, a free Fleet lock, the existing staged compiler and 32 logical CPUs on uu. Reopened GENODE-061 with tasks kz9i and 7gdk. Created `scripts/09-build.sh` and extended `scripts/02-run.py` to record image substitutions with digests, including resource packs, renderer, slab library and font variants.
+
+### Why
+
+- The old archives are thin. Their members were reclaimed, so trying to inspect a retained archive alone returns “No such file or directory”. Rebuilding the same source in a private checkout permits real renderer changes while the launcher continues to use its established image.
+
+### What worked
+
+- After correcting the ticket path, GN generated 19,231 targets. The distcc smoke test printed `probe objects match`, and Ninja planned 21,193 steps including resources. The first two-font run passed file readback and e2fsck, started Tasks and reported 21,796 KiB used against 21,804 KiB in the earlier blank control.
+
+### What didn't work
+
+- The first attempt stopped at `realpath: .../../../../19/GENODE-060--*/scripts: No such file or directory`. The driver starts at the ticket root, one level above scripts. I changed it to `../../19` and confirmed that it resolved before starting again.
+
+### What I learned
+
+- The blank control still contains `<script>0</script>`. The production `InstallPage` requires an API binding, so an empty document without a script needs a distinct experiment. Missing fonts can also change pixel output. Compare pixels for controls with text.
+
+### What was tricky to build
+
+- The pack IDs depend on the build. Keep the binary and its resource files together. Multiple substitutions must be made on the disposable copy of the source partition. Reuse GENODE-060’s readback and e2fsck checks.
+
+### What warrants a second pair of eyes
+
+- Check `git worktree list`, the commit pin and the commands in the build driver. All work on the other machine uses the existing SSH distcc dispatch. No compiler cache was assumed.
+
+### What should be done in the future
+
+- Capture the libc entry, the Genode host and Blink stages. Test live application behavior as well as the empty case. Continue separating used RAM from quota transferred to the GUI service.
+
+### Code review instructions
+
+- Review the extended image harness and `09-build.sh`. Compare `sources/local/vera/Hempty/static.report` with `sources/static.json`. The new case removes Lato, DejaVu and Inter entries from the application VFS and leaves Vera Sans and Vera Mono.
+
+### Technical details
+
+- From the prepared tree, the tmux build runs `nice -n 5 taskset -c 0-4 bash $scripts/09-build.sh` with arguments `prepare`, `compile` and `link stock61` in order. The first QEMU series uses `python3 -B -u $scripts/02-run.py --series vera --vera --static empty plain grid`. The hashes, reports, serial and PNG are under the named series directory. The probe uses two vCPUs and the same 12,288 MiB memfd configuration as the earlier trials.

@@ -1,7 +1,7 @@
 ---
 Title: Investigate a 10 MiB budget per Blink window
 Ticket: GENODE-061
-Status: complete
+Status: active
 Topics:
     - genode
 DocType: index
@@ -9,8 +9,8 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: "Cost of one independent Tasks window, HTML and CSS complexity, and growth through six GUI views."
-LastUpdated: 2026-12-20T14:57:09.282693251-05:00
+Summary: Cost of one independent Tasks window, HTML and CSS complexity, and growth through six GUI views.
+LastUpdated: 2026-12-20T15:05:40.145048838-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -25,6 +25,7 @@ The follow-up measured one Blink document presenting six Genode views. It used 3
 
 - [Analysis and implementation guide](design-doc/01-how-close-can-an-independent-blink-window-get-to-10-mib.md)
 - [HTML, CSS and simultaneous views](design-doc/02-how-memory-grows-with-html-css-and-simultaneous-genode-views.md)
+- [Startup and first paint](design-doc/03-where-the-first-blink-window-spends-ram-and-how-to-reduce-it.md)
 - [Growth measurements](sources/growth.txt) and [six-panel screenshot](sources/screenshots/shared-4.png)
 - [Investigation diary](reference/01-investigation-diary.md)
 - [Experiments](scripts/) and [evidence](sources/)
@@ -36,7 +37,7 @@ The follow-up measured one Blink document presenting six Genode views. It used 3
 
 ## Status
 
-Current status: **complete**
+Current status: **active**
 
 ## Topics
 
