@@ -19,3 +19,7 @@ Completed the 10 MiB feasibility study with ten measured boots, a reviewed imple
 ## 2026-12-20
 
 Added follow-up HTML, CSS and multi-view work. Strictly script-free HTML fails InstallPage. Eight HTML probes include the failed control plus seven fixed-size renders.
+
+## 2026-12-20
+
+Measured 0, 1, 2, 4 and 6 panels. One shared document used 30.97 MiB at six, versus 155.03 MiB with six separately rendered identical cards including the test shell. Updated documentation, diary, replay checks and screenshots. Uploaded GENODE-061 - HTML CSS and multiple views.pdf alongside the original guide.

@@ -1,0 +1,2134 @@
+{
+  "shared": {
+    "id": "Vshared1",
+    "html_override": {
+      "desktop_shell": "ad2785db5e6f9bf3100171dfe768057d2d6ee1694126c194cd8fecfcd8b86db7"
+    },
+    "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+    "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b",
+    "events": [
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=1 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=1 n=1 layers=1",
+      "DESK frame=2 registry=1 focus=0 layers=1",
+      "DESK JS M61 scene step=2 n=2 layers=2",
+      "DESK frame=3 registry=1 focus=0 layers=2",
+      "DESK JS M61 scene step=3 n=4 layers=4",
+      "DESK frame=4 registry=1 focus=0 layers=4",
+      "DESK JS M61 scene step=4 n=6 layers=6",
+      "DESK frame=5 registry=1 focus=0 layers=6",
+      "DESK JS M61 scene step=5 n=1 layers=1",
+      "DESK frame=6 registry=1 focus=0 layers=1",
+      "DESK JS M61 scene step=6 n=0 layers=0",
+      "DESK frame=7 registry=1 focus=0 layers=0"
+    ],
+    "stages": [
+      {
+        "step": 0,
+        "count": 0,
+        "layers": 0,
+        "samples": [
+          [
+            0,
+            8863744,
+            26,
+            655360,
+            38,
+            405504,
+            14
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "8309aafe8092292b354b01d0992bbe91e04791cb06497b5cb4f1295ba14be84e",
+        "screen": "d931ef33451b65de6906c6710003acc66cb7b417f70a4a3a35a422e15e8e9f89",
+        "tiles": []
+      },
+      {
+        "step": 1,
+        "count": 1,
+        "layers": 1,
+        "samples": [
+          [
+            1,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "951cca3cae4d663fb9d2a976fea3f27a98ef2d688ba466cc5d0a674bf9532da3",
+        "screen": "d43c1d984e257e6c38951eebbd2953ac63a8fced73e17230df52d74e1ca2a957",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 2,
+        "count": 2,
+        "layers": 2,
+        "samples": [
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "9cf16be4f04377b4cd7441a5c35adba9a5f553f5fb77e566c856d9864dda5736",
+        "screen": "26507fc7de0780b5c667d76b8f553d850d70ebae9ec7cf1d8bf7897c3f9c8758",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 3,
+        "count": 4,
+        "layers": 4,
+        "samples": [
+          [
+            3,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "2a17683ff8b465457eeb252effb02732e88f2ae3c4aca80f2596a1e9b2164083",
+        "screen": "46607a8ec8eae5572045a5a1103f1ac119fce11d4580ba9e0ce5a3592d30bb70",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 4,
+        "count": 6,
+        "layers": 6,
+        "samples": [
+          [
+            4,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "07aaa9c0b207d43edf31ec9204f7ad77d8770adef268f5a397bd8c3f8449e53b",
+        "screen": "ba1c41b580f82b4534102f7bf88997a24ab7e8f2ff024dfa1c02d8da62d25000",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "f950358df2f0e6a8c35b95c62e68262f63306accf0243ef14d078100bdd58e40",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 5,
+        "count": 1,
+        "layers": 1,
+        "samples": [
+          [
+            5,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "951cca3cae4d663fb9d2a976fea3f27a98ef2d688ba466cc5d0a674bf9532da3",
+        "screen": "d43c1d984e257e6c38951eebbd2953ac63a8fced73e17230df52d74e1ca2a957",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 6,
+        "count": 0,
+        "layers": 0,
+        "samples": [
+          [
+            6,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            6,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            6,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            6,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            6,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "1fff38cd1d52d6e1afd5f16f4b5a1257c75510eab86028a7fd45e19150cb93c4",
+        "screen": "d931ef33451b65de6906c6710003acc66cb7b417f70a4a3a35a422e15e8e9f89",
+        "tiles": []
+      }
+    ]
+  },
+  "flat": {
+    "id": "Vflat1",
+    "html_override": {
+      "desktop_shell": "354fa585ab132f9f588b4ef736fd0bdf8a1b6801379b37f9ccae1ae53b13c432"
+    },
+    "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+    "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b",
+    "events": [
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=1 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=1 n=1 layers=0",
+      "DESK frame=2 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=2 n=2 layers=0",
+      "DESK frame=3 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=3 n=4 layers=0",
+      "DESK frame=4 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=4 n=6 layers=0",
+      "DESK frame=5 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=5 n=1 layers=0",
+      "DESK frame=6 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=6 n=0 layers=0",
+      "DESK frame=7 registry=1 focus=0 layers=0"
+    ],
+    "stages": [
+      {
+        "step": 0,
+        "count": 0,
+        "layers": 0,
+        "samples": [
+          [
+            0,
+            9080832,
+            31,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "6cd2432caf5d6b61b612ec92928e22c98348d9a4c996ffa591d2b1177ad5fb80",
+        "screen": "d931ef33451b65de6906c6710003acc66cb7b417f70a4a3a35a422e15e8e9f89",
+        "tiles": []
+      },
+      {
+        "step": 1,
+        "count": 1,
+        "layers": 0,
+        "samples": [
+          [
+            1,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            1,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "951cca3cae4d663fb9d2a976fea3f27a98ef2d688ba466cc5d0a674bf9532da3",
+        "screen": "d43c1d984e257e6c38951eebbd2953ac63a8fced73e17230df52d74e1ca2a957",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 2,
+        "count": 2,
+        "layers": 0,
+        "samples": [
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            2,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "9cf16be4f04377b4cd7441a5c35adba9a5f553f5fb77e566c856d9864dda5736",
+        "screen": "26507fc7de0780b5c667d76b8f553d850d70ebae9ec7cf1d8bf7897c3f9c8758",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 3,
+        "count": 4,
+        "layers": 0,
+        "samples": [
+          [
+            3,
+            28520448,
+            118,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            3,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "2a17683ff8b465457eeb252effb02732e88f2ae3c4aca80f2596a1e9b2164083",
+        "screen": "46607a8ec8eae5572045a5a1103f1ac119fce11d4580ba9e0ce5a3592d30bb70",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 4,
+        "count": 6,
+        "layers": 0,
+        "samples": [
+          [
+            4,
+            30228480,
+            123,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            4,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "07aaa9c0b207d43edf31ec9204f7ad77d8770adef268f5a397bd8c3f8449e53b",
+        "screen": "ba1c41b580f82b4534102f7bf88997a24ab7e8f2ff024dfa1c02d8da62d25000",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "f950358df2f0e6a8c35b95c62e68262f63306accf0243ef14d078100bdd58e40",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 5,
+        "count": 1,
+        "layers": 0,
+        "samples": [
+          [
+            5,
+            32473088,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            5,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "951cca3cae4d663fb9d2a976fea3f27a98ef2d688ba466cc5d0a674bf9532da3",
+        "screen": "d43c1d984e257e6c38951eebbd2953ac63a8fced73e17230df52d74e1ca2a957",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 6,
+        "count": 0,
+        "layers": 0,
+        "samples": [
+          [
+            6,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            6,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            6,
+            32477184,
+            131,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "4a7cfcd298265cb28f41c4954cf6b71520bc99dbab2f8cb2cfd235219c43407f",
+        "screen": "d931ef33451b65de6906c6710003acc66cb7b417f70a4a3a35a422e15e8e9f89",
+        "tiles": []
+      }
+    ]
+  },
+  "split": {
+    "id": "Vsplit1",
+    "html_override": {
+      "desktop_shell": "f266a03ac8721288b5df85bc4553d47e30eb118650f2c97b9aa3e6e9c7d76e61",
+      "fleet": "f9b258f702703a0c260e2e4317dc3b21db4a4a19b70995e572e4127ade89dc86"
+    },
+    "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+    "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b",
+    "events": [
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=1 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=2 registry=2 focus=0 layers=0",
+      "DESK JS M61 scene step=0 n=1 layers=0",
+      "DESK frame=3 registry=3 focus=0 layers=0",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=1 layers=1",
+      "DESK mounted fleet/tasks id=2",
+      "DESK frame=4 registry=4 focus=0 layers=1",
+      "DESK JS M61 scene step=0 n=1 layers=1",
+      "DESK frame=5 registry=5 focus=0 layers=1",
+      "DESK JS M61 scene step=0 n=2 layers=1",
+      "DESK frame=6 registry=6 focus=0 layers=1",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=2 layers=2",
+      "DESK mounted fleet/task1 id=3",
+      "DESK frame=7 registry=7 focus=0 layers=2",
+      "DESK JS M61 scene step=0 n=2 layers=2",
+      "DESK frame=8 registry=8 focus=0 layers=2",
+      "DESK JS M61 scene step=0 n=3 layers=2",
+      "DESK frame=9 registry=9 focus=0 layers=2",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=3 layers=3",
+      "DESK mounted fleet/task2 id=4",
+      "DESK frame=10 registry=10 focus=0 layers=3",
+      "DESK JS M61 scene step=0 n=3 layers=3",
+      "DESK frame=11 registry=11 focus=0 layers=3",
+      "DESK JS M61 scene step=0 n=4 layers=3",
+      "DESK frame=12 registry=12 focus=0 layers=3",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=4 layers=4",
+      "DESK mounted fleet/task3 id=5",
+      "DESK frame=13 registry=13 focus=0 layers=4",
+      "DESK JS M61 scene step=0 n=4 layers=4",
+      "DESK frame=14 registry=14 focus=0 layers=4",
+      "DESK JS M61 scene step=0 n=5 layers=4",
+      "DESK frame=15 registry=15 focus=0 layers=4",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=5 layers=5",
+      "DESK mounted fleet/task4 id=6",
+      "DESK frame=16 registry=16 focus=0 layers=5",
+      "DESK JS M61 scene step=0 n=5 layers=5",
+      "DESK frame=17 registry=17 focus=0 layers=5",
+      "DESK JS M61 scene step=0 n=6 layers=5",
+      "DESK frame=18 registry=18 focus=0 layers=5",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=6 layers=6",
+      "DESK mounted fleet/task5 id=7",
+      "DESK frame=19 registry=19 focus=0 layers=6"
+    ],
+    "stages": [
+      {
+        "step": 0,
+        "count": 0,
+        "layers": 0,
+        "samples": [
+          [
+            0,
+            9080832,
+            31,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "a426e895aaad7759c26d5e7e5897bd27ef39681a3fbc3bc2826c9fed8e40edda",
+        "screen": "d931ef33451b65de6906c6710003acc66cb7b417f70a4a3a35a422e15e8e9f89",
+        "tiles": []
+      },
+      {
+        "step": 1,
+        "count": 1,
+        "layers": 1,
+        "samples": [
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            638976,
+            36
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ]
+        ],
+        "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "951cca3cae4d663fb9d2a976fea3f27a98ef2d688ba466cc5d0a674bf9532da3",
+        "screen": "d43c1d984e257e6c38951eebbd2953ac63a8fced73e17230df52d74e1ca2a957",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 2,
+        "count": 2,
+        "layers": 2,
+        "samples": [
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ]
+        ],
+        "report": "state\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "9cf16be4f04377b4cd7441a5c35adba9a5f553f5fb77e566c856d9864dda5736",
+        "screen": "26507fc7de0780b5c667d76b8f553d850d70ebae9ec7cf1d8bf7897c3f9c8758",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 3,
+        "count": 4,
+        "layers": 4,
+        "samples": [
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            995328,
+            66
+          ],
+          [
+            0,
+            31027200,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31027200,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31027200,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ]
+        ],
+        "report": "state\n+ child task3_ui | binary: blink_window | version: 4 | id: 8\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child task3 | binary: js_service | version: 4 | id: 7\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task2_ui | binary: blink_window | version: 3 | id: 6\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child task2 | binary: js_service | version: 3 | id: 5\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "2a17683ff8b465457eeb252effb02732e88f2ae3c4aca80f2596a1e9b2164083",
+        "screen": "46607a8ec8eae5572045a5a1103f1ac119fce11d4580ba9e0ce5a3592d30bb70",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      },
+      {
+        "step": 4,
+        "count": 6,
+        "layers": 6,
+        "samples": [
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1486848,
+            101
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ]
+        ],
+        "report": "state\n+ child task5_ui | binary: blink_window | version: 6 | id: 12\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child task5 | binary: js_service | version: 6 | id: 11\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task4_ui | binary: blink_window | version: 5 | id: 10\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child task4 | binary: js_service | version: 5 | id: 9\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task3_ui | binary: blink_window | version: 4 | id: 8\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child task3 | binary: js_service | version: 4 | id: 7\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task2_ui | binary: blink_window | version: 3 | id: 6\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child task2 | binary: js_service | version: 3 | id: 5\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730602504 | used: 21408K | avail: 708680712\n  + caps | assigned: 2048 | quota: 1375      | used: 125    | avail: 1250\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "07aaa9c0b207d43edf31ec9204f7ad77d8770adef268f5a397bd8c3f8449e53b",
+        "screen": "ba1c41b580f82b4534102f7bf88997a24ab7e8f2ff024dfa1c02d8da62d25000",
+        "tiles": [
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c",
+          "f950358df2f0e6a8c35b95c62e68262f63306accf0243ef14d078100bdd58e40",
+          "ec60f220856142eb0a4f83d89c99efa63e66860045d897f50ea8a0664584389c"
+        ]
+      }
+    ]
+  },
+  "studio": {
+    "id": "Vstudio1",
+    "html_override": {
+      "desktop_shell": "f266a03ac8721288b5df85bc4553d47e30eb118650f2c97b9aa3e6e9c7d76e61"
+    },
+    "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+    "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b",
+    "events": [
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=1 registry=1 focus=0 layers=0",
+      "DESK JS M61 scene step=0 n=0 layers=0",
+      "DESK frame=2 registry=2 focus=0 layers=0",
+      "DESK JS M61 scene step=0 n=1 layers=0",
+      "DESK frame=3 registry=3 focus=0 layers=0",
+      "DESK JS M61 scene step=0 n=1 layers=1",
+      "blink resized 624x524",
+      "DESK mounted fleet/tasks id=2",
+      "DESK frame=4 registry=4 focus=0 layers=1",
+      "blink Studio view tasks instance=1 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=1 layers=1",
+      "DESK frame=5 registry=5 focus=0 layers=1",
+      "DESK JS M61 scene step=0 n=2 layers=1",
+      "DESK frame=6 registry=6 focus=0 layers=1",
+      "DESK JS M61 scene step=0 n=2 layers=2",
+      "blink resized 624x524",
+      "DESK mounted fleet/task1 id=3",
+      "DESK frame=7 registry=7 focus=0 layers=2",
+      "blink Studio view task1 instance=2 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=2 layers=2",
+      "DESK frame=8 registry=8 focus=0 layers=2",
+      "DESK JS M61 scene step=0 n=3 layers=2",
+      "DESK frame=9 registry=9 focus=0 layers=2",
+      "DESK JS M61 scene step=0 n=3 layers=3",
+      "blink resized 624x524",
+      "DESK mounted fleet/task2 id=4",
+      "DESK frame=10 registry=10 focus=0 layers=3",
+      "blink Studio view task2 instance=3 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=3 layers=3",
+      "DESK frame=11 registry=11 focus=0 layers=3",
+      "DESK JS M61 scene step=0 n=4 layers=3",
+      "DESK frame=12 registry=12 focus=0 layers=3",
+      "blink resized 624x524",
+      "DESK JS M61 scene step=0 n=4 layers=4",
+      "DESK mounted fleet/task3 id=5",
+      "DESK frame=13 registry=13 focus=0 layers=4",
+      "blink Studio view task3 instance=4 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=4 layers=4",
+      "DESK frame=14 registry=14 focus=0 layers=4",
+      "DESK JS M61 scene step=0 n=5 layers=4",
+      "DESK frame=15 registry=15 focus=0 layers=4",
+      "DESK JS M61 scene step=0 n=5 layers=5",
+      "blink resized 624x524",
+      "DESK mounted fleet/task4 id=6",
+      "DESK frame=16 registry=16 focus=0 layers=5",
+      "blink Studio view task4 instance=5 version=2 generation=0",
+      "DESK JS M61 scene step=0 n=5 layers=5",
+      "DESK frame=17 registry=17 focus=0 layers=5",
+      "DESK JS M61 scene step=0 n=6 layers=5",
+      "DESK frame=18 registry=18 focus=0 layers=5",
+      "DESK JS M61 scene step=0 n=6 layers=6",
+      "blink resized 624x524",
+      "DESK mounted fleet/task5 id=7",
+      "DESK frame=19 registry=19 focus=0 layers=6",
+      "blink Studio view task5 instance=6 version=2 generation=0"
+    ],
+    "stages": [
+      {
+        "step": 0,
+        "count": 0,
+        "layers": 0,
+        "samples": [
+          [
+            0,
+            9080832,
+            31,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ],
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            540672,
+            29
+          ]
+        ],
+        "png": "07faf78d3929c2a4a18e2bfe2afcffde30457218daa4543ee224ce7604a509ed",
+        "screen": "d931ef33451b65de6906c6710003acc66cb7b417f70a4a3a35a422e15e8e9f89",
+        "tiles": []
+      },
+      {
+        "step": 1,
+        "count": 1,
+        "layers": 1,
+        "samples": [
+          [
+            0,
+            26939392,
+            112,
+            655360,
+            38,
+            638976,
+            36
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ],
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            708608,
+            43
+          ]
+        ],
+        "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730569736 | used: 39124K | avail: 690506760\n  + caps | assigned: 2048 | quota: 1369      | used: 202    | avail: 1167\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "79983d39ce3858b524294bb490101e72f232e47bf45549f26d2769047c125033",
+        "screen": "4b3f498a4b92b8da350148727ac5019876925b020fa055c5b1da5ab6723293fc",
+        "tiles": [
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec"
+        ]
+      },
+      {
+        "step": 2,
+        "count": 2,
+        "layers": 2,
+        "samples": [
+          [
+            0,
+            26939392,
+            112,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ],
+          [
+            0,
+            28774400,
+            117,
+            667648,
+            39,
+            774144,
+            53
+          ]
+        ],
+        "report": "state\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730569736 | used: 39124K | avail: 690506760\n  + caps | assigned: 2048 | quota: 1369      | used: 202    | avail: 1167\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730569736 | used: 39124K | avail: 690506760\n  + caps | assigned: 2048 | quota: 1369      | used: 202    | avail: 1167\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "e31fc1ee6a157dd4e05e7d0cb714a46d4b0609c431159535b7c34c616fe963e0",
+        "screen": "6c64213a5626a29f0f36c8b51ed3ff7042332b1f301e75dedc718cb345c3cec8",
+        "tiles": [
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec"
+        ]
+      },
+      {
+        "step": 3,
+        "count": 4,
+        "layers": 4,
+        "samples": [
+          [
+            0,
+            28917760,
+            118,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31027200,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31027200,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31027200,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ],
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1105920,
+            81
+          ]
+        ],
+        "report": "state\n+ child task3_ui | binary: blink_window | version: 4 | id: 8\n  + ram  | assigned: 704M | quota: 730569736 | used: 39124K | avail: 690506760\n  + caps | assigned: 2048 | quota: 1369      | used: 202    | avail: 1167\n+ child task3 | binary: js_service | version: 4 | id: 7\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task2_ui | binary: blink_window | version: 3 | id: 6\n  + ram  | assigned: 704M | quota: 730569736 | used: 39384K | avail: 690240520\n  + caps | assigned: 2048 | quota: 1369      | used: 203    | avail: 1166\n+ child task2 | binary: js_service | version: 3 | id: 5\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730569736 | used: 39124K | avail: 690506760\n  + caps | assigned: 2048 | quota: 1369      | used: 202    | avail: 1167\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730569736 | used: 37540K | avail: 692128776\n  + caps | assigned: 2048 | quota: 1367      | used: 198    | avail: 1169\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "7d904f6ddcd1e25608d62b6aa3fde1360e3fa611b9e06330ef27dfdc05752c62",
+        "screen": "df49e41ee7f2803b2b80112544e13d68f4fad8f10def8434715e1898b1a73257",
+        "tiles": [
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec"
+        ]
+      },
+      {
+        "step": 4,
+        "count": 6,
+        "layers": 6,
+        "samples": [
+          [
+            0,
+            31031296,
+            126,
+            704512,
+            42,
+            1196032,
+            93
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ],
+          [
+            0,
+            31031296,
+            126,
+            716800,
+            43,
+            1527808,
+            105
+          ]
+        ],
+        "report": "state\n+ child task5_ui | binary: blink_window | version: 6 | id: 12\n  + ram  | assigned: 704M | quota: 730569736 | used: 39124K | avail: 690506760\n  + caps | assigned: 2048 | quota: 1369      | used: 202    | avail: 1167\n+ child task5 | binary: js_service | version: 6 | id: 11\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task4_ui | binary: blink_window | version: 5 | id: 10\n  + ram  | assigned: 704M | quota: 730569736 | used: 39124K | avail: 690506760\n  + caps | assigned: 2048 | quota: 1369      | used: 202    | avail: 1167\n+ child task4 | binary: js_service | version: 5 | id: 9\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task3_ui | binary: blink_window | version: 4 | id: 8\n  + ram  | assigned: 704M | quota: 730569736 | used: 39124K | avail: 690506760\n  + caps | assigned: 2048 | quota: 1369      | used: 202    | avail: 1167\n+ child task3 | binary: js_service | version: 4 | id: 7\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task2_ui | binary: blink_window | version: 3 | id: 6\n  + ram  | assigned: 704M | quota: 730569736 | used: 39384K | avail: 690240520\n  + caps | assigned: 2048 | quota: 1369      | used: 203    | avail: 1166\n+ child task2 | binary: js_service | version: 3 | id: 5\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child task1_ui | binary: blink_window | version: 2 | id: 4\n  + ram  | assigned: 704M | quota: 730569736 | used: 38052K | avail: 691604488\n  + caps | assigned: 2048 | quota: 1367      | used: 200    | avail: 1167\n+ child task1 | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 730569736 | used: 37540K | avail: 692128776\n  + caps | assigned: 2048 | quota: 1367      | used: 198    | avail: 1169\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+        "png": "6efd8a4a58fe8226dedf9eb7a2ce7c2fc58efb7c8a7711befdf9b07cb274d442",
+        "screen": "13199bf138c0eb49cfee6a7d60162fcdd2aceb13345a9fac56c9db4f6f2f66fe",
+        "tiles": [
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec",
+          "587e7f36362e4c36a030a6b01a6957e6ab00a9940a55b4cc73e39f4202a88552",
+          "ec7569ff8bebd15e8c5b63c355b5686a872ccbe95058c702738f9ee0ce0da6ec"
+        ]
+      }
+    ]
+  }
+}

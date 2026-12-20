@@ -1,0 +1,50 @@
+case       HTML bytes   UI MiB  caps   first PA MiB
+empty              66   21.293   122          1.500
+plain              77   22.035   123          1.500
+one               260   22.035   123          1.500
+row               840   22.285   125          1.625
+grid            20636   30.156   181          2.500
+rules32         21234   30.156   181          2.500
+rules1024       41030   31.398   194          2.875
+
+shared   RAM in MiB. Shell and external UI children are separate.
+step n  layers   shell caps       wm  views caps  workers   UI-total   UI growth
+   0 0       0  25.691  112    0.625   0.00    0    0.000     25.691      +0.000
+   1 1       1  27.199  118    0.625   0.00    0    0.000     27.199      +1.508
+   2 2       2  27.199  118    0.625   0.00    0    0.000     27.199      +1.508
+   3 4       4  28.828  123    0.625   0.00    0    0.000     28.828      +3.137
+   4 6       6  30.969  131    0.625   0.00    0    0.000     30.969      +5.277
+   5 1       1  30.973  131    0.625   0.00    0    0.000     30.973      +5.281
+   6 0       0  30.973  131    0.625   0.00    0    0.000     30.973      +5.281
+Mean incremental UI charge (1 to 6): 0.7539 MiB per added panel
+
+flat   RAM in MiB. Shell and external UI children are separate.
+step n  layers   shell caps       wm  views caps  workers   UI-total   UI growth
+   0 0       0  25.691  112    0.625   0.00    0    0.000     25.691      +0.000
+   1 1       0  27.199  118    0.625   0.00    0    0.000     27.199      +1.508
+   2 2       0  27.199  118    0.625   0.00    0    0.000     27.199      +1.508
+   3 4       0  28.828  123    0.625   0.00    0    0.000     28.828      +3.137
+   4 6       0  30.969  131    0.625   0.00    0    0.000     30.969      +5.277
+   5 1       0  30.973  131    0.625   0.00    0    0.000     30.973      +5.281
+   6 0       0  30.973  131    0.625   0.00    0    0.000     30.973      +5.281
+Mean incremental UI charge (1 to 6): 0.7539 MiB per added panel
+
+split   RAM in MiB. Shell and external UI children are separate.
+step n  layers   shell caps       wm  views caps  workers   UI-total   UI growth
+   0 0       0  25.691  112    0.625   0.00    0    0.000     25.691      +0.000
+   1 1       1  25.691  112    0.637  20.91  125    5.754     46.598     +20.906
+   2 2       2  27.441  117    0.637  41.81  250   11.508     69.254     +43.562
+   3 4       4  29.594  126    0.672  83.62  500   23.016    113.219     +87.527
+   4 6       6  29.594  126    0.684 125.44  750   34.523    155.031    +129.340
+Mean incremental UI charge (1 to 6): 21.6867 MiB per added panel
+
+studio   RAM in MiB. Shell and external UI children are separate.
+step n  layers   shell caps       wm  views caps  workers   UI-total   UI growth
+   0 0       0  25.691  112    0.625   0.00    0    0.000     25.691      +0.000
+   1 1       1  25.691  112    0.637  38.21  202    5.754     63.898     +38.207
+   2 2       2  27.441  117    0.637  76.41  404   11.508    103.855     +78.164
+   3 4       4  29.594  126    0.672 151.54  805   23.016    181.129    +155.438
+   4 6       6  29.594  126    0.684 226.90 1207   34.523    256.496    +230.805
+Mean incremental UI charge (1 to 6): 38.5195 MiB per added panel
+
+All shared, flat and independent card screenshots match at corresponding counts.

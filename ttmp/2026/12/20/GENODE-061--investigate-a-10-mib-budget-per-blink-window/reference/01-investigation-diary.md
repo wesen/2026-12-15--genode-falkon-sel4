@@ -306,3 +306,61 @@ The true script-free case failed in InstallPage. I preserved the failed input an
 ### Technical details
 
 - Order was empty, plain, one, row, grid, rules32, rules1024. The first blank has a short script for context creation only. The shared test uses Desktop::present's ID-zero chrome views. The renderer's singleton app pointer and EmptyLocalFrameClient::CreateFrame returning null preclude a claim of independent embedded pages.
+
+## Step 6: Measure actual Genode views and independently rendered windows
+
+The same six Field notes cards appeared in three different arrangements. Full-screen pixel digests matched at each growth step. With the flat and layered versions the Atlas PD held 30.969 MiB at six. With separate processes the shell and six Blink children held 155.031 MiB. Six ordinary Tasks windows in the same test shell raised the corresponding UI sum to 256.496 MiB.
+
+I kept workers separate in the results. The shared cards contain repeated static content. They provide no isolation from other cards and have no per-card worker binding. The measured advantage therefore applies to this way of drawing trusted panels. It does not establish a cost for multiple independent Blink documents or separate V8 isolates in a single PD.
+
+### Prompt Context
+
+**User prompts** — See Step 5.
+
+**Assistant interpretation** — Quantify the incremental RAM cost of a real view in one process and compare it with isolated windows.
+
+**Inferred user intent** — See whether the 10 MiB goal is more tractable per additional panel than per initial renderer.
+
+**Commit (code)** — `0e34930` includes the scene and document generators. The following commit preserves the results, replay tools and reviewed supplement.
+
+### What I did
+
+- Used the Atlas shell’s existing GUI and inspection API. Booted shared1, split1, flat1 and studio1 sequentially on fresh overlays in tmux. Held each layout for twelve seconds, inspected the raw records, verified all six Studio generation-zero callbacks and inspected the six-window screen.
+- Collected samples with `07-collect.py` and reproduced the published tables with `08-growth.py`. The primary `04-budget.py` still reproduces its original text.
+
+### Why
+
+- The flat control separates adding a DOM subtree from registering another Genode view. The external card path is a pixel-matched comparison with an actual independent renderer. Stock Tasks gives a practical point of reference.
+
+### What worked
+
+- Every requested native layer count appeared in a presented frame. RGB digests matched across shared, flat and split at the same counts. All six independent card renderers used 20.90625 MiB each. The worker aggregate in both external tests was 34.523 MiB. The first-to-sixth UI slopes were 0.7539 MiB for shared, 21.6867 for split and 38.5195 for Studio.
+
+### What didn't work
+
+- The check `ar t "$l55/libdocument.a"` could not open the cleaned object members of a retained thin archive. This did not prevent measuring multiple real native views through `Desktop::present` in the deployed renderer.
+- Closing all extra views restored the original empty image but the shell was still at 30.973 MiB and 131 caps after 12 seconds. The same held for the flat control.
+
+### What I learned
+
+- The existing desktop can already display several real Genode view rectangles from one Blink canvas. It allocates a separate base view. Each additional layer can refer to the same source pixels, while the native component and application-specific state remain distinct questions.
+
+### What was tricky to build
+
+- The outer shell reports sometimes reflected the prior scene at first. Kept the full list of received RAM reports for each stage and used the last one. The nested reports use each child’s epoch and ID, and the screen digest covers the whole display.
+
+### What warrants a second pair of eyes
+
+- The two accounts in UI totals cover the shell plus the external windows only. The analytical comparison excludes GUI servers and may also hide resource donations. Shell growth includes reporting overhead. There is one growth pass per configuration.
+
+### What should be done in the future
+
+- Compare repeated close and reopen cycles and the same independent workers attached to a trusted shared client. Measure input latency and compositor work before choosing a production layout.
+
+### Code review instructions
+
+- Read the second design document and `scripts/05-atlas.ts`, inspect the four files ending in `-4.png` for six visible items, and run `python3 -B scripts/08-growth.py | cmp - sources/growth.txt`. The supplement describes the actual graph and support boundaries.
+
+### Technical details
+
+- The first draft and private revision notes are in ignored sources/local. Seven file relations were added. `remarquee upload bundle` acknowledged `OK: uploaded GENODE-061 - HTML CSS and multiple views.pdf -> /ai/2026/12/20/GENODE-061`. Markdown SHA-256 is `d44f55ad51b268da63cf9795ea3f2f0d80809b0f11b82beba14d4c207d374dcb`. All test guests exited. The Fleet lock was available, no disposable disks remained, and 143 GiB was free.

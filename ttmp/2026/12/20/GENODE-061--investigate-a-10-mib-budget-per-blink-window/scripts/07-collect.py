@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Archive local checkpoints and original QEMU evidence for the four growth curves."""
+from pathlib import Path
+import hashlib
+import json
+import re
+import shutil
+from PIL import Image
+
+out = Path(__file__).resolve().parents[1] / 'sources'
+local = out / 'local'
+
+
+def capture(kind):
+    tag = 'V' + kind + '1'
+    root = local / tag
+    original = json.loads((root / 'inputs.json').read_text())
+    lines = (root / 'boot.serial').read_text(errors='replace').splitlines()
+    original['events'] = [line.split('] ', 1)[1] for line in lines if '] ' in line and
+                          any(word in line for word in ('DESK frame=', 'M61 scene ',
+                              'DESK mounted ', 'blink resized 624x524', 'blink Studio view '))]
+    assert not any('DESK refused scene' in s for s in lines)
+    stages = []
+    for path in sorted(root.glob('[0-9].json')):
+        sample = json.loads(path.read_text())
+        step = sample['step']
+        png = root / ('probe61' + tag + str(step) + '.png')
+        sample['png'] = hashlib.sha256(png.read_bytes()).hexdigest()
+        with Image.open(png) as image:
+            assert image.size == (1920, 1080)
+            rgb = image.convert('RGB')
+            sample['screen'] = hashlib.sha256(rgb.tobytes()).hexdigest()
+            sample['tiles'] = []
+            for i in range(sample['count']):
+                x, y = i % 3 * 640 + 8, i // 3 * 540 + 8
+                tile = rgb.crop((x, y, x + 624, y + 524))
+                assert tile.getextrema()[0][0] < tile.getextrema()[0][1], 'uniform tile'
+                sample['tiles'].append(hashlib.sha256(tile.tobytes()).hexdigest())
+        if step == 4 or (kind == 'shared' and step in (0, 1, 6)):
+            shutil.copyfile(png, out / 'screenshots' / f'{kind}-{step}.png')
+        print(kind, step, sample['count'], sample['layers'], len(sample['samples']),
+              sample['samples'][-1][1:3], sample['screen'][:12], len(set(sample['tiles'])))
+        stages.append(sample)
+    original['stages'] = stages
+    return original
+
+
+if __name__ == '__main__':
+    data = {mode: capture(mode) for mode in ['shared', 'flat', 'split', 'studio']}
+    (out / 'views.json').write_text(json.dumps(data, indent=2) + '\n')
