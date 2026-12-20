@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Recalculate static and multi-view tables using only checked-in evidence (no guest, no PIL)."""
+import argparse
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -25,6 +26,12 @@ for sample in static['measurements']:
     print('%-10s %10d %8.3f %5d %14.3f' % (sample['case'], len(data), ui[4]/MiB, ui[5], pa/1024))
 assert len({s['interior'] for s in static['measurements'][-3:]}) == 1
 
+cli = argparse.ArgumentParser(description=__doc__)
+cli.add_argument('--series', help='replay two additional independent view curves')
+args = cli.parse_args()
+original = json.loads((out / 'views.json').read_text())
+if args.series:
+    out = out / 'startup' / args.series
 runs = json.loads((out / 'views.json').read_text())
 for kind, series in runs.items():
     print('\n' + kind + '   RAM in MiB. Shell and external UI children are separate.')
@@ -49,7 +56,10 @@ for kind, series in runs.items():
         assert sample['samples'][-1][0] == (0 if external else i)
         assert len(sample['tiles']) == n
         if kind != 'studio':
-            assert sample['screen'] == runs['shared']['stages'][i]['screen'], (kind, i)
+            assert sample['screen'] == original['shared']['stages'][i]['screen'], (kind, i)
+        if args.series:
+            before = original[kind]['stages'][i]
+            assert before['tiles'] == sample['tiles'], (kind, i, 'different pixels in tile')
         _, shell, caps, wm, _, _, _ = sample['samples'][-1]
         assert shell and caps and wm
         kids = list(children(sample.get('report', '')))
@@ -78,4 +88,7 @@ for kind, series in runs.items():
                     if line.startswith('DESK mounted fleet/')}) == 6
     else:
         assert stages[0]['screen'] == stages[-1]['screen']
-print('\nAll shared, flat and independent card screenshots match at corresponding counts.')
+if args.series:
+    print('\nAll independent card and Studio tiles match the original pixels at corresponding counts.')
+else:
+    print('\nAll shared, flat and independent card screenshots match at corresponding counts.')

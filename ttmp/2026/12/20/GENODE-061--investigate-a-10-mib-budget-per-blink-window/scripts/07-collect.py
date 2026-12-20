@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Archive local checkpoints and original QEMU evidence for the four growth curves."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import re
@@ -46,5 +47,15 @@ def capture(kind):
 
 
 if __name__ == '__main__':
-    data = {mode: capture(mode) for mode in ['shared', 'flat', 'split', 'studio']}
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--series', help='compare external windows against the retained views')
+    args = cli.parse_args()
+    modes = ['shared', 'flat', 'split', 'studio']
+    if args.series:
+        local = local / args.series
+        modes = ['split', 'studio']
+        out = out / 'startup' / args.series
+        (out / 'screenshots').mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(local / 'series.json', out / 'series.json')
+    data = {mode: capture(mode) for mode in modes}
     (out / 'views.json').write_text(json.dumps(data, indent=2) + '\n')

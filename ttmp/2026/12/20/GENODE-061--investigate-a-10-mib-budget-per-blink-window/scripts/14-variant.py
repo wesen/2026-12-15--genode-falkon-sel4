@@ -132,8 +132,12 @@ def replacements(args, tmp, sources):
         path = tmp / 'gin/v8_platform_page_allocator.cc'
         path.parent.mkdir(exist_ok=True)
         shutil.copyfile(out.parent / 'tree/gin' / path.name, path)
-        sp.run(['patch', '--batch', '-p1', '--fuzz=0', '-i',
-                next(prev.glob('GENODE-059--*/scripts/gin.patch'))], cwd=tmp, check=True)
+        # This old diff has asymmetric context. GNU patch --fuzz=0 rejects
+        # the first hunk even when its three lines match. git apply checks
+        # both insertions without relaxing the context or editing the input.
+        sp.run(['git', 'apply', '--directory=' + str(tmp.relative_to(work)),
+                next(prev.glob('GENODE-059--*/scripts/gin.patch'))], cwd=work, check=True)
+        assert path.read_text().count('genode_v8_data(') == 2
         changes['gin'] = compile_copy('gin', path)
     return changes
 
@@ -160,7 +164,7 @@ def archive(changes, tmp):
 def link(args, tmp, lib, sources):
     dst = local / args.name
     dst.mkdir(exist_ok=True)
-    layout = next(prev.glob('GENODE-056--*/sources/local/tables.ld'))
+    layout = work / 'build/blink/tables.ld'
     if args.fixed:
         # Local addresses resolve at static link time for this ET_EXEC. Route
         # only those sections through the normal read-only ROM load.
@@ -187,6 +191,12 @@ def link(args, tmp, lib, sources):
         sources[app] = host(sources[app])
     changed = {k: (blink / k).read_text() for k in sources
                if (k == app or args.bands) and k != 'renderer/document.cc'}
+    if args.no_nss:
+        # Only this packaged local document target. Leave the browser and
+        # the depot contents alone. Require the resulting ELF to confirm it.
+        target = 'src/app/blink_window/target.mk'
+        changed[target] = (blink / target).read_text()
+        sources[target] = edit(changed[target], ('stdcxx expat nss3\n', 'stdcxx expat\n'))
     sp.run(['git', 'diff', '--exit-code', 'HEAD', '--', str(blink)], cwd=work, check=True)
     try:
         for f in changed:
@@ -202,6 +212,7 @@ def link(args, tmp, lib, sources):
     binary = tmp / 'gen61.blink_window'
     elf = sp.check_output(['readelf', '-lhSWd', binary], text=True)
     assert 'TEXTREL' not in elf and 'EXEC (Executable file)' in elf
+    assert ('[nss3.lib.so]' in elf) != args.no_nss
     if args.fixed:
         assert '.fixed61' in elf
         assert re.search(r'LOAD .* R E .*', elf)
@@ -228,6 +239,7 @@ if __name__ == '__main__':
     cli.add_argument('--bands', action='store_true', help='bound scratch with raster_rows from the UI config')
     cli.add_argument('--inside', action='store_true', help='trace Core, main-thread V8 and page tags')
     cli.add_argument('--v8', choices=['size', 'single', 'lite', 'together'])
+    cli.add_argument('--no-nss', action='store_true', help='omit NSS in the local document link only')
     args = cli.parse_args()
     if args.inside:
         args.measure = True

@@ -28,6 +28,10 @@ def host(src):
         bool desktop = false, atlas = false;'''),
         ('            if (atlas) return Atlas::start(env);',
          '            if (atlas) { observed_env = nullptr; return Atlas::start(env); }'),
+        ('    }\n    Gui::Top_level_view view {gui};', '''        Genode::log("RASTER61 w=",canvas.w," h=",canvas.h,
+                    " bytes=",studio && private_raster ? raster->size() : 0UL);
+    }
+    Gui::Top_level_view view {gui};'''),
         checkpoint('gui', 'Genode::log("blink starting ", role.c_str(), " ", area.w, "x", area.h);','        '),
         ('        allocate();\n        if (studio)', '''        allocate();
         phase61("surface");

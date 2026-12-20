@@ -17,8 +17,13 @@ from fleet_db import children
 
 def take(root):
     name = root.name
-    lines = [s.split('tasks_ui] ', 1)[1] for s in (root / 'boot.serial').read_text(errors='replace').splitlines()
-             if 'tasks_ui] ' in s]
+    serial = (root / 'boot.serial').read_bytes()
+
+    def messages(data):
+        return [s.split('tasks_ui] ', 1)[1] for s in data.decode(errors='replace').splitlines()
+                if 'tasks_ui] ' in s]
+
+    lines = messages(serial)
     assert lines.count('blink starting studio 800x768') == 1
     assert 'blink resized 952x1023' in lines
     assert 'blink first frame studio' in lines
@@ -33,13 +38,17 @@ def take(root):
             assert img.size == (1920, 1080)
             pixels = img.convert('RGB').crop((970, 56, 1910, 1070)).tobytes()
         checkpoints[report.stem] = dict(report=text, interior=sha256(pixels).hexdigest())
+        offset = report.with_suffix('.offset')
+        if offset.exists():
+            prefix = messages(serial[:int(offset.read_text())])
+            checkpoints[report.stem]['idle'] = sum(s.startswith('PD61 stage=idle ') for s in prefix)
     if name.startswith('H'):
         assert set(checkpoints) == {'static'}
     else:
         assert {'before', 'after'} <= set(checkpoints)
         assert checkpoints['before']['interior'] != checkpoints['after']['interior']
         assert any(re.search(r'generation=[1-9]', s) for s in lines)
-    selected = ('PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
+    selected = ('RASTER61 ', 'PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
                 'CODE_BACKED ', 'RET59 ', 'REQUEST59 ', 'PRESENT ', 'blink resized', 'blink first frame',
                 'blink Blink ', 'blink starting', 'PA61 ', 'SITE61 ', 'ROW61 ', 'VM61 ')
     return dict(inputs=json.loads((root / 'inputs.json').read_text()), checkpoints=checkpoints,

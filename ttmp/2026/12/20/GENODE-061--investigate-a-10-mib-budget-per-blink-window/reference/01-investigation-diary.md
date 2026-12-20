@@ -548,3 +548,65 @@ See Steps 7 and 8 for the instrumentation and compilation requests.
 ### Technical details
 
 - `scripts/14-variant.py` reuses the actual GN compiler arguments, prior owner and data experiments, and the Genode build rules. The diagnostic source edits are in `scripts/phases.py` and `scripts/phase61.h`. The default runtime height is the entire raster. No startup saving is inferred from the host-only tests.
+
+## Step 10: Run a real native component in the Tasks slot and suspend the local build
+
+The user asked for a parallel study of how to remove libc one dependency at a time. GENODE-062 supplies both the dependency audit and a small native program. I ran the program in a private Fleet disk. This gives us an empirical lower-level control for the startup comparison.
+
+I paused local compilation at the user's request. The scheduler and its local compiler children are stopped. The reusable worktree and build log must remain until this experiment resumes or the user decides to discard it.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> Can you run a subagent that works out how to get rid of libc and go straight to genode primitives for blink? Create a new docmgr ticket, Create  a detailed analysis / design / implementation guide that is for a new intern, explaining all the parts of the system needed to understand what it is, with prose paragraphs and bullet point sand pseudocode and diagrams and api references and file references. It should be very clear and technical. Store in the ticket and the nupload to remarkable.
+
+> ok, and tell it we can obv do it incrementally / dependency per dependency.
+
+> pause the compilation on th elocal machine for a bit.
+
+**Assistant interpretation** — Delegate the companion report and collaborate on a measured baseline. Pause compilation without losing completed work, while the report proceeds.
+
+**Inferred user intent** — Decide on a sequence of implementable steps using measurements from the guest instead of assuming the whole operating system has to be replaced.
+
+**Commit (code)** — This checkpoint follows `0c00c55` in the lab. The Genode experiment remains on the separate fork branch.
+
+### What I did
+
+- Assigned GENODE-062 to the requested parallel agent. Added `--native-control` to the existing KVM harness. Confirmed the control’s only DT_NEEDED is ld.lib.so and verified SHA-256 `25318a97a5cef92c9be8a5337eb390ecf274667eddc04a7fe3f45693242a4a67`. Added a separate Fleet ROM and selected it in the UI only. The agent preserved the serial markers, parent report and file hashes under GENODE-062/sources.
+
+### Why
+
+- Changing the shared blink_window binary would also replace the Atlas shell. The package-specific ROM and the manager substitution keep Atlas alive and retain the worker and its normal routes. The base-only component has no GUI and executes no application JavaScript.
+
+### What worked
+
+- The native component reported 421,888 bytes at entry, after static constructors, after the ROM attachments and at the Timer callback. The corresponding capabilities were 13, 13, 17 and 16. The parent confirmed 412 KiB and 16 caps after twelve seconds. The UI process could map 11,325,440 bytes of packaged resources within that charge. No assumption about the backing cost to the ROM server follows from this.
+
+### What didn't work
+
+- Seven distcc commands failed after transport interruptions. One diagnostic compilation rejected the first hunk of `gin.patch` with `Hunk #1 FAILED at 15.`. Each old context line matched. The same patch applied with git apply in an isolated copy, yielding exactly the declaration and the allocation call. I updated the driver and left compilation for the next authorized run. An earlier edit to the layout script had an unmatched quote, caught by bash -n and fixed before use.
+
+### What I learned
+
+- The existing 32 distributed jobs had picked one of four SSH masters by PID remainder. The log contained bursts of `Session open refused by peer`. I checked that a descriptor-based flock held and released across child commands, then installed a 32-slot local wrapper which holds one lock during each ssh command. The active build recorded no further failed commands between step 16,485 and suspension. This observation alone cannot establish the exact cause of the earlier failures.
+
+### What was tricky to build
+
+- The renderer, Blink controller, V8 initializer and PartitionAlloc request probes compiled after the Torque and Mojo generator actions ran. The V8 data branch still needs an object and a guest test. The unrelated NSS dependency is a specific link candidate from the companion audit. The layout driver now reproduces the previous linker script, SHA-256 `9d0bf47c85ceb2f50effbd29b7412c0548a74ac23873ec58e8dce5b2e577ed0f`, from tracked sources. I verified it twice.
+
+### What warrants a second pair of eyes
+
+- The pause targeted only descendants of the tmux build pane. At 19,432 of 21,193 reported steps, scheduler 1763402, eight compiler drivers and eight cc1plus instances all reported state T. No active QEMU remained. Do not start another Ninja on this tree concurrently. A rerun is expected to be necessary for the failed remote edges.
+
+### What should be done in the future
+
+- Once local compilation can resume, inspect the session, continue the existing job, rerun the failed graph edges, link stock61 and test the variants. Keep compile success, successful launch and identical rendered output as separate checks.
+
+### Code review instructions
+
+- Inspect `scripts/02-run.py` and the native62 binary selection. Run `python3 -B "$S/16-ledger.py" | cmp - "$S/../sources/startup/entry.txt"` and the replay in GENODE-062. The original multi-view analysis still returns the byte-identical growth.txt. The scripts now accept additional series for later comparisons.
+
+### Technical details
+
+- From the source checkout, `python3 -B "$S/18-local-build.py" status gen61-build2` reports the local state without modifying it. The script matches the exact output tree and session ancestry. The control command was `python3 -B -u "$S/02-run.py" --series nativea --native-control "$S/../sources/local/native62" A1`. The temporary image passed cmp and e2fsck before launch and the temporary directory closed after QEMU exited.

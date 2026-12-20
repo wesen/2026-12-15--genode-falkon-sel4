@@ -76,6 +76,13 @@ def replace_files(files, work):
     return dest / 'subset.img', {name: digest(path.read_bytes()) for name, path in files.items()}
 
 
+def deployed_text(config):
+    part = sp.check_output(['sgdisk', '-i', '3', base], text=True)
+    start = int(re.search(r'First sector: (\d+)', part)[1])
+    return sp.check_output(['debugfs', '-R', 'cat /depot/lab/' + config,
+                           f'{base}?offset={512 * start}'], text=True)
+
+
 def prepare_series(args, work):
     files = {}
     if args.window:
@@ -85,12 +92,25 @@ def prepare_series(args, work):
             files['raw/blink_window/local/' + name] = window / name
     if args.probe_libc:
         files['raw/fleet/local/worker_libc.lib.so'] = local / 'probe_libc/worker_libc.lib.so'
+    if args.native_control:
+        # Atlas and the child normally share the blink_window ROM. Leave the
+        # shell on the real renderer. Select a base-only probe in Fleet.
+        program = Path(args.native_control).resolve(strict=True)
+        deps = sp.check_output(['readelf', '-dW', program], text=True)
+        assert re.findall(r'NEEDED.*?\[(.*?)\]', deps) == ['ld.lib.so']
+        files['raw/fleet/local/native62'] = program
+        for key, token, val in [
+                ('pkg/fleet/local/runtime', '  + rom blink_window\n', '  + rom native62\n'),
+                ('raw/manager/local/service.js', "ui?'blink_window':'js_service'", "ui?'native62':'js_service'")]:
+            src = deployed_text(key)
+            assert src.count(token) == 1
+            dest = work / Path(key).name
+            dest.write_text(src.replace(token, val))
+            files[key] = dest
+        sp.run(['tool/hid', 'check', files['pkg/fleet/local/runtime']], check=True)
     if args.vera or args.rows:
         config = 'raw/fleet/local/notes.config'
-        part = sp.check_output(['sgdisk', '-i', '3', base], text=True)
-        start = int(re.search(r'First sector: (\d+)', part)[1])
-        src = sp.check_output(['debugfs', '-R', 'cat /depot/lab/' + config,
-                               f'{base}?offset={512 * start}'], text=True)
+        src = deployed_text(config)
         if args.vera:
             src, n = re.subn(r'(?m)^    \+ rom (?:Inter|Lato|DejaVu).*\n', '', src)
             assert n == 7 and 'Vera.ttf' in src and 'VeraMono.ttf' in src
@@ -139,6 +159,10 @@ def trial(tag, pkg, zoom, case=None, views=None):
         inspection = op(op='inspect', id='tasks')
         assert inspection['state'] == 'ready'
         report = inspection['report']
+        if args.series:
+            # The last complete idle sample before the parent response is
+            # associated with this checkpoint. This is not an atomic snapshot.
+            (target / (stage + '.offset')).write_text(str(serial.stat().st_size))
         (target / (stage + '.report')).write_text(report)
         print(tag, stage, list(children(report)))
         screen('shot:' + tagname + stage)
@@ -164,6 +188,10 @@ def trial(tag, pkg, zoom, case=None, views=None):
             op(op='install', package=package)
             op(op='start', id='tasks')
             wait('worker', lambda: op(op='inspect', id='tasks')['state'] == 'ready')
+            if args.native_control:
+                wait('native control', lambda: 'tasks_ui] NATIVE62 stage=callback ' in log())
+                evidence('native')
+                return
             if case == 'noscript' and not args.script_free:
                 wait('context failure', lambda: 'local document: renderer startup' in log())
                 assert 'Blink document did not create a script context' in log()
@@ -208,10 +236,14 @@ if __name__ == '__main__':
     cli.add_argument('--window', help='build directory from 09-build.sh under sources/local')
     cli.add_argument('--probe-libc', action='store_true', help='use the counters built by 10-libc.py')
     cli.add_argument('--vera', action='store_true', help='expose only the two Vera fonts to the app')
+    cli.add_argument('--native-control', help='GENODE-062 base-only control ELF')
     cli.add_argument('--rows', type=int, help='maximum number of scratch rows with the band renderer')
     cli.add_argument('--script-free', action='store_true', help='exercise a renderer that accepts static HTML')
     cli.add_argument('cases', nargs='+')
     args = cli.parse_args()
+    if args.native_control and (args.cases != ['A1'] or not args.series or args.window or args.probe_libc
+                                or args.static or args.views or args.zoom or args.vera or args.rows):
+        cli.error('--native-control runs as a dedicated --series with A1')
     if args.rows is not None and (not args.window or args.rows <= 0):
         cli.error('use --rows with a band-enabled --window and a positive row count')
     if args.script_free and not args.static:

@@ -1,0 +1,12 @@
+--- split.ld
++++ tables.ld
+@@ -275,0 +276,9 @@
++  .ff_tables 0x18000000 (NOLOAD) :
++  {
++    __tables_start = .;
++    *(.lbss.ff_tx_tab_2097152_float .lbss.ff_tx_tab_1048576_float .lbss.ff_tx_tab_524288_float .lbss.ff_tx_tab_262144_float .lbss.ff_tx_tab_131072_float .lbss.ff_tx_tab_65536_float)
++    . = ALIGN(4096);
++    __tables_end = .;
++  } :NONE
++  ASSERT(SIZEOF(.ff_tables) == 4132864, "unexpected table size")
++
