@@ -25,3 +25,7 @@ Operation: `delivered`
 ## 2026-12-20
 
 Recorded both proposed local Blink trials. Removing the NSS link saved 356 KiB at the edit. ROM packs removed two file opens and added one page. Both matched four screens.
+
+## 2026-12-20
+
+Completed the dependency-by-dependency design and verified the first two experiments with the source-built renderer. Implementation of the full port remains future work.

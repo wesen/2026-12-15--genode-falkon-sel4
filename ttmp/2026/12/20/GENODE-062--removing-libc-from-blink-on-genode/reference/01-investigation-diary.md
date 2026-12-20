@@ -330,3 +330,4 @@ After delivery of the design, the GENODE-061 experiments completed the two propo
 ### Technical details
 
 - The original guide remains the document delivered from `82d5ebd`. The addendum is a follow-up. `docmgr doctor --ticket GENODE-062 --stale-after 30` passed.
+- After the postscript was committed as `4e5ec8b`, the reMarkable client confirmed `OK: uploaded GENODE 062 Guest results for NSS and ROM access.pdf -> /ai/2026/12/20/GENODE-062`. This receipt confirms the cloud transfer. I closed the scoped design ticket with `docmgr ticket close` and ran `docmgr doctor --ticket GENODE-062 --stale-after 30` again. All checks passed.
