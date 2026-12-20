@@ -610,3 +610,59 @@ I paused local compilation at the user's request. The scheduler and its local co
 ### Technical details
 
 - From the source checkout, `python3 -B "$S/18-local-build.py" status gen61-build2` reports the local state without modifying it. The script matches the exact output tree and session ancestry. The control command was `python3 -B -u "$S/02-run.py" --series nativea --native-control "$S/../sources/local/native62" A1`. The temporary image passed cmp and e2fsck before launch and the temporary directory closed after QEMU exited.
+
+## Step 11: Compare writable ELF segments at entry and deliver the startup study
+
+The earlier survey counted seven writable segments before a native control existed. Running that control exposed a much stronger test. The same Tasks package entered a different program under Fleet and gave us two concrete guest PD measurements to compare. The analysis in this step reads the existing measurements and ELF headers. There was no further compilation or guest launch.
+
+The finding concerns the very first reading. The difference in page-rounded writable spans equals 95.74% of the difference in those readings. Once the real UI starts, almost all of the remaining allocation work is still ahead of it. The supplement separates what we know at entry from what needs a completed renderer build.
+
+### Prompt Context
+
+**User prompts** — See Steps 7 through 10 for the startup question, permission to instrument Blink, request for an incremental native design, fork destination and request to pause the local build.
+
+**Assistant interpretation** — Use the native control to check the earlier writable-segment estimate. Continue the guide and publication work while keeping the suspended processes in place.
+
+**Inferred user intent** — Identify which part of an apparently large UI process is already present when its first application code can measure memory. Avoid charging everything to one library.
+
+**Commit (code)** — `f2570d798aaab73405d702bb3ae654cd8b2ce89b` — GENODE-061 reconcile native and Blink entry charges with the deployed writable segments. The harness is in `62703d6` and the native control and dependency inventory are in `9836937`.
+
+### What I did
+
+- Read the headers and SHA-256 of the actual diagnostic libc. Added `scripts/19-entry.py` and `sources/startup/{probe-libc,difference}.txt`. The script compares the package metadata across trials and verifies the image and module identities against the GENODE-062 inventory. It checks that the diagnostic libc requires the same libraries as the original. The two numbers used for the estimate are 5,910,528 and 12,288 bytes.
+
+### Why
+
+- The program installed for the `entryapp` trial had a diagnostic library. The original survey described the unmodified library. Assuming their memory layouts were equal would weaken the comparison. Leaving ld.lib.so out of both sums avoids assigning a fixed cost to the loader itself.
+
+### What worked
+
+- The new library’s writable length changed from `0x5d2a8` to `0x5d408`. Both round to 376 KiB. The observed difference at entry was 6,160,384 bytes, with 5,898,240 bytes of additional writable extent. The entry, growth and new difference replays regenerated their checked-in outputs byte for byte. The text control confirmed the 608 KiB and 604 KiB font results alongside the 8 KiB empty result. The original and diagnostic UIs displayed matching interiors.
+
+### What didn't work
+
+- No guest results exist yet for the proposed thread, read-only section, NSS or bounded raster changes. Compilation remains suspended. The last reported action is `[19432/21193]` with seven earlier failed edges. The staging tree and diagnostic outputs remain on disk for linkage after authorization to resume.
+
+### What I learned
+
+- The remaining 262,144 bytes happen to be equal to the libc component’s default stack request. `repos/base/src/lib/ldso/main.cc` applies that request to an already existing thread. `Stack::size` in `repos/base/src/lib/base/thread.cc` allocates a page-rounded deficit. Assigning all 256 KiB to the thread on the basis of the equal numbers would be unjustified.
+
+### What was tricky to build
+
+- The native and Blink trials share the package and provide the same ROMs, yet one has no framebuffer or JavaScript. The meaningful comparison is the first reading against the corresponding loadable segments. Comparing native at entry to Tasks after display would mix the entire cost of running the application into the estimate.
+
+### What warrants a second pair of eyes
+
+- Check the distinction between the seven non-loader objects and the eight-object closure. Look at the actual headers from the changed libc and the native ELF. The 95.74% figure describes the difference at entry only. The control also has a writable segment. The host test of 7,232 cases covers copying and damage accumulation, while rendering through Skia in the guest is pending.
+
+### What should be done in the future
+
+- Finish and retry the existing build after the user requests it. Confirm the rebuilt baseline and its matching packs before reading any variant results. Then test the no-NSS link as a single change and compare the startup reports, worker reply, interior hashes and late charges. The two implementation tasks in this ticket remain open.
+
+### Code review instructions
+
+- Read the third design document and compare its tables with `sources/startup/difference.txt` and `entry.txt`. From the source checkout, run `python3 -B "$S/19-entry.py" | cmp - "$S/../sources/startup/difference.txt"` and `python3 -B "$S/12-samples.py" entry entryapp vera`. The evidence check needs the adjacent GENODE-062 directory. The linked files and Markdown fences passed inspection. `docmgr doctor --ticket GENODE-061 --stale-after 30` reported all checks passed.
+
+### Technical details
+
+- The first complete draft and review notes stayed under ignored `sources/local` during the review. The revision moves the scope of the comparison to the beginning, explains the shared loader and separates the pending probes from measured guest results. `remarquee upload bundle` returned `OK: uploaded GENODE-061 - Blink startup and the native control.pdf -> /ai/2026/12/20/GENODE-061`. The remote main on the wesen lab repository matched the comparison commit after the push.

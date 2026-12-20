@@ -23,3 +23,11 @@ Added follow-up HTML, CSS and multi-view work. Strictly script-free HTML fails I
 ## 2026-12-20
 
 Measured 0, 1, 2, 4 and 6 panels. One shared document used 30.97 MiB at six, versus 155.03 MiB with six separately rendered identical cards including the test shell. Updated documentation, diary, replay checks and screenshots. Uploaded GENODE-061 - HTML CSS and multiple views.pdf alongside the original guide.
+
+## 2026-12-20
+
+Recorded five diagnostic starts and three font controls. The native ROM and Timer control in GENODE-062 cost 412 KiB. Of the 6016 KiB difference from Blink at entry, 5760 KiB matches the difference in writable segment lengths. Published an offline replay and a design for the remaining renderer trials. The local build is paused.
+
+## 2026-12-20
+
+Uploaded the measured startup study as `GENODE-061 - Blink startup and the native control.pdf` to `/ai/2026/12/20/GENODE-061`. The rebuild and guest tests of the new renderer remain open.
