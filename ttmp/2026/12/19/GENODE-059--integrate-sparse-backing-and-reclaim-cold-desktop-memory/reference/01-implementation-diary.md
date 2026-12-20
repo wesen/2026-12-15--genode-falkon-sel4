@@ -474,3 +474,59 @@ I kept the current desktop and its backing chains usable. The lab's normal compl
 ### Technical details
 
 - Existing active application disks, the Atlas USB test image, the packaged Qt and Fleet binaries, the SDKs, prepared source and the separate atlas-tiling worktree were preserved. Both source and guest builds will have to regenerate missing object files before relinking.
+
+## Step 9: Publishing the comparison and preserving reproducible evidence
+
+The synthesis connects the costs already removed to a new measurement of the cost still attributable to the choice of libc. I centered the worked example on Desktop Notes because all four local samples had the same used heap to the byte.
+
+The full note and three images are now available in the vault. It includes the second host and reports timing uncertainty separately from RAM.
+
+### Prompt Context
+
+**User prompts** — See Step 1.
+
+**Assistant interpretation** — Publish the full technical analysis in the requested vault and keep the evidence traceable even after clearing the disk.
+
+**Inferred user intent** — Make the measurement boundary, repeatability and remaining uncertainty explicit.
+
+**Commit (code)** — go-go-parc eef5ae62699fc9077990a2f4f697ff523d077401. The published input records and reproducers are in wesen/sculpt-lab ad58b65. The ticket repo has 33177c3 for the second host and the cleanup record.
+
+### What I did
+
+- Wrote the full synthesis in design-doc/03 and Research/2026/12/19 in go-go-parc, added the first slab desktop capture and two figures derived from the exports, linked the earlier project articles and pinned the implementation references to a published Git commit. Ran the standalone calculation from the public checkout.
+
+### Why
+
+- Answer the original question with a controlled intervention. The fraction of the domain charge in the JavaScript heap alone would have been an inadequate argument.
+
+### What worked
+
+- The worked example printed all four RAM and capability differences. scripts/23-report-check.py confirmed equal report bodies, 28 Git source links, 8 wiki links, three matching PNGs, valid metadata and the paired figures. The finished vault article is 72,279 bytes. docmgr doctor --ticket GENODE-059 --stale-after 30 passed. git ls-remote confirmed eef5ae6 on main.
+
+### What didn't work
+
+- The first check of the ticket copy failed with ValueError: not enough values to unpack (expected 3, got 2). Editing the RelatedFiles list changed the front matter length and the first copy cut off the closing delimiter. Restored the final metadata field and delimiter and compared both bodies after normalizing only the image paths.
+
+### What I learned
+
+- Local and remote pairs agree on the scale of the memory reduction. The timing contrast within a single library configuration exceeds the difference between configurations. An allocator policy change still needs a more controlled timing and durability study.
+
+### What was tricky to build
+
+- The earlier inventory residual and the new saving happen to be close to each other. They describe different builds and different accounting mechanisms. I retained that distinction and described the unassigned 1,640 pages in the Notes comparison.
+
+### What warrants a second pair of eyes
+
+- Review whether changes in CPU scheduling or actual guest work explain the large timing range. Compare timings for repeated identical actions before choosing the UI default.
+
+### What should be done in the future
+
+- Use the checked-in compact JSON for review. Rebuild the discarded image inputs for new guest trials. The recipe for the original two-host fixture retains the exact trial names.
+
+### Code review instructions
+
+- Read the article from its summary to the paired table, then the section on ambient host load. Compare the child sums with the compact two-host record and the generated stop figure with the signed change of the surviving children.
+
+### Technical details
+
+- The vault commit touched one Markdown note and three PNGs. The other active worktree, GENODE-060 and unrelated vault files were excluded. All desktop defaults remain unchanged.
