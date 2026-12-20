@@ -7,7 +7,15 @@ Topics:
 DocType: design-doc
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://genode/repos/gems/experiments/blink/src/app/blink_window/table_pages.h
+      Note: Demand and COW handler
+    - Path: repo://ttmp/2026/12/19/GENODE-056--measure-zeroing-and-defer-private-page-allocation-in-blink/scripts/02-clock.py
+      Note: Private PC core timing
+    - Path: repo://ttmp/2026/12/19/GENODE-056--measure-zeroing-and-defer-private-page-allocation-in-blink/scripts/04-link.py
+      Note: Verified FFmpeg layout
+    - Path: repo://ttmp/2026/12/19/GENODE-056--measure-zeroing-and-defer-private-page-allocation-in-blink/scripts/06-export.py
+      Note: Paired grant and heap measurements
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-19T19:09:08.467135717-05:00

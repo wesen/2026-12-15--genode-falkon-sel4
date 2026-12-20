@@ -1,0 +1,10 @@
+panel   kind       rows  shows                                             problem
+eager   stat       1     308 MiB (n)
+paged   stat       1     285 MiB (n)
+saved   stat       1     22.8 MiB (n)
+charge  chart.bar  6     view, eager, paged
+grants  table      6     view=relay epoch=2 eager=61.4 MiB paged=58.2 Mi…
+times   table      6     view=notebook clear_eager_ms=183 clear_paged_ms…
+cost    table      4     core=probe56 mode=eager setup_ms=1.25 edge_ms=0…
+params: stage="full"
+checked 7 of 7 panels; each shows a value

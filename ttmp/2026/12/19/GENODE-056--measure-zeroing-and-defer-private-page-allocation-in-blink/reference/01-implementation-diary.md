@@ -7,7 +7,11 @@ Topics:
 DocType: reference
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/19/GENODE-056--measure-zeroing-and-defer-private-page-allocation-in-blink/scripts/08-verify.py
+      Note: Check the measured lifetimes
+    - Path: repo://ttmp/2026/12/19/GENODE-056--measure-zeroing-and-defer-private-page-allocation-in-blink/scripts/12-repeat.sh
+      Note: Reverse-order reproduction
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-19T19:09:26.421429142-05:00
@@ -132,3 +136,57 @@ The instrumented core completed the normal Fleet replay. I then sent a read to a
 ### Technical details
 
 - The linked range occupies 1,009 PC pages. The probe uses a separate 17-page anonymous range matching the smallest selected table rounded to pages. The source and destination of the COW test are views in the same address space.
+
+## Step 3: Compare idle windows with forced accesses
+
+The ordinary paged windows did not request any of the 1,009 selected pages through the last sample. The keyboard, pointer, hold and restart sequence worked. A second control boot without per-grant printing separated the fault mechanism from serial overhead.
+
+### Prompt Context
+
+**User prompt** — See Step 1.
+
+**Assistant interpretation** — Test actual memory behavior after interaction. Preserve the counterexample where eager allocation is cheaper.
+
+**Inferred user intent** — Decide which objects justify sparse backing and give the reader enough evidence to reproduce that decision.
+
+**Commit (code)** — Genode 7f7105d, experiment 096a6d1 and the following evidence commit.
+
+### What I did
+
+- Ran paged56, probe56 and quiet56. Added the offline ledger verifier, isolated control records, pair exporter and first-touch board. Used the existing Chromium/SQLite Tap renderer and checked the published store.
+
+### Why
+
+- An initialized COW test requires a protected attachment, a copied page and independent verification of the source. Comparing process memory before and after startup cannot establish those semantics.
+
+### What worked
+
+- The full checkpoint fell from 308.113 to 285.312 MiB. The ordinary desktop showed zero table demand in 325 observations across six names, including installation and a restarted Tasks. The quiet eager versus lazy 17-page comparison cost 0.306 versus 2.811 ms through the last first touch. The template read and COW write verified all bytes. The public overlay reproduced the source tree with apply.sh.
+
+### What didn't work
+
+- python3 -B 09-controls.py paged56 quiet56 initially raised AssertionError on min(counts.values())>1. Atlas emits one installation event and no Fleet timer. Verify its single record separately and exclude it from access claims. The first browser run omitted paging from the evaluation arguments and repeated the default. Passed it explicitly. A direct data.charge.length assertion produced TypeError: Cannot read properties of undefined because query IDs differ from panel IDs. Locate the grant table by its touched field and assert both its size and Tasks epoch. slop tap sculpt-mem batch --help said unknown command tap. Used slop --server https://slop.f.scapegoat.dev on sculpt-mem. The batch created tables56 implicitly with a warning about run start.
+
+### What I learned
+
+- Core timing includes scheduling and mapping costs. Relay frame time moved much more than the timed region. The initial eager boot overlapped compiler activity and had higher host runqueue delay. This motivated reverse-order replication.
+
+### What was tricky to build
+
+- A control uses the same executable for Atlas and Fleet, with only the Relay fixture doing the explicit test. Use exact component identities, not substring counts.
+
+### What warrants a second pair of eyes
+
+- Review the seven-data-panel board and the four selections. The local renderer must show five rows when Tasks is held. Do not interpret an empty eager touch column as instrumented access coverage.
+
+### What should be done in the future
+
+- Repeat in reverse order and assess the direction of time and memory changes separately.
+
+### Code review instructions
+
+- Run 08-verify.py directly against the sample files. See 09-controls.py for the two controls. Compare paged56-full.png to first-touch.png. The dashboard version 1 validated seven of seven data panels.
+
+### Technical details
+
+- Saved 27 pair and control events into tables56. Source-built Blink and V8 use the same document archive in all cases. Both measured builds use jemalloc in the window and slabs in the worker. Quiet uses the release core.

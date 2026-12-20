@@ -69,7 +69,7 @@ def inspect(db, name):
                        AND line LIKE '%] PAGER56 %' ORDER BY id DESC LIMIT 1""",
                          (child,event,h['start_us'])).fetchone()
         touched=0
-        if name!='eager56':
+        if not name.startswith('eager56'):
             assert pages and ('] PAGER56 '+h['phase']+' ') in pages[0], (child,stage,pages)
             touched=int(re.search(r'bytes=(\d+)',pages[0])[1])
         else:
