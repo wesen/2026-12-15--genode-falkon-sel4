@@ -878,6 +878,63 @@ Pull request 1 now has all commits. An automated review of its first version had
 - `mem62.img`: sha256 8fe26c31a9e2780573a7216f41b580b75fd3d399b213d910094e754c937c2ea7, with the guest disk `desk62.qcow2`.
 - The report in the vault quotes `add()` as it was before this fix.
 
+## Step 20: Second review round
+
+The second automated review had one finding, again about lost text. It is fixed in Notebook and in Files. Checking the fix uncovered two faults of the test environment.
+
+### Prompt Context
+
+**User prompt (verbatim):** "address code review https://github.com/wesen/genode-sculpt/pull/1"
+
+**Assistant interpretation:** Fix what the review found, answer the threads and push.
+
+**Inferred user intent:** A pull request without open findings.
+
+**Commit (code):** 61374c4, 9fbfdd7
+
+### What I did
+
+- `leave` in Notebook and `close` in Files save until the stored text is the one on screen.
+- Answered and resolved all four threads.
+- Built `mem62.img` again under the same name.
+
+### Why
+
+- The writer stays editable during a save. Blocking it would lose the keys as well.
+
+### What worked
+
+- 37 tests with `node --test test.mjs test-apps.mjs`, and the two changed tests 18 times with six processes at once.
+
+### What didn't work
+
+- The new tests failed in 1 of 4 runs, later in 4 of 10, always after `page.unrouteAll()`. A trace showed a `{"op":"read"}` sent in the same millisecond that neither finished nor failed. The tests now hold requests back with a wrapper around `fetch` in the page.
+- With six processes one run stopped with `Cannot read properties of null (reading '1')` in `switch/build.mjs`. Another process was writing `dist/index.html`. Builds write to a temporary file and rename it now.
+
+### What I learned
+
+- My instrumented test passed eight times before the fault came back. One quiet series proves little about a fault that depends on time.
+
+### What was tricky to build
+
+- Telling a fault of the test from a fault of the application. Both would look like a command that never returns.
+
+### What warrants a second pair of eyes
+
+- The loops in `leave` and `close` end only when a save fails or the typing stops.
+
+### What should be done in the future
+
+- Nothing beyond the open work below.
+
+### Code review instructions
+
+- `git show 61374c4` and `git show 9fbfdd7`.
+
+### Technical details
+
+- `mem62.img`: sha256 81184f930de90890cd004b695d7b6ede6141bd9e933961d173bbe9651567b360, with the guest disk `desk62.qcow2`.
+
 ## Open work and review
 
 ### What should be done in the future
