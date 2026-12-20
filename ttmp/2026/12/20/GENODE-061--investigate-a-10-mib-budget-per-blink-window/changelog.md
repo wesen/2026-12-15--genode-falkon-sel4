@@ -47,3 +47,7 @@ Measured the first combined independent renderer. The edited Tasks UI used 30,80
 ## 2026-12-20
 
 Measured the same Tasks edit at 25,544 KiB using the script directly from ROM. Separated mapped bytes from 128 KiB backing and observed a 2,944 KiB backing reduction with paired decommit and recommit operations. Preserved the four matching displays and published per-engine statistics on Tap.
+
+## 2026-12-20
+
+Verified all six Tasks tiles at each count. Aggregate client charge fell from 226.902 to 143.484 MiB. Repeated a sample that spanned an allocator change and published the stable observation. Checked 13 Tap panels.

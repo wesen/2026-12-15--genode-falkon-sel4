@@ -948,3 +948,57 @@ The largest individual change so far is in the way our window installs the exist
 ### Technical details
 
 - Added Tap events 5505–5518 to the existing explicit `startup61` stream. The CLI warned that this label had no `run start`. The server accepted all 14 events and returned the corresponding rows. Board version 3 displayed all 9 checked panels including the engine counters. The native heap tests use the Genode implementation under an isolated lab-only name because `Heap` is normally supplied by the runtime loader. They cannot affect the worker or any other component.
+
+## Step 17: Repeat a moving sample and measure six real Tasks clients
+
+The PA bitmap predicted savings from reducing backing size after detaching decommitted pages. A first attempt caught a change at the measurement boundary. I kept the discrepancy and repeated the case before adding it to Tap. I also ran the six-window workload on the two combined builds.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8, 10 and 12.
+
+**Assistant interpretation** — Test small backing, less inline parsing and lower overhead on real independent windows. Check each new run against the original image.
+
+**Inferred user intent** — Give the per-client and aggregate cost with enough evidence to distinguish independent application state from six views of one document.
+
+**Commit (code)** — `0ed64da` for the paired captures and offline checks, `502b041` for the backing variants.
+
+### What I did
+
+- Built `groups61` and `compact61` with 32 KiB units, four units per previous backing group. Ran both with the same marked engine. Replayed the card and Tasks growth tests on `basecut61`. Reran Tasks on `tight61` with the pinned script, the independent worker IDs and the original Atlas test shell. The Linux host generated the test document and captured the screens. The UI was rendered in the guest by our newly compiled Blink and V8.
+
+### Why
+
+- Changing the grouping can only save RAM in partly occupied blocks. Capturing the exact bitmap lets us predict this directly. The array of capabilities also costs RAM, even when the entries are empty.
+
+### What worked
+
+- With ordinary decommit, 32 KiB groups reproduced exactly the projected 7,569,408 bytes. With paired permission updates, backing was exactly 3,014,656 bytes. The repeated combined trial showed 36,909,056 bytes of private UI RAM and 240 caps at the edit. Full RGB images matched 4/4 in both attempts. A separate copied-script variant saved 5,116 KiB. The external script saved 6,804 KiB. Both charged 2,228,224 bytes to PA.
+
+### What didn't work
+
+- `compactapp` failed the strict parent-to-child test in `26-results.py`. The parent returned 36,909,056 bytes. Idle 28 agreed, idle 29 showed 34,779,136 and its subsequent V8 record saw 34,844,672. The reading was changing. I preserved the entire series and the audit, added pre-request serial offsets and reran as `compact2`. Idle 25 remained current across the request. Idle 24, idle 25, the two engine samples and the parent agreed. I retained the failed attempt for review and kept it off the joined Tap panels.
+
+### What I learned
+
+- Reducing the grouping alone saved 288 KiB of PA backing yet increased the pointer array from 32 to 128 KiB. `groupsapp` needed 392 caps versus 209 for `slotsapp`. Releasing pages actually changed which groups were occupied. The combined result used 36,044 KiB versus 41,004 KiB for the matching marked control. The code-size and timing effects of the diagnostics are separate from this arithmetic.
+
+### What was tricky to build
+
+- The six independent Tasks tiles use the original Fleet HTML. The synthetic split-card case replaces that document and cannot use the pinned ROM. I allowed the pinned multi-window test for `studio1` only and checked for one external-source marker per component.
+
+### What warrants a second pair of eyes
+
+- Check `sources/startup/growth.txt`. The six empty Tasks clients used 226.902, 177.156 and 143.484 MiB. Including Atlas gives 256.496, 200.375 and 166.188 MiB. The 34.523 MiB worker total is separate. These are 624 × 524 views. The edited single-window test is a different workload.
+
+### What should be done in the future
+
+- Exercise six distinct edits, compare a build without the detailed counters and measure the pressure and heap variants. Preserve a copy of the runnable candidate while cleaning temporary worktrees and private links.
+
+### Code review instructions
+
+- Run `python3 -B scripts/29-assess.py growth original combined6 tight6` and `python3 -B scripts/29-assess.py audit compactapp compact2`. Match the outputs to `sources/startup/growth.txt`, `sample-disagreement.txt` and `sample-repeat.txt`. Inspect the six client images in `sources/startup/tight6/screenshots/`.
+
+### Technical details
+
+- Tap accepted records 5519 through 5576 after the rerun. Version 4 passed 13 of 13 panel checks. The build and measurement logs were isolated in tmux under `gen61-optF`, `gen61-optG`, `gen61-qoptE` and `gen61-qoptF`. The guest tests use base-hw, two vCPUs and a new overlay per boot.
