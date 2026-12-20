@@ -1,0 +1,7 @@
+All values in KiB. Rounded malloc chunks and JS used are nested counters.
+build         doc          PD  entry   heap   anon stacks     PA   code V8data pixels  other   chunks  JS used
+pressureapp   A1        23336   3132   6312   6412   1024   1392    512      0    476   4076   1773.9   3000.7
+nativeleaf    A1        23148   3276   6312      4   1024   1392    512   6144    476   4008   1763.2   3092.3
+minheap       C1        13480   3140   1596   4612    768   1056      0      0    240   2068   1215.7   1070.2
+minheap       D1        12600   3140   1544   4612    768    992      0      0    240   1304   1115.6   1077.5
+nativefloor   D1        12096   3284   1544      4    768    992      0   4032    240   1232   1113.4   1077.5

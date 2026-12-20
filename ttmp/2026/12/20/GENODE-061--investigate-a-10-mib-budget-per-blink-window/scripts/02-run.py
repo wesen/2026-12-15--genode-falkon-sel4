@@ -191,7 +191,7 @@ def trial(tag, pkg, zoom, case=None, views=None):
     target = local / tag
     target.mkdir()
     serial = target / 'boot.serial'
-    tagname = 'probe61' + tag
+    tagname = 'try61' if args.play else 'probe61' + tag
     sock = '../' + tagname + '.operator'
     package = dict(pkg, view=mini) if mode == 'B' else pkg
     if Path(sock).exists() or Path('../' + tagname + '.sock').exists():
@@ -246,7 +246,7 @@ def trial(tag, pkg, zoom, case=None, views=None):
         with serial.open('wb') as output:
             guest = sp.Popen(['flock', '-n', '/tmp/genode-fleet.lock', 'bash', ten / '03-boot.sh',
                               image, tagname, work / 'run.qcow2', '2', '12288', 'memfd',
-                              '', 'none', '', 'fleet'], stdout=output, stderr=sp.STDOUT)
+                              '', args.play or 'none', '', 'fleet'], stdout=output, stderr=sp.STDOUT)
         try:
             wait('boot', lambda: 'Fleet ready packages=' in log() and 'DESK frame=1 ' in log())
             if views:
@@ -281,6 +281,11 @@ def trial(tag, pkg, zoom, case=None, views=None):
             token = 'PROBE61 generation=' if html else r'Studio view tasks instance=\d+ version=\d+ generation='
             wait('initial state', lambda: re.search(token + r'0\b', log()))
             screen('sendkey f12')
+            if args.play:
+                print('Tasks ready. Monitor ../try61.sock, operator ../try61.operator.', flush=True)
+                print('Close the QEMU window to discard this session.', flush=True)
+                guest.wait()
+                return
             evidence('before')
             reply = op(op='call', id='tasks', method='add', args='First light')
             print(tag, reply)
@@ -306,6 +311,7 @@ if __name__ == '__main__':
     local.mkdir(parents=True, exist_ok=True)
     pkg = build_package(studio / 'apps/tasks', quiet=True)
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--play', choices=['gtk','sdl','none'], help='open Tasks on a disposable overlay of cleanlean/desktop.img')
     cli.add_argument('--zoom', action='store_true')
     cli.add_argument('--keep-image', action='store_true',
                      help='retain the verified fresh pre-install image for interactive use')
@@ -323,6 +329,15 @@ if __name__ == '__main__':
     cli.add_argument('--script-free', action='store_true', help='exercise a renderer that accepts static HTML')
     cli.add_argument('cases', nargs='+')
     args = cli.parse_args()
+    if args.play:
+        if args.cases != ['A1'] or any(value for key,value in vars(args).items() if key not in ('cases','play')):
+            cli.error('use --play DISPLAY A1 on its own')
+        base = (local / 'cleanlean/desktop.img').resolve(strict=True)
+        args.packs = True  # the saved cleanlean image uses the native pack configuration
+        with tempfile.TemporaryDirectory(dir=local) as play:
+            local = Path(play)
+            trial('A1', pkg, False)
+        raise SystemExit
     if args.keep_image and not (args.series and args.window and args.zoom and args.cases == ['A1']
                                 and not (args.views or args.static or args.native_control or args.bad_pack_size)):
         cli.error('--keep-image requires a fresh --series --window and --zoom A1')

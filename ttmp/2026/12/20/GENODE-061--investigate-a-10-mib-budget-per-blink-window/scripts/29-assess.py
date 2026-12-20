@@ -217,6 +217,29 @@ def balance(name):
                   f" {c['chunks']/1024:8.1f}"+(f' {js/1024:8.1f}' if js is not None else '        -'))
 
 
+def internal(name):
+    total = runpy.run_path(str(here / '26-results.py'))['total']
+    for tag, run in api['series'](name)['runs'].items():
+        control = api['series']('traceapp')['runs'].get(tag)
+        if control:
+            assert control['inputs'] == run['inputs']
+            for label, sample in run['checkpoints'].items():
+                assert sample['screen'] == control['checkpoints'][label]['screen']
+        internal = [fields(row) for row in run['trace'] if row.startswith('INTERNAL61 stage=idle ')]
+        cuts = api['stages'](run)
+        entry = cuts[0]['used']
+        idle = [c for c in cuts if c['stage']=='idle']
+        chk = run['checkpoints']['after']
+        i = chk['idle'] - 1
+        c, libc = idle[i], internal[i]
+        assert c['used'] == ui(chk)[0]
+        residual = c['used'] - entry - sum(total(c).values())
+        assert residual >= libc['bytes'] >= libc['largest']
+        print(name,tag, 'KiB: remaining after first accounting',residual//1024,
+              'libc internal heap',libc['bytes']//1024, 'regions',libc['regions'],
+              'largest KiB',libc['largest']//1024,'left',(residual-libc['bytes'])//1024)
+
+
 def audit(name):
     for tag, run in api['series'](name)['runs'].items():
         cuts = [c for c in api['stages'](run) if c['stage']=='idle']
@@ -255,12 +278,12 @@ def pressure(name):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--tap')
-    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance'])
+    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance','internal'])
     cli.add_argument('series', nargs='+')
     args = cli.parse_args()
     if not __debug__:
         cli.error("run without -O for checks")
-    if args.tap and args.check in ('audit','pressure'):
+    if args.tap and args.check in ('audit','pressure','internal'):
         cli.error('use the local report for this check')
     if not args.tap and args.check == 'visual':
         print('series         ID    before    after     zoom  restore  caps RGB    111-row edit, microseconds')
@@ -271,4 +294,4 @@ if __name__ == '__main__':
         edited(args.series)
         raise SystemExit
     for series in args.series:
-        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance}[args.check](series)
+        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance,'internal':internal}[args.check](series)

@@ -1,0 +1,5 @@
+pressureapp A1 before, after GC, after PA purge, settled KiB 24804 23272 22968 23336 JS used bytes 3254816 2944880 2944880 {'gc_us': 46745, 'purge_us': 3514}
+nativeleaf A1 before, after GC, after PA purge, settled KiB 24620 22828 22524 23148 JS used bytes 3185648 2945200 2945200 {'gc_us': 101290, 'purge_us': 3740}
+minheap C1 before, after GC, after PA purge, settled KiB 13292 13512 13448 13480 JS used bytes 1475376 1085744 1085744 {'gc_us': 57642, 'purge_us': 1133}
+minheap D1 before, after GC, after PA purge, settled KiB 12432 12664 12584 12600 JS used bytes 1460848 1093184 1093184 {'gc_us': 63630, 'purge_us': 1345}
+nativefloor D1 before, after GC, after PA purge, settled KiB 11936 12160 12080 12096 JS used bytes 1460848 1093184 1093184 {'gc_us': 90342, 'purge_us': 1210}
