@@ -1,0 +1,19 @@
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+emptystore     Hempty          21804   11392   125            10412    1
+emptystore     Hplain          22564   12356   132            10208    1
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+minimal        Hempty          21804   10888   148            10916    1
+minimal        Hplain          22564   11980   156            10584    1
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+floorone       Hempty          21804    9640   165            12164    1
+floorone       Hplain          22564    9964   171            12600    1
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+fonttiny       C1              22564   12480   194            10084    2
+fonttiny       D1              21804   12284   189             9520    2
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+tinyone        C1              22564   12476   194            10088    2
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+tinytwo        C1              22564   12736   195             9828    2
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+liveone        C1              22564   11972   200            10592    2
+liveone        D1              21804   11520   192            10284    2

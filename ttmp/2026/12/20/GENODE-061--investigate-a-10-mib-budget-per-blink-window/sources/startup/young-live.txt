@@ -1,0 +1,12 @@
+liveone/C1: initial 1 V8 page(s) per semispace. Sizes in KiB.
+checkpoint      PD    capacity young used old used  JS used  anon  native
+before       11972       512       59.1    856.4   1111.4     4    3776
+after        11972       512       65.6    856.7   1118.3     4    3776
+zoom         12220       512       65.6    856.7   1118.3     4    3776
+restore      12220       512       65.6    856.7   1118.3     4    3776
+liveone/D1: initial 1 V8 page(s) per semispace. Sizes in KiB.
+checkpoint      PD    capacity young used old used  JS used  anon  native
+before       11520       512      196.5    795.0   1187.5     4    3520
+after        11520       512      203.0    795.3   1194.2     4    3520
+zoom         11768       512      203.0    795.3   1194.2     4    3520
+restore      11768       512      203.0    795.3   1194.2     4    3520

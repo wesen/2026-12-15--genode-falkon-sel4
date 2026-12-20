@@ -1,0 +1,8 @@
+All values in KiB. Rounded malloc chunks and JS used are nested counters.
+build         doc          PD  entry   heap   anon stacks     PA   code V8data pixels  other   chunks  JS used
+minimal       Hempty    10888   3012   1240   3460    512   1184      0      0    240   1240   1023.9        -
+minimal       Hplain    11980   3012   1400   3588    512   1216      0      0    240   2012   1121.9        -
+floorone      Hempty     9640   3156   1240      4    512   1184      0   2112    240   1192   1019.5        -
+floorone      Hplain     9964   3156   1400      4    512   1216      0   2240    240   1196   1117.4        -
+liveone       C1        11972   3156   1596      4    768   1216      0   3776    240   1216   1262.8   1118.3
+liveone       D1        11520   3156   1436      4    768   1184      0   3520    240   1212   1161.0   1194.2

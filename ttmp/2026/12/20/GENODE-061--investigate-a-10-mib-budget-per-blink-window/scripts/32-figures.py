@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Figures for the guide and the vault, generated from the checked GENODE-061 data."""
+from pathlib import Path
+import json
+import statistics
+import subprocess
+import sys
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent / 'sources' / 'startup'
+OUT = ROOT / 'figures'
+MIB = 1 << 20
+INK, QUIET, ACCENT = '#192d34', '#596e75', '#17655b'
+PALE, GRID = '#bec9cf', '#dce3e4'
+
+
+def data(check, *names):
+    # The Tap emitters also perform the consistency checks. No network required.
+    raw = subprocess.check_output([sys.executable,'-B',HERE/'29-assess.py',
+                                   '--tap','offline',check,*names],text=True)
+    return [json.loads(s)['data'] for s in raw.splitlines()]
+
+
+def axes(ax):
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.set_axisbelow(True)
+    ax.tick_params(colors=QUIET, labelsize=10, length=0, pad=7)
+
+
+def label(fig, x, y, text, color=INK, size=11, weight='normal', align='left'):
+    fig.text(x, y, text, color=color, fontsize=size, fontweight=weight,
+             va='center', ha=align)
+
+
+def save(fig, name):
+    OUT.mkdir(exist_ok=True)
+    filename = OUT / ('genode-061-' + name + '.png')
+    fig.savefig(filename,dpi=150,facecolor='white')
+    plt.close(fig)
+    print(filename.name)
+
+
+def budget():
+    stock, changed = (row for row in data('balance','traceapp','youngone') if row['doc']=='A1')
+    assert stock['doc'] == changed['doc'] == 'A1'
+    groups = [('anon','Managed pages'),('entry','At entry'),('PA','PartitionAlloc'),
+              ('heap','Malloc backing'),('stacks','Thread stacks'),('pixels','Private raster'),
+              ('code','V8 code'),('other','Remainder')]
+    for item in (stock, changed):
+        assert sum(item[key] for key,_ in groups) == item['PD']
+    fig = plt.figure(figsize=(10,6.3))
+    label(fig,.04,.935,'What changed in one Tasks window?',size=19,weight='bold')
+    label(fig,.04,.872,'One displayed edit in two diagnostic builds   /   private UI charge in MiB',QUIET)
+    ax = fig.add_axes([.265,.155,.475,.61])
+    axes(ax)
+    ax.xaxis.grid(color=GRID)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=5,integer=True))
+    ax.set_yticks([])
+    ax.set_ylim(-.5,len(groups)-.5)
+    ax.set_xlim(0,max(item[key] for item in (stock,changed) for key,_ in groups)/MIB*1.03)
+    for j,(key,name) in enumerate(groups):
+        y = len(groups)-1-j
+        a,b = stock[key]/MIB, changed[key]/MIB
+        ax.barh(y+.15,a,height=.25,color=PALE)
+        ax.barh(y-.15,b,height=.25,color=ACCENT)
+        fy = .155 + .61*(y+.5)/len(groups)
+        label(fig,.04,fy,name)
+        label(fig,.836,fy,f'{a:.2f}',QUIET,align='right')
+        label(fig,.954,fy,f'{b:.2f}',ACCENT,weight='bold',align='right')
+    for x,who,item,col in ((.836,'STOCK',stock,QUIET),(.954,'REDUCED',changed,ACCENT)):
+        label(fig,x,.812,who,col,10,'bold','right')
+        label(fig,x,.059,f'{item["PD"]/MIB:.2f}',col,13,'bold','right')
+    label(fig,.04,.059,'Total charged to the UI process, excluding the worker and Atlas',size=10,weight='bold')
+    save(fig,'account')
+
+
+def capacity():
+    table = data('young','fonttasks','youngtwo','youngone')
+    stages = ('before','after','zoom','restore')
+    fig = plt.figure(figsize=(10,4.9))
+    label(fig,.04,.918,'V8 can grow beyond its initial setting',size=19,weight='bold')
+    label(fig,.04,.837,'New-space capacity in KiB   /   same Tasks package and read-only fonts',QUIET)
+    ax = fig.add_axes([.122,.181,.82,.51])
+    axes(ax)
+    ax.set_ylim(0,2300)
+    ax.set_yticks([0,512,1024,1536,2048])
+    ax.yaxis.grid(color=GRID)
+    ax.set_xticks(range(4),['Before edit','After edit','Zoom','Restore'])
+    for i,(name,color) in enumerate([('fonttasks',PALE),('youngtwo',QUIET),('youngone',ACCENT)]):
+        cells = {r['stage']:r for r in table if r['build']==name}
+        sizes = [cells[k]['capacity']/1024 for k in stages]
+        initial = cells['after']['initial']//1024
+        ax.bar([j+(i-1)*.245 for j in range(4)],sizes,width=.215,color=color,
+               label=f'{initial:,} KiB at startup')
+    ax.legend(loc='lower left',bbox_to_anchor=(0,1.015),borderaxespad=0,ncol=3,frameon=False,fontsize=10)
+    label(fig,.04,.056,'The setting applies to one semispace. Each bar is a later reading from the isolate.',QUIET,10)
+    save(fig,'capacity')
+
+
+if __name__ == '__main__':
+    budget()
+    capacity()
