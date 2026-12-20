@@ -12,4 +12,4 @@
 - [ ] Carry over package review and the inspector. Persist the layout <!-- t:dtp6 -->
 - [ ] Native operations to delete and rename documents, then use them in Files <!-- t:dhna -->
 - [x] Both window managers in one image, switched with Super+W
-- [ ] Review pull request 1 of wesen/genode-sculpt
+- [x] Review and merge pull request 1 of wesen/genode-sculpt

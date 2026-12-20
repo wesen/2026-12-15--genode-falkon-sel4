@@ -935,6 +935,64 @@ The second automated review had one finding, again about lost text. It is fixed 
 
 - `mem62.img`: sha256 81184f930de90890cd004b695d7b6ede6141bd9e933961d173bbe9651567b360, with the guest disk `desk62.qcow2`.
 
+## Step 21: Merged, and the worktree removed
+
+Pull request 1 is merged into `sculpt-source` as e9d3b36. The checkout in `sculpt-lab/source` has it, and the worktree `sculpt-lab/atlas-tiling` is gone.
+
+### Prompt Context
+
+**User prompt (verbatim):** "merged, rebase, clean up the branch and worktree"
+
+**Assistant interpretation:** Bring the local `sculpt-source` up to date. Remove the worktree and the branches of this ticket.
+
+**Inferred user intent:** One checkout with everything in it.
+
+**Commit (code):** e9d3b36 (merge)
+
+### What I did
+
+- Moved `sculpt-source` forward by 21 commits. It had no commits of its own, so there was nothing to rebase.
+- Installed the packages of `workspace` and `desktop_shell/ui` from the lock files.
+- Removed the worktree, the local branches `atlas-tiling` and `atlas-native-input`, and `atlas-tiling` on GitHub.
+
+### Why
+
+- Both branches were contained in the merge, and the worktree had no uncommitted files. Its development databases were empty.
+
+### What worked
+
+- Before the removal: 37 host tests in `source`, and a boot of `mem62.img` started from there.
+- After it: no dangling links in `sources/local`, and the shared toolchains and depots have the same entries as before.
+
+### What didn't work
+
+- Nothing.
+
+### What I learned
+
+- Nothing new.
+
+### What was tricky to build
+
+- The worktree linked to `source/depot` and `genode-26.10/build`. `git worktree remove` deletes such links and not their targets. I compared both before and after.
+
+### What warrants a second pair of eyes
+
+- Nothing.
+
+### What should be done in the future
+
+- The next change to native Blink code needs a full build again (81 minutes). The output tree went with the worktree. Run `08-prepare.sh`, `09-compile.sh` and `10-link.sh` in a new worktree.
+
+### Code review instructions
+
+- `git log --first-parent -3 sculpt-source`.
+
+### Technical details
+
+- Free disk space: 141 GB before, 144 GB after.
+- Kept in `sources/local`: `mem62.img` with `desk62.qcow2` (current), `desktop60.img` with `final60.qcow2` (first version of the pull request, can go), and `memory/` (the built programs that `06-desktop.sh` needs).
+
 ## Open work and review
 
 ### What should be done in the future

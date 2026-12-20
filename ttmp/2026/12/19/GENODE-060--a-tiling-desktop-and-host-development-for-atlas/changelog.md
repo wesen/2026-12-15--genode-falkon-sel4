@@ -23,3 +23,5 @@ Rebuilt Blink with distcc on uu in 81 minutes. Windows resize and receive modifi
 ## 2026-12-20
 
 Merged the memory work of sculpt-source. Four windows use 166 MiB instead of 223 MiB in two pairs of boots. Image mem62. Project report in the vault.
+
+Pull request 1 merged into sculpt-source as e9d3b36. Worktree and branches removed.
