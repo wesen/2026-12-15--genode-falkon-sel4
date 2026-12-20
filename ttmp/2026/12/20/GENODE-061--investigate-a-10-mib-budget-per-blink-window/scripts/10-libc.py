@@ -91,6 +91,9 @@ static void point61(Genode::Env &env, char const *stage)
             ('Trace61::sub(Trace61::heap,a.num_bytes);', '''Trace61::sub(Trace61::heap,a.num_bytes);
                 Trace61::add(Trace61::released,1);
                 Trace61::add(Trace61::returned,a.num_bytes);''')])
+    if mode in ('arena', 'reclaim'):
+        import arena61
+        arena61.prepare(Path(sys.argv[1]), mode, change)
     if mode == 'sliced':
         # Only the non-forking UI uses this test library. Keep Heap in the
         # fork wiring, which is outside this experiment. Sliced_heap::Block
@@ -126,8 +129,8 @@ static void point61(Genode::Env &env, char const *stage)
 
 if __name__ == '__main__':
     mode = sys.argv[-1] if len(sys.argv)>1 else 'probe'
-    if mode not in ('probe', 'metered', 'sliced'):
-        raise SystemExit('use probe, metered or sliced')
+    if mode not in ('probe', 'metered', 'sliced', 'arena', 'reclaim'):
+        raise SystemExit('use probe, metered, sliced, arena or reclaim')
     if len(sys.argv) > 2:
         instrument(mode)
     else:
@@ -143,7 +146,12 @@ if __name__ == '__main__':
                           f'python3 -B "{Path(__file__).resolve()}" "$tmp" {mode}\n        mv "$tmp" "$src"')
         src = src.replace('out="$PWD/build/fleet-libc/$key"', 'out="$here/build/$key"').replace('-j4','-j2')
         build = script / 'build.sh'
-        build.write_text(src + '\n# ' + sha256(Path(__file__).read_bytes()).hexdigest() + '\n')
+        inputs = [Path(__file__)]
+        if mode in ('arena', 'reclaim'):
+            import arena61
+            inputs.extend([Path(arena61.__file__), *arena61.inputs()])
+        stamp = sha256(b''.join(p.read_bytes() for p in inputs)).hexdigest()
+        build.write_text(src + '\n# ' + stamp + '\n')
         so = script / 'worker_libc.lib.so'
         subprocess.run(['bash', build, so], check=True)
         symbols = subprocess.check_output(['nm', '-D', so], text=True)

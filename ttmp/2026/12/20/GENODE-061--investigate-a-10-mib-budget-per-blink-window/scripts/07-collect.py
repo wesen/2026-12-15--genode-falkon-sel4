@@ -53,7 +53,13 @@ if __name__ == '__main__':
     modes = ['shared', 'flat', 'split', 'studio']
     if args.series:
         local = local / args.series
-        modes = ['split', 'studio']
+        options = json.loads((local / 'series.json').read_text())['options']
+        assert options['views'] and options['cases'] in (['split1', 'studio1'], ['studio1'])
+        modes = [name[:-1] for name in options['cases']]
+        if options['rom_script']:
+            log = (local / 'Vstudio1/boot.serial').read_text(errors='replace')
+            for app in ['tasks', 'task1', 'task2', 'task3', 'task4', 'task5']:
+                assert log.count(app + '_ui] blink Studio ran the external source in the main world') == 1, app
         out = out / 'startup' / args.series
         (out / 'screenshots').mkdir(parents=True, exist_ok=True)
         shutil.copyfile(local / 'series.json', out / 'series.json')

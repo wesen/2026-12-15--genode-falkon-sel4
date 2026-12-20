@@ -21,7 +21,7 @@ def split(text):
     return start, len(js)
 
 
-def bind(sources):
+def bind(sources, copy_script=False):
     name = 'renderer/document.h'
     marker = '  const char *(*paste)(void *, size_t *);'
     sources[name] = edit(sources[name], (marker, marker + '''
@@ -99,3 +99,16 @@ def bind(sources):
     return false;
   }
   app->Log("Blink inline HTML parsed");'''))
+
+    if copy_script:
+        # Keep the compact HTML, exact ROM extent and main-world execution.
+        # Vary only V8's source ownership to isolate the inline parser cost.
+        sources[name] = edit(sources[name],
+            ('''v8::String::NewExternalOneByte(isolate, new StudioSource).ToLocal(&source)
+        || !source->IsExternalOneByte()''',
+             '''v8::String::NewFromOneByte(isolate,
+                reinterpret_cast<uint8_t const *>(app->callbacks.studio_script),
+                v8::NewStringType::kNormal,
+                static_cast<int>(app->callbacks.studio_length)).ToLocal(&source)
+        || source->IsExternalOneByte()'''),
+            ('Studio ran the external source', 'Studio ran the copied source'))

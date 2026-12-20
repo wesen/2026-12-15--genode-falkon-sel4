@@ -27,7 +27,7 @@ for sample in static['measurements']:
 assert len({s['interior'] for s in static['measurements'][-3:]}) == 1
 
 cli = argparse.ArgumentParser(description=__doc__)
-cli.add_argument('--series', help='replay two additional independent view curves')
+cli.add_argument('--series', help='replay additional independent view curves')
 args = cli.parse_args()
 original = json.loads((out / 'views.json').read_text())
 if args.series:
@@ -89,6 +89,6 @@ for kind, series in runs.items():
     else:
         assert stages[0]['screen'] == stages[-1]['screen']
 if args.series:
-    print('\nAll independent card and Studio tiles match the original pixels at corresponding counts.')
+    print('\nAll measured independent tiles match the original pixels at corresponding counts.')
 else:
     print('\nAll shared, flat and independent card screenshots match at corresponding counts.')

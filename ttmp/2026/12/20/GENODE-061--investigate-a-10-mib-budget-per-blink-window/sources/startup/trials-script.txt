@@ -1,0 +1,12 @@
+series       entry KiB  after KiB  saved KiB   zoom KiB   back KiB  caps  full matches
+directapp         6428      37112       3564      35796      35540   203   4/4   interiors 4/4
+detailapp         6428      40676          0      43344      43344   205   4/4   interiors 4/4
+band64            6428      37092       3584      36016      36016   203   4/4   interiors 4/4
+band256           6428      37808       2868      37464      37464   203   4/4   interiors 4/4
+scriptapp         6432      33872       6804      38304      38304   154   4/4   interiors 4/4
+tightapp          2908      25544      15132      24520      24520   157   4/4   interiors 4/4
+singleapp         6428      39396       1280      42248      42248   201   4/4   interiors 4/4
+sizeapp           6428      40796       -120      43208      43208   205   4/4   interiors 4/4
+liteapp           6428      39756        920      42608      42608   199   4/4   interiors 4/4
+slotsapp          6428      41004       -328      43348      43348   209   4/4   interiors 4/4
+decommitapp       6428      37728       2948      38728      38728   182   4/4   interiors 4/4

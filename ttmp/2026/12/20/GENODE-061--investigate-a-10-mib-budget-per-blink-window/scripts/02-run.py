@@ -107,9 +107,15 @@ def prepare_series(args, work):
         if args.window != 'stock61':
             manifest = json.loads((window / 'variant.json').read_text())
             assert manifest['digest'] == digest((window / 'blink_window').read_bytes())
+            if 'recipe' in manifest:
+                args.recipe = manifest['recipe']
             args.packs = manifest['packs']
             args.rom_script = manifest.get('rom_script', False)
-            if args.rom_script and (args.static or args.views or any(k[0] not in 'AB' for k in args.cases)):
+            # multiview.pages('studio', ...) modifies only desktop_shell.
+            # The 'split' case replaces the Fleet HTML and cannot use the pinned ROM.
+            pin_ok = (args.cases == ['studio1'] if args.views else
+                      not args.static and all(k[0] in 'AB' for k in args.cases))
+            if args.rom_script and not pin_ok:
                 raise ValueError('external script test requires the pinned Studio document')
             if args.rows and not manifest['bands']:
                 raise ValueError('raster_rows requires a band renderer')
@@ -302,7 +308,7 @@ if __name__ == '__main__':
     cli.add_argument('--series', help='new evidence subdirectory under sources/local')
     cli.add_argument('--window', help='build directory from 09-build.sh under sources/local')
     cli.add_argument('--bad-pack-size', action='store_true', help='exercise ROM bounds in the UI only')
-    cli.add_argument('--allocator', choices=['metered', 'sliced'], help='UI-only storage control from 10-libc.py')
+    cli.add_argument('--allocator', choices=['metered', 'sliced', 'arena', 'reclaim'], help='UI-only storage control from 10-libc.py')
     cli.add_argument('--probe-libc', action='store_true', help='use the counters built by 10-libc.py')
     cli.add_argument('--vera', action='store_true', help='expose only the two Vera fonts to the app')
     cli.add_argument('--native-control', help='GENODE-062 base-only control ELF')

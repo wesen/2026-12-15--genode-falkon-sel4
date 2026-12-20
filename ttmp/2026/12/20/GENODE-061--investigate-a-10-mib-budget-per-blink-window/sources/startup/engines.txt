@@ -1,0 +1,103 @@
+detail/Hempty at static, bytes. PD 22327296, caps 122, PA backing 1572864
+  Blink root          active     allocated     committed    resident       max alloc
+  fast_malloc              71840        71840       397312       110592        71840
+  array_buffer                 0            0            0            0            0
+  buffer                  230528       230528       532480       274432       288672
+  space                       used      capacity      physical
+  cppgc                       1183432      1310720      1310720
+  new_space                    431736      1048576       540672
+  old_space                    635464      1048576      1048576
+  trusted_space                200288       524288       524288
+  JS used 1267488 sum of V8 space sizes minus JS used 0
+  Sum of three Blink roots {"active": 302368, "allocated": 302368, "committed": 929792, "empty": 16384, "resident": 385024}
+  Genode tracked anonymous backing 4722688 libc heap backing 2203648 rounded chunks 1175336
+detail/Hgrid at static, bytes. PD 31621120, caps 181, PA backing 2883584
+  Blink root          active     allocated     committed    resident       max alloc
+  fast_malloc             272544       272544       643072       319488       273184
+  array_buffer                 0            0            0            0            0
+  buffer                  567232       567232      1048576       724992       584640
+  space                       used      capacity      physical
+  cppgc                       5406528      6171024      6171024
+  new_space                    431736      1048576       540672
+  old_space                    635464      1048576      1048576
+  trusted_space                200288       524288       524288
+  JS used 1267488 sum of V8 space sizes minus JS used 0
+  Sum of three Blink roots {"active": 839776, "allocated": 839776, "committed": 1691648, "empty": 126976, "resident": 1044480}
+  Genode tracked anonymous backing 9617408 libc heap backing 4300800 rounded chunks 2194233
+detailapp/A1 at after, bytes. PD 41652224, caps 205, PA backing 7864320
+  Blink root          active     allocated     committed    resident       max alloc
+  fast_malloc             136336       136336       495616       184320       136336
+  array_buffer                 0            0            0            0            0
+  buffer                 1171664      1171664      1765376      1277952      1848160
+  space                       used      capacity      physical
+  cppgc                       1396216      1572864      1572864
+  new_space                    410856      2097152      2097152
+  old_space                   2237064      2621440      2621440
+  code_space                   259456       524288       507904
+  trusted_space                393656       786432       786432
+  large_object_space           131088       139264       139264
+  JS used 3432120 sum of V8 space sizes minus JS used 0
+  Sum of three Blink roots {"active": 1308000, "allocated": 1308000, "committed": 2260992, "empty": 16384, "resident": 1462272}
+  Genode tracked anonymous backing 8007680 libc heap backing 6533120 rounded chunks 1916181
+scriptapp/A1 at after, bytes. PD 34684928, caps 154, PA backing 2228224
+  Blink root          active     allocated     committed    resident       max alloc
+  fast_malloc             133776       133776       495616       184320       136336
+  array_buffer                 0            0            0            0            0
+  buffer                  324464       324464       921600       450560       365664
+  space                       used      capacity      physical
+  cppgc                        459856      1572864       835584
+  new_space                         0      1048576        32768
+  old_space                   2296792      2621440      2531328
+  code_space                   258432       524288       278528
+  trusted_space                392800       524288       405504
+  large_object_space           131088       139264       139264
+  JS used 3079112 sum of V8 space sizes minus JS used 0
+  Sum of three Blink roots {"active": 458240, "allocated": 458240, "committed": 1417216, "empty": 61440, "resident": 634880}
+  Genode tracked anonymous backing 6696960 libc heap backing 6463488 rounded chunks 1792233
+tightapp/A1 at after, bytes. PD 26157056, caps 157, PA backing 2228224
+  Blink root          active     allocated     committed    resident       max alloc
+  fast_malloc             136336       136336       495616       184320       136336
+  array_buffer                 0            0            0            0            0
+  buffer                  353200       353200       962560       454656       365664
+  space                       used      capacity      physical
+  cppgc                       1396216      1572864      1572864
+  new_space                    396912      2097152      2097152
+  old_space                   2238936      2883584      2883584
+  code_space                   259456       524288       507904
+  trusted_space                393752       786432       786432
+  large_object_space           131088       139264       139264
+  JS used 3420144 sum of V8 space sizes minus JS used 0
+  Sum of three Blink roots {"active": 489536, "allocated": 489536, "committed": 1458176, "empty": 16384, "resident": 638976}
+  Genode tracked anonymous backing 8269824 libc heap backing 6533120 rounded chunks 1918613
+slotsapp/A1 at after, bytes. PD 41988096, caps 209, PA backing 7864320
+  Genode PA occupied groups {"actual": 7864320, "bytes": 7057408, "k128": 7864320, "k16": 7340032, "k32": 7569408, "k64": 7602176, "k8": 7102464, "table": 32768, "unit": 131072}
+  Blink root          active     allocated     committed    resident       max alloc
+  fast_malloc             136336       136336       495616       184320       136336
+  array_buffer                 0            0            0            0            0
+  buffer                 1171664      1171664      1765376      1277952      1848160
+  space                       used      capacity      physical
+  cppgc                       1396216      1572864      1572864
+  new_space                    417384      2097152      2097152
+  old_space                   2236992      2883584      2883584
+  code_space                   259456       524288       507904
+  trusted_space                393656       786432       786432
+  large_object_space           131088       139264       139264
+  JS used 3438576 sum of V8 space sizes minus JS used 0
+  Sum of three Blink roots {"active": 1308000, "allocated": 1308000, "committed": 2260992, "empty": 16384, "resident": 1462272}
+  Genode tracked anonymous backing 8269824 libc heap backing 6533120 rounded chunks 1920661
+decommitapp/A1 at after, bytes. PD 38633472, caps 182, PA backing 4849664
+  Genode PA occupied groups {"actual": 4849664, "bytes": 2334720, "k128": 4849664, "k16": 2555904, "k32": 3014656, "k64": 3670016, "k8": 2367488, "table": 32768, "unit": 131072}
+  Blink root          active     allocated     committed    resident       max alloc
+  fast_malloc             136336       136336       495616       184320       136336
+  array_buffer                 0            0            0            0            0
+  buffer                 1171664      1171664      1765376      1277952      1848160
+  space                       used      capacity      physical
+  cppgc                       1396216      1572864      1572864
+  new_space                    402568      2097152      2097152
+  old_space                   2237000      2621440      2621440
+  code_space                   259456       524288       507904
+  trusted_space                393656       786432       786432
+  large_object_space           131088       139264       139264
+  JS used 3423768 sum of V8 space sizes minus JS used 0
+  Sum of three Blink roots {"active": 1308000, "allocated": 1308000, "committed": 2260992, "empty": 16384, "resident": 1462272}
+  Genode tracked anonymous backing 8007680 libc heap backing 6533120 rounded chunks 1916437
