@@ -276,3 +276,57 @@ remarquee upload bundle design-doc/01-how-to-run-blink-on-genode-primitives-with
 ```
 
 I checked that the on-disk Markdown still matched the delivered digest, and that `git cat-file -e` resolved each linked artifact in revision `82d5ebd`. The final `docmgr doctor --ticket GENODE-062 --stale-after 30` reported `All checks passed` after all three tasks were checked. The upload log’s acknowledgement matched the diary exactly. I deleted the duplicated log, which returned `sources/local` from 8 KiB to an empty 4 KiB directory, and closed only the completed GENODE-062 tmux sessions. The shared disk still showed 140 GiB free.
+
+## Step 5: Check the first two dependency changes in running guests
+
+After delivery of the design, the GENODE-061 experiments completed the two proposed local renderer trials. These results extend the earlier guide with startup, task updates and zoom behavior.
+
+### Prompt Context
+
+**User prompts** — See Step 3. The user requested a dependency-by-dependency path.
+
+**Assistant interpretation** — Link the exact guest results to the dependency plan.
+
+**Inferred user intent** — Keep the design and implementation evidence distinguishable and easy to find.
+
+**Commit (code)** — `dccac63` and `0ed64da` in the lab repository for the guest evidence and comparison script.
+
+### What I did
+
+- Checked ELF dependencies for `stock61`, `nonss61` and `packs61` with `readelf -dW`. Replayed the saved measurements and full-screen tests. Added `reference/02-guest-results-for-nss-and-direct-rom-resource-access.md` and the exact program digests to this ticket.
+
+### Why
+
+- The native 412 KiB control cannot establish whether Chromium will start after a particular dependency cut.
+
+### What worked
+
+- The local Tasks document rendered, accepted the addition and passed four screen comparisons in each case. Removing the NSS link saved 356 KiB at the edited state. Both native resource buffers reached Chromium and the English resource lookup succeeded.
+
+### What didn't work
+
+- Direct pack access cost one additional 4 KiB page and one capability at the edited checkpoint. It removes file opens but cannot be credited as a RAM saving. The invalid declared resource length produced the expected child rejection.
+
+### What I learned
+
+- Direct dependencies decreased from six to five after removing the local NSS link. Both experimental programs retain libc, the C++ library and other imports.
+
+### What was tricky to build
+
+- The pack file lengths are smaller than the page-rounded span, so the owner must retain the original logical lengths and the attachments.
+
+### What warrants a second pair of eyes
+
+- Check that neither the network browser nor other package users have their resource routing changed. These programs were linked in a private worktree.
+
+### What should be done in the future
+
+- Consider the remaining runtime dependencies in the order set out in the guide. The full port has not been attempted in this ticket.
+
+### Code review instructions
+
+- From GENODE-061 run `python3 -B scripts/29-assess.py visual stockapp nonssapp packsapp`. From this ticket run `python3 -B scripts/03-replay.py`.
+
+### Technical details
+
+- The original guide remains the document delivered from `82d5ebd`. The addendum is a follow-up. `docmgr doctor --ticket GENODE-062 --stale-after 30` passed.

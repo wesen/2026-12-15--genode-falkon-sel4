@@ -24,6 +24,7 @@ Plan an incremental port of the packaged `blink_window` renderer. Each step iden
 ## Where to start
 
 - [Implementation guide for a new intern](design-doc/01-how-to-run-blink-on-genode-primitives-without-libc.md)
+- [Guest results for NSS and direct ROM resource access](reference/02-guest-results-for-nss-and-direct-rom-resource-access.md)
 - [Investigation diary](reference/01-investigation-diary.md)
 - [Task status](tasks.md) and [change history](changelog.md)
 
@@ -43,4 +44,4 @@ The control exercised Genode ROM and Timer in the Tasks UI slot. It contained no
 
 - [ROM payload and GRIT test](scripts/04-rom-data.py) and [the actual lengths and resource counts](sources/rom-data.txt).
 - [Guide checks](scripts/05-check-guide.py) for relative links, code blocks and shell syntax.
-- GENODE-061 contains the [test-only pack implementation](../GENODE-061--investigate-a-10-mib-budget-per-blink-window/scripts/packs.patch) and [generated configuration and English string checks](../GENODE-061--investigate-a-10-mib-budget-per-blink-window/scripts/20-packs.py). The modified document object compiled. The complete renderer link and guest test were still pending at review.
+- GENODE-061 contains the [test-only pack implementation](../GENODE-061--investigate-a-10-mib-budget-per-blink-window/scripts/packs.patch) and [generated configuration and English string checks](../GENODE-061--investigate-a-10-mib-budget-per-blink-window/scripts/20-packs.py). The full renderer subsequently linked. Both isolated experiments passed the guest edit and zoom checks. The [guest results](reference/02-guest-results-for-nss-and-direct-rom-resource-access.md) record the measurements.

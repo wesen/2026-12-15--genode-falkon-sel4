@@ -21,3 +21,7 @@ Operation: `guide-reviewed`
 Delivered the reviewed guide at 82d5ebd to /ai/2026/12/20/GENODE-062. The upload client confirmed cloud delivery.
 
 Operation: `delivered`
+
+## 2026-12-20
+
+Recorded both proposed local Blink trials. Removing the NSS link saved 356 KiB at the edit. ROM packs removed two file opens and added one page. Both matched four screens.
