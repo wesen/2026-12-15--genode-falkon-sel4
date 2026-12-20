@@ -610,13 +610,154 @@ The branch is pushed and has a pull request in the private repository. The ticke
 - `sources/local` went from 3.5 GiB to 1.1 GiB. Free space on the disk went from 148 to 151 GiB, other programs included.
 - Retained: `desktop60.img`, its overlay `final60.qcow2`, serial logs and a link to `fleet55.img`, which belongs to GENODE-055. `06-desktop.sh` rebuilds the image from it in about 10 s.
 
+## Step 16: A Blink build on two machines
+
+Windows now resize, and a document receives modifiers, the wheel, all buttons and the clipboard. That needed a full Blink build. It ran with distcc on `uu` over Tailscale and took 81 minutes. Blink, `blink_window` and `wm` in this desktop are compiled from the source of this branch. The kernel, the other drivers and Sculpt's core come from the retained GENODE-055 image.
+
+### Prompt Context
+
+**User prompt (verbatim):** "yes"
+
+**Assistant interpretation:** The answer to this question of mine: "Want me to run the Blink rebuild overnight to add real window resizing, the mouse wheel, right button and clipboard?"
+
+**User prompt (verbatim):** "run it with distcc on uu on tailscale"
+
+**Assistant interpretation:** Use the compiler that GENODE-010 staged on `uu`, through the `uu` host of the SSH configuration.
+
+**Inferred user intent:** Applications that fill their tiles and behave like those of other desktops, without a night of waiting.
+
+**Commit (code):** 0146381, 693dfa4
+
+### What I did
+
+- `document.cc`: `blink_resize`, `blink_button`, `blink_wheel`, `blink_key` with modifiers and repeats, and `AppClipboard`, a text-only `ClipboardHost`.
+- `local_input.h`: modifier state, buttons, wheel and repeats from Genode's input events.
+- `main.cc`: buffers that only grow, sizes from `wm`, and Genode's `clipboard` ROM and Report.
+- `atlas.cc`: sizes for `fleet/*` windows. Each report repeats all sizes it asked for.
+- The desktop reads Super from `metaKey`, and `Menu` and `List` open a menu on a right click.
+- Scripts `08-prepare.sh`, `09-compile.sh` and `10-link.sh` build from a checkout with linked sources.
+
+### Why
+
+- The output tree of the earlier builds was gone, so each native change needed a full build. These changes went in together.
+
+### What worked
+
+- The probe object was identical on both machines. 18,260 steps ended with `COMPLETE`, `EXIT 0` and no failed step.
+- Checking `document.cc` with `-fsyntax-only` as soon as the generated headers existed found its only error 50 minutes before the build ended: `layout_block.h` was missing.
+
+### What didn't work
+
+- `08-prepare.sh` without `--browser` stopped at a missing `components/sync/protocol/app_list_specifics.proto`. GENODE-016 keeps the archives that Genode's Chromium lacks.
+- The first run used 16 jobs and left `uu` at a quarter of its load. I restarted it with `-j32 -l 40`.
+- My early check reported "a step failed" for a build without failures. It tested the exit status of `cut` instead of `grep`.
+
+### What I learned
+
+- The two resource packs belong to one build of Blink. See the next step.
+- Generators, host tools and archives run on this machine whatever the number of remote jobs. `uu` was idle during those phases.
+
+### What was tricky to build
+
+- `wm` only reads the last `resize_request`. Two windows that change at once need one report with both sizes.
+- `event_filter` repeats a held arrow key as a character of the private area. The old code typed those characters into the text. The repeat now belongs to the last pressed key.
+
+### What warrants a second pair of eyes
+
+- `AppClipboard` is installed with `SetBinderForTesting`, because this port has no browser process.
+- The limit of 256 KiB for the clipboard, and that `wm` only connects it to the focused window.
+
+### What should be done in the future
+
+- Images in the clipboard.
+
+### Code review instructions
+
+- Read `document.h`, then `local_input.h`, then the diff of `document.cc`.
+
+### Technical details
+
+- `bash scripts/08-prepare.sh ../source`, then in tmux `bash scripts/09-compile.sh ../source 32`, then `bash scripts/10-link.sh ../source DIRECTORY`.
+- 22:32 start, 22:54 step 8,718, 23:13 `document.o`, 23:53 end. Linking takes 37 s.
+- `blink_window` grew from 135,391,160 to about 135,444,000 bytes, with the same libraries and segments.
+- Link flags as in GENODE-053: `CC_OPT_main=-DFLEET_TRIM` and the `split.ld` of its `03-unwind.py`.
+
+## Step 17: Four faults that only a guest shows
+
+The first boot restarted the shell in a loop, and later frames showed three faults that no text check had found. All are fixed. The last image passes every check of the two new guest scripts.
+
+### Prompt Context
+
+**User prompt (verbatim):** See Step 16.
+
+**Assistant interpretation:** Test the native changes in QEMU and fix what fails.
+
+**Inferred user intent:** A desktop that can be used, not only compiled.
+
+**Commit (code):** 4443852, 9927680, 3d52995
+
+### What I did
+
+- `11-input.sh` types, copies, pastes and undoes in a guest, and compares the stored document. It reads the focus from the log of the shell.
+- `12-scroll.sh` uses the wheel, a double click, the corner of a window in Atlas, Super alone and the way back to Tiles.
+- `13-wm.sh` builds `wm`.
+- Extended the host tests: positions and sizes across a switch, and a menu during a change of focus.
+
+### Why
+
+- The host has no nitpicker and no `wm`. Focus, buttons and sizes can only be wrong in a guest.
+
+### What worked
+
+- 26 tests of the desktop, 9 of the applications and the 3 original checks of Atlas pass.
+- All 8 checks of `11-input.sh` pass. After `12-scroll.sh` the windows are where they were in both shells.
+- Data was there after QEMU was killed and started again.
+
+### What didn't work
+
+- `Blink resource pack has no HTML stylesheet`, then `local document: shell startup`, in a loop. The image had the packs of the build before. They have the same size and other numbers. `10-link.sh` and `06-desktop.sh` now treat the program and its packs as one set.
+- A click with the right or the middle button did not activate a window. nitpicker gives it the transient focus and takes it back on release, and the window that had the focus before is not told that it still has it. `wm` only reported the left button. It reports all three now.
+- No menu appeared, because the test pressed the middle button. QEMU documents 4 as the right button of `mouse_button`. It is 2.
+- Tiles forgot its arrangement on the way to Atlas and back. Each switch starts a new shell. `switch.js` now keeps what a shell wants to find again.
+- Windows that opened behind another one stayed bright. Blink starts with the focus. They start without it now.
+
+### What I learned
+
+- nitpicker sends the wheel to the active window, not to the one under the pointer. On the host it is the other way round. I had told the user the opposite before I tested it.
+
+### What was tricky to build
+
+- After a quick switch to Atlas and back, a window still has the size of its tile. Storing that as its size in Atlas would lose the real one. A size only counts once the window has reached the size Atlas asked for.
+
+### What warrants a second pair of eyes
+
+- `_click_into_unfocused_view` in `wm/gui.h`. It only differs with the option `persistent_ids`.
+- `Popup` waits 250 ms after a blur before it closes.
+
+### What should be done in the future
+
+- The arrangement of Tiles survives a switch, but not a restart.
+
+### Code review instructions
+
+- `switch.js` first: `memory`, `opened` and `settled`.
+- Run `node --test test.mjs` and `node --test test-apps.mjs` in `host`.
+
+### Technical details
+
+- Guest checks: `06-desktop.sh native61 sources/local/blink61`, `03-run.sh native61 RUN`, `07-fill.mjs RUN`, `11-input.sh RUN`, `12-scroll.sh RUN`. About two minutes.
+- Image `native61.img`: sha256 151122749e2dc7834d3cd2da361aaae0268518cb5d0814305dac1a70afecd885.
+- `blink_window`: acebe186a10d0d516d685bd20d3c2b1529d2034c241c02b23b75756c7d9f690e. `wm`: a40f3de6ed03d4c890d4391b97028c89afa0c64d03f1388f356ff49117303452.
+- Screenshots 36 to 39 in `sources/screenshots`.
+- Retained: the output tree `atlas-tiling/build/blink/out`, 2.4 GiB. With it, a change to `document.cc` takes minutes instead of 81. Remove it when the branch `atlas-native-input` is merged and no further Blink change is planned.
+- Retained: `native61.img` with the guest disk `desk61.qcow2`, and `blink61/` with the program, its packs and `wm`. `desktop60.img` and `final60.qcow2` belong to pull request 1. Remove them together.
+
 ## Open work and review
 
 ### What should be done in the future
 
-- **Native bridge, one Blink build:** a resize call for `blink_window`, modifiers, the wheel, the right button and the clipboard. Estimated at most of a night on this machine.
 - **Documents:** native operations to delete and rename, then their use in Files.
-- **Not carried over from Atlas:** package review, activity and the component inspector. Tiles does not store its arrangement.
+- **Not carried over from Atlas:** package review, activity and the component inspector. Tiles keeps its arrangement across a switch, but not across a restart.
 - **Not tested:** real hardware, seL4, and Relay or Desktop Notes with the new Studio document.
 
 ### Code review instructions

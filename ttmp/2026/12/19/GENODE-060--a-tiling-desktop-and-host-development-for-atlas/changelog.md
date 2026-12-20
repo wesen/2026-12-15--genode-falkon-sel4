@@ -15,3 +15,7 @@ Added the @atlas/ui design system, ordinary React imports for applications, and 
 ## 2026-12-19
 
 Both window managers run in one Sculpt guest and switch with Super+W. Super, cropping and visible sizes work without a native change. 33 host checks pass. Opened pull request 1 in wesen/genode-sculpt.
+
+## 2026-12-20
+
+Rebuilt Blink with distcc on uu in 81 minutes. Windows resize and receive modifiers, wheel, buttons and the clipboard. Both shells keep their arrangement across a switch. 35 host tests and all guest checks pass. Image native61.
