@@ -818,6 +818,66 @@ The branch now contains the six commits that `sculpt-source` gained during this 
 - `blink_window`: bc7292e6ed5ab378a75eef45c1d556ca24c97b94e3e6da02a18d48a7cb4b0a86.
 - The four reports are in `sources/memory`.
 
+## Step 19: Review findings, and one pull request for everything
+
+Pull request 1 now has all commits. An automated review of its first version had found three faults. All three were real and are fixed.
+
+### Prompt Context
+
+**User prompt (verbatim):** "PR push to PR"
+
+**Assistant interpretation:** Push the native input and the memory work into the existing pull request, instead of opening a second one.
+
+**Inferred user intent:** Review everything in one place.
+
+**Commit (code):** 2 commits, up to d875ffd
+
+### What I did
+
+- Wrote a test for each finding, saw it fail, then fixed the code.
+- Pushed `atlas-tiling` from 37aab70 to d875ffd and rewrote the description.
+- Built `mem62.img` again with the fixes, under the same name.
+
+### Why
+
+- The first finding loses text. It should not wait for another round.
+
+### What worked
+
+- 28 and 9 host tests. All 8 checks of `11-input.sh` in the new image.
+
+### What didn't work
+
+- **Files lost the text** if the last save before closing did not arrive. `close` only looked for an error of the service, and a lost connection leaves none.
+- **`reconcile` skipped a column.** It changed the list of columns while it walked through it. With three windows closed at once, the middle one stayed. The test with 4,000 commands did not notice, because it opens windows again in the same step and only checks areas.
+- **A returning window took the focus** if it came back to the column in use. The test for this rule only had the other case.
+- `gh pr edit` failed with `Projects (classic) is being deprecated`. `gh api -X PATCH` works.
+
+### What I learned
+
+- A random test is as good as the property it checks. Mine said "no gap, no overlap" and not "the same windows as before".
+
+### What was tricky to build
+
+- Nothing.
+
+### What warrants a second pair of eyes
+
+- `send` and `close` in `files/editor.tsx`. They now compare with the stored text.
+
+### What should be done in the future
+
+- Compare the set of windows in the random test.
+
+### Code review instructions
+
+- `git show d875ffd` and the commit before it.
+
+### Technical details
+
+- `mem62.img`: sha256 8fe26c31a9e2780573a7216f41b580b75fd3d399b213d910094e754c937c2ea7, with the guest disk `desk62.qcow2`.
+- The report in the vault quotes `add()` as it was before this fix.
+
 ## Open work and review
 
 ### What should be done in the future
