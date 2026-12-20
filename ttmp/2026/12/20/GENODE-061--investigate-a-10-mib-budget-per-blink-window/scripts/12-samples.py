@@ -61,7 +61,7 @@ def take(root):
     warnings = dict(munmap=sum('munmap: failed to lookup' in s for s in lines),
                     weak_symbols=sorted(re.findall("symbol not found: '([^']+)'", '\n'.join(lines))),
                     rejected=sum('notebook request refused' in s for s in lines))
-    selected = ('INTERNAL61 ', 'PRESS59 ', 'MAP61 ', 'STORE61 ', 'RASTER61 ', 'PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
+    selected = ('FILE61 ', 'FPOOL61 ', 'INTERNAL61 ', 'PRESS59 ', 'MAP61 ', 'STORE61 ', 'RASTER61 ', 'PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
                 'CODE_BACKED ', 'RET59 ', 'PAGER56 ', 'CAPACITY ', 'REQUEST59 ', 'PRESENT ', 'blink resized', 'blink first frame',
                 'blink Blink ', 'blink starting', 'PA61 ', 'SITE61 ', 'ROW61 ', 'VM61 ')
     return dict(inputs=json.loads((root / 'inputs.json').read_text()), checkpoints=checkpoints,

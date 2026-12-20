@@ -1,0 +1,144 @@
+{
+  "options": {
+    "play": null,
+    "zoom": true,
+    "keep_image": false,
+    "edit_six": false,
+    "views": false,
+    "static": false,
+    "series": "cleanlean2",
+    "window": "lean61",
+    "bad_pack_size": false,
+    "allocator": "plain",
+    "probe_libc": false,
+    "vera": false,
+    "native_control": null,
+    "rows": 64,
+    "script_free": false,
+    "cases": [
+      "A1"
+    ],
+    "packs": true,
+    "rom_script": true,
+    "recipe": {
+      "name": "lean61",
+      "objects_only": false,
+      "pressure": false,
+      "measure": false,
+      "static": false,
+      "threads": true,
+      "data": false,
+      "codecs": true,
+      "fixed": true,
+      "vtables": true,
+      "direct": false,
+      "bands": true,
+      "packs": true,
+      "rom_script": true,
+      "copy_script": false,
+      "slots": false,
+      "unit": null,
+      "decommit": true,
+      "detail": false,
+      "inside": false,
+      "v8": null,
+      "no_nss": true
+    },
+    "script": {
+      "offset": 15329,
+      "length": 341251,
+      "sha256": "1504a15095724f0a6179bdcd498250bda9e305d28a4632e49f08d11ea00a515a"
+    }
+  },
+  "files": {
+    "bin/x86_64/blink_window/local/blink_window": "4451effff5df7180e1a7dd25b1cf07aec6ab3dbe2e47a55789937daec8044ccf",
+    "raw/blink_window/local/blink_resources.pak": "6f54cbaf187116f7afe90285734442b36762d3dcaa4bb5aec6db80a635a6fc1a",
+    "raw/blink_window/local/blink_strings_en-US.pak": "d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34",
+    "raw/blink_window/local/icudtl.dat": "7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9",
+    "raw/fleet/local/ui61.lib.so": "053ee5a09eef88d99821b163e7453774c2569a094a66c3f5a5956ea3b89ec51d",
+    "pkg/fleet/local/runtime": "22a0569501e22f9711a9dcbc5b0fb1877fc05bd36e6b5d2121a608ad18d377cc",
+    "raw/manager/local/service.js": "5af871f1624252bdd10a96623142db44f6b69faea2376f3b6880688f45226d37",
+    "raw/fleet/local/notes.config": "ad125392ce1163ac93af24798d9edda9afbd87c124cf09c72d184c6631a16354",
+    "raw/desktop_shell/local/desktop_shell.config": "2ee0df80688428404ba4714960adbeda7cec3cde9abf7d2ea533c0ebe6c535ff"
+  },
+  "runs": {
+    "A1": {
+      "inputs": {
+        "id": "A1",
+        "html_override": null,
+        "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+        "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b"
+      },
+      "checkpoints": {
+        "after": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729131752 | used: 20872K | avail: 707758824\n  + caps | assigned: 2048 | quota: 1369      | used: 179    | avail: 1190\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "dc605d42d446fc9bdf87b92a40502c9f3514ee006edba302d835e576aa514068",
+          "screen": "9b5bbf5cca4923d45edfade77fa3eaf69abe7886fde9712dfd4b09087c5bc2cc",
+          "idle": 0,
+          "idle_at_request": 0
+        },
+        "before": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729131752 | used: 20740K | avail: 707893992\n  + caps | assigned: 2048 | quota: 1369      | used: 178    | avail: 1191\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "f795487c30976cd765e60e2ed2fc12baed2cda1efc807302a400f825f8dff151",
+          "screen": "c50a2487344ca407ba8dc587035dd08783f2d015b07f49a1bb21713c318b05ee",
+          "idle": 0,
+          "idle_at_request": 0
+        },
+        "restore": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725117504 | used: 19908K | avail: 704731712\n  + caps | assigned: 2048 | quota: 1369      | used: 174    | avail: 1195\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "dc605d42d446fc9bdf87b92a40502c9f3514ee006edba302d835e576aa514068",
+          "screen": "9b5bbf5cca4923d45edfade77fa3eaf69abe7886fde9712dfd4b09087c5bc2cc",
+          "idle": 0,
+          "idle_at_request": 0
+        },
+        "zoom": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725117504 | used: 19908K | avail: 704731712\n  + caps | assigned: 2048 | quota: 1369      | used: 174    | avail: 1195\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "270d36386a5c1a4dede285a68934328d1b065d9a385b8c28362045b23cb8c447",
+          "screen": "3dce0f9301a4da4c7b013eedadeea3df552bcaf38d910efcb623099f77941bb3",
+          "idle": 0,
+          "idle_at_request": 0
+        }
+      },
+      "warnings": {
+        "munmap": 1,
+        "weak_symbols": [
+          "OPENSSL_memory_alloc",
+          "OPENSSL_memory_free",
+          "OPENSSL_memory_get_size",
+          "sdallocx"
+        ],
+        "rejected": 0
+      },
+      "trace": [
+        "PAGER56 installed pages=1130 reads=0 writes=0 bytes=0 handler_ticks=0 returned=0",
+        "blink starting studio 800x768",
+        "blink Blink ICU ready",
+        "blink Blink native packs en-US ready",
+        "blink Blink resources ready",
+        "blink Blink controller and V8 initialized",
+        "blink Blink installing HTML",
+        "blink Blink main world bound",
+        "blink Blink inline HTML parsed",
+        "blink Blink first frame, paint ops 28",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=45676 publish_us=8245",
+        "CODE_BACKED 524288",
+        "RET59 pa=262144 unit=131072",
+        "PA backing_kib=2048 whole_kib=6144 chunks=16 supers=3",
+        "blink first frame studio",
+        "blink Blink state callback ran in the original main world",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=7278 publish_us=2496",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=106 first=7 past=184 raster_us=15782 publish_us=1644",
+        "PRESENT frame=4 rows=1023 first=0 past=1023 raster_us=6602 publish_us=724",
+        "PRESENT frame=5 rows=111 first=15 past=184 raster_us=2249 publish_us=1624",
+        "PRESENT frame=6 rows=1031 first=0 past=1031 raster_us=3790 publish_us=2560",
+        "blink resized 1918x1031",
+        "PRESENT frame=7 rows=0 first=0 past=0 raster_us=1380 publish_us=2651",
+        "PRESENT frame=8 rows=1023 first=0 past=1023 raster_us=3358 publish_us=4447",
+        "blink resized 952x1023",
+        "PRESENT frame=9 rows=0 first=0 past=0 raster_us=1121 publish_us=1649",
+        "PRESENT frame=10 rows=0 first=0 past=0 raster_us=3546 publish_us=1692"
+      ]
+    }
+  }
+}

@@ -1056,3 +1056,57 @@ The initial heap had 6,380 KiB of backing for about 1,873 KiB of rounded malloc 
 ### Technical details
 
 - Both live small controls accepted the worker change. Color took 12,988 KiB and text 13,780 KiB. The script-free blank fell to 11,392 KiB using the release policy. I validated the stored PNG bytes and decoded raw RGB for the original C1 and D1 fixtures. The first Tap update for these controls ingested 44 records, and board version 5 returned data from all 14 panels. The compiler and guests ran serially within each tmux batch. Wall-clock frame measurements during builds remain illustrative only.
+
+## Step 19: Account for the libc kernel heap and compare two V8 data paths
+
+I measured the same small interactive and full Tasks workloads after moving V8 data pages to the native Genode allocator. The disappearance of the libc page counter has a straightforward explanation. Most of those bytes reappear as native data backing. I also measured the libc kernel’s private heap separately from malloc. The two heaps in this component serve different clients.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8, 10 and 12.
+
+**Assistant interpretation** — Test the direct interface under memory pressure, then identify what is still missing from an account of the UI.
+
+**Inferred user intent** — Find a genuine reduction in per-window cost and a defensible explanation for storage that remains.
+
+**Commit (code)** — `e53668b` in the lab repository. The private library and diagnostic configurations are recorded with each run.
+
+### What I did
+
+- Used `v8::Isolate::LowMemoryNotification` through the existing isolate hook and a PA purge on both data paths. Added `internal` to `scripts/29-assess.py`. Its source is the region walk in `scripts/10-libc.py` mode `system`. I inspected `Heap::for_each_region`, accumulated counts while holding its lock and emitted the result after the walk.
+
+### Why
+
+- The `Genode::Heap` constructed in libc component initialization provides the libc kernel, the VFS and runtime support objects. The malloc backing allocator is another instance. Treating the second as the entire cost of libc would hide the first. Conversely, a large residual is insufficient evidence for a large internal heap.
+
+### What worked
+
+- The new A1, C1 and D1 tests each had five regions totaling 430,080 bytes, with a largest region of 131,072 bytes. The color control left 832 KiB unassigned, text 1,592 KiB and full Tasks 3,596 KiB. The source build still matched all A1 screenshots. In the two V8 pressure pairs native data reduced the full UI by 188 KiB and the color UI by 504 KiB.
+
+### What didn't work
+
+- Reducing the libc anonymous count from 6,412 to 4 KiB did not remove a 6 MiB cost. The full window now held 6,144 KiB in the data pool and used 70 more capabilities. The color control replaced 4,612 KiB by 4 KiB and a 4,032 KiB data pool. It needed 42 extra capabilities. The pressure pulse also had measurable execution time.
+
+### What I learned
+
+- The retained difference between a color update and a text update is now quite specific. The 760 KiB difference persists even after measuring the kernel heap. `Libc::Fs::mmap` handles private file mappings with a different allocator from the configured managed anonymous mappings. Its `Mem_alloc_impl::free` gives space back to the internal range allocator. The dataspace list can still hold the storage.
+
+### What was tricky to build
+
+- `kernelstore` contains A1, C1 and D1, whereas the matched Tasks result emitter operates on A1. The separate accounting replay keeps the labels on all three cases. The experimental native data store must be included in that replay, because its allocation is independent of both executable backing and anonymous mappings.
+
+### What warrants a second pair of eyes
+
+- Check the `Trace61` counters and ensure visitor totals include only live region sizes. Inspect `sources/startup/balances-v8.txt` and `pressure-v8.txt` together. The times at the pulse and the later edited checkpoint refer to different moments.
+
+### What should be done in the future
+
+- Test the file pool directly. The installed application sees nine font files through VFS ROM nodes. Measure use before deciding whether any private copy should be replaced with a read-only attachment. Keep smaller trials with a different font selection as separate evidence.
+
+### Code review instructions
+
+- Run `python3 -B scripts/29-assess.py internal kernelstore` and `python3 -B scripts/29-assess.py balance pressureapp nativeleaf minheap nativefloor` from the ticket. The component counter reads are compared with the Fleet parent before deriving a residual.
+
+### Technical details
+
+- Published 52 additional numeric records to `sculpt-mem` in `startup61`, sequence 5621–5672. Tap accepted them under the explicit run label with its existing missing-start warning. The sixth revision of `blink-startup` passed 15 of 15 data checks. It now displays the reconciled ledger and explains the cost of changing data providers.

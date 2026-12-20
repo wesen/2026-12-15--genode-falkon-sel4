@@ -1,0 +1,5 @@
+series         ID    before    after     zoom  restore  caps RGB    111-row edit, microseconds
+cleanref       A1    39.586   39.977   42.270   42.270   206 4 full  3259
+cleanlean      A1    20.383   20.637   19.445   19.445   180 4 full  5219
+cleanlean2     A1    20.254   20.383   19.441   19.441   179 4 full  3873
+cleanref2      A1    39.586   39.723   42.266   42.266   205 4 full  3240

@@ -125,6 +125,10 @@ def prepare_series(args, work):
     if args.probe_libc:
         files['raw/fleet/local/worker_libc.lib.so'] = local / 'probe_libc/worker_libc.lib.so'
     if args.allocator:
+        if args.allocator in ('filemeter', 'fontrom', 'cleanfont'):
+            import font61
+            assert not args.vera
+            font61.verify(deployed_text('raw/fleet/local/notes.config'))
         # Keep the worker on its usual libc. Route only the UI to the
         # instrumented store so that the data point still describes one PD.
         files['raw/fleet/local/ui61.lib.so'] = local / (args.allocator+'_libc') / 'worker_libc.lib.so'
@@ -321,7 +325,7 @@ if __name__ == '__main__':
     cli.add_argument('--series', help='new evidence subdirectory under sources/local')
     cli.add_argument('--window', help='build directory from 09-build.sh under sources/local')
     cli.add_argument('--bad-pack-size', action='store_true', help='exercise ROM bounds in the UI only')
-    cli.add_argument('--allocator', choices=['metered', 'sliced', 'arena', 'reclaim', 'middle', 'plain', 'system'], help='UI-only storage control from 10-libc.py')
+    cli.add_argument('--allocator', choices=['metered', 'sliced', 'arena', 'reclaim', 'middle', 'plain', 'system', 'filemeter', 'fontrom', 'cleanfont'], help='UI-only storage control from 10-libc.py')
     cli.add_argument('--probe-libc', action='store_true', help='use the counters built by 10-libc.py')
     cli.add_argument('--vera', action='store_true', help='expose only the two Vera fonts to the app')
     cli.add_argument('--native-control', help='GENODE-062 base-only control ELF')

@@ -17,7 +17,7 @@ def change(name, pairs):
         assert body.count(before) == 1, (name, before)
         body = body.replace(before, after)
     include = '#include <internal/ledger61.h>\n'
-    if mode == 'plain' or name == 'internal/ledger61.h' or body.startswith(include):
+    if mode in ('plain', 'cleanfont') or name == 'internal/ledger61.h' or body.startswith(include):
         include = ''
     path.write_text(include + body)
 
@@ -56,7 +56,7 @@ static void point61(Genode::Env &env, char const *stage)
         ('/* initialize the global pointer', 'point61(env,"loaded");\n\t/* initialize the global pointer'),
         ('/* finish static construction', 'point61(env,"libc");\n\t/* finish static construction'),
         ('/* construct libc component', 'point61(env,"ctors");\n\t/* construct libc component')])
-    if mode == 'system':
+    if mode in ('system', 'filemeter', 'fontrom'):
         # This heap owns the libc kernel and its VFS allocations. It is a
         # different instance from the malloc backing store in kernel.cc.
         # The region visitor holds Heap's mutex. Sum there and log afterwards.
@@ -146,17 +146,24 @@ extern "C" void ledger61(char const *stage);'''),
 
 
 if __name__ == '__main__':
+    font_modes = ('filemeter', 'fontrom', 'cleanfont')
     mode = sys.argv[-1] if len(sys.argv)>1 else 'probe'
-    if mode not in ('probe', 'metered', 'sliced', 'arena', 'reclaim', 'middle', 'plain', 'system'):
-        raise SystemExit('use probe, metered, sliced, arena, reclaim, middle, plain or system')
+    if mode not in ('probe', 'metered', 'sliced', 'arena', 'reclaim', 'middle', 'plain', 'system', *font_modes):
+        raise SystemExit('use probe, metered, sliced, arena, reclaim, middle, plain, system, filemeter, fontrom or cleanfont')
     if len(sys.argv) > 2:
-        if mode == 'plain':
+        if mode in ('plain', 'cleanfont'):
             import arena61
             # The measured middle policy uses fewer backing calls and
             # retains less than the 16 KiB-only variant in the A1 test.
             arena61.prepare(Path(sys.argv[1]), 'middle', change)
         else:
             instrument(mode)
+        if mode in font_modes:
+            import font61
+            import arena61
+            if mode != 'cleanfont':
+                arena61.prepare(Path(sys.argv[1]), 'middle', change)
+            font61.prepare(mode, change)
     else:
         # Use Fleet's build rules. Generate a uniquely keyed script so changes
         # to the diagnostic cannot reuse the last unmodified build.
@@ -171,7 +178,10 @@ if __name__ == '__main__':
         src = src.replace('out="$PWD/build/fleet-libc/$key"', 'out="$here/build/$key"').replace('-j4','-j2')
         build = script / 'build.sh'
         inputs = [Path(__file__)]
-        if mode in ('arena', 'reclaim', 'middle', 'plain'):
+        if mode in font_modes:
+            import font61
+            inputs.append(Path(font61.__file__))
+        if mode in ('arena', 'reclaim', 'middle', 'plain', *font_modes):
             import arena61
             inputs.extend([Path(arena61.__file__), *arena61.inputs()])
         stamp = sha256(b''.join(p.read_bytes() for p in inputs)).hexdigest()
@@ -179,5 +189,5 @@ if __name__ == '__main__':
         so = script / 'worker_libc.lib.so'
         subprocess.run(['bash', build, so], check=True)
         symbols = subprocess.check_output(['nm', '-D', so], text=True)
-        assert (' T ledger61\n' in symbols) == (mode != 'plain')
+        assert (' T ledger61\n' in symbols) == (mode not in ('plain', 'cleanfont'))
         print(so, sha256(so.read_bytes()).hexdigest())
