@@ -83,11 +83,33 @@ def deployed_text(config):
                            f'{base}?offset={512 * start}'], text=True)
 
 
+def native_packs(config, window, bad_size):
+    # Source lengths come from the files installed in the same disk image.
+    head, rest = config.split('\n', 1)
+    assert head == 'config' or head.startswith('config | ')
+    for key, name in [('resources', 'blink_resources.pak'), ('strings', 'blink_strings_en-US.pak')]:
+        entry = '  + rom ' + name + '\n'
+        assert rest.count(entry) == 1
+        rest = rest.replace(entry, '')
+        length = (window / name).stat().st_size
+        if bad_size and key == 'resources':
+            # First byte outside the page-rounded dataspace.
+            length = (length + 4095) // 4096 * 4096 + 1
+        head += f' | {key}_bytes: {length}'
+    return head + '\n' + rest
+
+
 def prepare_series(args, work):
     files = {}
     if args.window:
         window = local / args.window
         files['bin/x86_64/blink_window/local/blink_window'] = window / 'blink_window'
+        if args.window != 'stock61':
+            manifest = json.loads((window / 'variant.json').read_text())
+            assert manifest['digest'] == digest((window / 'blink_window').read_bytes())
+            args.packs = manifest['packs']
+            if args.rows and not manifest['bands']:
+                raise ValueError('raster_rows requires a band renderer')
         for name in ['blink_resources.pak', 'blink_strings_en-US.pak', 'icudtl.dat']:
             files['raw/blink_window/local/' + name] = window / name
     if args.probe_libc:
@@ -108,16 +130,25 @@ def prepare_series(args, work):
             dest.write_text(src.replace(token, val))
             files[key] = dest
         sp.run(['tool/hid', 'check', files['pkg/fleet/local/runtime']], check=True)
-    if args.vera or args.rows:
-        config = 'raw/fleet/local/notes.config'
+    if args.bad_pack_size and not args.packs:
+        raise ValueError('the negative ROM size test requires a native packs build')
+    configs = []
+    if args.packs or args.vera or args.rows:
+        configs.append('raw/fleet/local/notes.config')
+    if args.packs:
+        configs.append('raw/desktop_shell/local/desktop_shell.config')
+    for config in configs:
+        ui = config.endswith('/notes.config')
         src = deployed_text(config)
-        if args.vera:
+        if args.vera and ui:
             src, n = re.subn(r'(?m)^    \+ rom (?:Inter|Lato|DejaVu).*\n', '', src)
             assert n == 7 and 'Vera.ttf' in src and 'VeraMono.ttf' in src
-        if args.rows:
+        if args.rows and ui:
             assert src.startswith('config\n')
             src = src.replace('config\n', f'config | raster_rows: {args.rows}\n', 1)
-        files[config] = work / 'notes.config'
+        if args.packs:
+            src = native_packs(src, window, args.bad_pack_size and ui)
+        files[config] = work / Path(config).name
         files[config].write_text(src)
         sp.run(['tool/hid', 'check', files[config]], check=True)
     return replace_files(files, work) if files else (base, {})
@@ -185,9 +216,20 @@ def trial(tag, pkg, zoom, case=None, views=None):
             wait('boot', lambda: 'Fleet ready packages=' in log() and 'DESK frame=1 ' in log())
             if views:
                 return multiview.run(views, target, tagname, package, screen, op, log, wait)
+            if args.packs:
+                assert 'DESK JS Blink native packs en-US ready' in log()
             op(op='install', package=package)
             op(op='start', id='tasks')
+            if args.bad_pack_size:
+                marker = 'local document: invalid resources ROM length'
+                wait('invalid pack length', lambda: any('tasks_ui]' in s and marker in s
+                                                       for s in log().splitlines()))
+                assert 'tasks_ui] blink first frame' not in log()
+                (target / 'rejection.txt').write_text(marker + '\n')
+                return
             wait('worker', lambda: op(op='inspect', id='tasks')['state'] == 'ready')
+            if args.packs:
+                wait('native resources', lambda: 'tasks_ui] blink Blink native packs en-US ready' in log())
             if args.native_control:
                 wait('native control', lambda: 'tasks_ui] NATIVE62 stage=callback ' in log())
                 evidence('native')
@@ -234,6 +276,7 @@ if __name__ == '__main__':
     cli.add_argument('--static', action='store_true', help='case names in documents.py')
     cli.add_argument('--series', help='new evidence subdirectory under sources/local')
     cli.add_argument('--window', help='build directory from 09-build.sh under sources/local')
+    cli.add_argument('--bad-pack-size', action='store_true', help='exercise ROM bounds in the UI only')
     cli.add_argument('--probe-libc', action='store_true', help='use the counters built by 10-libc.py')
     cli.add_argument('--vera', action='store_true', help='expose only the two Vera fonts to the app')
     cli.add_argument('--native-control', help='GENODE-062 base-only control ELF')
@@ -241,6 +284,9 @@ if __name__ == '__main__':
     cli.add_argument('--script-free', action='store_true', help='exercise a renderer that accepts static HTML')
     cli.add_argument('cases', nargs='+')
     args = cli.parse_args()
+    args.packs = False
+    if args.bad_pack_size and (not args.window or args.cases != ['A1'] or args.views or args.zoom or args.static):
+        cli.error('the negative test requires --window and A1')
     if args.native_control and (args.cases != ['A1'] or not args.series or args.window or args.probe_libc
                                 or args.static or args.views or args.zoom or args.vera or args.rows):
         cli.error('--native-control runs as a dedicated --series with A1')

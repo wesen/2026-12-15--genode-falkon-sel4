@@ -1,0 +1,100 @@
+--- a/repos/gems/experiments/blink/renderer/document.h
++++ b/repos/gems/experiments/blink/renderer/document.h
+@@ -52,2 +52,6 @@
+-/* Trusted, self-contained UTF-8 HTML. The resource path names
+- * blink_resources.pak with blink_strings_en-US.pak in the same directory.
++/* Both packs are immutable and borrowed for the component lifetime. The
++ * lengths are the original file sizes, excluding page alignment padding. */
++struct Blink_pack { const unsigned char *data; size_t size; };
++struct Blink_packs { struct Blink_pack resources, strings; };
++
++/* Trusted, self-contained UTF-8 HTML with matching resources and locale.
+@@ -59 +63 @@
+-                const char *icu_path, const char *resources_path,
++                const char *icu_path, const struct Blink_packs *packs,
+--- a/repos/gems/experiments/blink/renderer/document.cc
++++ b/repos/gems/experiments/blink/renderer/document.cc
+@@ -16,0 +17 @@
++#include "base/containers/span.h"
+@@ -43,0 +45 @@
++#include "third_party/blink/public/strings/grit/blink_strings.h"
+@@ -349 +351 @@
+-bool StartPlatform(const char* icu_path, const char* resources_path) {
++bool StartPlatform(const char* icu_path, const Blink_packs& packs) {
+@@ -375,5 +377,9 @@
+-  base::FilePath resources(resources_path);
+-  auto locale_path = resources.DirName().AppendASCII("blink_strings_en-US.pak");
+-  base::File locale(locale_path, base::File::FLAG_OPEN | base::File::FLAG_READ);
+-  if (!locale.IsValid()) {
+-    app->Log("Blink could not open blink_strings_en-US.pak");
++  ui::ResourceBundle::InitSharedInstanceWithBuffer(
++      base::span<const uint8_t>(packs.strings.data, packs.strings.size),
++      ui::k100Percent);
++  auto& bundle = ui::ResourceBundle::GetSharedInstance();
++  bundle.AddDataPackFromBuffer(
++      base::span<const uint8_t>(packs.resources.data, packs.resources.size),
++      ui::kScaleFactorNone);
++  if (bundle.GetLocalizedString(IDS_FORM_RESET_LABEL) != u"Reset") {
++    app->Log("Blink locale pack missing expected English reset label");
+@@ -382,4 +388 @@
+-  ui::ResourceBundle::InitSharedInstanceWithPakFileRegion(
+-      std::move(locale), base::MemoryMappedFile::Region::kWholeFile);
+-  ui::ResourceBundle::GetSharedInstance().AddDataPackFromPath(
+-      resources, ui::kScaleFactorNone);
++  app->Log("Blink native packs en-US ready");
+@@ -514 +517 @@
+-                           const char* resources_path,
++                           const Blink_packs* packs,
+@@ -518 +521,3 @@
+-      !resources_path || width <= 0 || height <= 0)
++      !packs || !packs->strings.data || !packs->strings.size ||
++      !packs->resources.data || !packs->resources.size ||
++      width <= 0 || height <= 0)
+@@ -524 +529 @@
+-  if (!StartPlatform(icu_path, resources_path))
++  if (!StartPlatform(icu_path, *packs))
+--- a/repos/gems/experiments/blink/renderer/local_input.h
++++ b/repos/gems/experiments/blink/renderer/local_input.h
+@@ -1,0 +2,2 @@
++#include <base/attached_rom_dataspace.h>
++#include <libc/component.h>
+@@ -10,0 +13,25 @@
++
++/* Shared by Atlas and the Studio document. DataPack retains these pointers.
++   Neither attachment is updated while the resource bundle is alive. */
++struct Rom_packs {
++    Genode::Attached_rom_dataspace resources, strings;
++    Blink_packs bytes {};
++
++    static Blink_pack pack(Genode::Attached_rom_dataspace const &rom,
++                           Genode::size_t length, char const *name)
++    {
++        if (!rom.valid() || !length || length > rom.size()) throw Failure {name};
++        return {rom.local_addr<unsigned char const>(), length};
++    }
++
++    explicit Rom_packs(Libc::Env &env)
++    : resources(env, "blink_resources.pak"), strings(env, "blink_strings_en-US.pak")
++    {
++        env.with_config([&] (Genode::Node const &node) {
++            bytes.resources = pack(resources, node.attribute_value("resources_bytes", 0UL),
++                                   "invalid resources ROM length");
++            bytes.strings = pack(strings, node.attribute_value("strings_bytes", 0UL),
++                                 "invalid locale ROM length");
++        });
++    }
++};
+--- a/repos/gems/experiments/blink/src/app/blink_window/main.cc
++++ b/repos/gems/experiments/blink/src/app/blink_window/main.cc
+@@ -40,0 +41 @@
++    Rom_packs packs {env};
+@@ -388 +389 @@
+-                         "/blink_resources.pak", area.w, area.h))
++                         &packs.bytes, area.w, area.h))
+--- a/repos/gems/experiments/blink/src/app/blink_window/atlas.cc
++++ b/repos/gems/experiments/blink/src/app/blink_window/atlas.cc
+@@ -67,0 +68 @@
++    Rom_packs packs {env};
+@@ -320 +321 @@
+-                         "/blink_resources.pak",screen.w,screen.h))
++                         &packs.bytes,screen.w,screen.h))

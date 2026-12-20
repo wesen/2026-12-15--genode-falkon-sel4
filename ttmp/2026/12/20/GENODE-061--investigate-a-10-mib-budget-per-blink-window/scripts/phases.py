@@ -58,7 +58,7 @@ def renderer(src):
         end = 'if (app->first_paint)'
     return edit(src,
         ('namespace blink {', 'extern "C" void phase61(const char*);\nnamespace blink {'),
-        ('  if (!StartPlatform(icu_path, resources_path))', '  phase61("application");\n  if (!StartPlatform(icu_path, resources_path))'),
+        ('  if (!StartPlatform(icu_path,', '  phase61("application");\n  if (!StartPlatform(icu_path,'),
         checkpoint('features', 'base::FeatureList::InitInstance("", "");'),
         checkpoint('icu', 'app->Log("Blink ICU ready");'),
         checkpoint('threads', 'base::ThreadPoolInstance::CreateAndStartWithDefaultParams("Blink");'),

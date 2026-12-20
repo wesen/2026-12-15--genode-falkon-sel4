@@ -58,7 +58,9 @@ def compile_copy(name, source, flags=()):
 def native_sources(args, tmp):
     files = ('renderer/document.cc', 'renderer/document.h', 'src/app/blink_window/main.cc',
              'src/app/blink_window/damage.h', 'src/app/blink_window/atlas.cc')
-    if not args.bands:
+    if args.packs:
+        files += ('renderer/local_input.h',)
+    if not (args.bands or args.packs):
         return {f: (blink / f).read_text() for f in files}
     # Apply the commit in the ticket to a private source copy. Stock sources
     # in the ongoing Ninja build must remain byte-for-byte unchanged.
@@ -67,14 +69,16 @@ def native_sources(args, tmp):
     for f in files:
         (tree / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(blink / f, tree / f)
-    sp.run(['patch', '--batch', '--fuzz=0', '-p1', '-i', here / 'bands.patch'],
-           cwd=overlay, check=True)
+    for active, patch in [(args.packs, 'packs.patch'), (args.bands, 'bands.patch')]:
+        if active:
+            sp.run(['patch', '--batch', '--fuzz=0', '-p1', '-i', here / patch],
+                   cwd=overlay, check=True)
     return {f: (tree / f).read_text() for f in files}
 
 
 def replacements(args, tmp, sources):
     changes = {}
-    if args.measure or args.static or args.bands or args.v8:
+    if args.measure or args.static or args.bands or args.packs or args.v8:
         code = sources['renderer/document.cc']
         (tmp / 'document.h').write_text(sources['renderer/document.h'])
         if args.measure:
@@ -190,7 +194,7 @@ def link(args, tmp, lib, sources):
     if args.measure:
         sources[app] = host(sources[app])
     changed = {k: (blink / k).read_text() for k in sources
-               if (k == app or args.bands) and k != 'renderer/document.cc'}
+               if (k == app or args.bands or args.packs) and k != 'renderer/document.cc'}
     if args.no_nss:
         # Only this packaged local document target. Leave the browser and
         # the depot contents alone. Require the resulting ELF to confirm it.
@@ -223,6 +227,9 @@ def link(args, tmp, lib, sources):
     shutil.copyfile(binary, dst / 'blink_window')
     for name in ['icudtl.dat', 'blink_resources.pak', 'blink_strings_en-US.pak']:
         shutil.copyfile(local / 'stock61' / name, dst / name)
+    # Keep label and logical size selection coupled to this binary.
+    info = dict(packs=args.packs, bands=args.bands, digest=sha256(binary.read_bytes()).hexdigest())
+    (dst / 'variant.json').write_text(json.dumps(info, indent=2) + '\n')
     print('linked', args.name, flags, sha256(binary.read_bytes()).hexdigest(), flush=True)
 
 
@@ -237,6 +244,7 @@ if __name__ == '__main__':
     cli.add_argument('--fixed', action='store_true', help='share local pointer tables')
     cli.add_argument('--direct', action='store_true', help='existing direct-paint control')
     cli.add_argument('--bands', action='store_true', help='bound scratch with raster_rows from the UI config')
+    cli.add_argument('--packs', action='store_true', help='give ResourceBundle both packs as native ROM spans')
     cli.add_argument('--inside', action='store_true', help='trace Core, main-thread V8 and page tags')
     cli.add_argument('--v8', choices=['size', 'single', 'lite', 'together'])
     cli.add_argument('--no-nss', action='store_true', help='omit NSS in the local document link only')
