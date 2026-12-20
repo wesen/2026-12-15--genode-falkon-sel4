@@ -185,3 +185,57 @@ The Gin integration reuses Genode_code::apply to receive existing permission, sh
 ### Technical details
 
 - The first, full, held and replacement aggregate charges in MiB were 274.37, 285.57, 236.29, 285.40 for control, and 267.23, 276.82, 229.24, 277.09 for fine. A single build launcher now replaces the three intermediate build scripts. Use `02-build.sh <label> control|request|fine|data|both|pressure|auto`.
+
+## Step 4: Request collection explicitly and compare the pauses with the result
+
+An owner notification tests what the runtime can safely give up on request. I measured it apart from a PartitionAlloc purge and retained an idle build with no forced collection. The two calls produced quite different results.
+
+### Prompt Context
+
+**User prompts** — See Step 1.
+
+**Assistant interpretation** — Complete the experiment and publish the report.
+
+**Inferred user intent** — Make the cost of reclaim visible next to its effect on both live objects and Genode charges.
+
+**Commit (code)** — genode-sculpt `47bd578`, lab `7ce8369`, go-go-parc `7bf9357`
+
+### What I did
+
+- Added the low-memory request in the live main-world script scope. A separate ReclaimAll call follows its own heap sample. I rebuilt document.o with the original GN command and deployed the fine pool with a once-only request after four observations. I exported six replays and checked the two complete cycles of the prior control.
+
+### Why
+
+- The renderer owns the isolate. The window thread calls it at a point between ordinary dispatches. The separate timers exclude the log calls between measurements. The automatic rate comes from the local PA normal reclaim interval and only schedules a controlled test.
+
+### What worked
+
+- All seven requests completed. V8 time ranged from 131.840 to 919.549 ms. The first six launches returned 6.86328125 MiB immediately. The later six-window charge was 275.05 MiB, rising to 277.64 at Repeat. The pressure run registered all key and pointer checks and both Tasks epochs. The owner-reclaim Tap board validated all six data panels and 20 parameter combinations locally.
+
+### What didn't work
+
+- `node .../07-render.mjs ... owner-reclaim 07-board.js` looked for the JavaScript file in GENODE-057 and failed with ENOENT. I resolved the board file separately and located sources beside the selected ticket. I reran both boards. The PA purge yielded zero additional charge change in all seven observations.
+
+### What I learned
+
+- The greatest drop in JS heap does not necessarily produce the greatest change in PD quota. Desktop Notes used fewer JS bytes but acquired almost 2 MiB in other storage. The immediate sum also cannot predict a later checkpoint.
+
+### What was tricky to build
+
+- Using F6 inside the focused window requires a separate keyboard test. The automatic replay verifies the common calls but does not inject that key. A separate manual build removes the one-time trigger.
+
+### What warrants a second pair of eyes
+
+- Check the charge, CPU and capability axes separately. The 2.828 seconds of run-queue delay in purge59 limits timing conclusions. The PA live bytes and the V8 object count have overlapping scope.
+
+### What should be done in the future
+
+- Assess the smaller PA policy with a cap-aware fallback before considering a general default. Attribute the Desktop Notes temporary growth with a targeted allocation trace.
+
+### Code review instructions
+
+- `08-verify.py` rechecks the 152 event export and the isolated lifecycle checks. Review `07-board.js` and compare the tables to the full screenshot. The screenshot covers fourteen Fleet children and has a different scope from the six application windows.
+
+### Technical details
+
+- The lab uses a persistent SQLite recorder and temporary boot media. After checking the stopped guests I removed eight scratch images and their copy-on-write overlays, recovering about 8 GiB. I kept the guest binaries, core images, SQLite files, serial streams and checked exports. The UI colleague's separate worktree and GENODE-060 files were left alone.
