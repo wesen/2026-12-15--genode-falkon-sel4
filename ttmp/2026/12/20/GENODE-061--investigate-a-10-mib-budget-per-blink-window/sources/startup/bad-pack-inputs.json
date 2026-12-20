@@ -1,0 +1,28 @@
+{
+  "options": {
+    "zoom": false,
+    "views": false,
+    "static": false,
+    "series": "badpacks",
+    "window": "packs61",
+    "bad_pack_size": true,
+    "allocator": null,
+    "probe_libc": false,
+    "vera": false,
+    "native_control": null,
+    "rows": null,
+    "script_free": false,
+    "cases": [
+      "A1"
+    ],
+    "packs": true
+  },
+  "files": {
+    "bin/x86_64/blink_window/local/blink_window": "55b919b736c0a6f6b984b4ca278eae7ebf5c3cb6802dba1af6ea5cce27ed1bf6",
+    "raw/blink_window/local/blink_resources.pak": "6f54cbaf187116f7afe90285734442b36762d3dcaa4bb5aec6db80a635a6fc1a",
+    "raw/blink_window/local/blink_strings_en-US.pak": "d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34",
+    "raw/blink_window/local/icudtl.dat": "7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9",
+    "raw/fleet/local/notes.config": "b375025b010e461cbd2bfeee7ab13005b109928810fca6971845143ff040df44",
+    "raw/desktop_shell/local/desktop_shell.config": "2ee0df80688428404ba4714960adbeda7cec3cde9abf7d2ea533c0ebe6c535ff"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "options": {
+    "zoom": true,
+    "views": false,
+    "static": false,
+    "series": "packsapp",
+    "window": "packs61",
+    "bad_pack_size": false,
+    "allocator": null,
+    "probe_libc": true,
+    "vera": false,
+    "native_control": null,
+    "rows": null,
+    "script_free": false,
+    "cases": [
+      "A1"
+    ],
+    "packs": true
+  },
+  "files": {
+    "bin/x86_64/blink_window/local/blink_window": "55b919b736c0a6f6b984b4ca278eae7ebf5c3cb6802dba1af6ea5cce27ed1bf6",
+    "raw/blink_window/local/blink_resources.pak": "6f54cbaf187116f7afe90285734442b36762d3dcaa4bb5aec6db80a635a6fc1a",
+    "raw/blink_window/local/blink_strings_en-US.pak": "d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34",
+    "raw/blink_window/local/icudtl.dat": "7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9",
+    "raw/fleet/local/worker_libc.lib.so": "c7fa9c92469968892340e00a2e97a7412202bf0ba121ce58b4c81454cb805b98",
+    "raw/fleet/local/notes.config": "1109251e09bfa0b275519912b2827624b72f51522962605b58585dc77349c12f",
+    "raw/desktop_shell/local/desktop_shell.config": "2ee0df80688428404ba4714960adbeda7cec3cde9abf7d2ea533c0ebe6c535ff"
+  },
+  "runs": {
+    "A1": {
+      "inputs": {
+        "id": "A1",
+        "html_override": null,
+        "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+        "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b"
+      },
+      "checkpoints": {
+        "after": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729131752 | used: 40680K | avail: 687475432\n  + caps | assigned: 2048 | quota: 1369      | used: 206    | avail: 1163\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "dc605d42d446fc9bdf87b92a40502c9f3514ee006edba302d835e576aa514068",
+          "screen": "9b5bbf5cca4923d45edfade77fa3eaf69abe7886fde9712dfd4b09087c5bc2cc",
+          "idle": 0
+        },
+        "before": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729131752 | used: 40540K | avail: 687618792\n  + caps | assigned: 2048 | quota: 1369      | used: 203    | avail: 1166\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "f795487c30976cd765e60e2ed2fc12baed2cda1efc807302a400f825f8dff151",
+          "screen": "c50a2487344ca407ba8dc587035dd08783f2d015b07f49a1bb21713c318b05ee",
+          "idle": 0
+        },
+        "restore": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725117504 | used: 43272K | avail: 680806976\n  + caps | assigned: 2048 | quota: 1369      | used: 200    | avail: 1169\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "dc605d42d446fc9bdf87b92a40502c9f3514ee006edba302d835e576aa514068",
+          "screen": "9b5bbf5cca4923d45edfade77fa3eaf69abe7886fde9712dfd4b09087c5bc2cc",
+          "idle": 0
+        },
+        "zoom": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725117504 | used: 43272K | avail: 680806976\n  + caps | assigned: 2048 | quota: 1369      | used: 200    | avail: 1169\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "270d36386a5c1a4dede285a68934328d1b065d9a385b8c28362045b23cb8c447",
+          "screen": "3dce0f9301a4da4c7b013eedadeea3df552bcaf38d910efcb623099f77941bb3",
+          "idle": 0
+        }
+      },
+      "warnings": {
+        "munmap": 1,
+        "weak_symbols": [
+          "OPENSSL_memory_alloc",
+          "OPENSSL_memory_free",
+          "OPENSSL_memory_get_size",
+          "sdallocx"
+        ],
+        "rejected": 0
+      },
+      "trace": [
+        "PD61 stage=loaded used=6586368 caps=21",
+        "LIB61 stage=loaded heap=0 objects=0 chunks=0 anon=0 stacks=0 threads=0",
+        "PD61 stage=libc used=7131136 caps=34",
+        "LIB61 stage=libc heap=0 objects=0 chunks=0 anon=0 stacks=0 threads=0",
+        "PD61 stage=ctors used=7254016 caps=37",
+        "LIB61 stage=ctors heap=32768 objects=174 chunks=256 anon=0 stacks=0 threads=0",
+        "PAGER56 installed pages=1009 reads=0 writes=0 bytes=0 handler_ticks=0 returned=0",
+        "blink starting studio 800x768",
+        "blink Blink ICU ready",
+        "THREAD61 requested=1032192",
+        "THREAD61 requested=1032192",
+        "blink Blink native packs en-US ready",
+        "blink Blink resources ready",
+        "blink Blink controller and V8 initialized",
+        "blink Blink installing HTML",
+        "blink Blink main world bound",
+        "THREAD61 requested=1032192",
+        "THREAD61 requested=1032192",
+        "blink Blink inline HTML parsed",
+        "blink Blink first frame, paint ops 28",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=35894 publish_us=3401",
+        "CODE_BACKED 524288",
+        "RET59 pa=0 unit=131072",
+        "PA backing_kib=7680 whole_kib=12288 chunks=60 supers=6",
+        "blink first frame studio",
+        "blink Blink state callback ran in the original main world",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=4888 publish_us=14227",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=106 first=7 past=184 raster_us=23875 publish_us=19061",
+        "PRESENT frame=4 rows=1023 first=0 past=1023 raster_us=10144 publish_us=5591",
+        "PRESENT frame=5 rows=111 first=15 past=184 raster_us=4368 publish_us=3007",
+        "PRESENT frame=6 rows=1031 first=0 past=1031 raster_us=19910 publish_us=9301",
+        "blink resized 1918x1031",
+        "PRESENT frame=7 rows=0 first=0 past=0 raster_us=4463 publish_us=6585",
+        "PRESENT frame=8 rows=1023 first=0 past=1023 raster_us=8406 publish_us=6221",
+        "blink resized 952x1023",
+        "PRESENT frame=9 rows=0 first=0 past=0 raster_us=9386 publish_us=4360",
+        "PRESENT frame=10 rows=0 first=0 past=0 raster_us=2380 publish_us=9744"
+      ]
+    }
+  }
+}

@@ -39,3 +39,7 @@ Resumed compilation, verified the Linux V8 compiler on uu and finished the sourc
 ## 2026-12-20
 
 Captured five instrumented renderer starts with eleven parent checkpoints. The blank view used 21,804 KiB including 1,238 KiB of live JavaScript. A first link with read-only local tables saved 1,412 KiB in Tasks.
+
+## 2026-12-20
+
+Measured the first combined independent renderer. The edited Tasks UI used 30,804 KiB and the empty document used 13,448 KiB. All four Tasks displays matched the stock screenshot bytes in RGB. Added the startup dashboard to sculpt-mem and quantified the extra allocations and capability demand of Sliced_heap.

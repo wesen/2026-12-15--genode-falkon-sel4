@@ -1,0 +1,7 @@
+All in KiB. JS used and malloc chunks are nested. Other excludes entry.
+case      charge   entry    heap    anon   stack      PA    code  raster   other  JS used   chunks
+Tasks      40676    6428    6380    7820    4032    7680     512    3808    4016   3361.0   1872.8
+Color      21804    6428    2152    4612    2016    1536       0    3808    1252   1433.7   1149.8
+Blank      21804    6428    2152    4612    2016    1536       0    3808    1252   1237.8   1148.1
+Text       22564    6428    2152    4612    2016    1536       0    3808    2012   1237.8   1245.3
+Grid       30880    6428    4200    9392    2016    2816       0    3808    2220   1237.8   2142.6

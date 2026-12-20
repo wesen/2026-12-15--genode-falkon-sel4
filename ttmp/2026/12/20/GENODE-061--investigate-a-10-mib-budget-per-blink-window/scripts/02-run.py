@@ -108,12 +108,30 @@ def prepare_series(args, work):
             manifest = json.loads((window / 'variant.json').read_text())
             assert manifest['digest'] == digest((window / 'blink_window').read_bytes())
             args.packs = manifest['packs']
+            args.rom_script = manifest.get('rom_script', False)
+            if args.rom_script and (args.static or args.views or any(k[0] not in 'AB' for k in args.cases)):
+                raise ValueError('external script test requires the pinned Studio document')
             if args.rows and not manifest['bands']:
                 raise ValueError('raster_rows requires a band renderer')
         for name in ['blink_resources.pak', 'blink_strings_en-US.pak', 'icudtl.dat']:
             files['raw/blink_window/local/' + name] = window / name
     if args.probe_libc:
         files['raw/fleet/local/worker_libc.lib.so'] = local / 'probe_libc/worker_libc.lib.so'
+    if args.allocator:
+        # Keep the worker on its usual libc. Route only the UI to the
+        # instrumented store so that the data point still describes one PD.
+        files['raw/fleet/local/ui61.lib.so'] = local / (args.allocator+'_libc') / 'worker_libc.lib.so'
+        for key, old, replacement in [
+                ('pkg/fleet/local/runtime', '  + rom worker_libc.lib.so\n',
+                 '  + rom worker_libc.lib.so\n  + rom ui61.lib.so\n'),
+                ('raw/manager/local/service.js', "'parent | label: worker_libc.lib.so'",
+                 "ui?'parent | label: ui61.lib.so':'parent | label: worker_libc.lib.so'")]:
+            src = deployed_text(key)
+            assert src.count(old) == 1
+            file = work / Path(key).name
+            file.write_text(src.replace(old, replacement))
+            files[key] = file
+        sp.run(['tool/hid', 'check', files['pkg/fleet/local/runtime']], check=True)
     if args.native_control:
         # Atlas and the child normally share the blink_window ROM. Leave the
         # shell on the real renderer. Select a base-only probe in Fleet.
@@ -133,7 +151,7 @@ def prepare_series(args, work):
     if args.bad_pack_size and not args.packs:
         raise ValueError('the negative ROM size test requires a native packs build')
     configs = []
-    if args.packs or args.vera or args.rows:
+    if args.rom_script or args.packs or args.vera or args.rows:
         configs.append('raw/fleet/local/notes.config')
     if args.packs:
         configs.append('raw/desktop_shell/local/desktop_shell.config')
@@ -148,6 +166,13 @@ def prepare_series(args, work):
             src = src.replace('config\n', f'config | raster_rows: {args.rows}\n', 1)
         if args.packs:
             src = native_packs(src, window, args.bad_pack_size and ui)
+        if args.rom_script and ui:
+            import studio_rom
+            content = deployed_text('raw/fleet/local/index.html')
+            start, length = studio_rom.split(content)
+            args.script = dict(offset=start, length=length, sha256=studio_rom.EXPECTED)
+            head, rest = src.split('\n', 1)
+            src = head + f' | script_offset: {start} | script_bytes: {length}\n' + rest
         files[config] = work / Path(config).name
         files[config].write_text(src)
         sp.run(['tool/hid', 'check', files[config]], check=True)
@@ -277,6 +302,7 @@ if __name__ == '__main__':
     cli.add_argument('--series', help='new evidence subdirectory under sources/local')
     cli.add_argument('--window', help='build directory from 09-build.sh under sources/local')
     cli.add_argument('--bad-pack-size', action='store_true', help='exercise ROM bounds in the UI only')
+    cli.add_argument('--allocator', choices=['metered', 'sliced'], help='UI-only storage control from 10-libc.py')
     cli.add_argument('--probe-libc', action='store_true', help='use the counters built by 10-libc.py')
     cli.add_argument('--vera', action='store_true', help='expose only the two Vera fonts to the app')
     cli.add_argument('--native-control', help='GENODE-062 base-only control ELF')
@@ -285,6 +311,9 @@ if __name__ == '__main__':
     cli.add_argument('cases', nargs='+')
     args = cli.parse_args()
     args.packs = False
+    args.rom_script = False
+    if args.allocator and (not args.series or args.probe_libc or args.native_control):
+        cli.error('--allocator requires a distinct UI series without other libc overrides')
     if args.bad_pack_size and (not args.window or args.cases != ['A1'] or args.views or args.zoom or args.static):
         cli.error('the negative test requires --window and A1')
     if args.native_control and (args.cases != ['A1'] or not args.series or args.window or args.probe_libc

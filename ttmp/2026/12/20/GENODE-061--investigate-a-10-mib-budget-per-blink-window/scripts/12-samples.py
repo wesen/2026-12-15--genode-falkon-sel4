@@ -70,6 +70,10 @@ def collect(series):
     info = json.loads((folder / 'series.json').read_text())
     targets = [p for p in sorted(folder.iterdir()) if p.is_dir()]
     assert len(targets) == len(info['options']['cases'])
+    if info['options'].get('rom_script'):
+        for target in targets:
+            log = (target / 'boot.serial').read_text(errors='replace')
+            assert log.count('tasks_ui] blink Studio ran the external source in the main world') == 1
     if info['options'].get('script_free'):
         for target in targets:
             log = (target / 'boot.serial').read_text(errors='replace')

@@ -15,6 +15,8 @@ def checkpoint(label, line, indent='  '):
 
 
 def host(src):
+    read_html = ('auto html = studio_document();' if 'auto html = studio_document();' in src
+                 else 'auto html = read("/index.html");')
     return edit(src,
         ('namespace Local {', Path(__file__).with_name('phase61.h').read_text() + '\nnamespace Local {'),
         ('    Table_pages::instance(env);', '''    observed_env = &env;
@@ -36,9 +38,7 @@ def host(src):
         ('        allocate();\n        if (studio)', '''        allocate();
         phase61("surface");
         if (studio)'''),
-        ('        auto html = read("/index.html");', '''        phase61("channels");
-        auto html = read("/index.html");
-        phase61("html");'''),
+        ('        ' + read_html, '        phase61("channels");\n        ' + read_html + '\n        phase61("html");'),
         ('        if (studio) blink_focus(0);', '''        phase61("started");
         if (studio) blink_focus(0);'''),
         ('        view.geometry({{0,0},area});', '''        view.geometry({{0,0},area});

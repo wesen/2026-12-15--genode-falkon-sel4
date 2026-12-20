@@ -1,0 +1,15 @@
+series       entry KiB  after KiB  saved KiB   zoom KiB   back KiB  caps  full matches
+stockapp          6428      40676          0      43280      43280   205   4/4   interiors 4/4
+fixedapp          5016      39264       1412      41868      41868   205   4/4   interiors 4/4
+dispatchapp       3728      37980       2696      40584      40584   205   4/4   interiors 4/4
+threadapp         6428      37668       3008      40272      40272   205   4/4   interiors 4/4
+codecapp          5956      40208        468      42800      42800   205   4/4   interiors 4/4
+nonssapp          6080      40320        356      42928      42928   201   4/4   interiors 4/4
+packsapp          6432      40680         -4      43272      43272   206   4/4   interiors 4/4
+band128           6428      37328       3348      36500      36500   204   4/4   interiors 4/4
+dataapp           6576      40484        192      42884      42884   290   4/4   interiors 4/4
+basecutapp        2908      30804       9872      29964      29964   201   4/4   interiors 4/4
+meterapp          6428      40740        -64      43344      43344   207   4/4   interiors 4/4
+sliceapp          6428      38136       2540      40812      40528   543   4/4   interiors 4/4
+directapp         6428      37112       3564      35796      35540   203   4/4   interiors 4/4
+detailapp         6428      40676          0      43344      43344   205   4/4   interiors 4/4

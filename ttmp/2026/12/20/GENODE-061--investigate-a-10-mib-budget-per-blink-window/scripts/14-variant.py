@@ -78,7 +78,10 @@ def native_sources(args, tmp):
 
 def replacements(args, tmp, sources):
     changes = {}
-    if args.measure or args.static or args.bands or args.packs or args.v8:
+    if args.rom_script:
+        import studio_rom
+        studio_rom.bind(sources)
+    if args.rom_script or args.measure or args.static or args.bands or args.packs or args.v8:
         code = sources['renderer/document.cc']
         if args.static:
             # Atlas and Tasks use one program. Only opt the child out of JS.
@@ -102,6 +105,15 @@ def replacements(args, tmp, sources):
     }
     app->Log("Static document has no main world binding");
   } else if (app->api.IsEmpty()) {'''))
+        if args.detail:
+            code = edit(code, ('namespace blink {', (here / 'detail61.h').read_text() + '\nnamespace blink {'),
+                        ('  out->read<v8::HeapStatistics>(state->GetIsolate());',
+                         '''  out->read<v8::HeapStatistics>(state->GetIsolate());
+  partitions61("sample");
+  spaces61(state->GetIsolate());'''))
+            for phase in ('platform', 'controller', 'initial', 'buffer', 'context', 'document', 'paint'):
+                token = 'phase61("' + phase + '");'
+                code = edit(code, (token, '{ ' + token + ' partitions61("' + phase + '"); }'))
         if args.v8:
             flag = {'size': '--optimize-for-size', 'single': '--single-threaded',
                     'lite': '--lite-mode', 'together': '--optimize-for-size,--single-threaded'}[args.v8]
@@ -241,6 +253,8 @@ def link(args, tmp, lib, sources):
     app = 'src/app/blink_window/main.cc'
     if args.measure:
         sources[app] = host(sources[app])
+    if args.detail:
+        sources[app] += '\n' + (here / 'detail-host61.h').read_text()
     if args.vtables:
         # Take the handler verbatim from the pinned Genode tree. Leave its
         # logging and std::terminate intact. The rest of misc.cc overrides
@@ -250,7 +264,7 @@ def link(args, tmp, lib, sources):
         stop = misc.index('\n}', start) + 2
         sources[app] += '\n#include <exception>\n' + misc[start:stop] + '\n'
     changed = {k: (blink / k).read_text() for k in sources
-               if (k == app or args.bands or args.packs or args.static) and k != 'renderer/document.cc'}
+               if (k == app or args.bands or args.packs or args.static or args.rom_script) and k != 'renderer/document.cc'}
     if args.codecs:
         tables = 'src/app/blink_window/table_pages.h'
         changed[tables] = (blink / tables).read_text()
@@ -312,7 +326,7 @@ def link(args, tmp, lib, sources):
     for name in ['icudtl.dat', 'blink_resources.pak', 'blink_strings_en-US.pak']:
         shutil.copyfile(local / 'stock61' / name, dst / name)
     # Keep label and logical size selection coupled to this binary.
-    info = dict(packs=args.packs, bands=args.bands, digest=sha256(binary.read_bytes()).hexdigest())
+    info = dict(packs=args.packs, bands=args.bands, rom_script=args.rom_script, digest=sha256(binary.read_bytes()).hexdigest())
     (dst / 'variant.json').write_text(json.dumps(info, indent=2) + '\n')
     print('linked', args.name, flags, sha256(binary.read_bytes()).hexdigest(), flush=True)
 
@@ -331,11 +345,13 @@ if __name__ == '__main__':
     cli.add_argument('--direct', action='store_true', help='existing direct-paint control')
     cli.add_argument('--bands', action='store_true', help='bound scratch with raster_rows from the UI config')
     cli.add_argument('--packs', action='store_true', help='give ResourceBundle both packs as native ROM spans')
+    cli.add_argument('--rom-script', action='store_true', help='V8 reads Studio source from the original ROM')
+    cli.add_argument('--detail', action='store_true', help='Blink partition totals, cppgc and V8 spaces')
     cli.add_argument('--inside', action='store_true', help='trace Core, main-thread V8 and page tags')
     cli.add_argument('--v8', choices=['size', 'single', 'lite', 'together'])
     cli.add_argument('--no-nss', action='store_true', help='omit NSS in the local document link only')
     args = cli.parse_args()
-    if args.inside:
+    if args.inside or args.detail:
         args.measure = True
     if args.vtables:
         args.fixed = True

@@ -838,3 +838,59 @@ These observations isolate several costs that appear before an application can r
 ### Technical details
 
 - Stock A1 before and after were 41,508,864 and 41,652,224 bytes. The trace matched these two values. At the second point V8 used 3,441,632 bytes and reported 6,115,328 physical heap bytes. The libc store held 6,533,120 bytes for 1,917,717 bytes of rounded allocations. Separate PA backing was 7,864,320 bytes. The raw `REQUEST59` events describe requests. The actual live mapping counter is `LIB61 anon`.
+
+## Step 15: Reduce the independent window and verify each source change against the same pixels
+
+The first combined renderer saves 9,872 KiB after the Tasks update. Genode charges the component 30,804 KiB instead of 40,676 KiB. In a tile with an empty body and a trivial script, it charges 13,448 KiB instead of 21,804 KiB. These are independent processes with unchanged worker packages.
+
+I kept the first experiments distinct and added a separate data source to the existing Tap store. The controls establish which changes affect the child at entry, during startup, while painting or after a resize. All changes in this pass are private to the study.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8 and 12 about reducing per-process memory, exercising native Genode facilities incrementally, using the fork and preserving evidence.
+
+**Assistant interpretation** — Test interventions separately. Verify a real application change and a resize for the combined candidate.
+
+**Inferred user intent** — Keep the UI usable, understand the cost of each strategy and stop if a reduction merely moves the cost elsewhere.
+
+**Commit (code)** — Instrumentation and first independent controls are in `55177d6`. This step includes the additional controls, the first combination and the dashboard.
+
+### What I did
+
+- Ran `fixedapp`, `nonssapp`, `threadapp`, `codecapp`, `packsapp`, `dispatchapp`, `band128`, `dataapp`, `directapp` and `basecutapp` on individual images. `12-samples.py` archives metadata, hashes, parent reports and selected serial events. `26-results.py` compares the inputs, diagnostics, parent accounting and all four screen digests against `stockapp`. Added `--detail` for light dumps of Blink’s three partition roots, a brief CppHeap report and V8 heap spaces. The `detailapp` link passed the same UI checks.
+
+### Why
+
+- A removed dependency can simplify a port without lowering memory. Likewise, a buffer that gets freed can make a performance problem worse. I tested the private `Sliced_heap` store against a second metered library with the original store. Only the UI received the store variant. The worker stayed on its deployed route.
+
+### What worked
+
+- After the edit, conventional local tables saved 1,412 KiB, the larger table set saved 2,696 KiB, smaller pthread requests saved 3,008 KiB, lazy codec storage saved 468 KiB, omission of NSS saved 356 KiB, and 128-row painting saved 3,348 KiB. The first two layouts overlap. The rebuilt controls and combined renderer matched all four full-screen RGB digests. `basecut61` also reproduced the three static interiors. Native packs loaded in Atlas and Tasks. A deliberately oversized resources length was rejected before the first child frame.
+
+### What didn't work
+
+- Native packs added 4 KiB in the edited tile. The V8 data route saved only 192 KiB in this comparison and used 290 caps versus 205. Sliced_heap saved 2,604 KiB against its own metered control, but acquired 4,019 dataspaces by the edit versus 23, used 543 capabilities versus 207, and had a fifth pthread. The heap in that run received 49,823,744 cumulative bytes and returned 47,505,408. The meter counted 8,089,600 and 1,556,480 respectively. Cumulative operations do not measure elapsed time.
+
+### What I learned
+
+- The combined renderer linked with `--vtables --threads --no-nss --codecs --packs --bands`. The 128-row setting limits private pixels to 476 KiB at a stride of 3,808 bytes. An initial 800 × 768 canvas still precedes the Atlas tile. Full-screen repainting without the private raster saved 3,564 KiB in this run, but loses row comparisons. The combined trial keeps row comparisons. The smallest displayed control remains above ten MiB.
+
+### What was tricky to build
+
+- Changed the strict script-free control so the opt-out applies to the client only. Atlas needs its own scripting context in the same executable. A probe executed during a different private link initially found the modified app instead of the pinned input. Rerunning the source comparison after the compile tree was restored passed. The build scripts must stay serial. A first probe of the next ROM experiment also found an exact-match expectation in `phases.py`. It now recognizes the new read function explicitly.
+
+### What warrants a second pair of eyes
+
+- Use the matched baseline. Omitting NSS saved 348 KiB at entry and 356 KiB after the edit. Tasks at entry with the full combination used 2,908 KiB. The `LIB61 stacks` counter measures requested stack lengths. Lower numbers require stress tests before any default change. A successful local document says nothing about the networked browser’s certificate dependencies.
+
+### What should be done in the future
+
+- Investigate the partition difference at document installation and compare external Studio source with the existing HTML path. The first probe extracted the 341,251-byte ASCII body at offset 15,329 and rejected changed bytes. Its V8 external-string translation unit compiled. Benchmark window growth after choosing the complete renderer.
+
+### Code review instructions
+
+- Run `python3 -B "$S/26-results.py" profiles` and `python3 -B "$S/26-results.py" trials stockapp fixedapp dispatchapp threadapp codecapp nonssapp packsapp band128 dataapp basecutapp meterapp sliceapp`. Review the launch flags in each archived JSON file. The per-variant build flags also appear in the final guide. Compare stock and candidate before reasoning from a screenshot.
+
+### Technical details
+
+- Created [Inside one Blink window](https://apps.slop.f.scapegoat.dev/sculpt-mem/#/b/blink-startup) in `sculpt-mem`. `slop tap` has no alias on this host. I used `slop --server https://slop.f.scapegoat.dev on sculpt-mem`. The store accepted 265 initial events and five more, sequences 5235–5504. Batch ingestion gave the new run its ID without opening a global run. The saved source in `27-board.js` passed eight of eight data checks including 43 named stages, 12 launch configurations and the two store rows.

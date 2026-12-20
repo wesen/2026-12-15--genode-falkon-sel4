@@ -16,10 +16,13 @@ def change(name, pairs):
     for before, after in pairs:
         assert body.count(before) == 1, (name, before)
         body = body.replace(before, after)
-    path.write_text('#include <internal/ledger61.h>\n' + body)
+    include = '#include <internal/ledger61.h>\n'
+    if name == 'internal/ledger61.h' or body.startswith(include):
+        include = ''
+    path.write_text(include + body)
 
 
-def instrument():
+def instrument(mode):
     # Keep this diagnostic outside the system ABI. Only the probe binary calls
     # ledger61 through the same RTLD_DEFAULT lookup used for Fleet's mallctl.
     header = Path(sys.argv[1]) / 'src/lib/libc/internal/ledger61.h'
@@ -69,6 +72,39 @@ static void point61(Genode::Env &env, char const *stage)
         ('if (md->offset == 0)', """Trace61::sub(Trace61::objects,real_size);
             Trace61::sub(Trace61::chunks,msb > SLAB_STOP ? real_size : (1UL << msb));
             if (md->offset == 0)""")])
+    if mode != 'probe':
+        # Compare identical counters on both stores. Amounts are the actual
+        # data space requests, including page rounding and store metadata.
+        change('internal/ledger61.h', [
+            ('extern Count heap,', 'extern Count acquired, released, requested, returned;\n    extern Count heap,')])
+        change('component.cc', [
+            ('namespace Trace61 { Count heap,',
+             'namespace Trace61 { Count acquired, released, requested, returned; Count heap,'),
+            ('" threads=",read(threads));', '''" threads=",read(threads));
+    Genode::log("STORE61 stage=",stage," acquired=",read(acquired),
+                " released=",read(released)," requested=",read(requested),
+                " returned=",read(returned));''')])
+        change('internal/malloc_ram_allocator.h', [
+            ('Trace61::add(Trace61::heap,size);', '''Trace61::add(Trace61::heap,size);
+                Trace61::add(Trace61::acquired,1);
+                Trace61::add(Trace61::requested,size);'''),
+            ('Trace61::sub(Trace61::heap,a.num_bytes);', '''Trace61::sub(Trace61::heap,a.num_bytes);
+                Trace61::add(Trace61::released,1);
+                Trace61::add(Trace61::returned,a.num_bytes);''')])
+    if mode == 'sliced':
+        # Only the non-forking UI uses this test library. Keep Heap in the
+        # fork wiring, which is outside this experiment. Sliced_heap::Block
+        # consumes the head of the slice, so leave that space inside a slab
+        # block's existing page budget.
+        change('internal/kernel.h', [
+            ('Constructible<Heap> _malloc_heap { };',
+             'Constructible<Heap> _malloc_heap { };\n        Constructible<Genode::Sliced_heap> _slices61 { };')])
+        change('kernel.cc', [
+            ('init_malloc(*_malloc_heap);',
+             '_slices61.construct(*_malloc_ram, _env.rm());\n        init_malloc(*_slices61);')])
+        change('malloc.cc', [
+            ('return align_addr(block_size, AT_PAGE);',
+             'return align_addr(block_size, AT_PAGE) - Genode::Sliced_heap::meta_data_size();')])
     # Only managed mappings in these measurements. Count actual inserts and
     # removes, since a failed lookup can still return zero from munmap.
     change('file_operations.cc', [
@@ -89,19 +125,22 @@ static void point61(Genode::Env &env, char const *stage)
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1:
-        instrument()
+    mode = sys.argv[-1] if len(sys.argv)>1 else 'probe'
+    if mode not in ('probe', 'metered', 'sliced'):
+        raise SystemExit('use probe, metered or sliced')
+    if len(sys.argv) > 2:
+        instrument(mode)
     else:
         # Use Fleet's build rules. Generate a uniquely keyed script so changes
         # to the diagnostic cannot reuse the last unmodified build.
         from hashlib import sha256
-        script = out / 'probe_libc'
+        script = out / (mode + '_libc')
         script.mkdir(exist_ok=True)
         shutil.copyfile(fleet / 'worker.patch', script / 'worker.patch')
         src = (fleet / 'build-worker-libc.sh').read_text()
         assert src.count('mv "$tmp" "$src"') == 1
         src = src.replace('mv "$tmp" "$src"',
-                          f'python3 -B "{Path(__file__).resolve()}" "$tmp"\n        mv "$tmp" "$src"')
+                          f'python3 -B "{Path(__file__).resolve()}" "$tmp" {mode}\n        mv "$tmp" "$src"')
         src = src.replace('out="$PWD/build/fleet-libc/$key"', 'out="$here/build/$key"').replace('-j4','-j2')
         build = script / 'build.sh'
         build.write_text(src + '\n# ' + sha256(Path(__file__).read_bytes()).hexdigest() + '\n')
