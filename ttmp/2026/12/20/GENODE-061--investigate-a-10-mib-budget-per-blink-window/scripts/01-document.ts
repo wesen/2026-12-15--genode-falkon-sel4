@@ -15,4 +15,4 @@ genode.onstate = (topic, text) => {
   if (TEXT_MODE) document.body.textContent = rows.length ? rows[0].title : 'Ready'
   genode.log('PROBE61 generation=' + generation + ' rows=' + rows.length)
 }
-read()
+// Channel::Watch sends the initial generation too. Only one call may be pending.

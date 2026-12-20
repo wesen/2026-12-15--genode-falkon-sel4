@@ -76,3 +76,58 @@ I checked the merged Atlas desktop before estimating another allocator saving. T
 ### Technical details
 
 - Genode e9d3b36147b8a225de9b015bdb1a540d7165bd02, lab 8556187. The probe used sgdisk -i 3 and debugfs -R stat. No host environment dump.
+
+## Step 2: Validate the comparison with a real Tasks update
+
+I ran two pilots to verify the read path, visibility and operator request. One small document displayed First light on a 952 by 1023 tile, although the serial trace included a refused call. I fixed the startup overlap before collecting the series. The full client painted the stored row in the same layout.
+
+### Prompt Context
+
+**User prompts** — See Step 1.
+
+**Assistant interpretation** — Test a way to reduce private UI memory without changing how tasks are persisted.
+
+**Inferred user intent** — Identify whether a 10 MiB goal should drive a new view, a new client or a deeper change.
+
+**Commit (code)** — `ec01557` contains the initial survey and runner. The following commit adds the corrected probe and collection checks.
+
+### What I did
+
+- Used the retained mem62.img, the GENODE-010 boot driver and parser, GENODE-006 HMP driver and Studio deploy.py. Built the diagnostic document with the existing esbuild binary. A replaces nothing, B replaces only the view function, C and D replace the client document.
+
+### Why
+
+- An empty web page without a real worker would miss the cost of the state bridge. An entirely different binary would change both the loader and the renderer.
+
+### What worked
+
+- C8 and A0 returned value 1 for call tasks add. The former showed First light. The retained image SHA-256 begins 81184f93. PIL identified the complete interior changing color in C1.
+
+### What didn't work
+
+- `python3 -B 02-run.py C0 A0` stopped with `the volume is not clean`. Repeating as C9 with e2fsck diagnostics exposed `Unconnected directory inode 216 (was in /depot/lab/raw/fleet)`. Skipping mkdir for existing directories on the private copy passed all five checks.
+- `python3 -B 02-run.py C8 A0` showed `Error: notebook request refused` in C8. Both an eager read and Watch requested the first state. Removed the eager call. All pilots are excluded.
+
+### What I learned
+
+- Channel::Watch immediately arms with a dash and later re-arms before notification. Channel::Client::send rejects an overlapping request. Controlled single writes avoid ambiguous generations.
+
+### What was tricky to build
+
+- The old script chooses the destination by its own path. I relocated it in a temporary directory, removed its directory creation loop and kept readback, cmp and e2fsck. No other ticket changed.
+
+### What warrants a second pair of eyes
+
+- Verify that the unchanged package in C/D still supplies view and style strings. No conclusion about a specific JS library follows from replacing the whole client.
+
+### What should be done in the future
+
+- Finish the reverse-order repeat. Test retained geometry separately using the zoom command in commands.ts.
+
+### Code review instructions
+
+- Inspect the read handler in scripts/01-document.ts, the temporary image transform and finally block in scripts/02-run.py, then region and serial filters in scripts/03-evidence.py.
+
+### Technical details
+
+- The pilot and main sequence run separately in tmux. Each boot takes the Fleet lock, uses two vCPUs and 12288 MiB memfd RAM on KVM, then releases a temporary qcow2. A 12 s pause matches GENODE-060. Only diagnostic code uses a bare DOM to remove Studio from the comparison.

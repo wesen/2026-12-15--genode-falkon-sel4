@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run from the Genode tree. One fresh Tasks PD per argument, e.g. A1 B1 C1 D1 D2 C2 B2 A2."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -37,18 +38,22 @@ def variant(mode, work):
     html = work / 'index.html'
     html.write_bytes(b'<!doctype html><meta charset=utf-8><body><script>' + script + b'</script>')
     # GENODE-060 derives its output path from the script's location. Relocate that
-    # helper with filesystem diagnostics displayed to keep the original image and other experiments untouched.
+    # helper to keep the original image and other experiments untouched.
     dest = work / 'sources/local'
     dest.mkdir(parents=True)
     tool = work / 'scripts/02-image.sh'
     tool.parent.mkdir()
     original = (old / 'scripts' / tool.name).read_text()
-    tool.write_text(original.replace('e2fsck -fn "$work/volume" >/dev/null 2>&1', 'e2fsck -fn "$work/volume"'))
+    # All target directories already exist. Do not run debugfs mkdir on them.
+    start = original.index('    # debugfs reports')
+    stop = original.index('    debugfs -w -R "rm ', start)
+    tool.write_text((original[:start] + original[stop:]).replace(
+        'e2fsck -fn "$work/volume" >/dev/null 2>&1', 'e2fsck -fn "$work/volume"'))
     sp.run(['bash', tool, base, 'subset', 'raw/fleet/local/index.html=' + str(html)], check=True)
     return dest / 'subset.img', digest(html.read_bytes())
 
 
-def trial(tag, pkg):
+def trial(tag, pkg, zoom):
     mode = tag[0]
     target = local / tag
     target.mkdir()
@@ -113,6 +118,13 @@ def trial(tag, pkg):
             assert reply['value'] == 1
             wait('updated state', lambda: re.search(token + r'[1-9]\d*\b', log()))
             evidence('after')
+            if zoom:
+                # The first Super+F expands the focused window. The second restores it.
+                for stage in ('zoom', 'restore'):
+                    screen('sendkey meta_l-f')
+                    evidence(stage)
+            if 'notebook request refused' in log():
+                raise RuntimeError('overlapping calls to Channel::Client')
         finally:
             if guest.poll() is None:
                 screen('quit')
@@ -124,7 +136,11 @@ def trial(tag, pkg):
 if __name__ == '__main__':
     local.mkdir(parents=True, exist_ok=True)
     pkg = build_package(studio / 'apps/tasks', quiet=True)
-    for tag in sys.argv[1:]:
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--zoom', action='store_true')
+    cli.add_argument('cases', nargs='+')
+    args = cli.parse_args()
+    for tag in args.cases:
         if not re.fullmatch('[ABCD][0-9]+', tag):
             raise SystemExit('expected a case letter followed by a run number')
-        trial(tag, pkg)
+        trial(tag, pkg, args.zoom)
