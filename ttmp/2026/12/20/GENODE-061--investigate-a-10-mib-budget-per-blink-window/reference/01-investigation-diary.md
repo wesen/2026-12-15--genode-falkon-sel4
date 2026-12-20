@@ -424,3 +424,67 @@ I kept the retained image and the developer checkout intact. The pinned detached
 ### Technical details
 
 - From the prepared tree, the tmux build runs `nice -n 5 taskset -c 0-4 bash $scripts/09-build.sh` with arguments `prepare`, `compile` and `link stock61` in order. The first QEMU series uses `python3 -B -u $scripts/02-run.py --series vera --vera --static empty plain grid`. The hashes, reports, serial and PNG are under the named series directory. The probe uses two vCPUs and the same 12,288 MiB memfd configuration as the earlier trials.
+
+## Step 8: Trace libc startup, bound the font contribution and inspect relocations
+
+I rebuilt Fleet's slab libc with phase counters. The first measurement comes from `Component::construct` before the libc kernel. The executable and dependent libraries are already mapped. This records the result of loading them separately from libc initialization.
+
+I inspected the imports of the deployed binary and the exports of the deployed worker library. A symbol identifies a potential dependency. Only a trace confirms a particular call.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> feel free to compile on uu.local with distcc or so, if you need to do significant amounts of c++ compile
+
+> can we ditch libc?
+
+> how hard is it to replace libc entirely and go straight against genode primitives?
+
+See Step 7 for the initial task.
+
+**Assistant interpretation** — Continue the remote build. Distinguish native allocation from replacing the C runtime and its dependencies.
+
+**Inferred user intent** — Choose a small change with a measurable effect on the startup cost.
+
+**Commit (code)** — This entry covers the allocator and ELF probes following `d31b6bb`.
+
+### What I did
+
+- Ran `scripts/10-libc.py` with a private copy of Fleet’s build rules. Instrumented component.cc, the slab allocator and malloc RAM wrapper, the managed mapping registry and pthreads. Used `--series entry --probe-libc --static empty plain grid`, `--series entryapp --probe-libc A1 D1` and the Vera series in Step 7. Collected the evidence with `scripts/12-samples.py --collect vera entry entryapp`.
+
+### Why
+
+- The PD used counter includes heap backing. Count new and freed dataspaces at the existing malloc owner separately from the live allocations. Record managed anonymous sizes at registry insertion and removal inside libc.
+
+### What worked
+
+- Five instrumented UI launches started at 6,582,272 B. After constructors they used 7,241,728 or 7,245,824 B. The three static controls matched the stock late reports and interior hashes. Removing seven optional fonts saved 8, 608 and 604 KiB for the empty page, plain text and grid with identical interior digests. Both interactive programs accepted an added task, returned 1 and changed pixels.
+
+### What didn't work
+
+- The default and project Python installations both returned `ModuleNotFoundError: No module named 'elftools'`. The existing readelf and nm tools expose all necessary fields. A multiplexed SSH connection occasionally reported `Session open refused by peer`. At 7,444 steps Ninja had recorded zero failed commands and the 32-slot build continued.
+
+### What I learned
+
+- Of 532 undefined dynamic names, 251 are exported by the shipped slab libc, including 42 pthread names. The port in `base/threading/platform_thread_linux_base.cc` requests 1,032,192 bytes, the maximum in Genode’s `pthread_attr_setstacksize`. Two such requests appeared in the empty case and four in Tasks. This is distinct from stack depth.
+
+### What was tricky to build
+
+- The counter named `objects` includes alignment and header room. The `chunks` counter also rounds small objects to slab classes. The `heap` counter is the backing for both. Thread_object requests exclude the component’s own entrypoint.
+
+### What warrants a second pair of eyes
+
+- Background threads can start between snapshots. Compare only the UI’s samples with its parent report. The worker and Atlas are distinct processes.
+
+### What should be done in the future
+
+- Test Chromium thread policy, the native V8 data route and read-only local pointers in a separate link.
+
+### Code review instructions
+
+- Run `bash scripts/11-elf.sh` and compare stdout with `sources/loader.txt`. Read `scripts/10-libc.py` and run `python3 -B scripts/12-samples.py entry entryapp vera` on the retained data.
+
+### Technical details
+
+- Of 723 interior .data.rel.ro pages, 176 intersect dynamic targets. The other 547 are candidates. `scripts/13-layout.sh` compiled two pointers with the cross-compiler. The (READONLY) output had flag A for the local pointer, while the external one retained WA. The probe does not establish how much will move in Blink.

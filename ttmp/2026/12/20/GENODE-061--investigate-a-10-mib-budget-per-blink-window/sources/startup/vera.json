@@ -1,0 +1,118 @@
+{
+  "options": {
+    "zoom": false,
+    "views": false,
+    "static": true,
+    "series": "vera",
+    "window": null,
+    "probe_libc": false,
+    "vera": true,
+    "script_free": false,
+    "cases": [
+      "empty",
+      "plain",
+      "grid"
+    ]
+  },
+  "files": {
+    "raw/fleet/local/notes.config": "2fb4393ba72805d941c4d21a619da0e4d7a41e3479151e9609c6c24634ca5905"
+  },
+  "runs": {
+    "Hempty": {
+      "inputs": {
+        "id": "Hempty",
+        "html_override": "eb1db200f92b5168454a9c2bbf2ca0e215decfe6aed7ce176a9405b3f8b227b2",
+        "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+        "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b"
+      },
+      "checkpoints": {
+        "static": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729207528 | used: 21796K | avail: 706888424\n  + caps | assigned: 2048 | quota: 1396      | used: 122    | avail: 1274\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "720c3f94273d8a4f29d223dea3301683046a01b38afea1d377c6febc8670fd14"
+        }
+      },
+      "trace": [
+        "blink starting studio 800x768",
+        "blink Blink ICU ready",
+        "blink Blink resources ready",
+        "blink Blink controller and V8 initialized",
+        "blink Blink installing HTML",
+        "blink Blink main world bound",
+        "blink Blink inline HTML parsed",
+        "blink Blink first frame, paint ops 5",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=28009 publish_us=13347",
+        "CODE_BACKED 0",
+        "RET59 pa=0 unit=131072",
+        "PA backing_kib=1536 whole_kib=6144 chunks=12 supers=3",
+        "blink first frame studio",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=16658 publish_us=28954",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=1645 publish_us=3518"
+      ]
+    },
+    "Hgrid": {
+      "inputs": {
+        "id": "Hgrid",
+        "html_override": "a76fd61deb996f39807f1d93d76579bf17539bfc356c8d7c5c0e268f1832d903",
+        "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+        "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b"
+      },
+      "checkpoints": {
+        "static": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729207528 | used: 30276K | avail: 698204904\n  + caps | assigned: 2048 | quota: 1394      | used: 182    | avail: 1212\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "3f5fcb3df9a9b26982f60746901c96bfdd91d1b8190e9bc47501d55edc8f08b0"
+        }
+      },
+      "trace": [
+        "blink starting studio 800x768",
+        "blink Blink ICU ready",
+        "blink Blink resources ready",
+        "blink Blink controller and V8 initialized",
+        "blink Blink installing HTML",
+        "blink Blink main world bound",
+        "blink Blink inline HTML parsed",
+        "blink Blink first frame, paint ops 4152",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=125248 publish_us=3573",
+        "CODE_BACKED 0",
+        "RET59 pa=0 unit=131072",
+        "PA backing_kib=2560 whole_kib=6144 chunks=20 supers=3",
+        "blink first frame studio",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=51535 publish_us=17023",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=30944 publish_us=6912"
+      ]
+    },
+    "Hplain": {
+      "inputs": {
+        "id": "Hplain",
+        "html_override": "d789bbed48186350c3345171e5a2e2f8784c0c4c724168350502b648a8360dbb",
+        "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+        "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b"
+      },
+      "checkpoints": {
+        "static": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729207528 | used: 21956K | avail: 706724584\n  + caps | assigned: 2048 | quota: 1396      | used: 124    | avail: 1272\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "febdd6c32b47c687ddf7951d8fcedc8e428aa917d8b9f4da3c7874de1fb20847"
+        }
+      },
+      "trace": [
+        "blink starting studio 800x768",
+        "blink Blink ICU ready",
+        "blink Blink resources ready",
+        "blink Blink controller and V8 initialized",
+        "blink Blink installing HTML",
+        "blink Blink main world bound",
+        "blink Blink inline HTML parsed",
+        "blink Blink first frame, paint ops 7",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=11878 publish_us=2476",
+        "CODE_BACKED 0",
+        "RET59 pa=0 unit=131072",
+        "PA backing_kib=1536 whole_kib=6144 chunks=12 supers=3",
+        "blink first frame studio",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=3991 publish_us=19582",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=0 first=0 past=0 raster_us=2252 publish_us=4737"
+      ]
+    }
+  }
+}

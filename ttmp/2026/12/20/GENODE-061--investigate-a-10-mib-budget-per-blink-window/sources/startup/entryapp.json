@@ -1,0 +1,117 @@
+{
+  "options": {
+    "zoom": false,
+    "views": false,
+    "static": false,
+    "series": "entryapp",
+    "window": null,
+    "probe_libc": true,
+    "vera": false,
+    "script_free": false,
+    "cases": [
+      "A1",
+      "D1"
+    ]
+  },
+  "files": {
+    "raw/fleet/local/worker_libc.lib.so": "c7fa9c92469968892340e00a2e97a7412202bf0ba121ce58b4c81454cb805b98"
+  },
+  "runs": {
+    "A1": {
+      "inputs": {
+        "id": "A1",
+        "html_override": null,
+        "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+        "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b"
+      },
+      "checkpoints": {
+        "after": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729131752 | used: 40676K | avail: 687479528\n  + caps | assigned: 2048 | quota: 1369      | used: 206    | avail: 1163\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "dc605d42d446fc9bdf87b92a40502c9f3514ee006edba302d835e576aa514068"
+        },
+        "before": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729131752 | used: 40536K | avail: 687622888\n  + caps | assigned: 2048 | quota: 1369      | used: 203    | avail: 1166\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "f795487c30976cd765e60e2ed2fc12baed2cda1efc807302a400f825f8dff151"
+        }
+      },
+      "trace": [
+        "PD61 stage=loaded used=6582272 caps=21",
+        "LIB61 stage=loaded heap=0 objects=0 chunks=0 anon=0 stacks=0 threads=0",
+        "PD61 stage=libc used=7127040 caps=34",
+        "LIB61 stage=libc heap=0 objects=0 chunks=0 anon=0 stacks=0 threads=0",
+        "PD61 stage=ctors used=7245824 caps=37",
+        "LIB61 stage=ctors heap=32768 objects=174 chunks=256 anon=0 stacks=0 threads=0",
+        "blink starting studio 800x768",
+        "blink Blink ICU ready",
+        "THREAD61 requested=1032192",
+        "THREAD61 requested=1032192",
+        "blink Blink resources ready",
+        "blink Blink controller and V8 initialized",
+        "blink Blink installing HTML",
+        "blink Blink main world bound",
+        "THREAD61 requested=1032192",
+        "THREAD61 requested=1032192",
+        "blink Blink inline HTML parsed",
+        "blink Blink first frame, paint ops 28",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=38956 publish_us=9313",
+        "CODE_BACKED 524288",
+        "RET59 pa=0 unit=131072",
+        "PA backing_kib=7680 whole_kib=12288 chunks=60 supers=6",
+        "blink first frame studio",
+        "blink Blink state callback ran in the original main world",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=7102 publish_us=15674",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=106 first=7 past=184 raster_us=75098 publish_us=14610",
+        "PRESENT frame=4 rows=1023 first=0 past=1023 raster_us=7116 publish_us=15778",
+        "PRESENT frame=5 rows=111 first=15 past=184 raster_us=6131 publish_us=4501"
+      ]
+    },
+    "D1": {
+      "inputs": {
+        "id": "D1",
+        "html_override": "04d5b3041cae3dc21fe8ebef756273e34750059762c9d39add13e604ab8664b3",
+        "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+        "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b"
+      },
+      "checkpoints": {
+        "after": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729164520 | used: 21804K | avail: 706837224\n  + caps | assigned: 2048 | quota: 1375      | used: 122    | avail: 1253\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "47b8b699a60d1e9267d1816dc75e1f5e9194d9affc07652f9bd5d66495328c10"
+        },
+        "before": {
+          "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729164520 | used: 21804K | avail: 706837224\n  + caps | assigned: 2048 | quota: 1375      | used: 122    | avail: 1253\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+          "interior": "a98536d5a4089891df16d7a13784194e199aad15c12ae2ae479a50c0f2869258"
+        }
+      },
+      "trace": [
+        "PD61 stage=loaded used=6582272 caps=21",
+        "LIB61 stage=loaded heap=0 objects=0 chunks=0 anon=0 stacks=0 threads=0",
+        "PD61 stage=libc used=7114752 caps=32",
+        "LIB61 stage=libc heap=0 objects=0 chunks=0 anon=0 stacks=0 threads=0",
+        "PD61 stage=ctors used=7241728 caps=37",
+        "LIB61 stage=ctors heap=32768 objects=174 chunks=256 anon=0 stacks=0 threads=0",
+        "blink starting studio 800x768",
+        "blink Blink ICU ready",
+        "THREAD61 requested=1032192",
+        "THREAD61 requested=1032192",
+        "blink Blink resources ready",
+        "blink Blink controller and V8 initialized",
+        "blink Blink installing HTML",
+        "blink Blink main world bound",
+        "blink Blink inline HTML parsed",
+        "blink Blink first frame, paint ops 5",
+        "PRESENT frame=1 rows=768 first=0 past=768 raster_us=32422 publish_us=13425",
+        "CODE_BACKED 0",
+        "RET59 pa=0 unit=131072",
+        "PA backing_kib=1536 whole_kib=6144 chunks=12 supers=3",
+        "blink first frame studio",
+        "blink Blink state callback ran in the original main world",
+        "PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=13051 publish_us=38152",
+        "blink resized 952x1023",
+        "PRESENT frame=3 rows=1023 first=0 past=1023 raster_us=9976 publish_us=16001",
+        "PRESENT frame=4 rows=0 first=0 past=0 raster_us=8235 publish_us=20145",
+        "PRESENT frame=5 rows=1023 first=0 past=1023 raster_us=5946 publish_us=2311"
+      ]
+    }
+  }
+}
