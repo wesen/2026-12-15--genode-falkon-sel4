@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""From the prepared checkout, build one GENODE-061 Blink variant in the disposable tree."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess as sp
+from phases import edit, host, renderer, controller, v8_initializer
+
+here = Path(__file__).resolve().parent
+local = here.parent / 'sources/local'
+prev = here.parents[2] / '19'
+work = Path.cwd().parent / 'b61-stage'
+assert sp.check_output(['git', 'rev-parse', 'HEAD'], cwd=work, text=True).strip() == 'e9d3b36147b8a225de9b015bdb1a540d7165bd02'
+repo = work / 'repos/gems/experiments'
+blink = repo / 'blink'
+out = work / 'build/blink/out'
+original = out / 'obj/third_party/blink/genode/libdocument.a'
+commands = work / 'build/commands61.json'
+objects = {
+    'document': 'obj/third_party/blink/genode/document/document.o',
+    'threads': 'obj/base/base/base_jumbo_38.o',
+    'gin': 'obj/gin/gin/v8_platform_page_allocator.o',
+    'controller': 'obj/third_party/blink/renderer/controller/controller/controller_jumbo_1.o',
+    'initializer': 'obj/third_party/blink/renderer/core/core/core_jumbo_8.o',
+    'owner': 'obj/base/allocator/partition_allocator/src/partition_alloc/allocator_core/page_allocator.o',
+}
+
+
+def build_commands():
+    # Like GENODE-059/01-pa.py. Limit Ninja to the actual compile edges.
+    if not commands.exists() or set(json.loads(commands.read_text())) != set(objects.values()):
+        lines = sp.check_output(['ninja', '-t', 'commands', '-s', *objects.values()],
+                                cwd=out, text=True).splitlines()
+        records = {argv[-1]: argv for line in lines if (argv := shlex.split(line))}
+        assert set(records) == set(objects.values())
+        commands.write_text(json.dumps(records))
+    return json.loads(commands.read_text())
+
+
+def compile_copy(name, source, flags=()):
+    obj = objects[name]
+    argv = build_commands()[obj]
+    assert argv[-4] == '-c' and argv[-2:] == ['-o', obj]
+    old = out / argv[-3]
+    dst = source.with_suffix('.o')
+    # Retain the real GN arguments, including the C++ ABI and generated headers.
+    new = {obj + '.d': str(dst) + '.d', obj: str(dst), argv[-3]: str(source)}
+    args = [argv[0], '-iquote', str(old.parent), *flags, *[new.get(x, x) for x in argv[1:]]]
+    sp.run(args, cwd=out, check=True)
+    print('compiled', name, sha256(dst.read_bytes()).hexdigest(), flush=True)
+    return dst
+
+
+def native_sources(args, tmp):
+    files = ('renderer/document.cc', 'renderer/document.h', 'src/app/blink_window/main.cc',
+             'src/app/blink_window/damage.h', 'src/app/blink_window/atlas.cc')
+    if not args.bands:
+        return {f: (blink / f).read_text() for f in files}
+    # Apply the commit in the ticket to a private source copy. Stock sources
+    # in the ongoing Ninja build must remain byte-for-byte unchanged.
+    overlay = tmp / 'overlay'
+    tree = overlay / blink.relative_to(work)
+    for f in files:
+        (tree / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(blink / f, tree / f)
+    sp.run(['patch', '--batch', '--fuzz=0', '-p1', '-i', here / 'bands.patch'],
+           cwd=overlay, check=True)
+    return {f: (tree / f).read_text() for f in files}
+
+
+def replacements(args, tmp, sources):
+    changes = {}
+    if args.measure or args.static or args.bands or args.v8:
+        code = sources['renderer/document.cc']
+        (tmp / 'document.h').write_text(sources['renderer/document.h'])
+        if args.measure:
+            code = renderer(code)
+        if args.static:
+            code = edit(code, ('settings.SetScriptEnabled(true);', 'settings.SetScriptEnabled(false);'),
+                        ('if (app->api.IsEmpty()) {', 'if (!app->api.IsEmpty()) {'),
+                        ('Blink document did not create a script context', 'Static document created a script context'))
+        if args.v8:
+            flag = {'size': '--optimize-for-size', 'single': '--single-threaded',
+                    'lite': '--lite-mode', 'together': '--optimize-for-size,--single-threaded'}[args.v8]
+            code = edit(code, ('const char* argv[] = {"blink"};',
+                               'const char* argv[] = {"blink", "--js-flags=' + flag + '"};'),
+                        ('base::CommandLine::Init(1, argv);', 'base::CommandLine::Init(2, argv);'))
+        path = tmp / 'document.cc'
+        path.write_text(code)
+        flags = ['-DFLEET_HEAP', '-iquote', str(repo / 'services/include')] if args.measure else []
+        changes['document'] = compile_copy('document', path, flags)
+    if args.inside:
+        # Replace the two actual Blink initialization units in their GN batch.
+        for name, rel, apply in [
+            ('controller', 'controller/blink_initializer.cc', controller),
+            ('initializer', 'bindings/core/v8/v8_initializer.cc', v8_initializer),
+        ]:
+            rel = 'third_party/blink/renderer/' + rel
+            unit = out.parent / 'tree' / rel
+            path = tmp / unit.name
+            path.write_text(apply(unit.read_text()))
+            jumbo = out / build_commands()[objects[name]][-3]
+            translated = tmp / jumbo.name
+            translated.write_text(edit(jumbo.read_text(), ('../tree/' + rel, str(path))))
+            changes[name] = compile_copy(name, translated, ['-iquote', str(unit.parent)])
+        # Reuse the request-side hook from GENODE-059 without changing allocation.
+        pa = out.parent / 'tree/base/allocator/partition_allocator/src/partition_alloc'
+        header = tmp / 'partition_alloc/page_allocator_internals_posix.h'
+        header.parent.mkdir(exist_ok=True)
+        shutil.copyfile(pa / header.name, header)
+        sp.run(['patch', '--batch', '-p1', '--fuzz=0', '-i',
+                next(prev.glob('GENODE-059--*/scripts/owner.patch'))], cwd=tmp, check=True)
+        path = tmp / 'page_allocator.cc'
+        shutil.copyfile(pa / path.name, path)
+        changes['owner'] = compile_copy('owner', path, ['-I', str(tmp)])
+    if args.threads:
+        # Select libc's own default for the Chromium platform default. Do not
+        # change pthread_attr_setstacksize or explicit thread requests.
+        rel = 'base/threading/platform_thread_linux_base.cc'
+        path = tmp / 'platform_thread_linux_base.cc'
+        path.write_text(edit((out.parent / 'tree' / rel).read_text(),
+                             ('return (1 * (1 << 20)) - (4 * 4096);', 'return 0;')))
+        original_jumbo = out / 'gen/base/base_jumbo_38.cc'
+        translated = tmp / original_jumbo.name
+        translated.write_text(edit(original_jumbo.read_text(), ('../tree/' + rel, str(path))))
+        changes['threads'] = compile_copy('threads', translated)
+    if args.data:
+        path = tmp / 'gin/v8_platform_page_allocator.cc'
+        path.parent.mkdir(exist_ok=True)
+        shutil.copyfile(out.parent / 'tree/gin' / path.name, path)
+        sp.run(['patch', '--batch', '-p1', '--fuzz=0', '-i',
+                next(prev.glob('GENODE-059--*/scripts/gin.patch'))], cwd=tmp, check=True)
+        changes['gin'] = compile_copy('gin', path)
+    return changes
+
+
+def archive(changes, tmp):
+    if not changes:
+        return original
+    assert original.open('rb').read(8) == b'!<thin>\n'
+    files = sp.check_output(['ar', 't', original], cwd=out, text=True).splitlines()
+    paths = [str((out / item).resolve()) for item in files]
+    for name, obj in changes.items():
+        old = str((out / objects[name]).resolve())
+        assert paths.count(old) == 1, old
+        paths[paths.index(old)] = str(obj)
+    index = tmp / 'members'
+    index.write_text(''.join(s+'\n' for s in paths))
+    lib = tmp / 'libdocument.a'
+    if lib.exists():
+        lib.unlink()
+    sp.run(['ar', 'crsT', lib, '@' + str(index)], cwd=out, check=True)
+    return lib
+
+
+def link(args, tmp, lib, sources):
+    dst = local / args.name
+    dst.mkdir(exist_ok=True)
+    layout = next(prev.glob('GENODE-056--*/sources/local/tables.ld'))
+    if args.fixed:
+        # Local addresses resolve at static link time for this ET_EXEC. Route
+        # only those sections through the normal read-only ROM load.
+        rules = layout.read_text()
+        fields = '*(.data.rel.ro.local* .gnu.linkonce.d.rel.ro.local.*)'
+        rules = edit(rules, (fields, ''), ('  .rodata1 ', '  .fixed61 (READONLY) : { ' + fields + ' } : ro\n  .rodata1 '))
+        layout = tmp / 'fixed.ld'
+        layout.write_text(rules)
+    pool = blink / 'pool/pool.cc'
+    flags = '-DFLEET_TRIM -DFLEET_NATIVE -DFLEET_PAGED_TABLES -DFLEET_RECLAIM -DFLEET_FINE_PA'
+    if args.measure:
+        flags += ' -DFLEET_HEAP -DFLEET_CAPACITY'
+    if args.data:
+        flags += ' -DFLEET_DATA'
+    if args.inside:
+        flags += ' -DFLEET_OWNER'
+    if args.direct:
+        flags += ' -DFLEET_DIRECT_PAINT'
+    builder = next(prev.glob('GENODE-053--*/scripts/01-build.sh'))
+    # This is the build worktree only. Restore source bytes even on a failed link.
+    assert (local / 'stock61/blink_window').is_file()
+    app = 'src/app/blink_window/main.cc'
+    if args.measure:
+        sources[app] = host(sources[app])
+    changed = {k: (blink / k).read_text() for k in sources
+               if (k == app or args.bands) and k != 'renderer/document.cc'}
+    sp.run(['git', 'diff', '--exit-code', 'HEAD', '--', str(blink)], cwd=work, check=True)
+    try:
+        for f in changed:
+            (blink / f).write_text(sources[f])
+        pool.touch()
+        sp.run(['bash', builder, '--output', tmp, 'gen61', 'blink_window',
+                'LD_SCRIPT_DYN=' + str(layout), 'DOCUMENT=' + str(lib), 'CC_OPT_main=' + flags],
+               cwd=work, check=True)
+    finally:
+        for f, data in changed.items():
+            (blink / f).write_text(data)
+        pool.touch()
+    binary = tmp / 'gen61.blink_window'
+    elf = sp.check_output(['readelf', '-lhSWd', binary], text=True)
+    assert 'TEXTREL' not in elf and 'EXEC (Executable file)' in elf
+    if args.fixed:
+        assert '.fixed61' in elf
+        assert re.search(r'LOAD .* R E .*', elf)
+        assert re.search(r'^ +\d+ +\.text .* \.fixed61 ', elf, re.M)
+    for line in elf.splitlines():
+        if 'LOAD ' in line or re.search(r'\] \.(fixed61|data.rel.ro) ', line):
+            print(line)
+    shutil.copyfile(binary, dst / 'blink_window')
+    for name in ['icudtl.dat', 'blink_resources.pak', 'blink_strings_en-US.pak']:
+        shutil.copyfile(local / 'stock61' / name, dst / name)
+    print('linked', args.name, flags, sha256(binary.read_bytes()).hexdigest(), flush=True)
+
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('name')
+    cli.add_argument('--objects-only', action='store_true')
+    cli.add_argument('--measure', action='store_true', help='inside Blink and the native UI')
+    cli.add_argument('--static', action='store_true', help='no main-world script permitted')
+    cli.add_argument('--threads', action='store_true', help='use libc default stacks for default requests')
+    cli.add_argument('--data', action='store_true', help='use GENODE-059 native V8 data pages')
+    cli.add_argument('--fixed', action='store_true', help='share local pointer tables')
+    cli.add_argument('--direct', action='store_true', help='existing direct-paint control')
+    cli.add_argument('--bands', action='store_true', help='bound scratch with raster_rows from the UI config')
+    cli.add_argument('--inside', action='store_true', help='trace Core, main-thread V8 and page tags')
+    cli.add_argument('--v8', choices=['size', 'single', 'lite', 'together'])
+    args = cli.parse_args()
+    if args.inside:
+        args.measure = True
+    assert re.fullmatch('[a-zA-Z0-9_-]+', args.name) and args.name != 'stock61'
+    tmp = work / 'build/variants61' / args.name
+    tmp.mkdir(parents=True, exist_ok=True)
+    sources = native_sources(args, tmp)
+    changes = replacements(args, tmp, sources)
+    if not args.objects_only:
+        link(args, tmp, archive(changes, tmp), sources)

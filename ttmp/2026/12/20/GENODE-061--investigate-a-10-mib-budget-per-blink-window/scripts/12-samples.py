@@ -40,7 +40,7 @@ def take(root):
         assert checkpoints['before']['interior'] != checkpoints['after']['interior']
         assert any(re.search(r'generation=[1-9]', s) for s in lines)
     selected = ('PD61 ', 'LIB61 ', 'THREAD61 ', 'M61 ', 'JSHEAP ', 'ANON ', 'DATA59 ', 'PA ',
-                'CODE_BACKED ', 'RET59 ', 'PRESENT ', 'blink resized', 'blink first frame',
+                'CODE_BACKED ', 'RET59 ', 'REQUEST59 ', 'PRESENT ', 'blink resized', 'blink first frame',
                 'blink Blink ', 'blink starting', 'PA61 ', 'SITE61 ', 'ROW61 ', 'VM61 ')
     return dict(inputs=json.loads((root / 'inputs.json').read_text()), checkpoints=checkpoints,
                 trace=[s for s in lines if s.startswith(selected)])

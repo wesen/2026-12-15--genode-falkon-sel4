@@ -488,3 +488,63 @@ See Step 7 for the initial task.
 ### Technical details
 
 - Of 723 interior .data.rel.ro pages, 176 intersect dynamic targets. The other 547 are candidates. `scripts/13-layout.sh` compiled two pointers with the cross-compiler. The (READONLY) output had flag A for the local pointer, while the external one retained WA. The probe does not establish how much will move in Blink.
+
+## Step 9: Keep the rendering experiment separate and prepare the Blink probes
+
+I pushed the completed lab work, confirmed the exact Genode merge commit on the fork, and updated the lab’s detached submodule to the revision under test. The launcher still points at the baseline. The reduced-raster work is on a separate branch.
+
+The expensive alternative to a full private raster is direct painting into the server’s buffer. Our earlier direct variant republished every row. The new implementation keeps the same byte comparisons, with a scratch buffer that can be shorter than one window.
+
+### Prompt Context
+
+**User prompt (verbatim)**
+
+> push to my wesen fork, btw...
+
+See Steps 7 and 8 for the instrumentation and compilation requests.
+
+**Assistant interpretation** — Publish the lab scripts and the experimental renderer, preserving an independently bootable control.
+
+**Inferred user intent** — Make the prototype inspectable and reproducible as the measurements progress.
+
+**Commit (code)** — `a05336b` in the lab pins `e9d3b36147`. The first raster commit on `wesen/genode-sculpt:genode-061-startup` is `e3d0b2ca8363ce02f0e841a9d193e8e083b065c7`. This entry accompanies the lab harness for the fork.
+
+### What I did
+
+- Fast-forwarded wesen/2026-12-15--genode-falkon-sel4 from fa38d46 to 3f800d9 and then a05336b. Fetched the clean detached submodule and verified ancestry before switching it. Created the dedicated b61-render worktree for the new branch. Committed the raster source, exported `scripts/bands.patch` and verified the remote branch with git ls-remote.
+
+### Why
+
+- This separates the control and experimental sources. One paint record can be replayed over shorter Skia surfaces. Blink receives one animation and lifecycle update per frame. Each callback compares only the rows produced and merges their damage bounds. Atlas supplies the full surface and no callback.
+
+### What worked
+
+- The host C++ test reported `7232 row coverage and pixel comparisons passed`. It exhausts all dirty-row masks through eight rows, covers invalidation, padding, real window dimensions and a partial last band. The HID parser accepted a top-level raster_rows attribute. The Chromium thread translation unit compiled with GetDefaultThreadStackSize returning zero, leaving the default selection to libc.
+
+### What didn't work
+
+- Three early attempts to compile the document outside the build graph lacked generated headers, successively `debug_annotation.pbzero.h`, `browser_interface_broker.mojom.h` and `v8_cache_options.mojom-forward.h`. Wait for the document input dependencies. The distributed compile of state_cookie.o returned `unexpected eof on fd7` once. Ninja continued independent units. The failed edge must be rerun before linking.
+
+### What I learned
+
+- The renderer’s script guard and per-application heap checks sit above the actual creation of the isolate. I added cuts in Chromium’s blink_initializer.cc and v8_initializer.cc, including core registration and V8PerIsolateData initialization. `ninja -t commands -s` reported the three requested single-edge compile commands on the installed Ninja. This avoids extracting the entire dependency closure.
+
+### What was tricky to build
+
+- A band can have a shortened final height. Pixel addressing in the destination must use the retained GUI stride. Coarse-grained timing around the whole draw would mislabel row comparison as painting, so the callback accounts for its timed portion separately.
+
+### What warrants a second pair of eyes
+
+- Check capture semantics for rows that cross glyphs, filters or shadows, and use the same model response for comparisons. The host test exercises copy and coverage only. It does not prove identical Skia playback.
+
+### What should be done in the future
+
+- Link the original compiler output first. Exercise the diagnostic and reduced builds under KVM. Compare late RAM to the independent parent report, image hashes and request behavior. Check failures for renderer restarts.
+
+### Code review instructions
+
+- From the pinned checkout, inspect the patch with `git apply --check --unidiff-zero "$scripts/bands.patch"`. Run `g++ -std=c++17 -Wall -Wextra -Werror -O2 -I "$experiment/repos/gems/experiments/blink/src/app/blink_window" "$scripts/15-damage.cc" -o "$local/damage-test"` and execute it.
+
+### Technical details
+
+- `scripts/14-variant.py` reuses the actual GN compiler arguments, prior owner and data experiments, and the Genode build rules. The diagnostic source edits are in `scripts/phases.py` and `scripts/phase61.h`. The default runtime height is the entire raster. No startup saving is inferred from the host-only tests.

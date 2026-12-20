@@ -1,0 +1,147 @@
+diff --git a/repos/gems/experiments/blink/renderer/document.cc b/repos/gems/experiments/blink/renderer/document.cc
+index 938b48b..5528368 100644
+--- a/repos/gems/experiments/blink/renderer/document.cc
++++ b/repos/gems/experiments/blink/renderer/document.cc
+@@ -569,2 +569,3 @@ extern "C" int blink_heap_sample(Fleet_heap_sample* out) {
+-extern "C" int blink_paint(void* pixels, size_t stride_bytes) {
+-  auto info = SkImageInfo::Make(app->size.width(), app->size.height(),
++extern "C" int blink_paint(const Blink_raster* raster) {
++  const int height = app->size.height();
++  auto info = SkImageInfo::Make(app->size.width(), height,
+@@ -572 +573,2 @@ extern "C" int blink_paint(void* pixels, size_t stride_bytes) {
+-  if (!pixels || !info.validRowBytes(stride_bytes))
++  if (!raster || !raster->pixels || !raster->stride_bytes ||
++      !info.validRowBytes(raster->stride_bytes) || height <= 0)
+@@ -574,2 +576,3 @@ extern "C" int blink_paint(void* pixels, size_t stride_bytes) {
+-  auto surface = SkSurfaces::WrapPixels(info, pixels, stride_bytes);
+-  if (!surface)
++  const int rows = static_cast<int>(std::min<size_t>(
++      height, raster->capacity_bytes / raster->stride_bytes));
++  if (!rows || (rows < height && !raster->consume))
+@@ -586,3 +589,17 @@ extern "C" int blink_paint(void* pixels, size_t stride_bytes) {
+-  SkCanvas* canvas = surface->getCanvas();
+-  canvas->clear(SK_ColorWHITE);
+-  record.Playback(canvas);
++  // Keep layout, animation, and script execution at one pass per frame.
++  // Playback starts with a fresh canvas for each slice of the same record.
++  for (int first = 0; first < height;) {
++    const int count = std::min(rows, height - first);
++    auto band = SkImageInfo::Make(info.width(), count, kBGRA_8888_SkColorType,
++                                  kOpaque_SkAlphaType);
++    auto surface = SkSurfaces::WrapPixels(band, raster->pixels, raster->stride_bytes);
++    if (!surface)
++      return 0;
++    SkCanvas* canvas = surface->getCanvas();
++    canvas->clear(SK_ColorWHITE);
++    canvas->translate(0, -first);
++    record.Playback(canvas);
++    if (raster->consume)
++      raster->consume(raster->user, first, count);
++    first += count;
++  }
+diff --git a/repos/gems/experiments/blink/renderer/document.h b/repos/gems/experiments/blink/renderer/document.h
+index 6db7e76..040b04d 100644
+--- a/repos/gems/experiments/blink/renderer/document.h
++++ b/repos/gems/experiments/blink/renderer/document.h
+@@ -70,3 +70,11 @@ void blink_reclaim(void);
+-/* Writable XRGB8888 buffer, width and height as supplied to blink_start()
+- * or the last blink_resize(). */
+-int blink_paint(void *pixels, size_t stride_bytes);
++/* Writable XRGB8888. A short raster requires a synchronous consumer.
++ * After each callback the next band may overwrite the same pixels.
++ * first is a row in the document, count is the number of rows available
++ * at the beginning of pixels. The callback must not reenter Blink. */
++struct Blink_raster {
++  void *pixels;
++  size_t stride_bytes, capacity_bytes;
++  void *user;
++  void (*consume)(void *user, unsigned first, unsigned count);
++};
++int blink_paint(struct Blink_raster const *raster);
+diff --git a/repos/gems/experiments/blink/src/app/blink_window/atlas.cc b/repos/gems/experiments/blink/src/app/blink_window/atlas.cc
+index 26f1446..41019f3 100644
+--- a/repos/gems/experiments/blink/src/app/blink_window/atlas.cc
++++ b/repos/gems/experiments/blink/src/app/blink_window/atlas.cc
+@@ -145 +145,3 @@ struct Desktop : Document_input, Channel::Handler {
+-        if (!blink_paint(fb.local_addr<void>(), screen.w * sizeof(uint32_t))) return false;
++        Blink_raster const raster {fb.local_addr<void>(), screen.w * sizeof(uint32_t),
++                                   fb.size(), nullptr, nullptr};
++        if (!blink_paint(&raster)) return false;
+diff --git a/repos/gems/experiments/blink/src/app/blink_window/damage.h b/repos/gems/experiments/blink/src/app/blink_window/damage.h
+index ce92b78..4cecc6a 100644
+--- a/repos/gems/experiments/blink/src/app/blink_window/damage.h
++++ b/repos/gems/experiments/blink/src/app/blink_window/damage.h
+@@ -11,0 +12,9 @@ struct Damage {
++
++    /* Bands arrive in document order. Preserve gaps in the row count. */
++    void append(unsigned offset, Damage const &part)
++    {
++        if (!part.rows) return;
++        if (!rows) first = offset + part.first;
++        past = offset + part.past;
++        rows += part.rows;
++    }
+diff --git a/repos/gems/experiments/blink/src/app/blink_window/main.cc b/repos/gems/experiments/blink/src/app/blink_window/main.cc
+index 5a08c19..bba6183 100644
+--- a/repos/gems/experiments/blink/src/app/blink_window/main.cc
++++ b/repos/gems/experiments/blink/src/app/blink_window/main.cc
+@@ -130,0 +131,4 @@ struct Window : Document_input, Channel::Handler {
++    unsigned const raster_rows;
++    unsigned scratch_height() const {
++        return raster_rows ? std::min(canvas.h, raster_rows) : canvas.h;
++    }
+@@ -142 +146,2 @@ struct Window : Document_input, Channel::Handler {
+-        if (studio && private_raster) raster.construct(env.ram(), env.rm(), bytes);
++        if (studio && private_raster)
++            raster.construct(env.ram(), env.rm(), stride() * scratch_height());
+@@ -158 +163,2 @@ struct Window : Document_input, Channel::Handler {
+-        auto *pixels = studio && private_raster ? raster->local_addr<unsigned char>() : dst;
++        bool const buffered = studio && private_raster;
++        auto *pixels = buffered ? raster->local_addr<unsigned char>() : dst;
+@@ -163 +169,24 @@ struct Window : Document_input, Channel::Handler {
+-        if (!blink_paint(pixels, stride()))
++        struct Frame {
++            Window &window;
++            unsigned char *dst;
++            unsigned char const *src;
++            bool timed;
++            Blink_window::Damage damage { 0, 0, 0 };
++            Genode::uint64_t copy_us = 0;
++
++            static void consume(void *user, unsigned first, unsigned count) {
++                auto &f = *static_cast<Frame *>(user);
++                auto &w = f.window;
++                auto const begin = f.timed ? w.timer->elapsed_us() : 0;
++                auto const stride = w.stride();
++                f.damage.append(first, Blink_window::copy_changes(
++                    f.dst + first * stride, f.src, w.area.w * sizeof(uint32_t),
++                    stride, count, w.resized));
++                if (f.timed) f.copy_us += w.timer->elapsed_us() - begin;
++            }
++        } frame { *this, dst, pixels, sample };
++        Blink_raster const target {
++            pixels, stride(), buffered ? stride() * scratch_height() : fb->size(),
++            &frame, buffered ? Frame::consume : nullptr
++        };
++        if (!blink_paint(&target))
+@@ -170,4 +199 @@ struct Window : Document_input, Channel::Handler {
+-        auto const d = private_raster
+-            ? Blink_window::copy_changes(dst, pixels, area.w * sizeof(uint32_t), stride(),
+-                                         area.h, resized)
+-            : Blink_window::Damage { 0, area.h, area.h };
++        auto const d = buffered ? frame.damage : Blink_window::Damage { 0, area.h, area.h };
+@@ -182 +208,2 @@ struct Window : Document_input, Channel::Handler {
+-                        " raster_us=", painted - start, " publish_us=", end - painted);
++                        " raster_us=", painted - start - frame.copy_us,
++                        " publish_us=", end - painted + frame.copy_us);
+@@ -367 +394,2 @@ struct Window : Document_input, Channel::Handler {
+-    Window(Libc::Env &e, bool integrated) : env(e), desktop(integrated) {
++    Window(Libc::Env &e, bool integrated, unsigned rows)
++    : env(e), desktop(integrated), raster_rows(rows) {
+@@ -430,0 +459 @@ void Libc::Component::construct(Libc::Env &env)
++        unsigned rows = 0;
+@@ -433,0 +463 @@ void Libc::Component::construct(Libc::Env &env)
++            rows = config.attribute_value("raster_rows", 0u);
+@@ -439 +469 @@ void Libc::Component::construct(Libc::Env &env)
+-            static Local::Window window(env, desktop);
++            static Local::Window window(env, desktop, rows);

@@ -85,16 +85,21 @@ def prepare_series(args, work):
             files['raw/blink_window/local/' + name] = window / name
     if args.probe_libc:
         files['raw/fleet/local/worker_libc.lib.so'] = local / 'probe_libc/worker_libc.lib.so'
-    if args.vera:
+    if args.vera or args.rows:
         config = 'raw/fleet/local/notes.config'
         part = sp.check_output(['sgdisk', '-i', '3', base], text=True)
         start = int(re.search(r'First sector: (\d+)', part)[1])
         src = sp.check_output(['debugfs', '-R', 'cat /depot/lab/' + config,
                                f'{base}?offset={512 * start}'], text=True)
-        src, n = re.subn(r'(?m)^    \+ rom (?:Inter|Lato|DejaVu).*\n', '', src)
-        assert n == 7 and 'Vera.ttf' in src and 'VeraMono.ttf' in src
+        if args.vera:
+            src, n = re.subn(r'(?m)^    \+ rom (?:Inter|Lato|DejaVu).*\n', '', src)
+            assert n == 7 and 'Vera.ttf' in src and 'VeraMono.ttf' in src
+        if args.rows:
+            assert src.startswith('config\n')
+            src = src.replace('config\n', f'config | raster_rows: {args.rows}\n', 1)
         files[config] = work / 'notes.config'
         files[config].write_text(src)
+        sp.run(['tool/hid', 'check', files[config]], check=True)
     return replace_files(files, work) if files else (base, {})
 
 
@@ -203,9 +208,12 @@ if __name__ == '__main__':
     cli.add_argument('--window', help='build directory from 09-build.sh under sources/local')
     cli.add_argument('--probe-libc', action='store_true', help='use the counters built by 10-libc.py')
     cli.add_argument('--vera', action='store_true', help='expose only the two Vera fonts to the app')
+    cli.add_argument('--rows', type=int, help='maximum number of scratch rows with the band renderer')
     cli.add_argument('--script-free', action='store_true', help='exercise a renderer that accepts static HTML')
     cli.add_argument('cases', nargs='+')
     args = cli.parse_args()
+    if args.rows is not None and (not args.window or args.rows <= 0):
+        cli.error('use --rows with a band-enabled --window and a positive row count')
     if args.script_free and not args.static:
         cli.error('--script-free requires --static')
     if not args.series and (args.window or args.probe_libc or args.vera or args.script_free):
