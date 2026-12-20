@@ -113,6 +113,110 @@ def visual(name):
                   f'{caps:6} {len(samples)} full  {paint if paint is not None else "no sparse match"}')
 
 
+def edited(names):
+    reference = None
+    for name in names:
+        path = out / 'startup' / name
+        group = json.loads((path/'views.json').read_text())['studio']
+        stages, frame = group['stages'], group['edited']
+        prev = stages[-1]
+        assert prev['count'] == frame['count'] == frame['layers'] == 6
+        assert len(set(frame['titles'])) == len(set(frame['tiles'])) == 6
+        assert all(a != b for a, b in zip(frame['tiles'], prev['tiles']))
+        assert hashlib.sha256((path/'screenshots/studio-5.png').read_bytes()).hexdigest() == frame['png']
+        active = [s.split() for s in group['events']
+                  if s.startswith('blink Studio view ') and s.endswith('generation=1')]
+        assert {row[3] for row in active} == {'tasks','task1','task2','task3','task4','task5'}
+        before, after = [list(children(p['report'])) for p in (prev,frame)]
+        assert len(after) == 12
+        assert {k[0]:k[:4] for k in before} == {k[0]:k[:4] for k in after}
+        sample = (group['package_sha256'],group['html_override'],frame['titles'],prev['screen'],frame['screen'],frame['tiles'])
+        if reference is None:
+            reference = sample
+        assert sample == reference, (name, 'edited evidence differs')
+        for stage, shot, kids in (('ready',prev,before), ('edited',frame,after)):
+            uis = [k for k in kids if k[1]=='blink_window']
+            assert len(uis) == 6
+            clients = sum(k[4] for k in uis)
+            workers = sum(k[4] for k in kids if k[1]=='js_service')
+            atlas = shot['samples'][-1][1]
+            caps = sum(k[5] for k in uis)
+            if args.tap:
+                emit('edited', build=name, phase=stage, atlas=atlas, windows=clients, workers=workers,
+                     total=atlas+clients, caps=caps, mean=round(clients/6))
+            else:
+                print(f'{name:14} {stage:6}', 'MiB, Atlas / windows / per window / workers / Atlas + windows',
+                      *(f'{n/MiB:.3f}' for n in (atlas,clients,clients/6,workers,atlas+clients)),
+                      'UI client caps',caps,'screen',shot['screen'][:12])
+
+
+def simple(name):
+    """The initial C/D fixture archived the complete QEMU PNG at both states."""
+    from PIL import Image
+    controls = {r['id']:r for r in json.loads((out/'trials.json').read_text())}
+    source = api['series'](name)
+    if not args.tap:
+        print('series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames')
+    for tag, run in source['runs'].items():
+        points = run['checkpoints']
+        if tag.startswith('H'):
+            item = api['series']('stock')['runs'][tag]
+            ctrl = item['checkpoints']
+            label = 'static'
+            if not source['options'].get('script_free'):
+                assert run['inputs'] == item['inputs']
+            assert points[label]['screen'] == ctrl[label]['screen']
+            assert points[label]['interior'] == ctrl[label]['interior']
+            count = 1
+        else:
+            assert tag in ('D1','C1')
+            trial = controls[tag]
+            for k, v in run['inputs'].items():
+                assert v == trial[k], (tag,k)
+            ctrl = trial['samples']
+            label = 'after'
+            count = 0
+            for stage in ('before','after'):
+                path = out / 'screenshots' / (tag+'-'+stage+'.png')
+                assert hashlib.sha256(path.read_bytes()).hexdigest() == ctrl[stage]['screen_sha256']
+                with Image.open(path) as img:
+                    assert hashlib.sha256(img.convert('RGB').tobytes()).hexdigest() == points[stage]['screen']
+                count += 1
+            if 'restore' in points:
+                assert points['restore']['screen'] == points['after']['screen']
+        charge, caps = ui(points[label])
+        base = ui(ctrl[label])[0]
+        assert run['warnings']['rejected'] == 0
+        if not args.tap:
+            print(f'{name:14} {tag:10} {base//1024:10} {charge//1024:7} {caps:5} {(base-charge)//1024:16} {count:4}')
+        emit('small', build=name, doc=tag, stock=base, charge=charge, saved=base-charge, caps=caps, matches=count)
+
+
+def balance(name):
+    total = runpy.run_path(str(here / '26-results.py'))['total']
+    for tag, run in api['series'](name)['runs'].items():
+        cuts = api['stages'](run)
+        assert cuts[0]['stage']=='loaded'
+        entry = cuts[0]['used']
+        phase = 'static' if tag.startswith('H') else 'after'
+        chk = run['checkpoints'][phase]
+        c = [r for r in cuts if r['stage']=='idle'][chk['idle']-1]
+        assert ui(chk)[0] == c['used'] and c['direct'] <= c['anon']
+        assert c['objects'] <= c['chunks'] <= c['heap']
+        assert c.get('js',{}).get('pd',c['used']) == c['used']
+        residual = c['used'] - entry - sum(total(c).values())
+        assert 0 <= residual
+        values = dict(PD=c['used'],entry=entry,heap=c['heap'],anon=c['anon'],stacks=c['stacks'],
+                      PA=c['pa'],code=c['code'],V8data=c.get('data',0),pixels=c['raster'],other=residual)
+        assert sum(values.values()) == 2*c['used']
+        js = c.get('js',{}).get('used')
+        if args.tap:
+            emit('balance',build=name,doc=tag,caps=ui(chk)[1],chunks=c['chunks'],**values)
+        else:
+            print(f'{name:13} {tag:8}'+''.join(f'{n//1024:7d}' for n in values.values())+
+                  f" {c['chunks']/1024:8.1f}"+(f' {js/1024:8.1f}' if js is not None else '        -'))
+
+
 def audit(name):
     for tag, run in api['series'](name)['runs'].items():
         cuts = [c for c in api['stages'](run) if c['stage']=='idle']
@@ -151,7 +255,7 @@ def pressure(name):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--tap')
-    cli.add_argument('check', choices=['growth','visual','pressure','audit'])
+    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance'])
     cli.add_argument('series', nargs='+')
     args = cli.parse_args()
     if not __debug__:
@@ -160,5 +264,11 @@ if __name__ == '__main__':
         cli.error('use the local report for this check')
     if not args.tap and args.check == 'visual':
         print('series         ID    before    after     zoom  restore  caps RGB    111-row edit, microseconds')
+    if args.check == 'balance' and not args.tap:
+        print('All values in KiB. Rounded malloc chunks and JS used are nested counters.')
+        print('build         doc          PD  entry   heap   anon stacks     PA   code V8data pixels  other   chunks  JS used')
+    if args.check == 'edited':
+        edited(args.series)
+        raise SystemExit
     for series in args.series:
-        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit}[args.check](series)
+        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance}[args.check](series)

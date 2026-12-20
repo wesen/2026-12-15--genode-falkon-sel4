@@ -1,0 +1,44 @@
+Verified all loadable bytes for 4451effff5df7180e1a7dd25b1cf07aec6ab3dbe2e47a55789937daec8044ccf
+Writable LOAD memory 1525456 B, rounded 1527808 B
+Section gaps and final page padding 3424 B
+.fixed61           RX  2759568 B
+    vtable                    1782664 B
+    other objects              915352 B
+    unclassified                61240 B
+    VTT                           312 B
+    example    54136 B unigram_table
+    example    38600 B kObjects
+    example    25536 B av_pix_fmt_descriptors
+.root_cap          RW       32 B
+    unclassified                   32 B
+.ctors             RW      328 B
+    unclassified                  328 B
+.data.rel.ro       RW   206696 B
+    other objects              179112 B
+    RTTI                        14896 B
+    unclassified                11640 B
+    construction vtable           552 B
+    vtable                        496 B
+    example    54600 B v8::internal::(anonymous namespace)::builtin_metadata
+    example    24864 B codec_descriptors
+    example    20960 B v8::internal::kIntrinsicFunctions
+.got               RW   123712 B
+    unclassified               123712 B
+.data              RW   186508 B
+    other objects              179231 B
+    unclassified                 7277 B
+    example    43288 B v8::internal::(anonymous namespace)::flags
+    example    33664 B v8::internal::CallDescriptors::call_descriptor_data_
+    example    11280 B blink::kCssProperties
+.dynamic           RW      388 B
+    unclassified                  388 B
+.bss               RW   871248 B
+    other objects              831345 B
+    initialization guard        24760 B
+    unclassified                15143 B
+    example    53064 B v8::internal::compiler::(anonymous namespace)::GetMachineOperatorGlobalCache()::object
+    example    49456 B (anonymous namespace)::state()::instance
+    example    49152 B wedge_mask_obl
+.lbss              RW   135472 B
+    other objects              135472 B
+    example   135472 B (anonymous namespace)::code_state()::s

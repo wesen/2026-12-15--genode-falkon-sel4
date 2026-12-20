@@ -17,7 +17,7 @@ def change(name, pairs):
         assert body.count(before) == 1, (name, before)
         body = body.replace(before, after)
     include = '#include <internal/ledger61.h>\n'
-    if name == 'internal/ledger61.h' or body.startswith(include):
+    if mode == 'plain' or name == 'internal/ledger61.h' or body.startswith(include):
         include = ''
     path.write_text(include + body)
 
@@ -56,6 +56,24 @@ static void point61(Genode::Env &env, char const *stage)
         ('/* initialize the global pointer', 'point61(env,"loaded");\n\t/* initialize the global pointer'),
         ('/* finish static construction', 'point61(env,"libc");\n\t/* finish static construction'),
         ('/* construct libc component', 'point61(env,"ctors");\n\t/* construct libc component')])
+    if mode == 'system':
+        # This heap owns the libc kernel and its VFS allocations. It is a
+        # different instance from the malloc backing store in kernel.cc.
+        # The region visitor holds Heap's mutex. Sum there and log afterwards.
+        change('component.cc', [
+            ('extern "C" void ledger61(char const *stage);', '''static Genode::Heap *system_store61;
+extern "C" void ledger61(char const *stage);'''),
+            ('static Genode::Heap heap { env.ram(), env.rm() };', '''static Genode::Heap heap { env.ram(), env.rm() };
+    system_store61 = &heap;'''),
+            ('    using namespace Trace61;', '''    using namespace Trace61;
+    Count regions=0, bytes=0, largest=0;
+    if (system_store61)
+        system_store61->for_each_region([&](void *, Genode::size_t size) {
+            ++regions;
+            bytes+=size;
+            if (size>largest) largest=size;
+        });
+    Genode::log("INTERNAL61 stage=",stage," bytes=",bytes," regions=",regions," largest=",largest);''')])
     # Heap::consumed() does not include spare room in an arena. Count actual
     # allocations at the existing malloc-specific RAM wrapper instead.
     change('internal/malloc_ram_allocator.h', [
@@ -91,7 +109,7 @@ static void point61(Genode::Env &env, char const *stage)
             ('Trace61::sub(Trace61::heap,a.num_bytes);', '''Trace61::sub(Trace61::heap,a.num_bytes);
                 Trace61::add(Trace61::released,1);
                 Trace61::add(Trace61::returned,a.num_bytes);''')])
-    if mode in ('arena', 'reclaim'):
+    if mode in ('arena', 'reclaim', 'middle', 'plain'):
         import arena61
         arena61.prepare(Path(sys.argv[1]), mode, change)
     if mode == 'sliced':
@@ -129,10 +147,16 @@ static void point61(Genode::Env &env, char const *stage)
 
 if __name__ == '__main__':
     mode = sys.argv[-1] if len(sys.argv)>1 else 'probe'
-    if mode not in ('probe', 'metered', 'sliced', 'arena', 'reclaim'):
-        raise SystemExit('use probe, metered, sliced, arena or reclaim')
+    if mode not in ('probe', 'metered', 'sliced', 'arena', 'reclaim', 'middle', 'plain', 'system'):
+        raise SystemExit('use probe, metered, sliced, arena, reclaim, middle, plain or system')
     if len(sys.argv) > 2:
-        instrument(mode)
+        if mode == 'plain':
+            import arena61
+            # The measured middle policy uses fewer backing calls and
+            # retains less than the 16 KiB-only variant in the A1 test.
+            arena61.prepare(Path(sys.argv[1]), 'middle', change)
+        else:
+            instrument(mode)
     else:
         # Use Fleet's build rules. Generate a uniquely keyed script so changes
         # to the diagnostic cannot reuse the last unmodified build.
@@ -147,7 +171,7 @@ if __name__ == '__main__':
         src = src.replace('out="$PWD/build/fleet-libc/$key"', 'out="$here/build/$key"').replace('-j4','-j2')
         build = script / 'build.sh'
         inputs = [Path(__file__)]
-        if mode in ('arena', 'reclaim'):
+        if mode in ('arena', 'reclaim', 'middle', 'plain'):
             import arena61
             inputs.extend([Path(arena61.__file__), *arena61.inputs()])
         stamp = sha256(b''.join(p.read_bytes() for p in inputs)).hexdigest()
@@ -155,5 +179,5 @@ if __name__ == '__main__':
         so = script / 'worker_libc.lib.so'
         subprocess.run(['bash', build, so], check=True)
         symbols = subprocess.check_output(['nm', '-D', so], text=True)
-        assert ' T ledger61\n' in symbols
+        assert (' T ledger61\n' in symbols) == (mode != 'plain')
         print(so, sha256(so.read_bytes()).hexdigest())

@@ -1,0 +1,11 @@
+series         ID    before    after     zoom  restore  caps RGB    111-row edit, microseconds
+copyapp        A1    34.598   34.727   37.273   37.273   161 4 full  4058
+romslotsapp    A1    34.199   34.328   36.938   36.938   158 4 full  3013
+leafapp        A1    24.477   24.605   23.559   23.559   245 4 full  3620
+arenaapp       A1    38.305   38.441   40.984   40.984   240 4 full  3081
+reclaimapp     A1    36.355   36.500   39.023   39.023   235 4 full  3419
+pressureapp    A1    22.430   22.789   23.512   23.512   226 4 full  3768
+lowheap        A1    21.223   21.367   20.246   20.246   278 4 full  3216
+middleapp      A1    35.805   36.059   38.531   38.531   232 4 full  5749
+smallapp       A1    20.141   20.535   19.688   19.688   183 4 full  8018
+lightapp       A1    19.984   20.129   19.297   19.297   178 4 full  3515

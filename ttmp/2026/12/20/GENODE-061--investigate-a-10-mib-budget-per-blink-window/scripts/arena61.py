@@ -26,12 +26,14 @@ def prepare(dest, mode, change):
     h = h[:h.index('\n};', h.index('class Genode::Heap :'))+3] + '\n#endif\n'
     h = h.replace('_INCLUDE__BASE__HEAP_H_', '_LOCAL__ARENA61_H_')
     cc = substitute(impl.read_text(), '#include <base/heap.h>', '#include <internal/arena61.h>')
-    if mode == 'arena':
+    if mode in ('arena', 'middle'):
         # Test a ceiling of twice the allocator's 64 KiB large-object
         # boundary. Constants in this file are expressed in machine words.
         cc = substitute(cc, 'MAX_CHUNK_SIZE = 256*1024,', 'MAX_CHUNK_SIZE = 16*1024,')
-    else:
-        assert mode == 'reclaim'
+    if mode == 'middle':
+        # Only the 16 × 2048 byte class crosses the new limit.
+        cc = substitute(cc, 'BIG_ALLOCATION_THRESHOLD = 64*1024', 'BIG_ALLOCATION_THRESHOLD = 32*1024')
+    if mode == 'reclaim':
         # Hand the two largest slab classes (16 × 1024 or 2048 bytes) to an
         # individually returnable dataspace. Keep the small classes pooled.
         cc = substitute(cc, 'BIG_ALLOCATION_THRESHOLD = 64*1024', 'BIG_ALLOCATION_THRESHOLD = 16*1024')

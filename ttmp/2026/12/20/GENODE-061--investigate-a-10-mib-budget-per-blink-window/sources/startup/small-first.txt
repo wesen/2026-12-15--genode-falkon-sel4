@@ -1,0 +1,27 @@
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+stock          Hempty          21804   21804   122                0    1
+stock          Hgrid           30880   30880   181                0    1
+stock          Hplain          22564   22564   123                0    1
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+textonly       Hempty          21804   20552   115             1252    1
+textonly       Hgrid           30880   29764   176             1116    1
+textonly       Hplain          22564   21444   117             1120    1
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+basecut        Hempty          21804   13448   120             8356    1
+basecut        Hgrid           30880   22524   179             8356    1
+basecut        Hplain          22564   14208   121             8356    1
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+paper          Hempty          21804   11948   111             9856    1
+paper          Hplain          22564   12848   115             9716    1
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+tiny           Hempty          21804   12972   178             8832    1
+tiny           Hplain          22564   13780   182             8784    1
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+tinyapp        C1              22564   13780   183             8784    2
+tinyapp        D1              21804   12988   179             8816    2
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+sweep          Hempty          21804   12908   173             8896    1
+sweep          Hplain          22564   13748   179             8816    1
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+sweepapp       C1              22564   14020   182             8544    2
+sweepapp       D1              21804   13196   176             8608    2

@@ -1,0 +1,6 @@
+series       entry KiB  after KiB  saved KiB   zoom KiB   back KiB  caps  full matches
+copyapp           6432      35560       5116      38168      38168   161   4/4   interiors 4/4
+romslotsapp       6432      35152       5524      37824      37824   158   4/4   interiors 4/4
+leafapp           3132      25196      15480      24124      24124   245   4/4   interiors 4/4
+arenaapp          6436      39364       1312      41968      41968   240   4/4   interiors 4/4
+reclaimapp        6436      37376       3300      39960      39960   235   4/4   interiors 4/4

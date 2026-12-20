@@ -23,9 +23,16 @@ def pages(mode, here, studio, work):
     return files
 
 
-def run(mode, target, name, pkg, screen, op, log, wait):
+TITLES = ('Review the startup trace', 'Check the font cache', 'Measure the first frame',
+          'Inspect the worker heap', 'Compare the six tiles', 'Save the guest report')
+
+
+def run(mode, target, name, pkg, screen, op, log, wait, edit_six=False):
     external = mode in ('split', 'studio')
     sequence = [0, 1, 2, 4, 6] if external else [0, 1, 2, 4, 6, 1, 0]
+    if edit_six:
+        assert mode == 'studio'
+        sequence.append(len(TITLES))
     previous = 0
     screen('sendkey f12')
     for step, count in enumerate(sequence):
@@ -41,6 +48,15 @@ def run(mode, target, name, pkg, screen, op, log, wait):
                     wait('Studio ready', lambda: 'Studio view ' + app + ' instance=' in log())
         elif step:
             screen('sendkey meta_l')
+        edited = edit_six and step == len(sequence)-1
+        if edited:
+            for i, title in enumerate(TITLES):
+                child = 'task' + str(i) if i else 'tasks'
+                reply = op(op='call', id=child, method='add', args=title)
+                assert reply['value'] == 1
+                expect = re.compile(r'blink Studio view ' + child +
+                                    r' instance=\d+ version=\d+ generation=1\b')
+                wait('first update for ' + child, lambda: expect.search(log()))
         mark = f'M61 scene step={0 if external else step} n={count} layers={layers}'
         wait(mark, lambda: mark in log())
         time.sleep(12)
@@ -53,6 +69,8 @@ def run(mode, target, name, pkg, screen, op, log, wait):
         info = dict(step=step, count=count, layers=layers, samples=records)
         if external and count:
             info['report'] = op(op='inspect', id='tasks')['report']
+        if edited:
+            info['titles'] = list(TITLES)
         (target / f'{step}.json').write_text(json.dumps(info, indent=2) + '\n')
         screen('shot:' + name + str(step))
         previous = count

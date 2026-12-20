@@ -1,0 +1,6 @@
+series       entry KiB  after KiB  saved KiB   zoom KiB   back KiB  caps  full matches
+pressureapp       3132      23336      17340      24076      24076   226   4/4   interiors 4/4
+lowheap           3140      21880      18796      20732      20732   278   4/4   interiors 4/4
+middleapp         6436      36924       3752      39456      39456   232   4/4   interiors 4/4
+smallapp          2916      21028      19648      20160      20160   183   4/4   interiors 4/4
+lightapp          2916      20612      20064      19760      19760   178   4/4   interiors 4/4

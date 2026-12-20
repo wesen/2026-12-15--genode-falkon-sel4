@@ -37,11 +37,17 @@ def capture(kind):
                 tile = rgb.crop((x, y, x + 624, y + 524))
                 assert tile.getextrema()[0][0] < tile.getextrema()[0][1], 'uniform tile'
                 sample['tiles'].append(hashlib.sha256(tile.tobytes()).hexdigest())
-        if step == 4 or (kind == 'shared' and step in (0, 1, 6)):
+        if step == 4 or 'titles' in sample or (kind == 'shared' and step in (0, 1, 6)):
             shutil.copyfile(png, out / 'screenshots' / f'{kind}-{step}.png')
         print(kind, step, sample['count'], sample['layers'], len(sample['samples']),
               sample['samples'][-1][1:3], sample['screen'][:12], len(set(sample['tiles'])))
-        stages.append(sample)
+        if 'titles' in sample:
+            assert kind == 'studio' and step == 5 and len(stages) == 5
+            assert all(a != b for a,b in zip(sample['tiles'],stages[-1]['tiles']))
+            assert len(set(sample['tiles'])) == len(sample['titles']) == 6
+            original['edited'] = sample
+        else:
+            stages.append(sample)
     original['stages'] = stages
     return original
 
@@ -64,4 +70,6 @@ if __name__ == '__main__':
         (out / 'screenshots').mkdir(parents=True, exist_ok=True)
         shutil.copyfile(local / 'series.json', out / 'series.json')
     data = {mode: capture(mode) for mode in modes}
+    if args.series and options.get('edit_six'):
+        assert 'edited' in data['studio']
     (out / 'views.json').write_text(json.dumps(data, indent=2) + '\n')

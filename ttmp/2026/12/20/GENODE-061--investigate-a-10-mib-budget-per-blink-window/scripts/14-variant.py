@@ -116,7 +116,8 @@ def replacements(args, tmp, sources):
                 code = edit(code, (token, '{ ' + token + ' partitions61("' + phase + '"); }'))
         if args.v8:
             flag = {'size': '--optimize-for-size', 'single': '--single-threaded',
-                    'lite': '--lite-mode', 'together': '--optimize-for-size,--single-threaded'}[args.v8]
+                    'lite': '--lite-mode', 'lite-single': '--lite-mode,--single-threaded',
+                    'together': '--optimize-for-size,--single-threaded'}[args.v8]
             code = edit(code, ('const char* argv[] = {"blink"};',
                                'const char* argv[] = {"blink", "--js-flags=' + flag + '"};'),
                         ('base::CommandLine::Init(1, argv);', 'base::CommandLine::Init(2, argv);'))
@@ -249,7 +250,7 @@ def link(args, tmp, lib, sources):
     if args.measure:
         flags += ' -DFLEET_HEAP -DFLEET_CAPACITY'
     if args.pressure:
-        flags += ' -DFLEET_PRESSURE'
+        flags += ' -DFLEET_PRESSURE -DFLEET_PRESSURE_REPLAY'
     if args.data:
         flags += ' -DFLEET_DATA'
     if args.inside:
@@ -371,7 +372,7 @@ if __name__ == '__main__':
     cli.add_argument('--decommit', action='store_true', help='apply both PA accessibility changes on Genode')
     cli.add_argument('--detail', action='store_true', help='Blink partition totals, cppgc and V8 spaces')
     cli.add_argument('--inside', action='store_true', help='trace Core, main-thread V8 and page tags')
-    cli.add_argument('--v8', choices=['size', 'single', 'lite', 'together'])
+    cli.add_argument('--v8', choices=['size', 'single', 'lite', 'lite-single', 'together'])
     cli.add_argument('--no-nss', action='store_true', help='omit NSS in the local document link only')
     args = cli.parse_args()
     if args.copy_script:

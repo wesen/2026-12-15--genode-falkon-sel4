@@ -1,0 +1,13 @@
+pressedapp/A1 after parent=25800704 idle at request=23 at response=23
+  22 child 25800704 V8 sample PD 25800704 PA 1622016 anon 8269824 diff 0
+  23 child 25800704 V8 sample PD 25800704 PA 1622016 anon 8269824 diff 0
+pressedapp/A1 before parent=25665536 idle at request=10 at response=10
+  9 child 25665536 V8 sample PD 25665536 PA 1622016 anon 8138752 diff 0
+  10 child 25665536 V8 sample PD 25665536 PA 1622016 anon 8138752 diff 0
+pressedapp/A1 restore parent=24702976 idle at request=47 at response=47
+  46 child 24702976 V8 sample PD 24702976 PA 1572864 anon 6696960 diff 0
+  47 child 24702976 V8 sample PD 24702976 PA 1572864 anon 6696960 diff 0
+pressedapp/A1 zoom parent=24702976 idle at request=35 at response=35
+  34 child 24702976 V8 sample PD 24702976 PA 1572864 anon 6696960 diff 0
+  35 child 24702976 V8 sample PD 24702976 PA 1572864 anon 6696960 diff 0
+PRESS59 records in the first control with manual F6 support only   0

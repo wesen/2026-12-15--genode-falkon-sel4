@@ -2,6 +2,7 @@
 """Run from the Genode tree. One fresh Tasks PD per argument, e.g. A1 B1 C1 D1 D2 C2 B2 A2."""
 import argparse
 import hashlib
+import os
 import json
 from pathlib import Path
 import re
@@ -249,7 +250,7 @@ def trial(tag, pkg, zoom, case=None, views=None):
         try:
             wait('boot', lambda: 'Fleet ready packages=' in log() and 'DESK frame=1 ' in log())
             if views:
-                return multiview.run(views, target, tagname, package, screen, op, log, wait)
+                return multiview.run(views, target, tagname, package, screen, op, log, wait, args.edit_six)
             if args.packs:
                 assert 'DESK JS Blink native packs en-US ready' in log()
             op(op='install', package=package)
@@ -306,12 +307,15 @@ if __name__ == '__main__':
     pkg = build_package(studio / 'apps/tasks', quiet=True)
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--zoom', action='store_true')
+    cli.add_argument('--keep-image', action='store_true',
+                     help='retain the verified fresh pre-install image for interactive use')
+    cli.add_argument('--edit-six', action='store_true', help='add a different task to each of six real windows')
     cli.add_argument('--views', action='store_true', help='one or more Atlas cases')
     cli.add_argument('--static', action='store_true', help='case names in documents.py')
     cli.add_argument('--series', help='new evidence subdirectory under sources/local')
     cli.add_argument('--window', help='build directory from 09-build.sh under sources/local')
     cli.add_argument('--bad-pack-size', action='store_true', help='exercise ROM bounds in the UI only')
-    cli.add_argument('--allocator', choices=['metered', 'sliced', 'arena', 'reclaim'], help='UI-only storage control from 10-libc.py')
+    cli.add_argument('--allocator', choices=['metered', 'sliced', 'arena', 'reclaim', 'middle', 'plain', 'system'], help='UI-only storage control from 10-libc.py')
     cli.add_argument('--probe-libc', action='store_true', help='use the counters built by 10-libc.py')
     cli.add_argument('--vera', action='store_true', help='expose only the two Vera fonts to the app')
     cli.add_argument('--native-control', help='GENODE-062 base-only control ELF')
@@ -319,6 +323,11 @@ if __name__ == '__main__':
     cli.add_argument('--script-free', action='store_true', help='exercise a renderer that accepts static HTML')
     cli.add_argument('cases', nargs='+')
     args = cli.parse_args()
+    if args.keep_image and not (args.series and args.window and args.zoom and args.cases == ['A1']
+                                and not (args.views or args.static or args.native_control or args.bad_pack_size)):
+        cli.error('--keep-image requires a fresh --series --window and --zoom A1')
+    if args.edit_six and not (args.series and args.views and args.cases == ['studio1']):
+        cli.error('--edit-six requires a dedicated --series with --views studio1')
     args.packs = False
     args.rom_script = False
     if args.allocator and (not args.series or args.probe_libc or args.native_control):
@@ -361,3 +370,9 @@ if __name__ == '__main__':
             if not re.fullmatch('[ABCD][0-9]+', tag):
                 raise SystemExit('expected a case letter followed by a run number')
             trial(tag, pkg, args.zoom)
+        if args.keep_image:
+            # QEMU wrote to a temporary overlay. Preserve the immutable
+            # parent of this exact A1 launch only after the guest exits.
+            assert base == Path(scratch) / 'sources/local/subset.img'
+            os.link(base, series / 'desktop.img')
+            print('retained image', series / 'desktop.img')
