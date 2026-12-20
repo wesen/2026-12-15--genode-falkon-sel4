@@ -10,7 +10,7 @@ Owners: []
 RelatedFiles: []
 ExternalSources: []
 Summary: "Image audit, native ROM and Timer control, design review and delivery records."
-LastUpdated: 2026-12-20T16:15:10-05:00
+LastUpdated: 2026-12-20T16:16:45-05:00
 WhatFor: "Trace the evidence, failures and decisions behind the guide."
 WhenToUse: "Verify a measurement or repeat a stage of the study."
 ---
@@ -211,3 +211,68 @@ I organized the guide around preserving a functioning application after every ch
 ### Technical details
 
 - The prepared source revision remained `e9d3b36147b8a225de9b015bdb1a540d7165bd02`. The host reader lived under `build/blink/tree/tools/grit`. Python bytecode generation was disabled and all temporary files stayed under the ticket. `sources/local` was empty after verification. The shared volume still showed 140 GiB free.
+
+## Step 4. Validate the ticket and deliver the intern guide
+
+The reviewed guide and replay are in commit `82d5ebd9d68fef117a8dbcb00f01807c1985fe0d`. I froze that document for delivery, leaving the diary, lab evidence and scripts in the ticket.
+
+The upload client returned a clear receipt for the requested directory. This confirms cloud delivery. I did not check the physical reader.
+
+### Prompt Context
+
+**User prompt** — See Step 1, especially the request to store the result in the ticket and upload it to reMarkable.
+
+**Assistant interpretation** — Deliver one readable guide, retain the reproduction material in the lab, and verify the upload acknowledgement.
+
+**Inferred user intent** — Read the design independently on the tablet and use the ticket when implementing it.
+
+### What I did
+
+- Ran `/usr/bin/python3 scripts/05-check-guide.py`, `/usr/bin/python3 scripts/03-replay.py | diff -u sources/replay.txt -` and `git diff --check` in the ticket. Inspected the changes and committed only explicit ticket paths with `git commit --only`.
+- Ran the command below once in tmux from the GENODE-062 directory. The guide was the sole input. The upload process exited with status 0.
+- Used operation `delivered` for the final docmgr milestone and task `47xn`. The user requested a design. Any implementation still to come is separate from these deliverables.
+
+### Why
+
+- The guide includes the API references, diagrams, pseudocode and tests. Adding the working diary, raw symbol listings or build scripts to the reading copy would obscure that sequence.
+
+### What worked
+
+- The checks parsed four Python files and the shell examples, found 13 numbered sections, 16 code or diagram blocks and 36 relative links. The longest line in a block was 66 characters. The offline replay matched the committed transcript.
+- The client returned the following receipt.
+
+```text
+OK: uploaded GENODE 062 Removing libc from Blink on Genode.pdf -> /ai/2026/12/20/GENODE-062
+```
+
+### What didn't work
+
+- No delivery error occurred. No overwrite, second upload, authentication change or separate cloud listing was needed.
+
+### What I learned
+
+- The guide can be read independently, while the offline evidence replay uses the adjacent GENODE-061 startup observations. A fresh checkout needs both tickets to run those checks.
+
+### What was tricky to build
+
+- Some commands and test files are owned by a parallel investigation. I checked that GENODE-061 commit `35b6eaa` included the pack trial before committing the guide’s links. Each ticket was staged and committed independently.
+
+### What warrants a second pair of eyes
+
+- Results in the guide describe the review date. Check the current GENODE-061 experiments before treating an originally proposed run as completed.
+
+### What should be done in the future
+
+- Use the paired renderer trials to determine the real memory and behavioral consequences of the first two changes. The native control remains a platform test.
+
+### Code review instructions
+
+- Compare the file in the command below with commit `82d5ebd`. The SHA-256 of the input Markdown was `25c96c23d521976aa6477b7cf09f78a3a70c166c2c8daab28380111627619964`. Repeating an upload is unnecessary to validate that file.
+
+### Technical details
+
+```sh
+remarquee upload bundle design-doc/01-how-to-run-blink-on-genode-primitives-without-libc.md --name 'GENODE 062 Removing libc from Blink on Genode' --remote-dir '/ai/2026/12/20/GENODE-062' --toc-depth 2 --non-interactive 2>&1
+```
+
+I checked that the on-disk Markdown still matched the delivered digest, and that `git cat-file -e` resolved each linked artifact in revision `82d5ebd`. The final `docmgr doctor --ticket GENODE-062 --stale-after 30` reported `All checks passed` after all three tasks were checked. The upload log’s acknowledgement matched the diary exactly. I deleted the duplicated log, which returned `sources/local` from 8 KiB to an empty 4 KiB directory, and closed only the completed GENODE-062 tmux sessions. The shared disk still showed 140 GiB free.

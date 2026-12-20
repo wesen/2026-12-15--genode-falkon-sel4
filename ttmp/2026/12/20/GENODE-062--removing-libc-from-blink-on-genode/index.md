@@ -10,7 +10,7 @@ Owners: []
 RelatedFiles: []
 ExternalSources: []
 Summary: "A dependency-by-dependency plan for the packaged Blink window, with a verified ELF audit and a native component experiment."
-LastUpdated: 2026-12-20T16:13:08-05:00
+LastUpdated: 2026-12-20T16:16:45-05:00
 WhatFor: "Choose the next independent slice of a libc-free Blink port."
 WhenToUse: "Before changing the renderer, service routes or runtime libraries."
 ---
@@ -26,6 +26,10 @@ Plan an incremental port of the packaged `blink_window` renderer. Each step iden
 - [Implementation guide for a new intern](design-doc/01-how-to-run-blink-on-genode-primitives-without-libc.md)
 - [Investigation diary](reference/01-investigation-diary.md)
 - [Task status](tasks.md) and [change history](changelog.md)
+
+## Delivery
+
+The reMarkable client confirmed cloud delivery of `GENODE 062 Removing libc from Blink on Genode.pdf` to `/ai/2026/12/20/GENODE-062`. The uploaded guide is from commit `82d5ebd`. Step 4 of the diary records the receipt.
 
 ## Experiments
 

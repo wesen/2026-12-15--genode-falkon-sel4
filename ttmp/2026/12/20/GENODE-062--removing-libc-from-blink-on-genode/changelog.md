@@ -15,3 +15,9 @@ Operation: `dependencies`
 Reviewed the incremental native port against the audited ELF graph, Tasks control and the two Chromium resource packs.
 
 Operation: `guide-reviewed`
+
+## 2026-12-20
+
+Delivered the reviewed guide at 82d5ebd to /ai/2026/12/20/GENODE-062. The upload client confirmed cloud delivery.
+
+Operation: `delivered`
