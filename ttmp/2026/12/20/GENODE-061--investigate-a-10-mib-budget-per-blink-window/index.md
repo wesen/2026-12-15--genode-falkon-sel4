@@ -19,7 +19,9 @@ WhenToUse: ""
 
 ## Overview
 
-Measure the cost of a rendered Tasks window, separate it from worker and system costs, and assess the 10 MiB goal.
+Ten boots measured an average 39.85 MiB for the stock Tasks view and 21.29 MiB for a color-only control. A separate worker consumed 5.75 MiB. The guide explains what prevents a 10 MiB independent view in this configuration, the distinct effect of zoom on client quota, and the next experiments. No production code changed.
+
+The reMarkable upload was acknowledged for `/ai/2026/12/20/GENODE-061/GENODE-061 - A 10 MiB Blink window.pdf`.
 
 - [Analysis and implementation guide](design-doc/01-how-close-can-an-independent-blink-window-get-to-10-mib.md)
 - [Investigation diary](reference/01-investigation-diary.md)
@@ -48,9 +50,10 @@ See [changelog.md](./changelog.md) for recent changes and decisions.
 
 ## Structure
 
-- design/ - Architecture and design documents
+- design-doc/ - Architecture and design documents
 - reference/ - Prompt packs, API contracts, context summaries
 - playbooks/ - Command sequences and test procedures
-- scripts/ - Temporary code and tooling
+- scripts/ - Reproducible image survey, guest harness and offline accounting
+- sources/ - Trial records, arithmetic and selected screenshots
 - various/ - Working notes and research
 - archive/ - Deprecated or reference-only artifacts

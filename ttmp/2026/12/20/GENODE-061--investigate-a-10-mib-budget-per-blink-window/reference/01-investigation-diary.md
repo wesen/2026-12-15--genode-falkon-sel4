@@ -9,10 +9,10 @@ Intent: long-term
 Owners: []
 RelatedFiles: []
 ExternalSources: []
-Summary: ""
+Summary: "Investigation record for the Tasks view measurements, evidence, review and publication."
 LastUpdated: 2026-12-20T14:20:10.788015561-05:00
-WhatFor: ""
-WhenToUse: ""
+WhatFor: "Recover experimental decisions and reproduce the guest trials."
+WhenToUse: "When reviewing the results or replaying a guest."
 ---
 
 # Investigation diary
@@ -188,3 +188,60 @@ Zooming supplied a second test of the accounting model. After restoring the orig
 ### Technical details
 
 - All guest processes exited, the shared lock was free, and the disposable volumes and overlays were removed automatically. The directory sources/local used 1.5 MiB and the host still reported 143 GiB free. The user’s retained image, disks, Genode source and separate UI work were unchanged.
+
+## Step 4: Review the engineering guide and deliver the PDF
+
+The target applies to a live independent graphical PD. Even after removing most of the UI, the most austere control still exceeded it by 11.293 MiB. I explained which changes could reduce a fresh view, recover retained memory, or change the cost of an additional view. They are three different questions.
+
+I reviewed the draft against the loader, GUI session interface, damage comparison and instrumentation. The final guide records the bound of the current evidence and gives the next engineer a sequence of experiments, source references and acceptance checks.
+
+### Prompt Context
+
+**User prompts** — See Step 1.
+
+**Assistant interpretation** — Provide a self-contained guide, an evidence trail and the requested reMarkable copy.
+
+**Inferred user intent** — Allow a new engineer to repeat the calculation offline and understand the cost of moving away from isolated windows.
+
+**Commit (code)** — `8530f67` contains the guest records and budget script. The guide and its ticket relations are in the following documentation commit.
+
+### What I did
+
+- Wrote the first draft in the design document, kept a local review copy and separate notes in sources/local, checked the full draft and revised the accounting explanation, source map and implementation plan. Linked seven files with docmgr.
+- Recomputed the offline budget and compared it byte-for-byte with the committed text. Verified all primary means, worker charge, retained images, and the two geometry deltas.
+
+### Why
+
+- Growth of one local raster and an upgrade to a GUI session change different fields. The guide must prevent those from being conflated. A future intern also needs the exact pitch used by each row.
+
+### What worked
+
+- `docmgr doctor --ticket GENODE-061 --stale-after 30` reported `All checks passed`. The upload command returned `OK: uploaded GENODE-061 - A 10 MiB Blink window.pdf -> /ai/2026/12/20/GENODE-061`.
+
+### What didn't work
+
+- The original image lacks the synchronized late probes needed to name the residual. The first draft also treated changed rows and the span of the refresh as equivalent. I corrected that distinction by checking `Window::paint` and `damage.h`.
+
+### What I learned
+
+- The existing `presented` counter stops incrementing after twelve samples. Future diagnostics need an independent frame sequence. In the proposed shrink path the second row begins at 3,808 bytes for compact source pixels and at 7,672 bytes for the retained destination.
+
+### What was tricky to build
+
+- Retaining a simple view still pays for the bridge and script runtime. The A-to-C difference therefore describes the complete document change without assigning all 17.814 MiB to a framework.
+
+### What warrants a second pair of eyes
+
+- Read Sections 4 and 5 together. The seven writable segments are a loader estimate. A quota donation and net PD charge are separately observed. The 10 MiB result for a hypothetical second shared view remains untested.
+
+### What should be done in the future
+
+- Instrument the slab backing path and the same presentation checkpoint. Test two independent pitches on exactly the zoom transition above. Record functional checks before considering a shared renderer.
+
+### Code review instructions
+
+- Start with the offline command in Section 7. Inspect raw snapshots and original frames. Read the staged implementation plan and its risks before editing anything in Genode.
+
+### Technical details
+
+- The upload used `remarquee upload bundle <guide> --name "GENODE-061 - A 10 MiB Blink window" --remote-dir "/ai/2026/12/20/GENODE-061" --toc-depth 2 --non-interactive`. Guide SHA-256 is `40bac1047c7f3d219af73a4ad8c4c5b8b99f00b9228712f54b2fcfdbd7e39a86`. Evidence is the uploader acknowledgement. No independent device sync check.

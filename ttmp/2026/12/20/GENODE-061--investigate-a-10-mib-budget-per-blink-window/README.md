@@ -4,11 +4,11 @@ This is the document workspace for ticket GENODE-061.
 
 ## Structure
 
-- **design/**: Design documents and architecture notes
+- **design-doc/**: Design documents and architecture notes
 - **reference/**: Reference documentation and API contracts
 - **playbooks/**: Operational playbooks and procedures
 - **scripts/**: Utility scripts and automation
-- **sources/**: External sources and imported documents
+- **sources/**: Measured resource reports and screenshots
 - **various/**: Scratch or meeting notes, working notes
 - **archive/**: Optional space for deprecated or reference-only artifacts
 
