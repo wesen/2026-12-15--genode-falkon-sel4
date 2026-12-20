@@ -1,0 +1,30 @@
+{
+  "options": {
+    "play": null,
+    "zoom": false,
+    "keep_image": false,
+    "edit_six": true,
+    "views": true,
+    "static": false,
+    "series": "realstock6",
+    "window": "stock61",
+    "bad_pack_size": false,
+    "allocator": null,
+    "probe_libc": false,
+    "vera": false,
+    "native_control": null,
+    "rows": null,
+    "script_free": false,
+    "cases": [
+      "studio1"
+    ],
+    "packs": false,
+    "rom_script": false
+  },
+  "files": {
+    "bin/x86_64/blink_window/local/blink_window": "223f382f8d198d7ea40d4b6d78c252643fb2918b7d314eee464aca6acdcf2702",
+    "raw/blink_window/local/blink_resources.pak": "6f54cbaf187116f7afe90285734442b36762d3dcaa4bb5aec6db80a635a6fc1a",
+    "raw/blink_window/local/blink_strings_en-US.pak": "d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34",
+    "raw/blink_window/local/icudtl.dat": "7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9"
+  }
+}

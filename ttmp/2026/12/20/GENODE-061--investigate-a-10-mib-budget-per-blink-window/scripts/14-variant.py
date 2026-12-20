@@ -24,6 +24,7 @@ objects = {
     'document': 'obj/third_party/blink/genode/document/document.o',
     'threads': 'obj/base/base/base_jumbo_38.o',
     'gin': 'obj/gin/gin/v8_platform_page_allocator.o',
+    'holder': 'obj/gin/gin/isolate_holder.o',
     'controller': 'obj/third_party/blink/renderer/controller/controller/controller_jumbo_1.o',
     'initializer': 'obj/third_party/blink/renderer/core/core/core_jumbo_8.o',
     'owner': 'obj/base/allocator/partition_allocator/src/partition_alloc/allocator_core/page_allocator.o',
@@ -167,6 +168,23 @@ def replacements(args, tmp, sources):
         translated = tmp / original_jumbo.name
         translated.write_text(edit(original_jumbo.read_text(), ('../tree/' + rel, str(path))))
         changes['threads'] = compile_copy('threads', translated)
+    if args.young_pages:
+        # v8/src/heap/heap.cc divides the initial young generation between
+        # two semi-spaces and one equal large-object allowance on this build.
+        # x64, no huge pages, normal scavenger. Keep the maximum unchanged.
+        tree = out.parent / 'tree'
+        assert not any('ENABLE_HUGEPAGE' in arg for arg in build_commands()[objects['holder']])
+        assert 'constexpr int kPageSizeBits = 18;' in (tree / 'v8/src/base/build_config.h').read_text()
+        heap = (tree / 'v8/src/heap/heap.cc').read_text()
+        assert 'int NumberOfSemiSpaces() { return v8_flags.minor_ms ? 1 : 2; }' in heap
+        assert 'kNewLargeObjectSpaceToSemiSpaceRatio = 1;' in (tree / 'v8/src/heap/heap.h').read_text()
+        token = '  params->allow_atomics_wait = true;'
+        code = (tree / 'gin/isolate_holder.cc').read_text()
+        path = tmp / 'isolate_holder.cc'
+        path.write_text(edit(code, (token,
+            '  params->constraints.set_initial_young_generation_size_in_bytes('
+            f'3u * {args.young_pages}u * (1u << 18));\n' + token)))
+        changes['holder'] = compile_copy('holder', path)
     if args.data:
         path = tmp / 'gin/v8_platform_page_allocator.cc'
         path.parent.mkdir(exist_ok=True)
@@ -372,6 +390,8 @@ if __name__ == '__main__':
     cli.add_argument('--decommit', action='store_true', help='apply both PA accessibility changes on Genode')
     cli.add_argument('--detail', action='store_true', help='Blink partition totals, cppgc and V8 spaces')
     cli.add_argument('--inside', action='store_true', help='trace Core, main-thread V8 and page tags')
+    cli.add_argument('--young-pages', type=int, choices=[1, 2],
+                     help='initialize V8 at one or two 256 KiB pages per semi-space instead of four')
     cli.add_argument('--v8', choices=['size', 'single', 'lite', 'lite-single', 'together'])
     cli.add_argument('--no-nss', action='store_true', help='omit NSS in the local document link only')
     args = cli.parse_args()

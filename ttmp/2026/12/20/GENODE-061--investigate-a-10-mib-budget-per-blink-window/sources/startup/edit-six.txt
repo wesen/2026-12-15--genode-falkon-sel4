@@ -1,0 +1,4 @@
+realstock6     ready  MiB, Atlas / windows / per window / workers / Atlas + windows 29.594 225.594 37.599 34.523 255.188 UI client caps 1202 screen 13199bf138c0
+realstock6     edited MiB, Atlas / windows / per window / workers / Atlas + windows 29.594 224.125 37.354 34.523 253.719 UI client caps 1204 screen e47143074609
+reallean6      ready  MiB, Atlas / windows / per window / workers / Atlas + windows 23.219 119.477 19.913 34.523 142.695 UI client caps 1043 screen 13199bf138c0
+reallean6      edited MiB, Atlas / windows / per window / workers / Atlas + windows 23.219 118.242 19.707 34.523 141.461 UI client caps 1040 screen e47143074609

@@ -240,6 +240,61 @@ def internal(name):
               'largest KiB',libc['largest']//1024,'left',(residual-libc['bytes'])//1024)
 
 
+def fonts(name):
+    # Keep the probe out of the small controls being used as baselines.
+    # The file-pool backing counter and individual file lengths need not agree.
+    total = runpy.run_path(str(here / '26-results.py'))['total']
+    allowed = runpy.run_path(str(here / 'font61.py'))['FONTS']
+    info = api['series'](name)
+    use_rom = info['options']['allocator']=='fontrom'
+    assert use_rom or info['options']['allocator']=='filemeter'
+    for tag, run in info['runs'].items():
+        cuts = api['stages'](run)
+        stage = 'static' if tag.startswith('H') else 'after'
+        chk = run['checkpoints'][stage]
+        c = [cut for cut in cuts if cut['stage']=='idle'][chk['idle']-1]
+        assert c['used'] == ui(chk)[0]
+        if tag == 'A1':
+            other = api['series']('stockapp')['runs'][tag]
+            assert run['inputs'] == other['inputs']
+            for key, sample in run['checkpoints'].items():
+                assert sample['screen'] == other['checkpoints'][key]['screen']
+        k, seen, expanded = 0, [], []
+        for line in run['trace']:
+            if line.startswith('FILE61 '):
+                file = line.split()[1].split('=')[1]
+                f = fields(line)
+                if f['borrow']:
+                    assert use_rom and file in ['/fonts/'+font for font in allowed]
+                    assert f['private'] == f['read'] == 1 and f['offset'] == 0
+                seen.append((file, f))
+            if line.startswith('FPOOL61 '):
+                expanded.append(fields(line)['bytes'])
+            if line.startswith('INTERNAL61 stage=idle '):
+                k += 1
+                if k == chk['idle']:
+                    inside = fields(line)
+                    break
+        assert k == chk['idle']
+        assert inside['pool'] == sum(expanded)
+        entry = cuts[0]['used']
+        residual = c['used'] - entry - sum(total(c).values())
+        rest = residual-inside['bytes']-inside['pool']
+        assert rest >= 0
+        requests = [f for file, f in seen if file.startswith('/fonts/')]
+        borrowed = [f for f in requests if f['borrow']]
+        if not args.tap:
+            print(f'{name} {tag} KiB: PD {c["used"]//1024} before {residual//1024} '
+                  f'kernel {inside["bytes"]//1024} file pool {inside["pool"]//1024} '
+                  f'left {rest//1024} mapping calls {len(seen)} fonts {len(requests)} borrowed {len(borrowed)}')
+            print('  pool expansion KiB', [n//1024 for n in expanded])
+            for path, f in seen:
+                print(f'  {path} {f["length"]} bytes offset {f["offset"]} '
+                      f'read-only {f["read"]} private {f["private"]} borrow {f["borrow"]}')
+        emit('files',build=name,doc=tag,PD=c['used'],kernel=inside['bytes'],pool=inside['pool'],
+             left=rest,fonts=len(requests),borrowed=len(borrowed),caps=ui(chk)[1])
+
+
 def audit(name):
     for tag, run in api['series'](name)['runs'].items():
         cuts = [c for c in api['stages'](run) if c['stage']=='idle']
@@ -278,7 +333,7 @@ def pressure(name):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--tap')
-    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance','internal'])
+    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance','internal','fonts'])
     cli.add_argument('series', nargs='+')
     args = cli.parse_args()
     if not __debug__:
@@ -294,4 +349,4 @@ if __name__ == '__main__':
         edited(args.series)
         raise SystemExit
     for series in args.series:
-        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance,'internal':internal}[args.check](series)
+        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance,'internal':internal,'fonts':fonts}[args.check](series)

@@ -55,3 +55,7 @@ Verified all six Tasks tiles at each count. Aggregate client charge fell from 22
 ## 2026-12-20
 
 Compared five variants of the UI malloc backing store, exercised the automatic V8 pressure request, and verified small live JavaScript documents against the original RGB frames. The candidate uses the 32 KiB return threshold and the 128 KiB expansion ceiling.
+
+## 2026-12-20
+
+Matched all four screen states on two clean stock boots and two using the selected changes. The mean edited Tasks charge fell from 39.85 to 20.51 MiB. Six separately edited clients used 118.24 MiB, down from 224.13 MiB. Measured another 2,608 KiB of private font backing in a diagnostic build and tested read-only ROM mappings. Added the clean and edited measurements to Tap.

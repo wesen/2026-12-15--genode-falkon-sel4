@@ -1110,3 +1110,57 @@ I measured the same small interactive and full Tasks workloads after moving V8 d
 ### Technical details
 
 - Published 52 additional numeric records to `sculpt-mem` in `startup61`, sequence 5621–5672. Tap accepted them under the explicit run label with its existing missing-start warning. The sixth revision of `blink-startup` passed 15 of 15 data checks. It now displays the reconciled ledger and explains the cost of changing data providers.
+
+## Step 20: Remove the counters and edit six independent Tasks windows
+
+I built the selected changes again without the new phase counters or any reduced V8 mode. The baseline and candidate used the same package, screen, input and parent-side Fleet inspection code. I tested the overall recipe as a single unit, then tested six independent clients on a single desktop.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8, 10 and 12.
+
+**Assistant interpretation** — Check the isolated renderer result in the actual application. Verify that an apparent saving is still present in several independently updated views.
+
+**Inferred user intent** — Reduce the memory cost of a small desktop application without losing the ability to run it as a separate service.
+
+**Commit (code)** — `fc6a716` contains the first four clean boots. The six-view results are under `sources/startup/realstock6/` and `sources/startup/reallean6/`.
+
+### What I did
+
+- Booted `cleanref`, `cleanlean`, `cleanlean2`, `cleanref2`, then `realstock6` and `reallean6`. The single-view boots alternated stock and candidate in mirrored order. Both use ordinary V8. Only the latter configuration uses the 32 KiB malloc threshold. The worker uses its previous library in both. I retained the image from the first edited clean candidate for a later launcher test.
+
+### Why
+
+- The new probes can perturb a C++ binary or change how threads are scheduled. The same application on a desktop with six independent sessions is also a more useful scaling measurement than multiplying the charge for a single view.
+
+### What worked
+
+- All 16 single-window comparisons matched the stock full-screen and interior RGB digests. The edited costs were 39.977, 20.637, 20.383 and 39.723 MiB. In the six-client tests each worker accepted its own task and reported generation 1. Each tile changed. The six edited tiles were distinct. The complete edited digest agreed across both guests. The six edited clients fell from 224.125 to 118.242 MiB.
+
+### What didn't work
+
+- The 10 MiB goal is still unmet. The elapsed times for the identified sparse edit were 3,259 and 3,240 microseconds on stock and 5,219 and 3,873 on the candidate. These combined raster and publish times suggest a trade-off but the four events are insufficient to characterize latency. The later six-window runs overlapped the incremental font builds, so I make no timing comparison there.
+
+### What I learned
+
+- The shell fell from 29.594 to 23.219 MiB with six clients. It runs the Blink executable under another role. The lean configuration therefore changes two sets of accounts even though only the six clients receive the private malloc library. Six workers added 34.523 MiB either way.
+
+### What was tricky to build
+
+- An uninstrumented UI has no idle phase for joining its heap. `29-assess.py visual` reads only the parent and the normal display records. I used the changed row signature to recognize the edit. The frame number may vary across boots. With the multi-window run the final edit has six layers, just like the previous state. I separated it from the growth data so it cannot change the 1-to-6 comparison.
+
+### What warrants a second pair of eyes
+
+- Inspect the edited screenshots and compare the titles. The array of child instance and version tuples must persist through the changes. Check that the table identifies the Atlas charge apart from the independent clients. An average over six windows and the slope from one to six describe different quantities.
+
+### What should be done in the future
+
+- Repeat this pair with immutable font mappings if the file-pool experiment succeeds. For a performance trial use a long fixed sequence of updates with a separate warm-up period, and pair tests on a quiet machine.
+
+### Code review instructions
+
+- Run `python3 -B scripts/29-assess.py visual cleanref cleanlean cleanlean2 cleanref2` and `python3 -B scripts/29-assess.py edited realstock6 reallean6`. `growth original combined6 tight6 realstock6 reallean6` verifies the inputs and per-tile comparisons used in the saved growth table.
+
+### Technical details
+
+- The first two edited full screens have digest prefix `e47143074609`. UI sums including Atlas were 253.719 and 141.461 MiB. UI client capability sums were 1,204 and 1,040. Tap accepted 20 records at sequences 5673–5692. All 17 panels passed the data check on revision 7.

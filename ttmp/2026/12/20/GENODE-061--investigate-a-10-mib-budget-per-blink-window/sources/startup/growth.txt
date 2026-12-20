@@ -47,3 +47,17 @@ tight6 / studio, MiB   N   Atlas   clients  workers  total UI   delta UI    WM  
   4   22.703   96.750   23.016  119.453   98.668    0.672   617
   6   22.703  143.484   34.523  166.188  145.402    0.684   920
 Incremental UI 1 to 6: 24.1844 MiB per view. Same six-tile frame: True
+realstock6 / studio, MiB   N   Atlas   clients  workers  total UI   delta UI    WM   UI client caps
+  0   25.691    0.000    0.000   25.691    0.000    0.625     0
+  1   25.691   38.207    5.754   63.898   38.207    0.637   202
+  2   27.441   76.668   11.508  104.109   78.418    0.637   405
+  4   29.594  150.227   23.016  179.820  154.129    0.672   800
+  6   29.594  225.594   34.523  255.188  229.496    0.684  1202
+Incremental UI 1 to 6: 38.2578 MiB per view. Same six-tile frame: True
+reallean6 / studio, MiB   N   Atlas   clients  workers  total UI   delta UI    WM   UI client caps
+  0   20.785    0.000    0.000   20.785    0.000    0.625     0
+  1   20.785   20.191    5.754   40.977   20.191    0.637   175
+  2   21.801   40.637   11.508   62.438   41.652    0.637   351
+  4   23.219   80.559   23.016  103.777   82.992    0.672   698
+  6   23.219  119.477   34.523  142.695  121.910    0.684  1043
+Incremental UI 1 to 6: 20.3438 MiB per view. Same six-tile frame: True

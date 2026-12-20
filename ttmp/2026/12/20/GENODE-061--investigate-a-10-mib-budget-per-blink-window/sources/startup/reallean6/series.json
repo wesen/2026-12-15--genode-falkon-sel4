@@ -1,0 +1,64 @@
+{
+  "options": {
+    "play": null,
+    "zoom": false,
+    "keep_image": false,
+    "edit_six": true,
+    "views": true,
+    "static": false,
+    "series": "reallean6",
+    "window": "lean61",
+    "bad_pack_size": false,
+    "allocator": "plain",
+    "probe_libc": false,
+    "vera": false,
+    "native_control": null,
+    "rows": 64,
+    "script_free": false,
+    "cases": [
+      "studio1"
+    ],
+    "packs": true,
+    "rom_script": true,
+    "recipe": {
+      "name": "lean61",
+      "objects_only": false,
+      "pressure": false,
+      "measure": false,
+      "static": false,
+      "threads": true,
+      "data": false,
+      "codecs": true,
+      "fixed": true,
+      "vtables": true,
+      "direct": false,
+      "bands": true,
+      "packs": true,
+      "rom_script": true,
+      "copy_script": false,
+      "slots": false,
+      "unit": null,
+      "decommit": true,
+      "detail": false,
+      "inside": false,
+      "v8": null,
+      "no_nss": true
+    },
+    "script": {
+      "offset": 15329,
+      "length": 341251,
+      "sha256": "1504a15095724f0a6179bdcd498250bda9e305d28a4632e49f08d11ea00a515a"
+    }
+  },
+  "files": {
+    "bin/x86_64/blink_window/local/blink_window": "4451effff5df7180e1a7dd25b1cf07aec6ab3dbe2e47a55789937daec8044ccf",
+    "raw/blink_window/local/blink_resources.pak": "6f54cbaf187116f7afe90285734442b36762d3dcaa4bb5aec6db80a635a6fc1a",
+    "raw/blink_window/local/blink_strings_en-US.pak": "d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34",
+    "raw/blink_window/local/icudtl.dat": "7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9",
+    "raw/fleet/local/ui61.lib.so": "053ee5a09eef88d99821b163e7453774c2569a094a66c3f5a5956ea3b89ec51d",
+    "pkg/fleet/local/runtime": "22a0569501e22f9711a9dcbc5b0fb1877fc05bd36e6b5d2121a608ad18d377cc",
+    "raw/manager/local/service.js": "5af871f1624252bdd10a96623142db44f6b69faea2376f3b6880688f45226d37",
+    "raw/fleet/local/notes.config": "ad125392ce1163ac93af24798d9edda9afbd87c124cf09c72d184c6631a16354",
+    "raw/desktop_shell/local/desktop_shell.config": "2ee0df80688428404ba4714960adbeda7cec3cde9abf7d2ea533c0ebe6c535ff"
+  }
+}
