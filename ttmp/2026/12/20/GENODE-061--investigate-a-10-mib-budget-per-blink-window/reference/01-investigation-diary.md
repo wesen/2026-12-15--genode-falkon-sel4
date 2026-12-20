@@ -1002,3 +1002,57 @@ The PA bitmap predicted savings from reducing backing size after detaching decom
 ### Technical details
 
 - Tap accepted records 5519 through 5576 after the rerun. Version 4 passed 13 of 13 panel checks. The build and measurement logs were isolated in tmux under `gen61-optF`, `gen61-optG`, `gen61-qoptE` and `gen61-qoptF`. The guest tests use base-hw, two vCPUs and a new overlay per boot.
+
+## Step 18: Measure the cost of returning storage and test the V8 pressure path
+
+The initial heap had 6,380 KiB of backing for about 1,873 KiB of rounded malloc objects. Reducing that difference does not require replacing the libc interface. The allocator already has two paths for allocations of different sizes. I changed their thresholds in a private copy of the implementation and compared how much work each path caused.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8, 10 and 12.
+
+**Assistant interpretation** — Compare changes at the renderer, V8, libc and native Genode allocator levels. Check that their effects survive the screen update.
+
+**Inferred user intent** — Separate the RAM a UI needs for useful work from what the allocator continues to own.
+
+**Commit (code)** — `e8108ed` in the lab repository. The dedicated guest measurements are in `sources/startup/`.
+
+### What I did
+
+- Tested the stock Heap policy, a growth ceiling, a lower large-allocation threshold, their combination and Sliced_heap. `arena61.py` takes the exact Heap definition and implementation from the source tree. The generated class uses a different local symbol name to avoid interposing a private experiment on the loader’s `Genode::Heap`. Only the non-forking UI gets this malloc store. No new allocator or free-list implementation is required.
+
+### Why
+
+- The libc slab blocks for 1,024 and 2,048 byte classes start at 16 and 32 KiB respectively. I used those actual boundaries and capped expansion at 128 KiB, twice the normal 64 KiB large-allocation threshold. The new ceiling is expressed as 16,384 machine words in the source. Counting backing calls tests the possible cost of making allocations individually returnable.
+
+### What worked
+
+- The metered store retained 6,533,120 bytes after 23 requests. Capping growth alone retained 5,091,328 after 53. A 16 KiB threshold retained 3,031,040 after 493. The combination of a 32 KiB threshold and the 128 KiB ceiling retained 2,326,528 after 265. I selected that last policy for the candidate without telemetry. `lowheap` combined the earlier 16 KiB trial with the page and ROM changes. Its edited PD used 21,880 KiB. Single-thread and lite trials with 64 rows and the same store used 21,028 and 20,612 KiB. Four RGB frames matched for each build.
+
+### What didn't work
+
+- The first pressure link defined `FLEET_PRESSURE` but the existing four-observation trigger also checks `FLEET_PRESSURE_REPLAY`. `pressedapp` emitted no PRESS59 record. I kept it as an untriggered control and corrected the switch combination in `14-variant.py`. The rerun is `pressureapp`. The replay now expects one timing and the before, collect and purge phases in order.
+
+### What I learned
+
+- The empty document dropped from 1,267,488 to 953,368 live JS bytes during the pressure request, but private charge fell by only 65,536 bytes at the end of both operations. Color and dynamic text cost more after forced collection. The fuller Tasks program did benefit. Its immediate PD fell from 24,804 to 22,968 KiB and reached 23,336 KiB after editing. The guest reported 46,745 microseconds in the collection and 3,514 in the PA purge. Keep this action optional.
+
+### What was tricky to build
+
+- We used GENODE-059’s entrypoint, V8 `LowMemoryNotification()` and the PA `MemoryReclaimer`. The earlier control and automatic version both contain the manual command, so binary string presence alone does not establish a collection. The extra markers matter. The V8 physical estimate can fall while Genode still owns the backing.
+
+### What warrants a second pair of eyes
+
+- Review the class name substitution and its source-dependent cache key in `10-libc.py`. The original libc fork wiring is outside the measured UI path. `--allocator plain` selects the successful middle policy without the new instrumentation. The prototype makes no general fork support claim.
+
+### What should be done in the future
+
+- Use the internal heap region visitor to identify additional charges, test the uninstrumented build in alternating order, then repeat with six edited applications. Recheck all screen and parent joins after changing the policy.
+
+### Code review instructions
+
+- Run `python3 -B scripts/29-assess.py balance traceapp leafapp lowheap smallapp lightapp emptystore` and `python3 -B scripts/29-assess.py pressure sweep sweepapp pressureapp`. The first column is the account total. The last two columns are nested counters. See `sources/startup/no-pressure.txt` for the failed first activation.
+
+### Technical details
+
+- Both live small controls accepted the worker change. Color took 12,988 KiB and text 13,780 KiB. The script-free blank fell to 11,392 KiB using the release policy. I validated the stored PNG bytes and decoded raw RGB for the original C1 and D1 fixtures. The first Tap update for these controls ingested 44 records, and board version 5 returned data from all 14 panels. The compiler and guests ran serially within each tmux batch. Wall-clock frame measurements during builds remain illustrative only.

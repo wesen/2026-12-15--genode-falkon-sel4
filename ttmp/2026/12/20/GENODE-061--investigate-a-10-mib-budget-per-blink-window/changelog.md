@@ -51,3 +51,7 @@ Measured the same Tasks edit at 25,544 KiB using the script directly from ROM. S
 ## 2026-12-20
 
 Verified all six Tasks tiles at each count. Aggregate client charge fell from 226.902 to 143.484 MiB. Repeated a sample that spanned an allocator change and published the stable observation. Checked 13 Tap panels.
+
+## 2026-12-20
+
+Compared five variants of the UI malloc backing store, exercised the automatic V8 pressure request, and verified small live JavaScript documents against the original RGB frames. The candidate uses the 32 KiB return threshold and the 128 KiB expansion ceiling.
