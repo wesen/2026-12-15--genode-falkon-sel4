@@ -1,7 +1,7 @@
 ---
 Title: Optional page profiling and sparse memory on base-hw
 Ticket: GENODE-057
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -10,7 +10,7 @@ Owners: []
 RelatedFiles: []
 ExternalSources: []
 Summary: ""
-LastUpdated: 2026-12-19T19:50:45.291487625-05:00
+LastUpdated: 2026-12-19T20:17:14.633233491-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -19,12 +19,13 @@ WhenToUse: ""
 
 ## Overview
 
-<!-- Provide a brief overview of the ticket, its goals, and current status -->
+Measured the optional PC profiler in Fleet and verified shared zeros, private writes, grouped faults and explicit release. The page-activity board has two phases and 96 heat cells. The article and screenshots are in go-go-parc at 56eead6.
 
-## Key Links
+## Reading order
 
-- **Related Files**: See frontmatter RelatedFiles field
-- **External Sources**: See frontmatter ExternalSources field
+- [Measuring page activity and serving sparse memory in genode](./design-doc/01-measuring-page-activity-and-serving-sparse-memory-in-genode.md)
+- [Reading page activity and allocating sparse memory on base hw](./design-doc/02-reading-page-activity-and-allocating-sparse-memory-on-base-hw.md)
+- [Implementation diary](./reference/01-implementation-diary.md)
 
 ## Status
 
@@ -42,11 +43,6 @@ See [tasks.md](./tasks.md) for the current task list.
 
 See [changelog.md](./changelog.md) for recent changes and decisions.
 
-## Structure
+## Reproduction
 
-- design/ - Architecture and design documents
-- reference/ - Prompt packs, API contracts, context summaries
-- playbooks/ - Command sequences and test procedures
-- scripts/ - Temporary code and tooling
-- various/ - Working notes and research
-- archive/ - Deprecated or reference-only artifacts
+See [scripts](./scripts/) for builds and verification, and [sources](./sources/) for the measurements and figures.
