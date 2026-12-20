@@ -1,0 +1,58 @@
+e9d3b36147b8a225de9b015bdb1a540d7165bd02
+genode-x86-g++ (GCC) 14.2.0
+ 0x0000000000000001 (NEEDED)             Shared library: [ld.lib.so] program interpreter
+  LOAD           0x001000 0x0000000001000000 0x0000000001000000 0x007efc 0x007efc R E 0x1000
+  LOAD           0x009000 0x0000000001008000 0x0000000001008000 0x001824 0x002090 RW  0x1000
+Undefined dynamic names
+                 U _Unwind_Resume
+                 U Timer::Connection::Connection(Genode::Env&, Genode::Entrypoint&, Genode::Session_label const&)
+                 U Genode::Entrypoint::manage(Genode::Signal_dispatcher_base&)
+                 U Genode::Entrypoint::dissolve(Genode::Signal_dispatcher_base&)
+                 U Genode::Avl_node_base::insert(Genode::Avl_node_base*, Genode::Avl_node_base::Policy&)
+                 U Genode::Avl_node_base::remove(Genode::Avl_node_base::Policy&)
+                 U Genode::Avl_node_base::Avl_node_base()
+                 U Genode::sleep_forever()
+                 U Genode::Signal_context::~Signal_context()
+                 U Genode::Signal_context::~Signal_context()
+                 U Genode::Signal_receiver::dissolve(Genode::Signal_context&)
+                 U Genode::Signal_receiver::~Signal_receiver()
+                 U Genode::Native_capability::_dec()
+                 U Genode::Native_capability::_inc()
+                 U Genode::Native_capability::Native_capability()
+                 U Genode::Native_capability::Native_capability()
+                 U Genode::Log::log()
+                 U Genode::Log::_acquire(Genode::Log::Type)
+                 U Genode::Log::_release()
+                 U Genode::Lock::Lock(Genode::Lock::State)
+                 U Genode::Mutex::acquire()
+                 U Genode::Mutex::release()
+                 U Genode::Trace::Partitioned_buffer::commit(unsigned long)
+                 U Genode::Trace::Partitioned_buffer::reserve(unsigned long)
+                 U Genode::Trace::Logger::_evaluate_control()
+                 U Genode::print(Genode::Output&, char const*)
+                 U Genode::print(Genode::Output&, long)
+                 U Genode::print(Genode::Output&, unsigned long)
+                 U Genode::raise(Genode::Unexpected_error)
+                 U Genode::Thread::_logger()
+                 U Genode::ipc_call(Genode::Native_capability, Genode::Msgbuf_base&, Genode::Msgbuf_base&, unsigned long)
+                 U Genode::Native_capability::valid() const
+                 U typeinfo for Genode::Signal_context
+                 U typeinfo for Genode::Output
+                 U vtable for __cxxabiv1::__class_type_info
+                 U vtable for __cxxabiv1::__si_class_type_info
+                 U vtable for __cxxabiv1::__vmi_class_type_info
+                 U vtable for Timer::Connection
+                 U vtable for Genode::Signal_context
+                 U operator delete(void*, unsigned long)
+                 U __cxa_allocate_exception
+                 U __cxa_atexit
+                 U __cxa_begin_catch
+                 U __cxa_end_catch
+                 U __cxa_guard_abort
+                 U __cxa_guard_acquire
+                 U __cxa_guard_release
+                 w __cxa_pure_virtual
+                 U __cxa_rethrow
+                 U __cxa_throw
+                 U __gxx_personality_v0
+25318a97a5cef92c9be8a5337eb390ecf274667eddc04a7fe3f45693242a4a67  -

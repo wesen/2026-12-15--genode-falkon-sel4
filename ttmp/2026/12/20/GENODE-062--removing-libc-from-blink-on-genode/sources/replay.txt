@@ -1,0 +1,9 @@
+Direct libc name matches 251 pthread 42 dynamic relocations 271
+Indirect-only names 73 combined 324 NSS-only 34
+UI objects after deleting only the direct libc edge 8
+Native control loaded=421888B/13caps ctors=421888B/13caps mapped=421888B/17caps callback=421888B/16caps
+Parent observation 412KiB 16caps
+role_bytes=6 role_mapping=4096 html_mapping=360448 icu_mapping=10719232 resources_mapping=233472 strings_mapping=8192
+Instrumented Blink startup from GENODE-061, used bytes and stage deltas
+Hempty loaded 6582272 libc 7114752 ctors 7241728 libc delta 532480 ctors delta 126976 stack requests 1032192 1032192
+A1 loaded 6582272 libc 7127040 ctors 7245824 libc delta 544768 ctors delta 118784 stack requests 1032192 1032192 1032192 1032192

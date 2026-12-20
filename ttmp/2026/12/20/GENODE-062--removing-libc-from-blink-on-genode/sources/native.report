@@ -1,0 +1,8 @@
+state
++ child tasks_ui | binary: native62 | version: 1 | id: 2
+  + ram  | assigned: 704M | quota: 738001928 | used: 412K | avail: 737580040
+  + caps | assigned: 2048 | quota: 2007      | used: 16   | avail: 1991
++ child tasks | binary: js_service | version: 1 | id: 1
+  + ram  | assigned: 64M  | quota: 66526216 | used: 5752K | avail: 60636168
+  + caps | assigned: 1024 | quota: 941      | used: 67    | avail: 874
+-

@@ -1,0 +1,417 @@
+mem62.img 81184f930de90890cd004b695d7b6ede6141bd9e933961d173bbe9651567b360 partition 3 offset 12582912
+GNU readelf (GNU Binutils for Ubuntu) 2.42
+Manager routing excerpt
+'  + binary '+(ui?'blink_window':'js_service'))
+route('ROM | label: config','parent | label: '+(ui?'notes':p.network?'web':'service')+'.config')
+route('ROM | label: libc.lib.so','parent | label: worker_libc.lib.so')
+if(ui){
+ld.lib.so /boot/image-hw.elf.gz decompressed header=0x16e1d8 file=0x106e000
+blink_window /depot/lab/bin/x86_64/blink_window/local/blink_window
+js_service /depot/lab/bin/x86_64/js_service/local/js_service
+libc.lib.so /depot/lab/raw/fleet/local/worker_libc.lib.so
+libm.lib.so /depot/cproc/bin/x86_64/libc/2026-10-27-a/libm.lib.so
+expat.lib.so /depot/cproc/bin/x86_64/expat/2026-10-27/expat.lib.so
+stdcxx.lib.so /depot/cproc/bin/x86_64/stdcxx/2026-10-27/stdcxx.lib.so
+nss3.lib.so /depot/cproc/bin/x86_64/nss3/2026-10-27/nss3.lib.so
+vfs.lib.so /depot/cproc/bin/x86_64/vfs/2026-10-22/vfs.lib.so
+vfs_pipe.lib.so /depot/cproc/bin/x86_64/vfs_pipe/2026-10-27/vfs_pipe.lib.so
+vfs_jitterentropy.lib.so /depot/cproc/bin/x86_64/vfs_jitterentropy/2026-10-22/vfs_jitterentropy.lib.so
+vfs_xoroshiro.lib.so /depot/cproc/bin/x86_64/vfs_xoroshiro/2026-10-22/vfs_xoroshiro.lib.so
+vfs_lwip.lib.so /depot/cproc/bin/x86_64/vfs_lwip/2026-10-22/vfs_lwip.lib.so
+
+module bytes SHA256 writable-page-span DT_NEEDED...
+ld.lib.so 971856 eab566c8b2d61ddf0d24c878933684d7b6b2d8a7d66eb726bc58572046fef4ba 266240
+blink_window 135448016 bc7292e6ed5ab378a75eef45c1d556ca24c97b94e3e6da02a18d48a7cb4b0a86 4771840 expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+js_service 14567280 4221470986adbe98c34141b79d757c4bd56eed233748c08606aa1c01ca4a0f43 389120 ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+libc.lib.so 2055968 d774067ffce3f4989d695db459ac2e8381f8cfa5b35e9e8548d5a0aca54b1c23 385024 ld.lib.so vfs.lib.so
+libm.lib.so 291512 3e0455f570a892ce2779196da8b68341114b1f5adb5060448322f7e4db86830d 20480 libc.lib.so
+expat.lib.so 202952 1b1f9c0533a5d5fd50447418c8e1938dcbf979ae6830cfd23e1ebb60fe9a7a14 24576 libc.lib.so
+stdcxx.lib.so 2735712 b328a6794bb10378ebe23c913abddbd646177d91fc201ed656e6b3b079f31bfa 303104 libc.lib.so libm.lib.so
+nss3.lib.so 2425576 760eba251ced3a0101b8bccb7ffe5069b2ef543e48e38a779a33dc08dea1367a 319488 libc.lib.so
+vfs.lib.so 726840 f279070ad92ebd3868c967a0ccc28f14d5afc17b2761dc0595b1afbaf739eca2 86016 ld.lib.so
+vfs_pipe.lib.so 84024 c36097b32752d111f1dc36ceec1df1225454e10d28590d868f12a8b5891d2ecd 12288 ld.lib.so
+vfs_jitterentropy.lib.so 75552 07ec164f7904d7cc42ef366205dcc5afbe02f7365b1571f86b8bfd8a34946911 12288
+vfs_xoroshiro.lib.so 40424 454abf368987f2bced8bcccd1a9c34fd8be750e4816df017fe7f1f2aef0c1d93 8192
+vfs_lwip.lib.so 446544 587f3a82ce1ca44c9e5f64049fed60163f9aa2022a09898822c4445365d5f934 77824
+
+UI closure blink_window expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so vfs.lib.so
+Worker closure js_service ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so vfs.lib.so
+Package plugins outside UI closure vfs_jitterentropy.lib.so vfs_lwip.lib.so vfs_pipe.lib.so vfs_xoroshiro.lib.so
+Delete ONLY blink_window -> libc blink_window expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so vfs.lib.so
+Remaining edges to libc expat.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+
+name undefined libc-overlap pthread_* overlap-with-relocation relocation-count
+blink_window 532 251 42 251 271
+expat.lib.so 17 17 0 17 17
+js_service 329 138 33 138 138
+ld.lib.so 0 0 0 0 0
+libc.lib.so 182 0 0 0 0
+libm.lib.so 4 4 0 4 4
+nss3.lib.so 188 171 35 171 172
+stdcxx.lib.so 193 132 16 132 132
+vfs.lib.so 102 1 0 1 1
+vfs_jitterentropy.lib.so 25 1 0 1 1
+vfs_lwip.lib.so 87 3 0 3 3
+vfs_pipe.lib.so 49 2 0 2 2
+vfs_xoroshiro.lib.so 27 1 0 1 1
+
+Distinct imported names in UI closure matching routed libc exports
+all 324 UI direct 251 indirect-only 73
+also defined elsewhere in UI closure 6 __cxa_atexit __isinf memcpy memmove memset modf
+direct-only 78
+alternate definitions ld.lib.so __cxa_atexit memcpy memmove memset
+alternate definitions libm.lib.so __isinf modf
+
+Dropping one edge at a time, original binaries unchanged
+DSO name-matches-from-survivors removed-modules lost-libc-names RW-span-removed
+expat.lib.so 11 expat.lib.so 0 24576
+ld.lib.so 203 - 0 0
+libc.lib.so 324 - 0 0
+libm.lib.so 66 - 0 0
+nss3.lib.so 0 nss3.lib.so 34 319488
+stdcxx.lib.so 133 stdcxx.lib.so 34 303104
+
+Names matched to libc by one consumer only
+only blink_window _ZN4Libc30execute_in_application_contextERNS_16Application_codeE __inet_pton __isinf atof bsearch chmod clock div dladdr dup exit fdatasync ferror fscanf fstatfs ftruncate genode_cache_coherent getpid getprogname gmtime gmtime_r in6addr_any in6addr_loopback isatty issetugid kill localeconv localtime_r longjmp madvise mkstemp nanosleep perror posix_fadvise posix_memalign pread pthread_atfork pthread_attr_get_np pthread_attr_getstack pthread_condattr_destroy pthread_condattr_setclock pthread_mutexattr_destroy pthread_rwlock_destroy pthread_rwlock_init pthread_rwlock_rdlock pthread_rwlock_unlock pthread_rwlock_wrlock pthread_sigmask pwrite rand rand_r random realpath recvmsg rewind sem_destroy sem_init sem_post sem_timedwait sem_wait sendmsg setjmp sigfillset strcspn strnlen strspn strtof strtoll strtoull time timegm tmpfile tzname tzset unsetenv utimes vfprintf vprintf
+only expat.lib.so
+only ld.lib.so
+only libm.lib.so
+only nss3.lib.so __flt_rounds __h_errno dlclose dlerror dlopen dlsym environ flock ftok getegid geteuid getgid gethostbyaddr gethostbyname gethostbyname2 gethostname getnameinfo getprotobyname_r getuid msync pthread_attr_getschedparam pthread_attr_setinheritsched pthread_attr_setschedparam pthread_attr_setscope pthread_getschedparam pthread_setschedparam putenv semctl semget semop setrlimit shutdown stpcpy strpbrk
+only stdcxx.lib.so atexit btowc chdir dirfd fdopendir getc getwc iswctype mbrtowc nl_langinfo openat pathconf putc putwc remove statvfs strcoll strxfrm towlower towupper truncate ungetc ungetwc utimensat wcrtomb wcscoll wcsftime wcslen wcsxfrm wctob wctype wmemchr wmemcmp wmemmove
+only vfs.lib.so
+
+UI imports grouped by possible defining module (name match, no binding simulation)
+expat.lib.so 11 XML_GetBuffer XML_Parse XML_ParseBuffer XML_ParserCreate_MM XML_ParserFree XML_SetCharacterDataHandler XML_SetElementHandler XML_SetEntityDeclHandler XML_SetHashSalt XML_SetUserData XML_StopParser
+ld.lib.so 93
+libc.lib.so 251
+libm.lib.so 64 __isfinitef __isinf acos acosf acosh asin asinh atan atan2 atan2f atanh cbrt cbrtf ceilf cos cosf cosh erff exp exp2 exp2f expf expm1 fabs fabsf floor floorf fma fmax fmaxf fmin frexp hypot hypotf ilogbf llround log log10 log10f log1p log2 log2f logf lround lroundf modf modff nan nextafter nextafterf pow powf round roundf scalbn sin sinf sinh sqrtf tan tanf tanh tanhf truncf
+nss3.lib.so 0
+stdcxx.lib.so 133
+vfs.lib.so 0
+unmatched 4 OPENSSL_memory_alloc:WEAK/NOTYPE OPENSSL_memory_free:WEAK/NOTYPE OPENSSL_memory_get_size:WEAK/NOTYPE sdallocx:WEAK/NOTYPE
+
+name consumer:binding/kind:dynamic-relocations ...
+_DefaultRuneLocale blink_window:GLOBAL/OBJECT:1 libm.lib.so:GLOBAL/OBJECT:1 nss3.lib.so:GLOBAL/OBJECT:1
+_ZN4Libc30execute_in_application_contextERNS_16Application_codeE blink_window:GLOBAL/FUNC:1
+__assert expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+__cxa_atexit blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1 vfs.lib.so:GLOBAL/FUNC:1
+__error blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+__flt_rounds nss3.lib.so:GLOBAL/FUNC:1
+__h_errno nss3.lib.so:GLOBAL/FUNC:1
+__inet_ntop blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+__inet_pton blink_window:GLOBAL/FUNC:1
+__isinf blink_window:GLOBAL/FUNC:1
+__isthreaded blink_window:GLOBAL/OBJECT:1 nss3.lib.so:GLOBAL/OBJECT:1
+__mb_sb_limit blink_window:GLOBAL/OBJECT:1 libm.lib.so:GLOBAL/OBJECT:1 nss3.lib.so:GLOBAL/OBJECT:1
+__stderrp blink_window:GLOBAL/OBJECT:1 expat.lib.so:GLOBAL/OBJECT:1 nss3.lib.so:GLOBAL/OBJECT:1 stdcxx.lib.so:GLOBAL/OBJECT:1
+__stdinp blink_window:GLOBAL/OBJECT:1 stdcxx.lib.so:GLOBAL/OBJECT:1
+__stdoutp blink_window:GLOBAL/OBJECT:1 nss3.lib.so:GLOBAL/OBJECT:1 stdcxx.lib.so:GLOBAL/OBJECT:1
+__xuname blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+_exit blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+abort blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+accept blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+access blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1
+arc4random blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+arc4random_buf blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1
+atexit stdcxx.lib.so:GLOBAL/FUNC:1
+atof blink_window:GLOBAL/FUNC:1
+atoi blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+bind blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+bsearch blink_window:GLOBAL/FUNC:1
+btowc stdcxx.lib.so:GLOBAL/FUNC:1
+calloc blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+chdir stdcxx.lib.so:GLOBAL/FUNC:1
+chmod blink_window:GLOBAL/FUNC:1
+clock blink_window:GLOBAL/FUNC:1
+clock_gettime blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+close blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+closedir blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+connect blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+dirfd stdcxx.lib.so:GLOBAL/FUNC:1
+div blink_window:GLOBAL/FUNC:1
+dladdr blink_window:GLOBAL/FUNC:1
+dlclose nss3.lib.so:GLOBAL/FUNC:1
+dlerror nss3.lib.so:GLOBAL/FUNC:1
+dlopen nss3.lib.so:GLOBAL/FUNC:1
+dlsym nss3.lib.so:GLOBAL/FUNC:1
+dup blink_window:GLOBAL/FUNC:1
+environ nss3.lib.so:GLOBAL/OBJECT:1
+exit blink_window:GLOBAL/FUNC:1
+fchmod blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+fclose blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+fcntl blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1
+fdatasync blink_window:GLOBAL/FUNC:1
+fdopen blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+fdopendir stdcxx.lib.so:GLOBAL/FUNC:1
+feof blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+ferror blink_window:GLOBAL/FUNC:1
+fflush blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+fgets blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+fileno blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+flock nss3.lib.so:GLOBAL/FUNC:1
+fopen blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+fprintf blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+fputc blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+fputs blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+fread blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+free blink_window:GLOBAL/FUNC:2 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+freeaddrinfo blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+freeifaddrs blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+fscanf blink_window:GLOBAL/FUNC:1
+fseek blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+fstat blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+fstatfs blink_window:GLOBAL/FUNC:1
+fsync blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+ftell blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+ftok nss3.lib.so:GLOBAL/FUNC:1
+ftruncate blink_window:GLOBAL/FUNC:2
+fwrite blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+genode_cache_coherent blink_window:GLOBAL/FUNC:1
+getaddrinfo blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+getc stdcxx.lib.so:GLOBAL/FUNC:1
+getcwd blink_window:GLOBAL/FUNC:2 stdcxx.lib.so:GLOBAL/FUNC:1
+getegid nss3.lib.so:GLOBAL/FUNC:1
+getentropy blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+getenv blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+geteuid nss3.lib.so:GLOBAL/FUNC:1
+getgid nss3.lib.so:GLOBAL/FUNC:1
+gethostbyaddr nss3.lib.so:GLOBAL/FUNC:1
+gethostbyname nss3.lib.so:GLOBAL/FUNC:1
+gethostbyname2 nss3.lib.so:GLOBAL/NOTYPE:1
+gethostname nss3.lib.so:GLOBAL/FUNC:1
+getifaddrs blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+getnameinfo nss3.lib.so:GLOBAL/FUNC:1
+getpagesize blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+getpeername blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+getpid blink_window:GLOBAL/FUNC:1
+getprogname blink_window:GLOBAL/FUNC:1
+getprotobyname_r nss3.lib.so:GLOBAL/FUNC:1
+getrlimit blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+getsockname blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+getsockopt blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+gettimeofday blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+getuid nss3.lib.so:GLOBAL/FUNC:1
+getwc stdcxx.lib.so:GLOBAL/FUNC:1
+gmtime blink_window:GLOBAL/FUNC:1
+gmtime_r blink_window:GLOBAL/FUNC:1
+in6addr_any blink_window:GLOBAL/OBJECT:1
+in6addr_loopback blink_window:GLOBAL/OBJECT:1
+ioctl nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+isalnum blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+isalpha blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+isatty blink_window:GLOBAL/FUNC:1
+isblank blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+iscntrl blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+islower blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+isprint blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+ispunct blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+issetugid blink_window:GLOBAL/FUNC:1
+isspace blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+isupper blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+iswctype stdcxx.lib.so:GLOBAL/FUNC:1
+isxdigit blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+kill blink_window:GLOBAL/FUNC:1
+ldexp blink_window:GLOBAL/FUNC:1 libm.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+link blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+listen blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+localeconv blink_window:GLOBAL/FUNC:1
+localtime blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+localtime_r blink_window:GLOBAL/FUNC:1
+longjmp blink_window:GLOBAL/FUNC:1
+lseek blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+lstat blink_window:GLOBAL/FUNC:2 stdcxx.lib.so:GLOBAL/FUNC:1
+madvise blink_window:GLOBAL/FUNC:1
+malloc blink_window:GLOBAL/FUNC:3 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+mbrtowc stdcxx.lib.so:GLOBAL/FUNC:1
+memchr blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+memcmp blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+memcpy blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+memmove blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+memset blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 libm.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+mkdir blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+mkstemp blink_window:GLOBAL/FUNC:1
+mktime blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+mmap blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+modf blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+msync nss3.lib.so:GLOBAL/FUNC:1
+munmap blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+nanosleep blink_window:GLOBAL/FUNC:1
+nl_langinfo stdcxx.lib.so:GLOBAL/FUNC:1
+open blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:2 stdcxx.lib.so:GLOBAL/FUNC:1
+openat stdcxx.lib.so:GLOBAL/FUNC:1
+opendir blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pathconf stdcxx.lib.so:GLOBAL/FUNC:1
+perror blink_window:GLOBAL/FUNC:1
+pipe blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+poll blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+posix_fadvise blink_window:GLOBAL/FUNC:1
+posix_memalign blink_window:GLOBAL/FUNC:1
+pread blink_window:GLOBAL/FUNC:2
+printf blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_atfork blink_window:GLOBAL/FUNC:1
+pthread_attr_destroy blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_attr_get_np blink_window:GLOBAL/FUNC:1
+pthread_attr_getschedparam nss3.lib.so:GLOBAL/FUNC:1
+pthread_attr_getstack blink_window:GLOBAL/FUNC:1
+pthread_attr_init blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_attr_setdetachstate blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_attr_setinheritsched nss3.lib.so:GLOBAL/FUNC:1
+pthread_attr_setschedparam nss3.lib.so:GLOBAL/FUNC:1
+pthread_attr_setscope nss3.lib.so:GLOBAL/FUNC:1
+pthread_attr_setstacksize blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_cond_broadcast blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_cond_destroy blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_cond_init blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_cond_signal blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_cond_timedwait blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_cond_wait blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_condattr_destroy blink_window:GLOBAL/FUNC:1
+pthread_condattr_init blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_condattr_setclock blink_window:GLOBAL/FUNC:1
+pthread_create blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_detach blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_equal blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_getschedparam nss3.lib.so:GLOBAL/FUNC:1
+pthread_getspecific blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_join blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_key_create blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_key_delete blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_kill blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_mutex_destroy blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_mutex_init blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_mutex_lock blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_mutex_trylock blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_mutex_unlock blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_mutexattr_destroy blink_window:GLOBAL/FUNC:1
+pthread_mutexattr_init blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_mutexattr_settype blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_once blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_rwlock_destroy blink_window:GLOBAL/FUNC:1
+pthread_rwlock_init blink_window:GLOBAL/FUNC:1
+pthread_rwlock_rdlock blink_window:GLOBAL/FUNC:1
+pthread_rwlock_unlock blink_window:GLOBAL/FUNC:1
+pthread_rwlock_wrlock blink_window:GLOBAL/FUNC:1
+pthread_self blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_set_name_np blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+pthread_setschedparam nss3.lib.so:GLOBAL/FUNC:1
+pthread_setspecific blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+pthread_sigmask blink_window:GLOBAL/FUNC:1
+putc stdcxx.lib.so:GLOBAL/FUNC:1
+putchar blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+putenv nss3.lib.so:GLOBAL/FUNC:1
+puts blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+putwc stdcxx.lib.so:GLOBAL/FUNC:1
+pwrite blink_window:GLOBAL/FUNC:2
+qsort blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+rand blink_window:GLOBAL/FUNC:1
+rand_r blink_window:GLOBAL/FUNC:1
+random blink_window:GLOBAL/FUNC:1
+read blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+readdir blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+readlink blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+realloc blink_window:GLOBAL/FUNC:2 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+realpath blink_window:GLOBAL/FUNC:1
+recv blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+recvfrom blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+recvmsg blink_window:GLOBAL/FUNC:1
+remove stdcxx.lib.so:GLOBAL/FUNC:1
+rename blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+rewind blink_window:GLOBAL/FUNC:1
+rmdir blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1
+sched_yield blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+select blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+sem_destroy blink_window:GLOBAL/FUNC:1
+sem_init blink_window:GLOBAL/FUNC:1
+sem_post blink_window:GLOBAL/FUNC:1
+sem_timedwait blink_window:GLOBAL/FUNC:1
+sem_wait blink_window:GLOBAL/FUNC:1
+semctl nss3.lib.so:GLOBAL/FUNC:1
+semget nss3.lib.so:GLOBAL/FUNC:1
+semop nss3.lib.so:GLOBAL/FUNC:1
+send blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+sendmsg blink_window:GLOBAL/FUNC:1
+sendto blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+setenv blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+setjmp blink_window:GLOBAL/FUNC:1
+setlocale blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+setrlimit nss3.lib.so:GLOBAL/FUNC:1
+setsockopt blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+setvbuf blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+shutdown nss3.lib.so:GLOBAL/FUNC:1
+sigaction blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+sigaddset blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+sigemptyset blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+sigfillset blink_window:GLOBAL/FUNC:1
+sleep nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+snprintf blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+socket blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+socketpair blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+sprintf blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+sscanf blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+stat blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+statvfs stdcxx.lib.so:GLOBAL/FUNC:1
+stpcpy nss3.lib.so:GLOBAL/FUNC:1
+strcasecmp blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+strcat blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+strchr blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+strcmp blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+strcoll stdcxx.lib.so:GLOBAL/FUNC:1
+strcpy blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+strcspn blink_window:GLOBAL/FUNC:1
+strdup blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+strerror blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+strerror_r blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+strftime nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+strlen blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+strncat blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+strncmp blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+strncpy blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+strnlen blink_window:GLOBAL/FUNC:1
+strpbrk nss3.lib.so:GLOBAL/FUNC:1
+strrchr blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+strspn blink_window:GLOBAL/FUNC:1
+strstr blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+strtod blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+strtof blink_window:GLOBAL/FUNC:1
+strtol blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+strtoll blink_window:GLOBAL/FUNC:1
+strtoul blink_window:GLOBAL/FUNC:1 expat.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+strtoull blink_window:GLOBAL/FUNC:1
+strxfrm stdcxx.lib.so:GLOBAL/FUNC:1
+symlink blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+sysconf blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+sysctl blink_window:GLOBAL/FUNC:1 nss3.lib.so:GLOBAL/FUNC:1
+time blink_window:GLOBAL/FUNC:1
+timegm blink_window:GLOBAL/FUNC:1
+tmpfile blink_window:GLOBAL/FUNC:1
+tolower blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+toupper blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+towlower stdcxx.lib.so:GLOBAL/FUNC:1
+towupper stdcxx.lib.so:GLOBAL/FUNC:1
+truncate stdcxx.lib.so:GLOBAL/FUNC:1
+tzname blink_window:GLOBAL/OBJECT:1
+tzset blink_window:GLOBAL/FUNC:1
+ungetc stdcxx.lib.so:GLOBAL/FUNC:1
+ungetwc stdcxx.lib.so:GLOBAL/FUNC:1
+unlink blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1
+unsetenv blink_window:GLOBAL/FUNC:1
+usleep blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+utimensat stdcxx.lib.so:GLOBAL/FUNC:1
+utimes blink_window:GLOBAL/FUNC:1
+vfprintf blink_window:GLOBAL/FUNC:1
+vprintf blink_window:GLOBAL/FUNC:1
+vsnprintf blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+wcrtomb stdcxx.lib.so:GLOBAL/FUNC:1
+wcscoll stdcxx.lib.so:GLOBAL/FUNC:1
+wcsftime stdcxx.lib.so:GLOBAL/FUNC:1
+wcslen stdcxx.lib.so:GLOBAL/FUNC:1
+wcsxfrm stdcxx.lib.so:GLOBAL/FUNC:1
+wctob stdcxx.lib.so:GLOBAL/FUNC:1
+wctype stdcxx.lib.so:GLOBAL/FUNC:1
+wmemchr stdcxx.lib.so:GLOBAL/FUNC:1
+wmemcmp stdcxx.lib.so:GLOBAL/FUNC:1
+wmemcpy blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+wmemmove stdcxx.lib.so:GLOBAL/FUNC:1
+wmemset blink_window:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+write blink_window:GLOBAL/FUNC:2 nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1
+writev nss3.lib.so:GLOBAL/FUNC:1 stdcxx.lib.so:GLOBAL/FUNC:1

@@ -1,0 +1,5 @@
+[init -> runtime -> fleet -> tasks_ui] NATIVE62 stage=loaded used=421888 caps=13
+[init -> runtime -> fleet -> tasks_ui] NATIVE62 stage=ctors used=421888 caps=13
+[init -> runtime -> fleet -> tasks_ui] NATIVE62 stage=mapped used=421888 caps=17
+[init -> runtime -> fleet -> tasks_ui] NATIVE62 role_bytes=6 role_mapping=4096 html_mapping=360448 icu_mapping=10719232 resources_mapping=233472 strings_mapping=8192
+[init -> runtime -> fleet -> tasks_ui] NATIVE62 stage=callback used=421888 caps=16

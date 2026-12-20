@@ -1,0 +1,22 @@
+{
+  "options": {
+    "zoom": false,
+    "views": false,
+    "static": false,
+    "series": "nativea",
+    "window": null,
+    "probe_libc": false,
+    "vera": false,
+    "native_control": "native62",
+    "rows": null,
+    "script_free": false,
+    "cases": [
+      "A1"
+    ]
+  },
+  "files": {
+    "raw/fleet/local/native62": "25318a97a5cef92c9be8a5337eb390ecf274667eddc04a7fe3f45693242a4a67",
+    "pkg/fleet/local/runtime": "7da2180f35a4a88e66221010f620cfacfdf9bc479a06b52df589ab15e650dd56",
+    "raw/manager/local/service.js": "981fc2e61a917f785e1c1ccb3e8cf8574a93cb13fab9bc46dbd51f62147390fc"
+  }
+}
