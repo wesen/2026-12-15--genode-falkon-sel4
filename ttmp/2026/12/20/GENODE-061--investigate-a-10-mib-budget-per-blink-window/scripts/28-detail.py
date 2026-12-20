@@ -30,6 +30,10 @@ def detail(run, label):
             continue
         if count != idle:
             continue
+        # JSHEAP closes the current engine sample. A pressure key can
+        # immediately print its own roots, before the next PD61 heartbeat.
+        if text.startswith('JSHEAP window '):
+            break
         if text.startswith('PA61 stage=sample '):
             name = text.split('root=')[1].split()[0]
             assert name not in roots

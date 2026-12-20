@@ -1,0 +1,3 @@
+series         ID    before    after     zoom  restore  caps RGB    111-row edit, microseconds
+activeone      A1    16.570   15.891   16.383   16.508   166 4 full  4221
+visible        A1    16.695   16.824   16.387   16.387   170 4 full  4181

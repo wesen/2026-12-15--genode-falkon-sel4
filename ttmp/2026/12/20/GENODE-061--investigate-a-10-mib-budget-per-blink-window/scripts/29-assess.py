@@ -361,6 +361,27 @@ def young(name):
                  anon=c['anon'],native=c.get('data',0))
 
 
+def transition(name):
+    run = api['series'](name)['runs']['A1']
+    assert set(run['checkpoints']) == {'before','after','zoom','restore'}
+    cycle = run['cycle']
+    n = 100 if 'fill' in run else 1
+    assert cycle['generations'] == list(range(n,n+101))
+    initial = run['fill']['rows100'] if n==100 else run['checkpoints']['restore']
+    assert initial['screen'] != cycle['toggle1']['screen']
+    assert cycle['toggle1']['screen'] != cycle['toggle2']['screen']
+    assert cycle['toggle2']['screen'] == cycle['toggle100']['screen']
+    restored = initial['screen'] == cycle['toggle100']['screen']
+    if api['series'](name)['options']['recipe'].get('schedule'):
+        assert restored
+    print(name, 'tasks', n, 'input and final screen identical', restored)
+    for stage, point in [('initial',initial), *[(key,cycle[key]) for key in ('toggle1','toggle2','toggle100','reclaimed') if key in cycle]]:
+        view, worker = list(children(point['report']))
+        assert view[:4] == ['tasks_ui','blink_window','1','2']
+        assert worker[:4] == ['tasks','js_service','1','1']
+        print(f'  {stage:10} UI {view[4]/MiB:6.3f} MiB worker {worker[4]/MiB:6.3f} MiB {view[5]:3} UI caps',point['screen'][:12])
+
+
 def cycle(name):
     """The same worker updates the UI, with a fixed task count during all toggles."""
     detail = runpy.run_path(str(here / '28-detail.py'))['detail']
@@ -417,12 +438,12 @@ def pressure(name):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--tap')
-    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance','internal','fonts','filled','young','cycle'])
+    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance','internal','fonts','filled','young','cycle','transition'])
     cli.add_argument('series', nargs='+')
     args = cli.parse_args()
     if not __debug__:
         cli.error("run without -O for checks")
-    if args.tap and args.check in ('audit','pressure','internal'):
+    if args.tap and args.check in ('audit','pressure','internal','transition'):
         cli.error('use the local report for this check')
     if not args.tap and args.check == 'visual':
         print('series         ID    before    after     zoom  restore  caps RGB    111-row edit, microseconds')
@@ -436,4 +457,4 @@ if __name__ == '__main__':
         edited(args.series)
         raise SystemExit
     for series in args.series:
-        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance,'internal':internal,'fonts':fonts,'young':young,'cycle':cycle}[args.check](series)
+        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance,'internal':internal,'fonts':fonts,'young':young,'cycle':cycle,'transition':transition}[args.check](series)

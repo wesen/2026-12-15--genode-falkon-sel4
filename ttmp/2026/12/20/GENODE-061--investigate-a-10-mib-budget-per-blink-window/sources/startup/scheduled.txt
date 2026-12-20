@@ -1,0 +1,10 @@
+activeone tasks 1 input and final screen identical True
+  initial    UI 16.508 MiB worker  5.754 MiB 168 UI caps 9b5bbf5cca49
+  toggle1    UI 16.508 MiB worker  5.754 MiB 168 UI caps e7fa21f52df7
+  toggle2    UI 16.383 MiB worker  5.754 MiB 167 UI caps 9b5bbf5cca49
+  toggle100  UI 22.512 MiB worker  6.781 MiB 216 UI caps 9b5bbf5cca49
+visible tasks 100 input and final screen identical True
+  initial    UI 39.035 MiB worker  6.781 MiB 322 UI caps 024e2e5e083f
+  toggle1    UI 39.145 MiB worker  6.781 MiB 319 UI caps b4e944c14fed
+  toggle2    UI 42.594 MiB worker  6.781 MiB 349 UI caps 024e2e5e083f
+  toggle100  UI 55.023 MiB worker  6.781 MiB 447 UI caps 024e2e5e083f

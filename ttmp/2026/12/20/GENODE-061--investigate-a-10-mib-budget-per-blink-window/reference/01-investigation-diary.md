@@ -1326,3 +1326,57 @@ The clean study now covers all four launch and resize states, two repeated list 
 ### Technical details
 
 - The retained `reduced` parent has SHA-256 `1e16956eac34f075164113115df8663ad254397282d8988b9e46652e36193487`. I tested the replacement against the same packaged HTML with the same two CPUs. The timing samples cover the sparse edit and are not end-to-end response times.
+
+## Step 24: Correct raster edges and animated state, then measure memory after 100 toggles
+
+The long list let me reproduce a second visual error and separate two memory effects. Drawing a band with a one-pixel neighbor fixed the checkbox edges. React was already receiving every requested state. The remaining stale meter was caused by how the host handled Blink animation requests. I also measured the amount a long-running UI could return on explicit pressure.
+
+### Prompt Context
+
+**User prompts** — “how much libc could we get rid of?”, “what was the big payoff?”, “which of these have potentially adverse effects on other dimensions?”
+
+**Assistant interpretation** — Explain the change in the default application, including the work it moves elsewhere and the risk of treating an allocation peak as permanent.
+
+**Inferred user intent** — Preserve normal behavior in a smaller renderer and give its user enough evidence to choose which changes to retain.
+
+**Commit (code)** — Genode `0b74c02` and `91b80bf` on `github/genode-061-startup`. Ticket `8af284e` records the first failing frames and the controls.
+
+### What I did
+
+- Compared whole buffers and 66-row buffers with 64 rows published and one neighboring row at each edge. Rebuilt the scheduling experiment with `AppChromeClient::ScheduleAnimation` and a check of the earliest pending deadline on each existing Studio timer event. Replayed 100 toggles both after one insert and after 100 inserts in the same application. Used `--manual` in the diagnostic build so that F6 activated the existing GENODE-059 pressure action exactly once after the final capture.
+
+### Why
+
+- The full-height buffer identified the cause of the five and ten small RGB differences. Holding the row count constant removed one variable from allocation growth. The visible state after two and 100 toggles must correspond to the same worker result.
+
+### What worked
+
+- All 7,232 host damage cases and the C header check passed. The two guarded list captures had zero differing pixels. The scheduled build also produced the initial screen again at toggles two and 100 for both lists. Its six edited tiles matched the original screen. I verified the two pushed Genode commit IDs against the fork and replayed `31-reproduce.sh --small-stacks collect` including the three pressure stages.
+
+### What didn't work
+
+- Checking the initial and final images of the original toggles exposed a remaining meter at y=96. The 100-item fixture differed over a 9 × 7 pixel rectangle. Its width transition needs another frame. The code had inherited an empty animation scheduler. I first compared the second and hundredth toggles, kept that control, then required an exact initial-to-final match for the correction. The first pressure grouping also failed `assert name not in roots` when F6 generated three additional dumps before the next idle pulse. I used the existing `JSHEAP window` record to delimit the idle dump.
+
+### What I learned
+
+- In `churnlist`, another 100 toggles took the UI from 39,932 to 54,864 KiB. The pressure control went from 55,256 to 42,592 KiB at V8 notification, then 42,080 at PA purge and 42,208 at the settled report. GC took 83,955 microseconds and the purge 7,444. On `churnone`, the client reached 22,224 KiB with only one item.
+
+### What was tricky to build
+
+- The original patch composition changed member order relative to the compiled prototype. The overlay comparison stopped at `AssertionError: document.cc`. Anchoring the two Studio fields after `click_time` recovered identical source bytes for `document.cc`, `document.h` and the main application. The native C++ code now comes from the same two tested commits and their ticket patches.
+
+### What warrants a second pair of eyes
+
+- The two guard rows do not prove equality for every image filter. The timer tests cover settled progress states and make no claim about smooth playback. The 100-toggle experiment shows retained capacity and pending collection work. It does not establish a leak.
+
+### What should be done in the future
+
+- Keep the conservative stack control as the runnable configuration. Compare the stock and selected editions after real edits and publish the application and system tradeoffs.
+
+### Code review instructions
+
+- Read `33-scroll.py`, `coverage.txt`, `fixed-count.txt`, `cycle.txt` and `schedule-six.txt`. Run `30-check.py`. `34-linkage.py` follows the new UI-specific manager route with the module reader from GENODE-062. The offline checker verifies the recorded digests and counts.
+
+### Technical details
+
+- The original UI import graph contained 324 matching names. Removing NSS dropped 34 indirect names. The new graph has 251 direct matches including 42 pthread names, plus 39 indirect matches. The direct list contains 242 functions and nine objects. Tap update 11 added the fixed-length controls and final six-client measurements. All 21 data panels returned values.

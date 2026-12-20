@@ -1,0 +1,24 @@
+churnone KiB. V8 and Blink heaps are nested. PA is Genode backing.
+stage          PD    anon      PA  malloc  stacks    code  JSused  JSphys CppUsed CppPhys  caps   RGB
+restore      16700    5772    2176    2328    1024     512    3100    3724    1035    1416   169  9b5bbf5cca49
+toggle1      16956    6028    2176    2328    1024     512    3224    4172    1131    1512   170  52a08c956bc9
+toggle2      16828    6028    2048    2328    1024     512    3326    4172    1131    1512   169  5a720f40711a
+toggle100    22224    9740    2432    2764    1280    1024    3906    5180    3745    4480   207  5a720f40711a
+churnlist KiB. V8 and Blink heaps are nested. PA is Genode backing.
+stage          PD    anon      PA  malloc  stacks    code  JSused  JSphys CppUsed CppPhys  caps   RGB
+restore      16828    6028    2048    2328    1024     512    3100    3596    1035    1416   168  9b5bbf5cca49
+rows10       18936    7052    2176    2764    1280     768    4071    5188    1489    1792   180  d83f0fea150b
+rows100      39932   24460    3456    3804    1792    1024    9588   16488    7289    8192   322  26d890f5df75
+toggle1      40184   24460    3456    4056    1792    1024    8318   10856    7289    8192   329  7ffe3c5c7ae7
+toggle2      43536   26764    4224    4260    1792    1024    6273    9576    4087   10496   353  221b343f2936
+toggle100    54864   34828    7168    4300    1792    1024    8913   16232   11130   14720   437  221b343f2936
+purgefull KiB. V8 and Blink heaps are nested. PA is Genode backing.
+stage          PD    anon      PA  malloc  stacks    code  JSused  JSphys CppUsed CppPhys  caps   RGB
+restore      16828    6028    2048    2328    1024     512    3100    3596    1035    1416   168  9b5bbf5cca49
+rows10       19200    7052    2176    2764    1280    1024    4070    5436    1489    1792   183  d83f0fea150b
+rows100      39676   24204    3456    3804    1792    1024    8270   16232    7288    8192   320  26d890f5df75
+toggle1      39928   24204    3456    4056    1792    1024    9631   16232    7288    8192   327  7ffe3c5c7ae7
+toggle2      43284   26508    4224    4260    1792    1024    6272   10720    4082   10496   352  221b343f2936
+toggle100    55256   35340    6912    4428    1792    1024    8910   16232    9454   13568   438  221b343f2936
+reclaimed    42208   23308    5888    4428    1792    1024    6271    7000    4046    7920   383  26d890f5df75
+purgefull A1 before, after GC, after PA purge, settled KiB 55256 42592 42080 42208 JS used bytes 9124176 6418296 6418296 {'gc_us': 83955, 'purge_us': 7444}

@@ -1,0 +1,70 @@
+{
+  "options": {
+    "play": null,
+    "zoom": false,
+    "fill": false,
+    "cycle": false,
+    "keep_image": false,
+    "edit_six": true,
+    "views": true,
+    "static": false,
+    "series": "activesix",
+    "window": "active61",
+    "bad_pack_size": false,
+    "allocator": "cleanfont",
+    "probe_libc": false,
+    "vera": false,
+    "native_control": null,
+    "rows": 66,
+    "script_free": false,
+    "cases": [
+      "studio1"
+    ],
+    "packs": true,
+    "rom_script": true,
+    "recipe": {
+      "name": "active61",
+      "objects_only": false,
+      "schedule": true,
+      "manual": false,
+      "pressure": false,
+      "measure": false,
+      "static": false,
+      "threads": true,
+      "data": false,
+      "codecs": true,
+      "fixed": true,
+      "vtables": true,
+      "direct": false,
+      "border": true,
+      "bands": true,
+      "packs": true,
+      "rom_script": true,
+      "copy_script": false,
+      "slots": false,
+      "unit": null,
+      "decommit": true,
+      "detail": false,
+      "inside": false,
+      "young_pages": 1,
+      "v8": null,
+      "no_nss": true
+    },
+    "script": {
+      "offset": 15329,
+      "length": 341251,
+      "sha256": "1504a15095724f0a6179bdcd498250bda9e305d28a4632e49f08d11ea00a515a"
+    }
+  },
+  "files": {
+    "bin/x86_64/blink_window/local/blink_window": "9709ce9b1504ae4a80e8f01db0745f59f6ba882b297927663a660a4e9c637185",
+    "raw/blink_window/local/blink_resources.pak": "6f54cbaf187116f7afe90285734442b36762d3dcaa4bb5aec6db80a635a6fc1a",
+    "raw/blink_window/local/blink_strings_en-US.pak": "d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34",
+    "raw/blink_window/local/icudtl.dat": "7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9",
+    "raw/fleet/local/ui61.lib.so": "7fee8c66ac3fb586c49b7997f7583621b1f94efd2571a426cb278b3c2ef7ee06",
+    "pkg/fleet/local/runtime": "22a0569501e22f9711a9dcbc5b0fb1877fc05bd36e6b5d2121a608ad18d377cc",
+    "raw/manager/local/service.js": "5af871f1624252bdd10a96623142db44f6b69faea2376f3b6880688f45226d37",
+    "raw/fleet/local/notes.config": "aa6e55a3aefceed07d0cb877714f341cb2c5fa82834f7cba041055cbe83dd6df",
+    "raw/desktop_shell/local/desktop_shell.config": "2ee0df80688428404ba4714960adbeda7cec3cde9abf7d2ea533c0ebe6c535ff"
+  }
+}

@@ -60,9 +60,9 @@ def bind(sources, copy_script=False):
     unsigned presented = 0;'''), ('auto html = read("/index.html");', 'auto html = studio_document();'))
     name = 'renderer/document.cc'
     sources[name] = edit(sources[name],
-        ('  bool first_paint = true;', '''  bool studio_attempted = false;
-  bool studio_started = false;
-  bool first_paint = true;'''),
+        ('  base::TimeTicks click_time;', '''  base::TimeTicks click_time;
+  bool studio_attempted = false;
+  bool studio_started = false;'''),
         ('  static void Log(Arguments args) {', '''  // Only the pinned, trusted top-level Studio document receives this
   // callback. Nothing supplied by its JS chooses the bytes to compile.
   class StudioSource final : public v8::String::ExternalOneByteStringResource {

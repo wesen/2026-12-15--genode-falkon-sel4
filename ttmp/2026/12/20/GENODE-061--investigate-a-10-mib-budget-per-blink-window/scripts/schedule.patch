@@ -1,0 +1,48 @@
+diff --git a/repos/gems/experiments/blink/renderer/document.cc b/repos/gems/experiments/blink/renderer/document.cc
+index 2d0d8c1..4f5d327 100644
+--- a/repos/gems/experiments/blink/renderer/document.cc
++++ b/repos/gems/experiments/blink/renderer/document.cc
+@@ -235,2 +235,3 @@ struct Application {
+   base::TimeTicks click_time;
++  base::TimeTicks animation_due = base::TimeTicks::Max();
+   bool first_paint = true;
+@@ -337,2 +338,7 @@ class AppChromeClient final : public EmptyChromeClient {
+  public:
++  void ScheduleAnimation(const LocalFrameView*, base::TimeDelta delay) override {
++    const auto due = base::TimeTicks::Now() + delay;
++    app->animation_due = std::min(app->animation_due, due);
++  }
++
+   void AddMessageToConsole(LocalFrame*,
+@@ -534,2 +540,6 @@ extern "C" int blink_start(const Blink_callbacks* callbacks,
+
++extern "C" int blink_animation_due() {
++  return app && app->animation_due <= base::TimeTicks::Now();
++}
++
+ extern "C" void blink_pump() {
+@@ -581,3 +591,6 @@ extern "C" int blink_paint(const Blink_raster* raster) {
+   // service requestAnimationFrame callbacks in a Page without a compositor.
+-  app->page->Animate(base::TimeTicks::Now());
++  const auto now = base::TimeTicks::Now();
++  if (app->animation_due <= now)
++    app->animation_due = base::TimeTicks::Max();
++  app->page->Animate(now);
+   auto& view = *app->frame->View();
+diff --git a/repos/gems/experiments/blink/renderer/document.h b/repos/gems/experiments/blink/renderer/document.h
+index 3ecd2db..40299cb 100644
+--- a/repos/gems/experiments/blink/renderer/document.h
++++ b/repos/gems/experiments/blink/renderer/document.h
+@@ -61,2 +61,3 @@ int blink_start(const struct Blink_callbacks *, const char *html, size_t length,
+ void blink_pump(void);
++int blink_animation_due(void);
+ #ifdef FLEET_HEAP
+diff --git a/repos/gems/experiments/blink/src/app/blink_window/main.cc b/repos/gems/experiments/blink/src/app/blink_window/main.cc
+index 6727ad4..a62cf1c 100644
+--- a/repos/gems/experiments/blink/src/app/blink_window/main.cc
++++ b/repos/gems/experiments/blink/src/app/blink_window/main.cc
+@@ -93,3 +93,3 @@ struct Window : Document_input, Channel::Handler {
+             // A page can update after a DOM timer without a new application reply.
+-            if (html_client) {
++            if (html_client || (studio && blink_animation_due())) {
+                 try { paint(); } catch (Failure const &f) { fail(f); }

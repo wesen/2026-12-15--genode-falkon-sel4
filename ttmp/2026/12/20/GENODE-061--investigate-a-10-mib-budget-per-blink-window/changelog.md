@@ -67,3 +67,7 @@ Measured one and two starting V8 pages per semispace. The text control reached 9
 ## 2026-12-20
 
 Replicated the full Tasks comparison and the six edited clients. Preserved the first evidence that band clipping changes up to ten individual pixels in the longer list. Verified a full-height control. Added the per-list measurements to Tap and prepared the fixed-count and pressure controls.
+
+## 2026-12-20
+
+Fixed band-edge antialiasing and scheduled animation frames in the experimental Genode branch. Matched full displays at ten and 100 tasks and after 100 toggles. Measured a 12.74 MiB settled release following 91.4 ms of pressure work. Audited the routed UI's remaining libc imports. Kept Chromium's 1,008 KiB thread requests as the default in the build and launcher. The earlier experiment is opt-in via `--small-stacks`.

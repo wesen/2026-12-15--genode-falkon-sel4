@@ -365,8 +365,8 @@ if __name__ == '__main__':
     if args.play:
         if args.cases != ['A1'] or any(value for key,value in vars(args).items() if key not in ('cases','play')):
             cli.error('use --play DISPLAY A1 on its own')
-        base = (local / 'reduced/desktop.img').resolve(strict=True)
-        args.packs = True  # the saved reduced image uses the native pack configuration
+        base = (local / 'normal/desktop.img').resolve(strict=True)
+        args.packs = True  # the saved default image uses the native pack configuration
         with tempfile.TemporaryDirectory(dir=local) as play:
             local = Path(play)
             trial('A1', pkg, False)

@@ -1,0 +1,12 @@
+romref rows / client MiB / worker MiB / UI caps / screen
+    1   42.266    5.754  200 9b5bbf5cca49
+   10   44.711    5.754  212 40dac7dc8fa5
+  100   66.082    6.781  327 024e2e5e083f
+wholelist rows / client MiB / worker MiB / UI caps / screen
+    1   23.445    5.754  164 9b5bbf5cca49
+   10   25.594    5.754  183 40dac7dc8fa5
+  100   46.359    6.781  324 024e2e5e083f
+borderlist rows / client MiB / worker MiB / UI caps / screen
+    1   16.387    5.754  167 9b5bbf5cca49
+   10   18.508    5.754  180 40dac7dc8fa5
+  100   39.270    6.781  322 024e2e5e083f

@@ -1,0 +1,6 @@
+series         ID    before    after     zoom  restore  caps RGB    111-row edit, microseconds
+wholelist      A1    20.289   20.543   23.445   23.445   168 4 full  6340
+borderlist     A1    16.824   17.078   16.387   16.387   171 4 full  4665
+churnone       A1    16.562   16.816   16.184   16.309   171 4 full  3771
+churnlist      A1    16.562   16.816   16.434   16.434   170 4 full  3731
+purgefull      A1    16.562   16.816   16.434   16.434   170 4 full  3806

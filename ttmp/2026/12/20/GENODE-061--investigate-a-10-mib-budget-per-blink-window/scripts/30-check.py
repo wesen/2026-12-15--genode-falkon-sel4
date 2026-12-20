@@ -72,3 +72,31 @@ for series in ('reduced', 'romref'):
         screenshot(series, 'rows'+length, series+'-'+length+'.png')
 screenshot('reduced', 'after', 'reduced-after.png')
 screenshot('reduced', 'zoom', 'reduced-zoom.png')
+table('cycle', '29-assess.py', 'cycle', 'churnone', 'churnlist', 'purgefull')
+table('stress-start', '29-assess.py', 'visual', 'wholelist', 'borderlist', 'churnone', 'churnlist', 'purgefull')
+table('borders', '29-assess.py', 'filled', 'romref', 'wholelist', 'borderlist')
+table('coverage', '33-scroll.py', 'romref', 'reduced', 'wholelist', 'borderlist')
+table('scheduled', '29-assess.py', 'transition', 'activeone', 'visible')
+table('schedule-start', '29-assess.py', 'visual', 'activeone', 'visible')
+table('schedule-frames', '29-assess.py', 'filled', 'romref', 'visible')
+table('schedule-six', '29-assess.py', 'edited', 'realstock6', 'romsix', 'activesix')
+table('fixed-count', '29-assess.py', 'transition', 'churnone', 'churnlist', 'purgefull', 'activeone', 'visible')
+
+
+def linkage(name):
+    raw = (out/(name+'-linkage.txt')).read_text()
+    files = json.loads((out/(name+'.json')).read_text())['files']
+    assert raw.splitlines()[0].split()[2] == (out/(name+'.sha256')).read_text().split()[0]
+    for path in ('bin/x86_64/blink_window/local/blink_window','raw/fleet/local/ui61.lib.so'):
+        assert files[path] in raw
+    rows = raw.split('name consumer:binding/kind:dynamic-relocations ...\n')[1].splitlines()
+    names = {r.split()[0] for r in rows}
+    direct = [r for r in rows if ' blink_window:' in r]
+    assert len(names) == len(rows) == 290 and len(direct) == 251
+    assert sum(' blink_window:GLOBAL/FUNC:' in r for r in direct) == 242
+    assert sum(r.startswith('pthread_') for r in direct) == 42
+    assert 'nss3.lib.so' not in raw
+    print('Checked',name,'UI linkage inventory')
+
+
+linkage('reduced')

@@ -61,7 +61,7 @@ def native_sources(args, tmp):
              'src/app/blink_window/damage.h', 'src/app/blink_window/atlas.cc')
     if args.packs:
         files += ('renderer/local_input.h',)
-    if not (args.bands or args.packs):
+    if not (args.bands or args.packs or args.schedule):
         return {f: (blink / f).read_text() for f in files}
     # Apply the commit in the ticket to a private source copy. Stock sources
     # in the ongoing Ninja build must remain byte-for-byte unchanged.
@@ -71,7 +71,7 @@ def native_sources(args, tmp):
         (tree / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(blink / f, tree / f)
     for active, patch in [(args.packs, 'packs.patch'), (args.bands, 'bands.patch'),
-                          (args.border, 'edge.patch')]:
+                          (args.border, 'edge.patch'), (args.schedule, 'schedule.patch')]:
         if active:
             sp.run(['patch', '--batch', '--fuzz=0', '-p1', '-i', here / patch],
                    cwd=overlay, check=True)
@@ -83,7 +83,7 @@ def replacements(args, tmp, sources):
     if args.rom_script:
         import studio_rom
         studio_rom.bind(sources, args.copy_script)
-    if args.rom_script or args.measure or args.static or args.bands or args.packs or args.v8:
+    if args.rom_script or args.measure or args.static or args.bands or args.packs or args.v8 or args.schedule:
         code = sources['renderer/document.cc']
         if args.static:
             # Atlas and Tasks use one program. Only opt the child out of JS.
@@ -295,7 +295,7 @@ def link(args, tmp, lib, sources):
         stop = misc.index('\n}', start) + 2
         sources[app] += '\n#include <exception>\n' + misc[start:stop] + '\n'
     changed = {k: (blink / k).read_text() for k in sources
-               if (k == app or args.bands or args.packs or args.static or args.rom_script) and k != 'renderer/document.cc'}
+               if (k == app or args.bands or args.packs or args.static or args.rom_script or args.schedule) and k != 'renderer/document.cc'}
     if args.slots or args.unit:
         import pa61
         name = 'pool/pool.cc'
@@ -375,6 +375,7 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('name')
     cli.add_argument('--objects-only', action='store_true')
+    cli.add_argument('--schedule', action='store_true', help='service pending animation on the existing Studio timer')
     cli.add_argument('--manual', action='store_true', help='enable the GENODE-059 F6 pressure key without its scheduled pulse')
     cli.add_argument('--pressure', action='store_true', help='one existing GENODE-059 pressure request per UI')
     cli.add_argument('--measure', action='store_true', help='inside Blink and the native UI')

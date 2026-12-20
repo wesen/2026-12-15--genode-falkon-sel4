@@ -1,0 +1,26 @@
+churnone tasks 1 input and final screen identical False
+  initial    UI 16.309 MiB worker  5.754 MiB 169 UI caps 9b5bbf5cca49
+  toggle1    UI 16.559 MiB worker  5.754 MiB 170 UI caps 52a08c956bc9
+  toggle2    UI 16.434 MiB worker  5.754 MiB 169 UI caps 5a720f40711a
+  toggle100  UI 21.703 MiB worker  6.781 MiB 207 UI caps 5a720f40711a
+churnlist tasks 100 input and final screen identical False
+  initial    UI 38.996 MiB worker  6.781 MiB 322 UI caps 26d890f5df75
+  toggle1    UI 39.242 MiB worker  6.781 MiB 329 UI caps 7ffe3c5c7ae7
+  toggle2    UI 42.516 MiB worker  6.781 MiB 353 UI caps 221b343f2936
+  toggle100  UI 53.578 MiB worker  6.781 MiB 437 UI caps 221b343f2936
+purgefull tasks 100 input and final screen identical False
+  initial    UI 38.746 MiB worker  6.781 MiB 320 UI caps 26d890f5df75
+  toggle1    UI 38.992 MiB worker  6.781 MiB 327 UI caps 7ffe3c5c7ae7
+  toggle2    UI 42.270 MiB worker  6.781 MiB 352 UI caps 221b343f2936
+  toggle100  UI 53.961 MiB worker  6.781 MiB 438 UI caps 221b343f2936
+  reclaimed  UI 41.219 MiB worker  6.781 MiB 383 UI caps 26d890f5df75
+activeone tasks 1 input and final screen identical True
+  initial    UI 16.508 MiB worker  5.754 MiB 168 UI caps 9b5bbf5cca49
+  toggle1    UI 16.508 MiB worker  5.754 MiB 168 UI caps e7fa21f52df7
+  toggle2    UI 16.383 MiB worker  5.754 MiB 167 UI caps 9b5bbf5cca49
+  toggle100  UI 22.512 MiB worker  6.781 MiB 216 UI caps 9b5bbf5cca49
+visible tasks 100 input and final screen identical True
+  initial    UI 39.035 MiB worker  6.781 MiB 322 UI caps 024e2e5e083f
+  toggle1    UI 39.145 MiB worker  6.781 MiB 319 UI caps b4e944c14fed
+  toggle2    UI 42.594 MiB worker  6.781 MiB 349 UI caps 024e2e5e083f
+  toggle100  UI 55.023 MiB worker  6.781 MiB 447 UI caps 024e2e5e083f
