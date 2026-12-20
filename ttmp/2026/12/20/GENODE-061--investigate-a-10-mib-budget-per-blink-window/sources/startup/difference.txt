@@ -1,0 +1,13 @@
+blink_window          4771840 B  4660 KiB
+expat.lib.so            24576 B    24 KiB
+libc.lib.so            385024 B   376 KiB
+libm.lib.so             20480 B    20 KiB
+nss3.lib.so            319488 B   312 KiB
+stdcxx.lib.so          303104 B   296 KiB
+vfs.lib.so              86016 B    84 KiB
+native62                12288 B    12 KiB
+Entry difference in bytes 6582272 - 421888 = 6160384
+Writable extent difference 5910528 - 12288 = 5898240
+Extent difference / entry difference 95.74%
+Unassigned difference 262144 B
+Only the entry measurements are direct PD observations. The extent comparison is a model.
