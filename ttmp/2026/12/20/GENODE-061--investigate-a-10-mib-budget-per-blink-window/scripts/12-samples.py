@@ -59,11 +59,24 @@ def take(root):
             'blink resized 952x1023', 'blink resized 1918x1031', 'blink resized 952x1023']
         assert checkpoints['after']['interior'] == checkpoints['restore']['interior']
     filled = {}
+    cycle = {}
     if 'rows100' in checkpoints:
         assert 'rows10' in checkpoints and 'restore' in checkpoints
         for key in ('rows10', 'rows100'):
             filled[key] = checkpoints.pop(key)
         assert len({c['interior'] for c in [checkpoints['restore'], *filled.values()]}) == 3
+    if 'toggle100' in checkpoints:
+        start = filled.get('rows100', checkpoints['restore'])
+        for key in ('toggle1','toggle2','toggle100'):
+            cycle[key] = checkpoints.pop(key)
+        assert cycle['toggle1']['interior'] != start['interior']
+        # The meter can still display the previous value immediately after
+        # reversing a toggle. Compare the same transition after 2 and 100.
+        assert cycle['toggle2']['screen'] == cycle['toggle100']['screen']
+        if 'reclaimed' in checkpoints:
+            cycle['reclaimed'] = checkpoints.pop('reclaimed')
+            assert sum(s.startswith('PRESS59 ') for s in lines) == 1
+    if cycle or filled:
         # Duplicate reads of the same generation can occur. Every transition
         # must be in order in this run of exactly one Studio package.
         ordered = []
@@ -71,8 +84,12 @@ def take(root):
             m = re.fullmatch(r'blink Studio view tasks instance=1 version=2 generation=(\d+)', text)
             if m and (not ordered or int(m[1]) != ordered[-1]):
                 ordered.append(int(m[1]))
-        assert ordered == list(range(101)), ordered
-        filled['generations'] = ordered
+        n = 100 if filled else 1
+        assert ordered == list(range(n + 1 + (100 if cycle else 0))), ordered
+        if filled:
+            filled['generations'] = ordered[:n+1]
+        if cycle:
+            cycle['generations'] = ordered[n:]
     warnings = dict(munmap=sum('munmap: failed to lookup' in s for s in lines),
                     weak_symbols=sorted(re.findall("symbol not found: '([^']+)'", '\n'.join(lines))),
                     rejected=sum('notebook request refused' in s for s in lines))
@@ -80,7 +97,8 @@ def take(root):
                 'CODE_BACKED ', 'RET59 ', 'PAGER56 ', 'CAPACITY ', 'REQUEST59 ', 'PRESENT ', 'blink resized', 'blink first frame',
                 'blink Blink ', 'blink starting', 'PA61 ', 'SITE61 ', 'ROW61 ', 'VM61 ')
     return dict(inputs=json.loads((root / 'inputs.json').read_text()), checkpoints=checkpoints,
-                **({'fill': filled} if filled else {}), warnings=warnings,
+                **({'fill': filled} if filled else {}), **({'cycle': cycle} if cycle else {}),
+                warnings=warnings,
                 trace=[s for s in lines if s.startswith(selected)])
 
 

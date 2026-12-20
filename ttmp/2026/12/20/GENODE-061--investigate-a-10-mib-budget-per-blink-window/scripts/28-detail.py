@@ -15,7 +15,7 @@ fields = api['fields']
 
 
 def detail(run, label):
-    point = run['checkpoints'][label]
+    point = next(run[group][label] for group in ('checkpoints','fill','cycle') if label in run.get(group,{}))
     view = api['ui'](point)
     idle = point['idle']
     assert idle > 0

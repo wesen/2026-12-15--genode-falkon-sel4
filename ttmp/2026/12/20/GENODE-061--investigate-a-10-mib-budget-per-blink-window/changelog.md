@@ -63,3 +63,7 @@ Matched all four screen states on two clean stock boots and two using the select
 ## 2026-12-20
 
 Measured one and two starting V8 pages per semispace. The text control reached 9.73 MiB with no main-world binding and 11.69 MiB when it displayed a worker update. Added a clean repeat sequence, offline replay checks, two figures and the young-generation comparison on Tap.
+
+## 2026-12-20
+
+Replicated the full Tasks comparison and the six edited clients. Preserved the first evidence that band clipping changes up to ten individual pixels in the longer list. Verified a full-height control. Added the per-list measurements to Tap and prepared the fixed-count and pressure controls.

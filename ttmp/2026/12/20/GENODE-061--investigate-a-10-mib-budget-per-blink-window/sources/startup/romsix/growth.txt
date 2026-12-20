@@ -1,0 +1,19 @@
+case       HTML bytes   UI MiB  caps   first PA MiB
+empty              66   21.293   122          1.500
+plain              77   22.035   123          1.500
+one               260   22.035   123          1.500
+row               840   22.285   125          1.625
+grid            20636   30.156   181          2.500
+rules32         21234   30.156   181          2.500
+rules1024       41030   31.398   194          2.875
+
+studio   RAM in MiB. Shell and external UI children are separate.
+step n  layers   shell caps       wm  views caps  workers   UI-total   UI growth
+   0 0       0  20.527  109    0.625   0.00    0    0.000     20.527      +0.000
+   1 1       1  20.527  110    0.637  16.65  169    5.754     37.176     +16.648
+   2 2       2  21.289  113    0.637  33.30  338   11.508     54.586     +34.059
+   3 4       4  21.430  114    0.672  65.52  673   23.016     86.945     +66.418
+   4 6       6  21.430  114    0.684  97.98 1007   34.523    119.406     +98.879
+Mean incremental UI charge (1 to 6): 16.4461 MiB per added panel
+
+All measured independent tiles match the original pixels at corresponding counts.

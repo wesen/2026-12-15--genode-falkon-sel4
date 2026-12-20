@@ -1,0 +1,2 @@
+romref reduced rows10 different pixels 5 of 2073600 max absolute RGB (1, 1, 1) bounds (976, 244, 989, 246)
+romref reduced rows100 different pixels 10 of 2073600 max absolute RGB (1, 1, 1) bounds (976, 244, 989, 694)

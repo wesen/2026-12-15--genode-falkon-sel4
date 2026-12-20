@@ -41,6 +41,9 @@ const files = tap.type('startup61.files', {doc:'Files: count private font mappin
 const young = tap.type('startup61.young', {doc:'V8 semispace setting and observed new-space capacity. Stage names come from the guest harness.', fields:{
   build:'string',doc:'string',stage:'string',PD:B,initial:B,capacity:B,live:B,old:B,js:B,anon:B,native:B
 }})
+const list = tap.type('startup61.list', {doc:'One Tasks view grown by serialized calls. One is after restore. At each count the whole screen is captured.', fields:{
+  build:'string',items:'int',PD:B,worker:B,caps:'int'
+}})
 const workload = param.select('workload',['Tasks','Color','Blank','Text','Grid'],{default:'Tasks'})
 const samples = tap.events(snap).run('startup61')
 const point = samples.where((e,p)=>e.data.case.eq(p.workload))
@@ -49,8 +52,10 @@ const stages = tap.events(event).run('startup61').where((e,p)=>e.data.case.eq(p.
 const changes = tap.events(trial).run('startup61')
 dash('blink-startup').title('Sculpt · Inside one Blink window').group('Genode').params(workload).view(ui.grid(
   ui.md('**One process.** Select a workload to inspect its 952 × 1023 tile. Tasks renders a real list after an edit. Color updates a background from the same worker. Blank and Text execute only `0`. Grid adds 1,024 cells. Genode charges the window for private RAM. The worker, Atlas and the compositor have separate accounts.').title('01   What is being measured?').span(3),
-  ui.md('**The clean test uses the Fleet parent only.** Read the next table separately from the workload selector. Cleanref and cleanref2 are the two stock boots. Cleanlean and cleanlean2 use the smaller layout, 64 raster rows, a ROM script, explicit page release and the 32 KiB malloc policy. Both builds use normal V8. All 16 screens matched across the four boots. The mean edited UI fell from 39.85 to 20.51 MiB.').title('Result   ·   same full Tasks application').span(3),
+  ui.md('**39.72 → 16.83 MiB per Tasks window.** These are the means of the two romref and two reduced boots at the first edit. The regular V8 JIT remains enabled. Cleanlean combines smaller tables and stacks, 64 raster rows, the ROM script, page release and a 32 KiB malloc policy. Romclean also reads fonts directly from ROM. Reduced starts the V8 semispace at one page. All four single-item screens matched in each build. These results use the parent report and are independent of the workload selector.').title('Result   ·   57.6% less private RAM at the first edit').span(3),
   ui.table(tap.events(verified).run('startup61').select(e=>({build:e.data.build,initial:e.data.before,edited:e.data.after,zoom:e.data.zoom,back:e.data.restore,caps:e.data.caps,RGB:e.data.matches})).order('edited','asc')).unit('initial','B').unit('edited','B').unit('zoom','B').unit('back','B').title('Independent launches · full-screen matches out of four').id('clean').span(3),
+  ui.md('**The list still grows.** One item is the restored view. The driver adds nine tasks, then another ninety. At the 100-item application limit, the reduced UI uses 39.3–39.5 MiB and the stock UI 65.3–66.1 MiB. The worker uses 6.78 MiB in both. Repeats matched within each build. Between builds the screens differ by one color level at five pixels for 10 items and ten pixels for 100 items. Caps counts only the UI capabilities.').title('01b   How does a longer list change the budget?').span(3),
+  ui.table(tap.events(list).run('startup61').select(e=>({tasks:e.data.items,build:e.data.build,window:e.data.PD,worker:e.data.worker,caps:e.data.caps})).order('tasks','asc')).unit('window','B').unit('worker','B').title('One running Tasks client · one, ten and one hundred rows').id('list').span(3),
   ui.md('The next three counters and the breakdown use a separate diagnostic build for the selected workload. All remaining comparison tables have their own labeled builds.').title('Reading the selector').span(3),
   ui.stat(point.select(e=>({n:e.data.pd}))).unit('B').label('Window · PD used').id('charge'),
   ui.stat(point.select(e=>({n:e.data.js}))).unit('B').label('Of that · JS heap used').id('live'),

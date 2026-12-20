@@ -311,6 +311,23 @@ def trial(tag, pkg, zoom, case=None, views=None):
                     wait(f'row {n}', lambda: commit.search(log()))
                     if n in (10, 100):
                         evidence('rows' + str(n))
+            if args.cycle:
+                # The newest task is visible at either list length. Toggle
+                # that row once for every update in the fill experiment.
+                item = 100 if args.fill else 1
+                for n in range(1, 101):
+                    reply = op(op='call', id='tasks', method='toggle', args=item)
+                    assert reply['value'] == item
+                    commit = re.compile(token + str(item+n) + r'\b')
+                    wait(f'toggle {n}', lambda: commit.search(log()))
+                    # The first flip, its inverse and a complete sequence.
+                    if n in (1, 2, 100):
+                        evidence('toggle' + str(n))
+                if getattr(args, 'recipe', {}).get('manual'):
+                    assert 'tasks_ui] PRESS59 ' not in log()
+                    screen('sendkey f6')
+                    wait('F6 reclaim', lambda: 'tasks_ui] PRESS59 ' in log())
+                    evidence('reclaimed')
             if 'notebook request refused' in log():
                 raise RuntimeError('overlapping calls to Channel::Client')
         finally:
@@ -328,6 +345,7 @@ if __name__ == '__main__':
     cli.add_argument('--play', choices=['gtk','sdl','none'], help='open Tasks on a disposable overlay of reduced/desktop.img')
     cli.add_argument('--zoom', action='store_true')
     cli.add_argument('--fill', action='store_true', help='grow the list to 100 items after the zoom test')
+    cli.add_argument('--cycle', action='store_true', help='toggle the newest task 100 times after restore or fill')
     cli.add_argument('--keep-image', action='store_true',
                      help='retain the verified fresh pre-install image for interactive use')
     cli.add_argument('--edit-six', action='store_true', help='add a different task to each of six real windows')
@@ -353,9 +371,9 @@ if __name__ == '__main__':
             local = Path(play)
             trial('A1', pkg, False)
         raise SystemExit
-    if args.fill and not (args.series and args.zoom and args.cases == ['A1']
+    if (args.fill or args.cycle) and not (args.series and args.zoom and args.cases == ['A1']
                           and not (args.views or args.static or args.native_control or args.bad_pack_size)):
-        cli.error('--fill requires one --series with --zoom A1')
+        cli.error('--fill and --cycle require one --series with --zoom A1')
     if args.keep_image and not (args.series and args.window and args.zoom and args.cases == ['A1']
                                 and not (args.views or args.static or args.native_control or args.bad_pack_size)):
         cli.error('--keep-image requires a fresh --series --window and --zoom A1')

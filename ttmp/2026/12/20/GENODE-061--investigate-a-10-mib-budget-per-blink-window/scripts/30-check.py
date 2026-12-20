@@ -61,3 +61,14 @@ table('balance-floor', '29-assess.py', 'balance', 'minimal', 'floorone', 'liveon
 table('small-final', '29-assess.py', 'simple', 'emptystore', 'minimal', 'floorone', 'fonttiny', 'tinyone', 'tinytwo', 'liveone')
 table('trials-finals', '26-results.py', 'trials', 'kernelstore', 'hushapp', 'middlelean', 'filetasks', 'fonttasks', 'youngone', 'youngtwo')
 table('pressure', '29-assess.py', 'pressure', 'pressureapp', 'nativeleaf', 'sweep', 'sweepapp', 'minheap', 'nativefloor', 'hushapp', 'fontlite')
+table('final-clean', '29-assess.py', 'visual', 'romclean', 'reduced', 'romref', 'romref2', 'reduced2')
+table('filled', '29-assess.py', 'filled', 'reduced', 'reduced2')
+table('filled-reference', '29-assess.py', 'filled', 'romref', 'romref2')
+table('scroll', '33-scroll.py', 'romref', 'reduced')
+table('growth-final', '29-assess.py', 'growth', 'original', 'combined6', 'tight6', 'realstock6', 'reallean6', 'romsix')
+table('edited-final', '29-assess.py', 'edited', 'realstock6', 'reallean6', 'romsix')
+for series in ('reduced', 'romref'):
+    for length in ('10','100'):
+        screenshot(series, 'rows'+length, series+'-'+length+'.png')
+screenshot('reduced', 'after', 'reduced-after.png')
+screenshot('reduced', 'zoom', 'reduced-zoom.png')

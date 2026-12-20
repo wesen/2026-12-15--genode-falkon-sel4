@@ -361,6 +361,40 @@ def young(name):
                  anon=c['anon'],native=c.get('data',0))
 
 
+def cycle(name):
+    """The same worker updates the UI, with a fixed task count during all toggles."""
+    detail = runpy.run_path(str(here / '28-detail.py'))['detail']
+    run = api['series'](name)['runs']['A1']
+    toggle = run['cycle']
+    checkpoints = [('restore', 1, 0)]
+    n = 100 if 'fill' in run else 1
+    if n == 100:
+        checkpoints.extend([('rows10',10,0),('rows100',100,0)])
+    assert toggle['generations'] == list(range(n,n+101))
+    assert toggle['toggle2']['screen'] == toggle['toggle100']['screen']
+    assert toggle['toggle1']['screen'] != toggle['toggle2']['screen']
+    checkpoints.extend([('toggle'+str(k),n,k) for k in (1,2,100)])
+    if 'reclaimed' in toggle:
+        checkpoints.append(('reclaimed',n,100))
+    if not args.tap:
+        print(name,'KiB. V8 and Blink heaps are nested. PA is Genode backing.')
+        print('stage          PD    anon      PA  malloc  stacks    code  JSused  JSphys CppUsed CppPhys  caps   RGB')
+    for label, items, turns in checkpoints:
+        point = next(run[group][label] for group in ('checkpoints','fill','cycle') if label in run.get(group,{}))
+        view, worker = list(children(point['report']))
+        assert view[:4] == ['tasks_ui','blink_window','1','2']
+        assert worker[:4] == ['tasks','js_service','1','1']
+        c, _, _, cpp, _, _, _ = detail(run, label)
+        js = c['js']
+        row = dict(PD=c['used'],anon=c['anon'],PA=c['pa'],heap=c['heap'],stacks=c['stacks'],
+                   code=c['code'],JS=js['used'],JSphysical=js['physical'],cpp=cpp['used'],cppPhysical=cpp['physical'])
+        if not args.tap:
+            print(f'{label:10}'+''.join(f'{n/1024:8.0f}' for n in row.values())+f" {view[5]:5}  "+point['screen'][:12])
+        emit('cycle',build=name,stage=label,items=items,flips=turns,caps=view[5],worker=worker[4],**row)
+    if 'reclaimed' in toggle and not args.tap:
+        pressure(name)
+
+
 def pressure(name):
     for app, run in api['series'](name)['runs'].items():
         points = {}
@@ -374,7 +408,7 @@ def pressure(name):
         assert len(costs) == 1 and list(points) == ['before','collect','purge'], (app,points.keys())
         before, gc, purge = points.values()
         label = 'static' if app.startswith('H') else 'after'
-        settled = ui(run['checkpoints'][label])[0]
+        settled = ui(run.get('cycle', {}).get('reclaimed', run['checkpoints'][label]))[0]
         print(name, app, 'before, after GC, after PA purge, settled KiB',
               *(v//1024 for v in (before['pd'],gc['pd'],purge['pd'],settled)),
               'JS used bytes',before['used'],gc['used'],purge['used'],costs[0])
@@ -383,7 +417,7 @@ def pressure(name):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--tap')
-    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance','internal','fonts','filled','young'])
+    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance','internal','fonts','filled','young','cycle'])
     cli.add_argument('series', nargs='+')
     args = cli.parse_args()
     if not __debug__:
@@ -402,4 +436,4 @@ if __name__ == '__main__':
         edited(args.series)
         raise SystemExit
     for series in args.series:
-        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance,'internal':internal,'fonts':fonts,'young':young}[args.check](series)
+        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance,'internal':internal,'fonts':fonts,'young':young,'cycle':cycle}[args.check](series)

@@ -1,0 +1,8 @@
+reduced rows / client MiB / worker MiB / UI caps / screen
+    1   16.395    5.754  169 9b5bbf5cca49
+   10   19.020    5.754  184 d83f0fea150b
+  100   39.277    6.781  325 26d890f5df75
+reduced2 rows / client MiB / worker MiB / UI caps / screen
+    1   16.371    5.754  167 9b5bbf5cca49
+   10   18.492    5.754  180 d83f0fea150b
+  100   39.520    6.781  325 26d890f5df75

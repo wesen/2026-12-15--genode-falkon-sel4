@@ -1,0 +1,56 @@
+diff --git a/repos/gems/experiments/blink/renderer/document.cc b/repos/gems/experiments/blink/renderer/document.cc
+index 5528368..2d0d8c1 100644
+--- a/repos/gems/experiments/blink/renderer/document.cc
++++ b/repos/gems/experiments/blink/renderer/document.cc
+@@ -591,4 +591,10 @@ extern "C" int blink_paint(const Blink_raster* raster) {
++  // An antialiased edge exactly on a band boundary may round differently
++  // when clipped to the canvas. Render the adjacent pixel row on each side
++  // when the buffer has room and publish only the interior rows.
++  const int border = rows < height && rows > 2 ? 1 : 0;
+   for (int first = 0; first < height;) {
+-    const int count = std::min(rows, height - first);
+-    auto band = SkImageInfo::Make(info.width(), count, kBGRA_8888_SkColorType,
+-                                  kOpaque_SkAlphaType);
++    const int count = std::min(rows - 2 * border, height - first);
++    const int above = std::min(first, border);
++    const int below = std::min(height - first - count, border);
++    auto band = SkImageInfo::Make(info.width(), above + count + below,
++                                  kBGRA_8888_SkColorType, kOpaque_SkAlphaType);
+@@ -600,4 +606,6 @@ extern "C" int blink_paint(const Blink_raster* raster) {
+-    canvas->translate(0, -first);
++    canvas->translate(0, above - first);
+     record.Playback(canvas);
+-    if (raster->consume)
+-      raster->consume(raster->user, first, count);
++    if (raster->consume) {
++      const auto* src = static_cast<const unsigned char*>(raster->pixels);
++      raster->consume(raster->user, src + above * raster->stride_bytes, first, count);
++    }
+diff --git a/repos/gems/experiments/blink/renderer/document.h b/repos/gems/experiments/blink/renderer/document.h
+index 040b04d..3ecd2db 100644
+--- a/repos/gems/experiments/blink/renderer/document.h
++++ b/repos/gems/experiments/blink/renderer/document.h
+@@ -72,2 +72,2 @@ void blink_reclaim(void);
+- * first is a row in the document, count is the number of rows available
+- * at the beginning of pixels. The callback must not reenter Blink. */
++ * src begins with the first publishable pixel and contains count rows
++ * starting at document row first. The callback must not reenter Blink. */
+@@ -78 +78 @@ struct Blink_raster {
+-  void (*consume)(void *user, unsigned first, unsigned count);
++  void (*consume)(void *user, const unsigned char *src, unsigned first, unsigned count);
+diff --git a/repos/gems/experiments/blink/src/app/blink_window/main.cc b/repos/gems/experiments/blink/src/app/blink_window/main.cc
+index bba6183..6727ad4 100644
+--- a/repos/gems/experiments/blink/src/app/blink_window/main.cc
++++ b/repos/gems/experiments/blink/src/app/blink_window/main.cc
+@@ -172 +171,0 @@ struct Window : Document_input, Channel::Handler {
+-            unsigned char const *src;
+@@ -177 +176,2 @@ struct Window : Document_input, Channel::Handler {
+-            static void consume(void *user, unsigned first, unsigned count) {
++            static void consume(void *user, unsigned char const *src,
++                                unsigned first, unsigned count) {
+@@ -183 +183 @@ struct Window : Document_input, Channel::Handler {
+-                    f.dst + first * stride, f.src, w.area.w * sizeof(uint32_t),
++                    f.dst + first * stride, src, w.area.w * sizeof(uint32_t),
+@@ -187 +187 @@ struct Window : Document_input, Channel::Handler {
+-        } frame { *this, dst, pixels, sample };
++        } frame { *this, dst, sample };

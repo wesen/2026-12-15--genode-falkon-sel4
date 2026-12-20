@@ -1272,3 +1272,57 @@ I repeated the same edit and resize with the initial young generation changed at
 ### Technical details
 
 - `31-reproduce.sh run` starts each series with a fresh image, an overlay and two virtual CPUs. The host keeps only the selected base for `02-run.py --play` in the final sequence.
+
+## Step 23: Compare complete desktops, longer lists and six independent edits
+
+The clean study now covers all four launch and resize states, two repeated list lengths and two six-tile screens. The larger workload exposed both a memory increase and a previously invisible drawing error. I kept those as separate results.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8, 10 and 12.
+
+**Assistant interpretation** — Apply the candidate to the full Studio application and confirm that the same clients receive and display independent changes.
+
+**Inferred user intent** — Give an application developer a reliable size for an edited window and evidence about how that size changes with use.
+
+**Commit (code)** — `7179180` and `653643f` contain the replay commands, earlier observations and the comparisons of the V8 configurations.
+
+### What I did
+
+- Ran `bash scripts/31-reproduce.sh run` in tmux session `gen61-qoptJ` from the source checkout. The stock controls were between two launches of the new candidate. Saved the clean image hash, six screenshots of the one-window tests and both six-window frames. The initial offline replay included the full comparison at four stages, both list repeats and six independent workers.
+
+### Why
+
+- One synthetic page says little about a client that receives many updates. The application limits the list to 100 items, so the experiment checks each generation from zero through that limit.
+
+### What worked
+
+- The new pair used 16.840 and 16.816 MiB at the first edit. Both controls used 39.723 MiB. In the six-edited-client experiment the sum fell from 224.125 to 98.133 MiB. Each worker group used 34.523 MiB in total. The whole desktop matched both before and after editing all six windows. Replaying `31-reproduce.sh collect` from a fresh shell passed. Tap version 10 accepted the 17 new records and showed data in 20 of 20 panels.
+
+### What didn't work
+
+- The original check combining both builds failed at `AssertionError: romref` in `filled`. At ten tasks five pixels differed, at 100 tasks ten pixels differed. Every change was at most one channel level. The comparison now reports exact cross-build distances and still demands identical repeat frames. Editing the running shell script caused its final return to read part of the collection block. It raised `FileNotFoundError` for the still uncollected six-client JSON. I verified all six raw stages then ran the complete collection separately.
+
+### What I learned
+
+- The stock UI reached 65.32–66.08 MiB by 100 tasks, the candidate 39.28–39.52 MiB. The checkbox edges lie precisely at local y=192 and 640. They are the beginnings of 64-row bands. Running the same program with a full-height buffer matched stock at both list lengths.
+
+### What was tricky to build
+
+- I first placed the affected pixels near the scrollbar based on their x coordinate. Reviewing the full desktop showed they belong to the left edge of the list. The first edge-patch build raised `error: ‘border’ was not declared in this scope` because an insertion with zero lines of context was displaced by the earlier resource change. `git diff -U0 --inter-hunk-context=1` kept the loop header as an anchor. The rebuilt object and the final link passed.
+
+### What warrants a second pair of eyes
+
+- Inspect the two complete captures with `33-scroll.py` and look for hidden differences on other documents. The 100-task frame shows the first portion of a scrollable list. The 100 worker responses and the complete generation trace check the full update sequence.
+
+### What should be done in the future
+
+- Verify an overlapping raster that clips its outer pixel row and repeat the fixed-count toggle at two list sizes. Use the original F6 pressure action at the end of the longer run.
+
+### Code review instructions
+
+- Read `final-clean.txt`, `filled.txt`, `filled-reference.txt`, `scroll.txt`, `edited-final.txt` and `growth-final.txt` under `sources/startup`. Run `30-check.py` from the ticket. `32-figures.py` reads the same table emitters as Tap and produces the chart comparing the two axes of growth.
+
+### Technical details
+
+- The retained `reduced` parent has SHA-256 `1e16956eac34f075164113115df8663ad254397282d8988b9e46652e36193487`. I tested the replacement against the same packaged HTML with the same two CPUs. The timing samples cover the sparse edit and are not end-to-end response times.

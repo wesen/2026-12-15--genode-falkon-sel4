@@ -70,7 +70,8 @@ def native_sources(args, tmp):
     for f in files:
         (tree / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(blink / f, tree / f)
-    for active, patch in [(args.packs, 'packs.patch'), (args.bands, 'bands.patch')]:
+    for active, patch in [(args.packs, 'packs.patch'), (args.bands, 'bands.patch'),
+                          (args.border, 'edge.patch')]:
         if active:
             sp.run(['patch', '--batch', '--fuzz=0', '-p1', '-i', here / patch],
                    cwd=overlay, check=True)
@@ -268,7 +269,9 @@ def link(args, tmp, lib, sources):
     if args.measure:
         flags += ' -DFLEET_HEAP -DFLEET_CAPACITY'
     if args.pressure:
-        flags += ' -DFLEET_PRESSURE -DFLEET_PRESSURE_REPLAY'
+        flags += ' -DFLEET_PRESSURE'
+        if not args.manual:
+            flags += ' -DFLEET_PRESSURE_REPLAY'
     if args.data:
         flags += ' -DFLEET_DATA'
     if args.inside:
@@ -372,6 +375,7 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('name')
     cli.add_argument('--objects-only', action='store_true')
+    cli.add_argument('--manual', action='store_true', help='enable the GENODE-059 F6 pressure key without its scheduled pulse')
     cli.add_argument('--pressure', action='store_true', help='one existing GENODE-059 pressure request per UI')
     cli.add_argument('--measure', action='store_true', help='inside Blink and the native UI')
     cli.add_argument('--static', action='store_true', help='no main-world script permitted')
@@ -381,6 +385,7 @@ if __name__ == '__main__':
     cli.add_argument('--fixed', action='store_true', help='share local pointer tables')
     cli.add_argument('--vtables', action='store_true', help='--fixed plus the verified local C++ dispatch tables')
     cli.add_argument('--direct', action='store_true', help='existing direct-paint control')
+    cli.add_argument('--border', action='store_true', help='overlap raster bands by one row at each edge')
     cli.add_argument('--bands', action='store_true', help='bound scratch with raster_rows from the UI config')
     cli.add_argument('--packs', action='store_true', help='give ResourceBundle both packs as native ROM spans')
     cli.add_argument('--rom-script', action='store_true', help='V8 reads Studio source from the original ROM')
@@ -395,6 +400,10 @@ if __name__ == '__main__':
     cli.add_argument('--v8', choices=['size', 'single', 'lite', 'lite-single', 'together'])
     cli.add_argument('--no-nss', action='store_true', help='omit NSS in the local document link only')
     args = cli.parse_args()
+    if args.manual:
+        args.pressure = True
+    if args.border:
+        args.bands = True
     if args.copy_script:
         args.rom_script = True
     if args.unit and args.detail:

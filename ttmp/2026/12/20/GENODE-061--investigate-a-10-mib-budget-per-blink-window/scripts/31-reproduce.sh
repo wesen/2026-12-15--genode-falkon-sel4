@@ -57,7 +57,11 @@ case ${1:-} in
         python3 -B "$s/07-collect.py" --series "$prefix"romsix
         python3 -B "$s/08-growth.py" --series "$prefix"romsix
         python3 -B "$s/29-assess.py" visual "$prefix"romclean "${a[@]}"
-        python3 -B "$s/29-assess.py" filled "${a[@]}"
+        # Preserve exact RGB checks between repeated boots. Record cross-build
+        # differences without classifying non-identical frames as a match.
+        python3 -B "$s/29-assess.py" filled "$prefix"reduced "$prefix"reduced2
+        python3 -B "$s/29-assess.py" filled "$prefix"romref "$prefix"romref2
+        python3 -B "$s/33-scroll.py" "$prefix"romref "$prefix"reduced
         python3 -B "$s/29-assess.py" edited realstock6 "$prefix"romsix
         ;;
     *) echo 'Usage: bash 31-reproduce.sh build | run [prefix] | collect [prefix]' >&2; exit 1 ;;

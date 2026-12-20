@@ -103,6 +103,48 @@ def capacity():
     save(fig,'capacity')
 
 
+def scale():
+    pairs = [('romref','romref2'), ('reduced','reduced2')]
+    lists = [data('filled',*names) for names in pairs]
+    counts = [1,10,100]
+    cells = [[statistics.mean([r['PD']/MIB for r in series if r['items']==n]) for n in counts]
+             for series in lists]
+    growth = data('growth','realstock6','romsix')
+    fig = plt.figure(figsize=(10,5.1))
+    label(fig,.04,.92,'Adding tasks and adding windows',size=19,weight='bold')
+    label(fig,.04,.845,'Only the UI clients are counted here. Atlas and JavaScript workers have their own accounts.',QUIET,10)
+    for x,label_text in [(.09,'One window, growing list'),(.58,'Independent clients at launch')]:
+        label(fig,x,.727,label_text,weight='bold',size=12)
+    a, b = [fig.add_axes([x,.218,.36,.425]) for x in [.09,.58]]
+    for ax, xs in ((a,counts),(b,[0,1,2,4,6])):
+        axes(ax)
+        ax.yaxis.grid(color=GRID)
+        if ax is a:
+            ax.set_xticks(range(len(xs)),xs)
+        else:
+            ax.set_xticks(xs)
+        ax.set_ylim(bottom=0)
+        ax.set_xlabel('Tasks in the list' if ax is a else 'Number of clients',color=QUIET,labelpad=6)
+        ax.text(-.15,1.055,'MiB',transform=ax.transAxes,color=QUIET,fontsize=9)
+    for i,(name,color,kind) in enumerate([('realstock6',QUIET,'Stock'),('romsix',ACCENT,'Reduced')]):
+        bars = a.bar([j+(i-.5)*.36 for j in range(3)],cells[i],width=.31,color=color)
+        for bar,value in zip(bars,cells[i]):
+            a.annotate(f'{value:.1f}', (bar.get_x()+bar.get_width()/2,value),
+                       xytext=(0,4),textcoords='offset points',ha='center',fontsize=9,color=color)
+        pts = sorted((r['n'],r['windows']/MIB) for r in growth if r['build']==name and 'n' in r)
+        assert [p[0] for p in pts]==[0,1,2,4,6]
+        b.plot([p[0] for p in pts],[p[1] for p in pts],color=color,marker='o',linewidth=2,markersize=5,label=kind)
+        b.annotate(f'{pts[-1][1]:.1f}',pts[-1],xytext=(8,0),textcoords='offset points',
+                   ha='left',va='center',fontsize=9,color=color)
+        label(fig,.04+i*.145,.057,'●  '+kind,color,10,'bold')
+    a.set_ylim(0,max(map(max,cells))*1.18)
+    b.set_ylim(0,max(x['windows'] for x in growth)/MIB*1.12)
+    b.set_xlim(-.1,7.1)
+    label(fig,.965,.057,'List values average two launches. Each line follows one boot.',QUIET,9,align='right')
+    save(fig,'scale')
+
+
 if __name__ == '__main__':
     budget()
     capacity()
+    scale()
