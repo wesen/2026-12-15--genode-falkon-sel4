@@ -1,7 +1,7 @@
 ---
 Title: Integrate sparse backing and reclaim cold desktop memory
 Ticket: GENODE-059
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -10,7 +10,7 @@ Owners: []
 RelatedFiles: []
 ExternalSources: []
 Summary: ""
-LastUpdated: 2026-12-19T19:50:45.30041072-05:00
+LastUpdated: 2026-12-19T20:35:57.585936463-05:00
 WhatFor: ""
 WhenToUse: ""
 ---
@@ -19,16 +19,17 @@ WhenToUse: ""
 
 ## Overview
 
-<!-- Provide a brief overview of the ticket, its goals, and current status -->
+Replayed six desktop configurations, tested the lifetime of PA and V8 backing and verified the interactive pressure trigger. Smaller PA units saved 8.75 MiB at Full with 242 additional capabilities. The broad coverage policy remains the default. The article and screenshots are in go-go-parc at 10391f7.
 
-## Key Links
+## Reading order
 
-- **Related Files**: See frontmatter RelatedFiles field
-- **External Sources**: See frontmatter ExternalSources field
+- [Integrating and reclaiming memory across libc blink and v8](./design-doc/01-integrating-and-reclaiming-memory-across-libc-blink-and-v8.md)
+- [Reclaiming memory in a blink desktop with allocator ownership](./design-doc/02-reclaiming-memory-in-a-blink-desktop-with-allocator-ownership.md)
+- [Implementation diary](./reference/01-implementation-diary.md)
 
 ## Status
 
-Current status: **active**
+Current status: **complete**
 
 ## Topics
 
@@ -42,11 +43,6 @@ See [tasks.md](./tasks.md) for the current task list.
 
 See [changelog.md](./changelog.md) for recent changes and decisions.
 
-## Structure
+## Reproduction
 
-- design/ - Architecture and design documents
-- reference/ - Prompt packs, API contracts, context summaries
-- playbooks/ - Command sequences and test procedures
-- scripts/ - Temporary code and tooling
-- various/ - Working notes and research
-- archive/ - Deprecated or reference-only artifacts
+See [scripts](./scripts/) for builds and verification, and [sources](./sources/) for the measurements and figures.

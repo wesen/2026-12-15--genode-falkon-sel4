@@ -239,3 +239,57 @@ An owner notification tests what the runtime can safely give up on request. I me
 ### Technical details
 
 - The lab uses a persistent SQLite recorder and temporary boot media. After checking the stopped guests I removed eight scratch images and their copy-on-write overlays, recovering about 8 GiB. I kept the guest binaries, core images, SQLite files, serial streams and checked exports. The UI colleague's separate worktree and GENODE-060 files were left alone.
+
+## Step 5: Verify manual collection and close the measurement study
+
+The separate pressure image has the F6 binding and omits the automatic replay trigger. It provides an independent check of the unusual Desktop Notes charge increase as well as the input path.
+
+### Prompt Context
+
+**User prompts** — See Step 1.
+
+**Assistant interpretation** — Validate the interactive build and preserve the evidence.
+
+**Inferred user intent** — Keep a repeatable control for future allocator or desktop changes.
+
+**Commit (code)** — lab `1216769`, vault `10391f7` and `959aeba`, source pin `47bd578`
+
+### What I did
+
+- Ran `02-build.sh manual59 pressure`, staged the binary, then used `09-keys.py manual59` with the image path. Reused the script for the profiler in a separate boot. Compared the two reports with the vault copies after updating the keyboard results.
+
+### Why
+
+- The automatic path alone cannot exercise focus and key delivery. The repeat also checks whether a surprising counter change recurs.
+
+### What worked
+
+- No pressure appeared during the initial wait. F6 produced one request with 129985 microseconds of V8 time and 194 microseconds of PA time. The charge rose by 2093056 bytes. Subsequent key and pointer changes passed. Both guests exited.
+
+### What didn't work
+
+- No error in the keyboard trials. The F6 run reproduced the unexpected increase, so the report leaves its unmeasured owner unresolved.
+
+### What I learned
+
+- V8 object liveness and an operating-system charge can move in opposite directions even when the script and release boundary are fixed.
+
+### What was tricky to build
+
+- The screenshot includes all 14 Fleet children. Comparing that total to the view-only board requires distinguishing the six window processes and the different sample instants.
+
+### What warrants a second pair of eyes
+
+- Review the two diagnostic snapshots for Desktop Notes in manual59.serial. Neither the PA charge nor the anonymous extent explains all of the increase.
+
+### What should be done in the future
+
+- Track the individual allocations around a focused pressure call before trying to reclaim by timer.
+
+### Code review instructions
+
+- Run `08-verify.py`. Check `manual-keys.txt`, `profiler-keys.txt` and the two article links. Scripts reference the original local compiler products. The compact checks run independently of those products.
+
+### Technical details
+
+- The final owner-reclaim board on sculpt-mem has five builds, four checkpoints and a pressure table spanning seven launches. The public source overlay reproduces the pinned tree.

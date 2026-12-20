@@ -48,4 +48,14 @@ def verify():
         assert r['saved']==r['before']-r['afterPA']
         assert min(r['gcMs'],r['purgeMs'])>=0
     print('Verified all checkpoints, paired owner release tests and pressure calls.')
+    manual=(out/'manual-keys.txt').read_text().splitlines()
+    activity=(out/'profiler-keys.txt').read_text().splitlines()
+    assert manual[-1]==activity[-1]=='PASS'
+    for trace in [manual,activity]:
+        assert all(any(line.startswith(label+' ') for line in trace) for label in ['key','pointer'])
+    assert sum(line.startswith('PRESS59 gc_us=') for line in manual)==1
+    assert [int(line.split('reset=')[1][0]) for line in activity if line.startswith('ADTIME ')]==[0,1,1]
+    assert [line for line in activity if line.startswith('ADMODE ')][-2:]==[
+        'ADMODE periodic=1 pulses=16','ADMODE periodic=0 pulses=16']
+    print('Manual pressure and profiler keyboard controls passed.')
 if __name__=='__main__':verify()
