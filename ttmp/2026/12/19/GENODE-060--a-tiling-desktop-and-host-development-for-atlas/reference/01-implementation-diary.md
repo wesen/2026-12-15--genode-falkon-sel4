@@ -752,6 +752,72 @@ The first boot restarted the shell in a loop, and later frames showed three faul
 - Retained: the output tree `atlas-tiling/build/blink/out`, 2.4 GiB. With it, a change to `document.cc` takes minutes instead of 81. Remove it when the branch `atlas-native-input` is merged and no further Blink change is planned.
 - Retained: `native61.img` with the guest disk `desk61.qcow2`, and `blink61/` with the program, its packs and `wm`. `desktop60.img` and `final60.qcow2` belong to pull request 1. Remove them together.
 
+## Step 18: The memory work of sculpt-source, and the report
+
+The branch now contains the six commits that `sculpt-source` gained during this work. With the options of GENODE-056 and GENODE-059, four windows use 166 MiB instead of 223 MiB. The vault has a report on the whole ticket.
+
+### Prompt Context
+
+**User prompt (verbatim):** "wr write a detailed project report for the obsidian vault as a deep dive technical analysis blog post using a textbook writing style (no analogies, see skill). Commit and push the bsidian vault when done (go-go-parc vault). (with screenshots)"
+
+**User prompt (verbatim):** "did you merge/rebase on main which has beeter memory? why are the memory figures placeholders? we did a lot of work on sparse alocation and instrumentation and stuff on main, not sure if you already have that"
+
+**Assistant interpretation:** Write the report. Take over the memory work and measure it in this desktop.
+
+**Inferred user intent:** One desktop with all of the recent work, and figures that can be trusted.
+
+**Commit (code):** 6d17c73, 3eec5f7
+
+### What I did
+
+- Merged `47bd578`. The only conflict was in the constructor of `Window`. The page sampler now measures the whole painting buffer, which can be larger than the window.
+- `10-link.sh … memory` links with `-DFLEET_TRIM -DFLEET_NATIVE -DFLEET_PAGED_TABLES -DFLEET_RECLAIM -DFLEET_FINE_PA` and the `tables.ld` of GENODE-056.
+- `policy.js` gives windows `worker_libc.lib.so`, as the candidate of GENODE-059 did.
+- `14-memory.sh` boots an image on a new disk, opens the sample desktop and stores the report of the manager. Four boots: new, old, old, new.
+
+### Why
+
+- The figures on the development host are constants, because Node has no accounting like that of a Genode component. Only a guest can answer the question.
+
+### What worked
+
+- After the merge, the kept output tree needed 6 steps instead of 18,260.
+- Windows: 164.20 and 168.27 MiB with the options, 222.95 and 222.38 MiB without. Workers: 29.75 MiB in all four boots.
+- Capabilities of the four windows: 867 and 875 with, 636 and 641 without.
+- 26 and 9 host tests and all checks of `11-input.sh` and `12-scroll.sh` pass with the new image.
+
+### What didn't work
+
+- Steps 16 and 17 overstate one thing. The early syntax check found its error eleven minutes before Ninja reached `document.cc`. "50 minutes before the build ended" is true and says little.
+
+### What I learned
+
+- The last 24 of the 81 minutes compiled V8 for `host/mksnapshot`. No target code was left after minute 57, so more remote jobs would not have shortened the build. The Ninja log has the times.
+
+### What was tricky to build
+
+- Nothing.
+
+### What warrants a second pair of eyes
+
+- The comparison changes three options at once. GENODE-059 separates them.
+- Whether the options should be the default. GENODE-059 had kept the normal settings.
+
+### What should be done in the future
+
+- Measure the speed of the windows with and without the options.
+
+### Code review instructions
+
+- `git show 6d17c73 -- repos/gems/experiments/blink/src/app/blink_window/main.cc` and `git show 3eec5f7`.
+
+### Technical details
+
+- Report: `go-go-parc/Research/2026/12/20/PROJECT REPORT - GENODE-060 - …`.
+- Image `mem62.img`: sha256 f4fb24ba9747937d0716435475d687a76964d48b0a913e1dfd0aa8c7f680cb67, with the guest disk `desk62.qcow2`. They replace `native61.img` and `desk61.qcow2`, which are removed. `memory/` holds the program, its packs and `wm`.
+- `blink_window`: bc7292e6ed5ab378a75eef45c1d556ca24c97b94e3e6da02a18d48a7cb4b0a86.
+- The four reports are in `sources/memory`.
+
 ## Open work and review
 
 ### What should be done in the future

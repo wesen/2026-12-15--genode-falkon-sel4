@@ -19,3 +19,7 @@ Both window managers run in one Sculpt guest and switch with Super+W. Super, cro
 ## 2026-12-20
 
 Rebuilt Blink with distcc on uu in 81 minutes. Windows resize and receive modifiers, wheel, buttons and the clipboard. Both shells keep their arrangement across a switch. 35 host tests and all guest checks pass. Image native61.
+
+## 2026-12-20
+
+Merged the memory work of sculpt-source. Four windows use 166 MiB instead of 223 MiB in two pairs of boots. Image mem62. Project report in the vault.

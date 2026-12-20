@@ -1,0 +1,29 @@
+state
++ child monitor_ui | binary: blink_window | version: 5 | id: 9
+  + ram  | assigned: 704M | quota: 730553352 | used: 44080K | avail: 685415432
+  + caps | assigned: 2048 | quota: 1367      | used: 228    | avail: 1139
++ child monitor | binary: js_service | version: 5 | id: 8
+  + ram  | assigned: 64M  | quota: 66751924 | used: 5892K | avail: 60718516
+  + caps | assigned: 1024 | quota: 950      | used: 75    | avail: 875
++ child files_ui | binary: blink_window | version: 4 | id: 7
+  + ram  | assigned: 704M | quota: 730569736 | used: 41360K | avail: 688217096
+  + caps | assigned: 2048 | quota: 1369      | used: 214    | avail: 1155
++ child files | binary: js_service | version: 4 | id: 6
+  + ram  | assigned: 64M  | quota: 66676148 | used: 7036K | avail: 59471284
+  + caps | assigned: 1024 | quota: 947      | used: 80    | avail: 867
++ child notebook_ui | binary: blink_window | version: 3 | id: 5
+  + ram  | assigned: 704M | quota: 729753736 | used: 40788K | avail: 687986824
+  + caps | assigned: 2048 | quota: 1369      | used: 211    | avail: 1158
++ child notebook | binary: js_service | version: 3 | id: 4
+  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740
+  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871
++ child tasks_ui | binary: blink_window | version: 2 | id: 3
+  + ram  | assigned: 704M | quota: 729131752 | used: 41916K | avail: 686209768
+  + caps | assigned: 2048 | quota: 1369      | used: 214    | avail: 1155
++ child tasks | binary: js_service | version: 2 | id: 2
+  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740
+  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871
++ child indexer | binary: js_service | version: 1 | id: 1
+  + ram  | assigned: 64M  | quota: 66526216 | used: 5752K | avail: 60636168
+  + caps | assigned: 1024 | quota: 941      | used: 67    | avail: 874
+-
