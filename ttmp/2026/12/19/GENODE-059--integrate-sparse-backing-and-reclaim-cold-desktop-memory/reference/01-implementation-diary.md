@@ -354,3 +354,123 @@ The parent reports also let me answer a different question about stopping Tasks.
 ### Technical details
 
 - Private x86-64 base-hw replay, two vCPUs, 12,288 MiB guest RAM, fixture bridge. Trial order was slab59a, jem59a, jem59b, slab59b. Each session used its own overlay. The isolated worker library has the weak malloc symbol and the stock cproc library has the global definition.
+
+## Step 7: Repeating the experiment on a second KVM host
+
+The local boot pairs reduced the sum of the view accounts by 53.25 and 54.84 MiB. I checked whether the result remained visible on an independent machine and whether that machine would give us a better estimate of the time cost.
+
+The memory result reproduced. CPU demand on the second desktop grew substantially during the test. A speed ranking would be premature.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> you could use uu on tailscale to run performance measurement in a quieter environment, maybe?
+
+**Assistant interpretation** — Use the available desktop for a less contended measurement and compare the hosts.
+
+**Inferred user intent** — Decide whether the library choice affects latency and whether the local memory result generalizes.
+
+**Commit (code)** — The first four-boot comparison is in 301d047 and public overlay fbe0f31. The second set and scripts accompany this entry.
+
+### What I did
+
+- Connected to uu via Tailscale. Probed its KVM access, available software and load. Created a private directory with mktemp and transferred the two SHA-256 checked images plus the same QEMU 8.2.2, libraries, firmware, Node, esbuild and fixture-only application sources. Ran the unmodified 049 replay inside an isolated tmux server. Collected the four completed SQLite databases and checked them with PRAGMA integrity_check. I removed the temporary directory on uu after collection.
+
+### Why
+
+- The AMD 3950X machine initially reported a one-minute load of 0.04. Running the same fixture in the same order controls several sources of variation. The host CPU and scheduling differences remain visible in the estimates.
+
+### What worked
+
+- The remote 8,776-byte Desktop Notes package matched byte for byte. The first complete four local boots and the four completed AMD trials all reached Full, Held and Repeat. At Full the AMD pairs differed by 53.754 and 56.043 MiB. In both local pairs the Notes counters for V8 heap, pool and anonymous ranges were identical. The charge declined 8.53125 MiB in each.
+
+### What didn't work
+
+- The initial stage reported cp: cannot stat studio/apps/files/schema.sql and the equivalent Monitor message. I changed the selection to existing schemas. The first partial remote replay failed with Could not resolve the absolute local Desktop Notes service.ts path. I retargeted the generated import, compiled both payloads and compared them. A second partial run failed with FileNotFoundError for convert. Pillow preserved the same decoded pixels in a 1920 by 1080 round-trip. The next recorder attempt initially found the previous Fleet lock held. I waited for its release and repeated that launch under the same name after moving the empty serial file. No database existed for the failed start.
+
+### What I learned
+
+- QEMU thread run-queue wait to Full ranged from 0.004 to 1.791 seconds on uu. The first slab boot had a 0.890 second median first frame across six apps. The last slab boot measured 2.994 seconds. The one-minute host load was 24.46 when the last run finished. This is insufficient control for a speed claim.
+
+### What was tricky to build
+
+- The first successful slab run preceded the delay while waiting for the recorder lock. We report the trials in actual execution order. No additional successful boots were filtered. All measurements use recorder-relative elapsed time, so the two machine clocks need no synchronization.
+
+### What warrants a second pair of eyes
+
+- Check the distinction between the distribution over six different applications and repeated measurement of one application. The sample is too small to estimate a tail latency. Check the 8 munmap diagnostics on every run and the unimplemented madvise paths in a separate investigation.
+
+### What should be done in the future
+
+- Rerun a longer interaction sequence with host load controlled. Compare the same actions within each application before making a new default.
+
+### Code review instructions
+
+- Read scripts/14-remote-images.sh through 18-hosts.py. The compact source is sources/two-hosts.json. Run 18-hosts.py against retained local databases. The normal desktop was unchanged.
+
+### Technical details
+
+- The two hosts ran the same Q35 machine, CPU host, two vCPUs, memfd, 12,288 MiB, private overlays and local fixture bridge. Completed AMD boot names were uuslab59d, uujem59d, uujem59b, uuslab59b. Only regression data and the numeric exports are retained in the lab.
+
+## Step 8: Reclaiming disk space and making cleanup part of the work
+
+The storage question concerned this machine. I measured the allocated bytes of the project directories and the root filesystem before touching generated artifacts. The Qt build accounted for about 31 GiB of intermediates alongside a 287 MiB installed package.
+
+I kept the current desktop and its backing chains usable. The lab's normal completion instructions now cover disposal of experiment outputs.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> where is all the space goingto, did you use /dev/shm again?
+
+> just on this machine, disk
+
+> can we clear the disks and build outputs? maybe we should make that AGENTS.md guidelines to clear experiments / builds when done. this is all prototype so no need to be precious
+
+**Assistant interpretation** — Find and remove superseded local disk images and build outputs, then define a routine cleanup policy.
+
+**Inferred user intent** — Keep disk usage under control without losing project history, local programming work, test results or the runnable desktop.
+
+**Commit (code)** — 2af12b8 records the storage policy in AGENTS.md. The one-off inventory, reviewed cleanup and checks accompany this entry.
+
+### What I did
+
+- Checked df and du, enumerated worktrees, reviewed launcher scripts and inspected the saved qcow2 chains. Scoped the cleanup to generated paths in the lab and ignored ticket directories through GENODE-059. Reviewed a manifest of 330 entries after excluding the GENODE-042 desktop pair as well as the current launchers and active worktree. Applied it in tmux, measured again and linked the tracked AGENTS.md at the common local sculpt-lab parent.
+
+### Why
+
+- The root filesystem had about 36 GiB available. This run used files on disk and a live memfd. No project disk files were present in /dev/shm. Earlier builds, old guest copies and extracted partitions had accumulated across many tickets.
+
+### What worked
+
+- Removed this run’s temporary bundles and duplicate volume, then 169 superseded guest disks and overlays, 11 extracted volumes, 57 ticket binaries, 39 checksums and the named build outputs. The main pass increased available space from 39,977,369,600 to 164,067,213,312 bytes. The final lab was 45,418,213,376 bytes and the project repository was 6,876,073,984 bytes. The launcher syntax, raw disk paths, packaged binaries and four retained chains passed the offline checks.
+
+### What didn't work
+
+- The first attempt to read reviewed.json while the manifest job was still running reported JSONDecodeError: Expecting value. I waited until the review log showed PASS. The first manual guess for desktop.qcow2 was in 049. The manifest placed it in 042 and qemu-img confirmed release.img as its backing. I retained both.
+
+### What I learned
+
+- The directory named depot includes build intermediates whose size can greatly exceed the installed package. Allocated bytes from du and the available-space change in df answer the local disk question better than apparent file lengths for sparse images.
+
+### What was tricky to build
+
+- The lab includes additional worktrees and source directories in ignored paths. The removal script checks tracked paths, symlinks, nested Git trees and the retained disk chains. It requires a reviewed local manifest with the same file identities and mtimes. The manifest and local filesystem inventory are intentionally absent from Git.
+
+### What warrants a second pair of eyes
+
+- The cleanup did not reboot a guest. It verified file access, QEMU image metadata and qcow2 consistency. Old experiments requiring discarded artifacts need to rebuild from their recipes.
+
+### What should be done in the future
+
+- Follow the new cleanup instructions at the end of each experiment. Keep compact numeric data and the exact build provenance. Only the retained launcher images and the reproducible sources should be assumed present for future builds.
+
+### Code review instructions
+
+- Review scripts/19-space.sh through 22-verify-space.sh. The manifest reflects this specific checkout and was used once. To inspect a current machine, inventory it again. Do not reuse past deletion lists.
+
+### Technical details
+
+- Existing active application disks, the Atlas USB test image, the packaged Qt and Fleet binaries, the SDKs, prepared source and the separate atlas-tiling worktree were preserved. Both source and guest builds will have to regenerate missing object files before relinking.
