@@ -23,7 +23,7 @@ def capture(tag):
     assert not any('request refused' in s for s in ui)
     item['trace'] = [s for s in ui if s.startswith((
         'blink starting ', 'blink resized ', 'PRESENT ', 'CODE_BACKED ', 'PA backing_kib=',
-        'PAGER56 ', 'blink Studio view ', 'blink PROBE61 ', 'blink first frame '))]
+        'PAGER56 ', 'RET59 ', 'blink Studio view ', 'blink PROBE61 ', 'blink first frame '))]
     item['warnings'] = {kind: sum(kind in s for s in ui)
                         for kind in ['munmap:', 'minherit:', 're-acquire file descriptor']}
     item['samples'] = {}

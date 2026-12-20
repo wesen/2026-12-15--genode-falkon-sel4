@@ -1,0 +1,57 @@
+p62a views 222.953 workers 29.750 UI caps 636
+p62b views 222.379 workers 29.750 UI caps 641
+m62a views 164.203 workers 29.750 UI caps 867
+m62b views 168.266 workers 29.750 UI caps 875
+slab59a Tasks bytes {"age_us": 619712, "anon": 7753728, "code": 524288, "external": 320379, "jem": null, "pa": 6684672, "physical": 6012928, "self_pd": 39964672, "tables": 0, "total": 6029312, "used": 2872760}
+Old illustrative remainder using 800x768 and current ELF sizes: 15.863 MiB
+RW extents in bytes {'blink_window': 4771840, 'worker_libc.lib.so': 385024, 'expat.lib.so': 24576, 'nss3.lib.so': 319488, 'stdcxx.lib.so': 303104, 'libm.lib.so': 20480, 'vfs.lib.so': 86016}
+ELF 5910528, private canvas 3899392, combined 9809920, budget left 675840 B
+D1 frame1 PA 1.500 code 0.000
+  before  22327296 B 21.293 MiB 122 caps worker 5.754 MiB quota 729164520 B
+  after   22327296 B 21.293 MiB 122 caps worker 5.754 MiB quota 729164520 B
+C1 frame1 PA 1.500 code 0.000
+  before  23105536 B 22.035 MiB 124 caps worker 5.754 MiB quota 729164520 B
+  after   23105536 B 22.035 MiB 124 caps worker 5.754 MiB quota 729164520 B
+B1 frame1 PA 7.500 code 0.500
+  before  41230336 B 39.320 MiB 201 caps worker 5.754 MiB quota 729131752 B
+  after   41230336 B 39.320 MiB 201 caps worker 5.754 MiB quota 729131752 B
+A1 frame1 PA 7.500 code 0.500
+  before  41508864 B 39.586 MiB 202 caps worker 5.754 MiB quota 729131752 B
+  after   41652224 B 39.723 MiB 205 caps worker 5.754 MiB quota 729131752 B
+A2 frame1 PA 7.500 code 0.500
+  before  41783296 B 39.848 MiB 205 caps worker 5.754 MiB quota 729131752 B
+  after   41918464 B 39.977 MiB 206 caps worker 5.754 MiB quota 729131752 B
+B2 frame1 PA 7.500 code 0.500
+  before  41230336 B 39.320 MiB 200 caps worker 5.754 MiB quota 729131752 B
+  after   41230336 B 39.320 MiB 200 caps worker 5.754 MiB quota 729131752 B
+C2 frame1 PA 1.500 code 0.000
+  before  23105536 B 22.035 MiB 124 caps worker 5.754 MiB quota 729164520 B
+  after   23105536 B 22.035 MiB 124 caps worker 5.754 MiB quota 729164520 B
+D2 frame1 PA 1.500 code 0.000
+  before  22327296 B 21.293 MiB 122 caps worker 5.754 MiB quota 729164520 B
+  after   22327296 B 21.293 MiB 122 caps worker 5.754 MiB quota 729164520 B
+A3 frame1 PA 7.500 code 0.500
+  before  41508864 B 39.586 MiB 202 caps worker 5.754 MiB quota 729131752 B
+  after   41652224 B 39.723 MiB 205 caps worker 5.754 MiB quota 729131752 B
+  zoom    44318720 B 42.266 MiB 200 caps worker 5.754 MiB quota 725117504 B
+  restore 44318720 B 42.266 MiB 200 caps worker 5.754 MiB quota 725117504 B
+  geometry [('952', '1023'), ('1918', '1031'), ('952', '1023')] expected raster delta 4014080
+  zoom vs after: used +2666496 B, quota -4014248 B, available -6680744 B
+  restore vs after: used +2666496 B, quota -4014248 B, available -6680744 B
+D3 frame1 PA 1.500 code 0.000
+  before  22327296 B 21.293 MiB 122 caps worker 5.754 MiB quota 729164520 B
+  after   22327296 B 21.293 MiB 122 caps worker 5.754 MiB quota 729164520 B
+  zoom    26357760 B 25.137 MiB 122 caps worker 5.754 MiB quota 725150272 B
+  restore 26357760 B 25.137 MiB 122 caps worker 5.754 MiB quota 725150272 B
+  geometry [('952', '1023'), ('1918', '1031'), ('952', '1023')] expected raster delta 4014080
+  zoom vs after: used +4030464 B, quota -4014248 B, available -8044712 B
+  restore vs after: used +4030464 B, quota -4014248 B, available -8044712 B
+A post mean 39.8496 MiB, above target 29.8496, net of raster and ELF 30.4941
+B post mean 39.3203 MiB, above target 29.3203, net of raster and ELF 29.9648
+C post mean 22.0352 MiB, above target 12.0352, net of raster and ELF 12.6797
+D post mean 21.2930 MiB, above target 11.2930, net of raster and ELF 11.9375
+A-B mean 0.5293 MiB pairs [0.40234375, 0.65625]
+B-C mean 17.2852 MiB pairs [17.28515625, 17.28515625]
+C-D mean 0.7422 MiB pairs [0.7421875, 0.7421875]
+A-C mean 17.8145 MiB pairs [17.6875, 17.94140625]
+A-D mean 18.5566 MiB pairs [18.4296875, 18.68359375]

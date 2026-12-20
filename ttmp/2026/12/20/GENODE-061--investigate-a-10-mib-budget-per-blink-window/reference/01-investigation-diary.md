@@ -131,3 +131,60 @@ I ran two pilots to verify the read path, visibility and operator request. One s
 ### Technical details
 
 - The pilot and main sequence run separately in tmux. Each boot takes the Fleet lock, uses two vCPUs and 12288 MiB memfd RAM on KVM, then releases a temporary qcow2. A 12 s pause matches GENODE-060. Only diagnostic code uses a bare DOM to remove Studio from the comparison.
+
+## Step 3: Separate client cost, first-paint backing and retained geometry
+
+All ten measured boots finished. The unchanged client used 39.850 MiB after an addition on average. Replacing the entire client with a title-only document cut 17.814 MiB, whereas replacing just the view function saved 0.529 MiB. Even the color control used 21.293 MiB.
+
+Zooming supplied a second test of the accounting model. After restoring the original geometry both PD charges stayed elevated and each PD's limit remained 4,014,248 bytes lower. This is exactly the difference in unrounded four-byte framebuffer payloads.
+
+### Prompt Context
+
+**User prompts** — See Step 1.
+
+**Assistant interpretation** — Determine how far the measured reductions go and distinguish what is observed from what remains speculative.
+
+**Inferred user intent** — Give an engineer enough evidence to reject attractive changes that cannot deliver a 10 MiB view by themselves.
+
+**Commit (code)** — `d9411ef` recorded the client controls. The next commit records the completed series, zoom evidence and budget calculator.
+
+### What I did
+
+- Ran `02-run.py D1 C1 B1 A1 A2 B2 C2 D2`, then `02-run.py --zoom A3 D3` via tmux. Collected the ten tags in order with `03-evidence.py`. Inspected A1 after and the pilot title. Ran `04-budget.py` against reports, ELF records and the older data.
+- Retained original frames for A1 through D1 and A3 plus the client-area difference bounds for every pair. Recorded the credit change and the charge independently.
+
+### Why
+
+- The paired order checks sensitivity to position. The zoom trials have a different protocol and do not contribute to the two-run means.
+
+### What worked
+
+- The same worker ID and UI ID persisted throughout each trial. All added rows changed pixels inside the client. Eight primary measurements and both geometry cases passed. Four views in the older m62 reports summed to 164.203 and 168.266 MiB.
+
+### What didn't work
+
+- Running `python3 -B "$s61/04-budget.py"` against the first five partial captures produced `AssertionError` at the order check as intended. Re-exported all ten after both series exited. Some runtime traces still report libc warnings. Their presence does not identify an allocation leak.
+
+### What I learned
+
+- The cluster of 21–22 MiB persists without the ordinary Studio client. Seven writable extents plus the normal raster explain about 9.36 MiB under the current loader model. The remaining attribution requires a synchronized measurement.
+
+### What was tricky to build
+
+- In A3 the net change of 2,666,496 bytes was smaller than the predicted raster growth of 4,014,080. D3 grew 4,030,464 bytes. A quota decrease is separate from these net increases. The trace has no allocator counters at the restoration checkpoint.
+
+### What warrants a second pair of eyes
+
+- Review `sources/budget.txt` and the four A3 screenshots against `Window::resize` and `Gui::Connection::buffer`. C and D disable production functionality. Two starts per primary case and one zoom per extreme support diagnostic comparisons only.
+
+### What should be done in the future
+
+- Measure actual grant lifetimes and correlate with JS heap and PA counters in the same epoch before assigning the residual. Test shrinking only the private raster with the framebuffer stride preserved.
+
+### Code review instructions
+
+- Run `python3 -B scripts/04-budget.py` from the ticket and compare stdout with sources/budget.txt. Follow A1 in trials.json. Look for the worker response and the changed heading in screenshots/A1-after.png.
+
+### Technical details
+
+- All guest processes exited, the shared lock was free, and the disposable volumes and overlays were removed automatically. The directory sources/local used 1.5 MiB and the host still reported 143 GiB free. The user’s retained image, disks, Genode source and separate UI work were unchanged.
