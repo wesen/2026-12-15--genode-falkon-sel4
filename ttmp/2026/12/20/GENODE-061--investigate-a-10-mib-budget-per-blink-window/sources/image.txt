@@ -1,0 +1,37 @@
+source e9d3b36147b8a225de9b015bdb1a540d7165bd02
+mem62.img 81184f930de90890cd004b695d7b6ede6141bd9e933961d173bbe9651567b360
+/depot/lab/raw/fleet/local/index.html 356589 e8969d64bdab80bed4d68cac865f728d1d2709932d0d7f5038d00df5073359ae
+/depot/lab/bin/x86_64/blink_window/local/blink_window 135448016 bc7292e6ed5ab378a75eef45c1d556ca24c97b94e3e6da02a18d48a7cb4b0a86
+ needs [expat.lib.so]
+ needs [ld.lib.so]
+ needs [libc.lib.so]
+ needs [libm.lib.so]
+ needs [nss3.lib.so]
+ needs [stdcxx.lib.so]
+  LOAD           0x7e0b000 0x0000000008e0a000 0x0000000008e0a000 0x320a24 0x48cef0 RW  0x1000
+  [19] .eh_frame         PROGBITS        00000000081ed5e0 71ee5e0 9f465c 00   A  0   0  8
+  [21] .eh_frame_hdr     PROGBITS        0000000008be4128 7be5128 225be4 00   A  0   0  4
+  [24] .data.rel.ro      PROGBITS        0000000008e0a180 7e0b180 2d4148 00  WA  0   0 32
+  [25] .got              PROGBITS        00000000090de2c8 80df2c8 01e320 08  WA  0   0  8
+  [26] .data             PROGBITS        00000000090fd000 80fe000 02d88c 00  WA  0   0 4096
+  [28] .bss              NOBITS          000000000912aa40 812ba24 0d3f10 00  WA  0   0 64
+/depot/lab/raw/fleet/local/worker_libc.lib.so 2055968 d774067ffce3f4989d695db459ac2e8381f8cfa5b35e9e8548d5a0aca54b1c23
+ needs [ld.lib.so]
+ needs [vfs.lib.so]
+  LOAD           0x1b5000 0x00000000001b4000 0x00000000001b4000 0x036020 0x05d2a8 RW  0x1000
+/depot/cproc/bin/x86_64/expat/2026-10-27/expat.lib.so 202952 1b1f9c0533a5d5fd50447418c8e1938dcbf979ae6830cfd23e1ebb60fe9a7a14
+ needs [libc.lib.so]
+  LOAD           0x02c000 0x000000000002b000 0x000000000002b000 0x005300 0x005300 RW  0x1000
+/depot/cproc/bin/x86_64/nss3/2026-10-27/nss3.lib.so 2425576 760eba251ced3a0101b8bccb7ffe5069b2ef543e48e38a779a33dc08dea1367a
+ needs [libc.lib.so]
+  LOAD           0x206000 0x0000000000205000 0x0000000000205000 0x049c98 0x04d6f8 RW  0x1000
+/depot/cproc/bin/x86_64/stdcxx/2026-10-27/stdcxx.lib.so 2735712 b328a6794bb10378ebe23c913abddbd646177d91fc201ed656e6b3b079f31bfa
+ needs [libc.lib.so]
+ needs [libm.lib.so]
+  LOAD           0x256000 0x0000000000255000 0x0000000000255000 0x0457b8 0x049460 RW  0x1000
+/depot/cproc/bin/x86_64/libc/2026-10-27-a/libm.lib.so 291512 3e0455f570a892ce2779196da8b68341114b1f5adb5060448322f7e4db86830d
+ needs [libc.lib.so]
+  LOAD           0x03e000 0x000000000003d000 0x000000000003d000 0x0048c8 0x004930 RW  0x1000
+/depot/cproc/bin/x86_64/vfs/2026-10-22/vfs.lib.so 726840 f279070ad92ebd3868c967a0ccc28f14d5afc17b2761dc0595b1afbaf739eca2
+ needs [ld.lib.so]
+  LOAD           0x09e000 0x000000000009d000 0x000000000009d000 0x0130d8 0x014958 RW  0x1000
