@@ -1,0 +1,18 @@
+fonttasks/A1: initial 4 V8 page(s) per semispace. Sizes in KiB.
+checkpoint      PD    capacity young used old used  JS used  anon  native
+before       17984      2048      313.3   2140.8   3166.2  7692       0
+after        18244      2048      401.6   2186.5   3354.0  7820       0
+zoom         17348      1024        0.0   2273.6   3072.2  6540       0
+restore      17348      1024       20.1   2281.1   3099.8  6540       0
+youngone/A1: initial 1 V8 page(s) per semispace. Sizes in KiB.
+checkpoint      PD    capacity young used old used  JS used  anon  native
+before       17220      1024      243.3   2229.1   3184.5  6924       0
+after        16328       256        0.0   2243.0   3007.0  5772       0
+zoom         16824       256       36.9   2279.1   3114.6  6028       0
+restore      16824       256       46.8   2279.9   3125.3  6028       0
+youngtwo/A1: initial 2 V8 page(s) per semispace. Sizes in KiB.
+checkpoint      PD    capacity young used old used  JS used  anon  native
+before       18308      2048      510.0   2074.1   3296.3  7692       0
+after        18828      2048      598.1   2119.8   3483.8  8076       0
+zoom         17096       512        0.0   2273.7   3072.3  6028       0
+restore      17096       512       20.1   2281.2   3099.9  6028       0

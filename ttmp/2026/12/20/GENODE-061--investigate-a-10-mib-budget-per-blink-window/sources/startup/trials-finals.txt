@@ -1,0 +1,8 @@
+series       entry KiB  after KiB  saved KiB   zoom KiB   back KiB  caps  full matches
+kernelstore       6428      40676          0      43344      43344   205   4/4   interiors 4/4
+hushapp           2916      18480      22196      18728      18728   170   4/4   interiors 4/4
+middlelean        2916      21132      19544      19976      19976   181   4/4   interiors 4/4
+filetasks         2916      20872      19804      19972      19972   179   4/4   interiors 4/4
+fonttasks         2916      18244      22432      17348      17348   173   4/4   interiors 4/4
+youngone          2916      16328      24348      16824      16824   168   4/4   interiors 4/4
+youngtwo          2916      18828      21848      17096      17096   176   4/4   interiors 4/4

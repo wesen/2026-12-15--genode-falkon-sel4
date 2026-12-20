@@ -1,0 +1,6 @@
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+filetiny       C1              22564   13232   195             9332    2
+filetiny       D1              21804   12284   189             9520    2
+series         doc         stock KiB  UI KiB  caps    reduction KiB  matched frames
+fonttiny       C1              22564   12480   194            10084    2
+fonttiny       D1              21804   12284   189             9520    2

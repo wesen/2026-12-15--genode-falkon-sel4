@@ -58,6 +58,21 @@ def take(root):
         assert [s for s in lines if s.startswith('blink resized ')] == [
             'blink resized 952x1023', 'blink resized 1918x1031', 'blink resized 952x1023']
         assert checkpoints['after']['interior'] == checkpoints['restore']['interior']
+    filled = {}
+    if 'rows100' in checkpoints:
+        assert 'rows10' in checkpoints and 'restore' in checkpoints
+        for key in ('rows10', 'rows100'):
+            filled[key] = checkpoints.pop(key)
+        assert len({c['interior'] for c in [checkpoints['restore'], *filled.values()]}) == 3
+        # Duplicate reads of the same generation can occur. Every transition
+        # must be in order in this run of exactly one Studio package.
+        ordered = []
+        for text in lines:
+            m = re.fullmatch(r'blink Studio view tasks instance=1 version=2 generation=(\d+)', text)
+            if m and (not ordered or int(m[1]) != ordered[-1]):
+                ordered.append(int(m[1]))
+        assert ordered == list(range(101)), ordered
+        filled['generations'] = ordered
     warnings = dict(munmap=sum('munmap: failed to lookup' in s for s in lines),
                     weak_symbols=sorted(re.findall("symbol not found: '([^']+)'", '\n'.join(lines))),
                     rejected=sum('notebook request refused' in s for s in lines))
@@ -65,7 +80,7 @@ def take(root):
                 'CODE_BACKED ', 'RET59 ', 'PAGER56 ', 'CAPACITY ', 'REQUEST59 ', 'PRESENT ', 'blink resized', 'blink first frame',
                 'blink Blink ', 'blink starting', 'PA61 ', 'SITE61 ', 'ROW61 ', 'VM61 ')
     return dict(inputs=json.loads((root / 'inputs.json').read_text()), checkpoints=checkpoints,
-                warnings=warnings,
+                **({'fill': filled} if filled else {}), warnings=warnings,
                 trace=[s for s in lines if s.startswith(selected)])
 
 

@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Check the GENODE-061 tables from tracked files only. Python 3 with Pillow."""
+import json
+from hashlib import sha256
+from pathlib import Path
+import subprocess
+import sys
+from PIL import Image
+
+here = Path(__file__).resolve().parent
+out = here.parent / 'sources/startup'
+if not __debug__:
+    raise SystemExit('Run without -O for evidence checks')
+
+
+def run(tool, *args):
+    return subprocess.check_output([sys.executable, '-B', here/tool, *args], text=True)
+
+
+def table(name, tool, *args):
+    expected = (out/(name+'.txt')).read_text()
+    text = run(tool, *args)
+    assert expected == text, name + ' differs from the checked-in measurements'
+    print('Checked', name)
+    return text
+
+
+def screenshot(name, point, filename):
+    checkpoint = json.loads((out/(name+'.json')).read_text())['runs']['A1']['checkpoints'][point]
+    with Image.open(out/'screenshots'/filename) as png:
+        assert png.size == (1920,1080)
+        rgb = png.convert('RGB')
+        assert sha256(rgb.tobytes()).hexdigest() == checkpoint['screen']
+        assert sha256(rgb.crop((970,56,1910,1070)).tobytes()).hexdigest() == checkpoint['interior']
+
+
+# Each table specifies its series in display order. Replay rather than
+# maintaining another copy of the recorded values or implementing a new join.
+for group in ('first', 'script', 'mapping', 'heap', 'combined'):
+    name = 'trials-' + group
+    names = [row.split()[0] for row in (out/(name+'.txt')).read_text().splitlines()[1:]]
+    assert names and len(names) == len(set(names))
+    result = table(name, '26-results.py', 'trials', *names)
+    assert all('4/4   interiors 4/4' in row for row in result.splitlines()[1:])
+table('accounts', '26-results.py', 'profiles')
+table('mapping', '28-detail.py', 'slotsapp', 'decommitapp', 'groupsapp', 'compact2', 'copyapp', 'slots')
+table('pressure-v8', '29-assess.py', 'pressure', 'pressureapp', 'nativeleaf', 'minheap', 'nativefloor')
+table('balances-v8', '29-assess.py', 'balance', 'pressureapp', 'nativeleaf', 'minheap', 'nativefloor')
+table('internal', '29-assess.py', 'internal', 'kernelstore')
+table('file-pool', '29-assess.py', 'fonts', 'filetasks', 'fonttasks')
+screenshot('cleanlean', 'after', 'probe61A1after.png')
+screenshot('cleanlean', 'zoom', 'probe61A1zoom.png')
+print(table('clean', '29-assess.py', 'visual', 'cleanref', 'cleanlean', 'cleanlean2', 'cleanref2').rstrip())
+table('growth', '29-assess.py', 'growth', 'original', 'combined6', 'tight6', 'realstock6', 'reallean6')
+print(table('edit-six', '29-assess.py', 'edited', 'realstock6', 'reallean6').rstrip())

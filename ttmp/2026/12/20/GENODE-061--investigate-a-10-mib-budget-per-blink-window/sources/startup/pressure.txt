@@ -1,0 +1,10 @@
+pressureapp A1 before, after GC, after PA purge, settled KiB 24804 23272 22968 23336 JS used bytes 3254816 2944880 2944880 {'gc_us': 46745, 'purge_us': 3514}
+nativeleaf A1 before, after GC, after PA purge, settled KiB 24620 22828 22524 23148 JS used bytes 3185648 2945200 2945200 {'gc_us': 101290, 'purge_us': 3740}
+sweep Hempty before, after GC, after PA purge, settled KiB 12972 12988 12908 12908 JS used bytes 1267488 953368 953368 {'gc_us': 49261, 'purge_us': 1303}
+sweep Hplain before, after GC, after PA purge, settled KiB 13780 13796 13748 13748 JS used bytes 1267488 953368 953368 {'gc_us': 50369, 'purge_us': 806}
+sweepapp C1 before, after GC, after PA purge, settled KiB 13780 14052 13988 14020 JS used bytes 1475376 1085744 1085744 {'gc_us': 56881, 'purge_us': 1258}
+sweepapp D1 before, after GC, after PA purge, settled KiB 12988 13260 13180 13196 JS used bytes 1460848 1093184 1093184 {'gc_us': 48608, 'purge_us': 1381}
+minheap C1 before, after GC, after PA purge, settled KiB 13292 13512 13448 13480 JS used bytes 1475376 1085744 1085744 {'gc_us': 57642, 'purge_us': 1133}
+minheap D1 before, after GC, after PA purge, settled KiB 12432 12664 12584 12600 JS used bytes 1460848 1093184 1093184 {'gc_us': 63630, 'purge_us': 1345}
+nativefloor D1 before, after GC, after PA purge, settled KiB 11936 12160 12080 12096 JS used bytes 1460848 1093184 1093184 {'gc_us': 90342, 'purge_us': 1210}
+hushapp A1 before, after GC, after PA purge, settled KiB 19448 18480 18480 18480 JS used bytes 2760016 2555368 2555368 {'gc_us': 108311, 'purge_us': 4066}

@@ -1,0 +1,8 @@
+All values in KiB. Rounded malloc chunks and JS used are nested counters.
+build         doc          PD  entry   heap   anon stacks     PA   code V8data pixels  other   chunks  JS used
+filetasks     A1        20872   2916   2272   7820   1024   2048    512      0    240   4040   1871.0   3353.3
+fonttasks     A1        18244   2916   2272   7820   1024   2048    512      0    240   1412   1871.0   3354.0
+filetiny      C1        13232   3140   1596   4612    512   1088      0      0    240   2044   1243.6   1447.5
+filetiny      D1        12284   3140   1436   4612    512   1056      0      0    240   1288   1143.4   1433.7
+fonttiny      C1        12480   3140   1596   4612    512   1088      0      0    240   1292   1243.6   1447.5
+fonttiny      D1        12284   3140   1436   4612    512   1056      0      0    240   1288   1143.3   1433.7

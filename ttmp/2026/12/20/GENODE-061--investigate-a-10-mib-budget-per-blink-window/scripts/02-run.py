@@ -301,6 +301,16 @@ def trial(tag, pkg, zoom, case=None, views=None):
                 for stage in ('zoom', 'restore'):
                     screen('sendkey meta_l-f')
                     evidence(stage)
+            if args.fill:
+                # This service enforces a 100-item list. Sample each decade.
+                # The log follows the synchronous update in Studio client.tsx.
+                for n in range(2, 101):
+                    reply = op(op='call', id='tasks', method='add', args=f'Check window {n}')
+                    assert reply['value'] == n
+                    commit = re.compile(token + str(n) + r'\b')
+                    wait(f'row {n}', lambda: commit.search(log()))
+                    if n in (10, 100):
+                        evidence('rows' + str(n))
             if 'notebook request refused' in log():
                 raise RuntimeError('overlapping calls to Channel::Client')
         finally:
@@ -317,6 +327,7 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--play', choices=['gtk','sdl','none'], help='open Tasks on a disposable overlay of cleanlean/desktop.img')
     cli.add_argument('--zoom', action='store_true')
+    cli.add_argument('--fill', action='store_true', help='grow the list to 100 items after the zoom test')
     cli.add_argument('--keep-image', action='store_true',
                      help='retain the verified fresh pre-install image for interactive use')
     cli.add_argument('--edit-six', action='store_true', help='add a different task to each of six real windows')
@@ -342,6 +353,9 @@ if __name__ == '__main__':
             local = Path(play)
             trial('A1', pkg, False)
         raise SystemExit
+    if args.fill and not (args.series and args.zoom and args.cases == ['A1']
+                          and not (args.views or args.static or args.native_control or args.bad_pack_size)):
+        cli.error('--fill requires one --series with --zoom A1')
     if args.keep_image and not (args.series and args.window and args.zoom and args.cases == ['A1']
                                 and not (args.views or args.static or args.native_control or args.bad_pack_size)):
         cli.error('--keep-image requires a fresh --series --window and --zoom A1')

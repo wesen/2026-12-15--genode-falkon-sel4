@@ -1164,3 +1164,57 @@ I built the selected changes again without the new phase counters or any reduced
 ### Technical details
 
 - The first two edited full screens have digest prefix `e47143074609`. UI sums including Atlas were 253.719 and 141.461 MiB. UI client capability sums were 1,204 and 1,040. Tap accepted 20 records at sequences 5673–5692. All 17 panels passed the data check on revision 7.
+
+## Step 21: Measure the separate file pool and borrow read-only fonts from ROM
+
+The remaining charge suggested an additional investigation. Genode libc contains two different mmap allocation mechanisms in this Fleet configuration. The anonymous path I had measured earlier does not see the private file mappings made on behalf of the font system. I added a second observation point and tested whether preserving the file in ROM would remove the pool's charge.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8, 10 and 12.
+
+**Assistant interpretation** — Instrument the code below Blink if it can explain the charge still present after reconciling the browser and platform counters.
+
+**Inferred user intent** — Find out what is duplicated per window and test a practical way to share the same immutable bytes.
+
+**Commit (code)** — `fc6a716` contains the probe and mapping change. `6867579` includes the first matched guest results. This entry extends them with both smaller controls.
+
+### What I did
+
+- Read the exact packaged `fs.cc`, `file_operations.cc` and `libc_mem_alloc.cc` and the Genode ROM file system. `debugfs -R` on partition 3 showed nine ROM fonts and no writable device in `/fonts`. Verified the deployment using `font61.verify` and checked the three transformation anchors before invoking the compiler. Built `filemeter`, `fontrom` and `cleanfont` in separate private libraries. The first pair applies the same 32 KiB and 128 KiB heap policy and counts calls to both mapping paths.
+
+### Why
+
+- `MAP_PRIVATE` was handled with a fresh block from `mem_alloc()` followed by `pread`. The return path frees the block inside its allocator, which retains the pool. Without file instrumentation this cost is easy to attribute to unrelated engine memory.
+
+### What worked
+
+- `filetasks` and `fonttasks` saw the same ICU request and the same 22 private font requests. The original expanded by 756, 604, 624 and 624 KiB. The ROM case borrowed all 22 and allocated zero file-pool backing. Total RAM fell from 20,872 to 18,244 KiB and UI capabilities from 179 to 173. The kernel heap stayed at 420 KiB. All four RGB comparisons matched in both boots. `filetiny` and `fonttiny` agreed on color at 12,284 KiB. Text fell from 13,232 to 12,480 KiB.
+
+### What didn't work
+
+- The first transformation stopped with `AssertionError: ('component.cc', 'namespace Trace61 { Count heap,')`. The earlier store counter had already changed that declaration. I corrected the single-match check to include those counters. The initial font-list experiment using only Vera removed inputs, so it could not answer the same question as the new pair.
+
+### What I learned
+
+- The 10,719,232 byte ICU file already used a shared mapping. Neither the number of file opens nor the sum of requested lengths predicts private storage. Four pool expansions explain 2,608 of the 2,628 KiB removed. Only 992 KiB are still unassigned in this instrumented Tasks launch.
+
+### What was tricky to build
+
+- `Fs::munmap` can use the existing VFS reference and detach path when given an attached file. The experiment reuses this implementation. The attachment must be read-only. I checked the named ROM input set at deployment and confined the choice to read-only whole files at offset zero on a read-only descriptor.
+
+### What warrants a second pair of eyes
+
+- Review `font61.py` alongside the exact `Fs::mmap` and `Fs::munmap` bodies used by the image. The allowlist is appropriate only for this isolated, immutable layout. Generalizing this to a mutable file provider would require an explicit immutability contract.
+
+### What should be done in the future
+
+- Repeat complete guest launches without the added counters. Test a larger list and record the cost of the worker separately.
+
+### Code review instructions
+
+- Replay `python3 -B scripts/29-assess.py fonts filetasks fonttasks filetiny fonttiny`, then compare `balance` for the same cases. Check the file pool expansions in `sources/startup/file-pool.txt` and `font-small.txt`.
+
+### Technical details
+
+- `30-check.py` reuses the existing replay commands. It checks tracked tables and compares decoded screen and interior hashes. Tap update 8 imported 30 rows with the explicit `startup61` label. All 18 panels returned data, including the table that separates the file pool, libc kernel and unexplained charge.

@@ -150,6 +150,31 @@ def edited(names):
                       'UI client caps',caps,'screen',shot['screen'][:12])
 
 
+def filled(names):
+    reference = None
+    for name in names:
+        run = api['series'](name)['runs']['A1']
+        chk = run['checkpoints']
+        rows = run['fill']
+        assert rows['generations'] == list(range(101))
+        marks = [(1, chk['restore']), (10, rows['rows10']), (100, rows['rows100'])]
+        screens = (run['inputs'], [(k, point['screen'], point['interior']) for k,point in marks])
+        if reference is None:
+            reference = screens
+        assert screens == reference, name
+        assert len({p['screen'] for k,p in marks}) == len(marks)
+        if not args.tap:
+            print(name, 'rows / client MiB / worker MiB / UI caps / screen')
+        for n, point in marks:
+            client, worker = list(children(point['report']))
+            assert client[:4] == ['tasks_ui','blink_window','1','2']
+            assert worker[:4] == ['tasks','js_service','1','1']
+            if args.tap:
+                emit('list',build=name,items=n,PD=client[4],worker=worker[4],caps=client[5])
+            else:
+                print(f'  {n:3d} {client[4]/MiB:8.3f} {worker[4]/MiB:8.3f} {client[5]:4}',point['screen'][:12])
+
+
 def simple(name):
     """The initial C/D fixture archived the complete QEMU PNG at both states."""
     from PIL import Image
@@ -311,6 +336,31 @@ def audit(name):
                       'PA',c.get('pa'),'anon',c['anon'],'diff',ui(point)[0]-c['used'])
 
 
+def young(name):
+    detail = runpy.run_path(str(here / '28-detail.py'))['detail']
+    info = api['series'](name)
+    recipe = info['options']['recipe']
+    pages = recipe.get('young_pages') or 4  # x86-64 control observed at 1 MiB
+    for tag, run in info['runs'].items():
+        # Workloads with a main world, no forced collection during the four snapshots.
+        assert tag in ('A1','C1','D1') and not recipe['pressure']
+        if not args.tap:
+            print(f'{name}/{tag}: initial {pages} V8 page(s) per semispace. Sizes in KiB.')
+            print('checkpoint      PD    capacity young used old used  JS used  anon  native')
+        for stage in ('before', 'after', 'zoom', 'restore'):
+            c, _, _, _, spaces, _, _ = detail(run, stage)
+            new = spaces['new_space']
+            old = spaces['old_space']
+            assert new['used'] <= new['capacity']
+            if not args.tap:
+                print(f'{stage:10} {c["used"]/1024:7.0f} {new["capacity"]/1024:9.0f} '
+                      f'{new["used"]/1024:10.1f} {old["used"]/1024:8.1f} {c["js"]["used"]/1024:8.1f} '
+                      f'{c["anon"]/1024:5.0f} {c.get("data",0)/1024:7.0f}')
+            emit('young',build=name,doc=tag,stage=stage,PD=c['used'],initial=pages*(1<<18),
+                 capacity=new['capacity'],live=new['used'],old=old['used'],js=c['js']['used'],
+                 anon=c['anon'],native=c.get('data',0))
+
+
 def pressure(name):
     for app, run in api['series'](name)['runs'].items():
         points = {}
@@ -333,7 +383,7 @@ def pressure(name):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--tap')
-    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance','internal','fonts'])
+    cli.add_argument('check', choices=['growth','visual','pressure','audit','edited','simple','balance','internal','fonts','filled','young'])
     cli.add_argument('series', nargs='+')
     args = cli.parse_args()
     if not __debug__:
@@ -345,8 +395,11 @@ if __name__ == '__main__':
     if args.check == 'balance' and not args.tap:
         print('All values in KiB. Rounded malloc chunks and JS used are nested counters.')
         print('build         doc          PD  entry   heap   anon stacks     PA   code V8data pixels  other   chunks  JS used')
+    if args.check == 'filled':
+        filled(args.series)
+        raise SystemExit
     if args.check == 'edited':
         edited(args.series)
         raise SystemExit
     for series in args.series:
-        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance,'internal':internal,'fonts':fonts}[args.check](series)
+        {'growth':growth,'visual':visual,'pressure':pressure,'audit':audit,'simple':simple,'balance':balance,'internal':internal,'fonts':fonts,'young':young}[args.check](series)

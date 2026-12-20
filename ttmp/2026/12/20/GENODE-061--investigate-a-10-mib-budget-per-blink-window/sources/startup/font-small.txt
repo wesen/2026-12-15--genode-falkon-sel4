@@ -1,0 +1,52 @@
+filetiny C1 KiB: PD 13232 before 2044 kernel 420 file pool 756 left 868 mapping calls 21 fonts 20 borrowed 0
+  pool expansion KiB [756]
+  /icudtl.dat 10719232 bytes offset 0 read-only 1 private 0 borrow 0
+  /fonts/DejaVuSans.ttf 761856 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/DejaVuSans.ttf 761856 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Inter-Bold.otf 626688 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Inter-Bold.otf 626688 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Inter-Medium.otf 622592 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Inter-Medium.otf 622592 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Inter-Regular.otf 606208 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Inter-Regular.otf 606208 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Lato-Black.ttf 618496 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Lato-Black.ttf 618496 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Lato-Bold.ttf 659456 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Lato-Bold.ttf 659456 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Lato-Regular.ttf 659456 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Lato-Regular.ttf 659456 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Vera.ttf 69632 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Vera.ttf 69632 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/VeraMono.ttf 53248 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/VeraMono.ttf 53248 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Vera.ttf 69632 bytes offset 0 read-only 1 private 1 borrow 0
+  /fonts/Vera.ttf 69632 bytes offset 0 read-only 1 private 1 borrow 0
+filetiny D1 KiB: PD 12284 before 1288 kernel 420 file pool 0 left 868 mapping calls 1 fonts 0 borrowed 0
+  pool expansion KiB []
+  /icudtl.dat 10719232 bytes offset 0 read-only 1 private 0 borrow 0
+fonttiny C1 KiB: PD 12480 before 1292 kernel 420 file pool 0 left 872 mapping calls 21 fonts 20 borrowed 20
+  pool expansion KiB []
+  /icudtl.dat 10719232 bytes offset 0 read-only 1 private 0 borrow 0
+  /fonts/DejaVuSans.ttf 761856 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/DejaVuSans.ttf 761856 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Inter-Bold.otf 626688 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Inter-Bold.otf 626688 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Inter-Medium.otf 622592 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Inter-Medium.otf 622592 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Inter-Regular.otf 606208 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Inter-Regular.otf 606208 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Lato-Black.ttf 618496 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Lato-Black.ttf 618496 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Lato-Bold.ttf 659456 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Lato-Bold.ttf 659456 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Lato-Regular.ttf 659456 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Lato-Regular.ttf 659456 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Vera.ttf 69632 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Vera.ttf 69632 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/VeraMono.ttf 53248 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/VeraMono.ttf 53248 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Vera.ttf 69632 bytes offset 0 read-only 1 private 1 borrow 1
+  /fonts/Vera.ttf 69632 bytes offset 0 read-only 1 private 1 borrow 1
+fonttiny D1 KiB: PD 12284 before 1288 kernel 420 file pool 0 left 868 mapping calls 1 fonts 0 borrowed 0
+  pool expansion KiB []
+  /icudtl.dat 10719232 bytes offset 0 read-only 1 private 0 borrow 0
