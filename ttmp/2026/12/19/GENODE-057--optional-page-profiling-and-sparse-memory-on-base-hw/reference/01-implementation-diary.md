@@ -185,3 +185,57 @@ I kept the policy experiment on the ordinary base-hw kernel. Its controlled writ
 ### Technical details
 
 - The first core is built at 44ea82e. Preserve its image as initial.img before rebuilding at 4783776. Use the access57 executable on both cores. The app-specific map is local. Raw logs stay in the GENODE-010 recorder and GENODE-049 working directory.
+
+## Step 4: Exercise the dormant client from the desktop
+
+The last integration test ran the original off57 disk again under a fresh name. The window started with periodic measurement disabled and received ordinary QEMU keyboard events.
+
+### Prompt Context
+
+**User prompts** — See Step 1.
+
+**Assistant interpretation** — Verify the user-operated observer.
+
+**Inferred user intent** — Demonstrate manual observation independently from the automatic replay.
+
+**Commit (code)** — genode-sculpt `44ea82e`, test harness in lab `1216769`, initial vault article `56eead6`
+
+### What I did
+
+- Ran GENODE-059/scripts/09-keys.py hotkeys57 on the off57 disk. The fixture focused Desktop Notes and sent F7, F8, F10, F9 and F9. I preserved the compact trace alongside the sibling keyboard test.
+
+### Why
+
+- The original comparison recorded no calls on this image, so the identical executable can also prove that the controls enable work only when requested.
+
+### What worked
+
+- I observed a read, a reset, a change from four to sixteen pulses, one automatic reset and a final periodic=0 record. The fixture then observed both normal input regions change and exited QEMU.
+
+### What didn't work
+
+- No failure in this control. It uses the first core, so the 1,789 calls should not be used for the optimized timing comparison.
+
+### What I learned
+
+- The interactive path and the automatic mode require separate measurements.
+
+### What was tricky to build
+
+- A periodic summary intentionally omits the large detail rows. The log parser waits for its independent timing event before toggling the mode back off.
+
+### What warrants a second pair of eyes
+
+- The test uses a focused view. There is no privileged remote sampling path for other applications.
+
+### What should be done in the future
+
+- Consider shortening the detailed output before attempting continuous tracing.
+
+### Code review instructions
+
+- Inspect GENODE-059/sources/profiler-keys.txt and compare its three ADTIME records to Monitor::input and Monitor::timer.
+
+### Technical details
+
+- The final overlay was verified in a clean checkout. The lab and public copies of the shared board renderer resolve their input data relative to the selected board.

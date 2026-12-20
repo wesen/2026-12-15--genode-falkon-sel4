@@ -29,7 +29,7 @@ Measured the optional PC profiler in Fleet and verified shared zeros, private wr
 
 ## Status
 
-Current status: **active**
+Current status: **complete**
 
 ## Topics
 
