@@ -10,7 +10,7 @@ Owners: []
 RelatedFiles: []
 ExternalSources: []
 Summary: "Image audit, native ROM and Timer control, design review and delivery records."
-LastUpdated: 2026-12-20T15:45:55.332424457-05:00
+LastUpdated: 2026-12-20T16:15:10-05:00
 WhatFor: "Trace the evidence, failures and decisions behind the guide."
 WhenToUse: "Verify a measurement or repeat a stage of the study."
 ---
@@ -148,3 +148,66 @@ The most useful observation concerned the data interface. The six-byte role came
 
 - The smoke component runs `env.exec_static_constructors()`, binds `role`, `index.html`, `icudtl.dat` and two resource packs, then schedules the callback. It contains no Blink, JavaScript engine or UI adapter. All C++ code and scripts live under the ticket.
 - Before the study, `df -h .` showed 141 GiB available and `du -sh` showed 52 KiB for the new ticket. The private extraction and temporary build directories cleaned themselves after use. Removing the tested ELF and its identical comparison copy reduced `sources/local` from 92 KiB to 4 KiB. The shared volume then reported 140 GiB available during concurrent lab work. No original disk, launcher, overlay chain, depot source or other worktree was changed by this ticket.
+
+## Step 3. Plan a separate change for each dependency
+
+The previous commit `98369374e19b3345e88940c960e17ec86860a274` preserved the deployed audit and the guest control. I used that baseline to trace the two parts of the proposed first implementation, an isolated application link and a direct read of the resource packs. One is a graph hypothesis. The other has working host and component experiments.
+
+I organized the guide around preserving a functioning application after every change. The largest uncertainty is the C++ standard library. A native thread can still be unsafe if any function it runs assumes a pthread exists. The guide begins the C++ experiment early and keeps the original thread factory until all of a thread’s clients are ready.
+
+### Prompt Context
+
+**User prompt** — See Step 1 for the original request and the explicit instruction to proceed dependency by dependency.
+
+**Assistant interpretation** — Give each change a caller, implementation site, test, and reason for its position. Cover both service removal and the remaining C runtime.
+
+**Inferred user intent** — A new intern should be able to explain a Tasks repaint and choose a useful, measurable first change without replacing the browser.
+
+### What I did
+
+- Traced `Component::construct`, `Libc::Component::construct`, both GUI entry roles, the Report protocol and its libc context, the local document and generated GN build. Checked base, Timer, ROM, thread, page, timeout, ICU, Skia, standard library, math and resource bundle sources against the printed APIs.
+- Wrote `scripts/04-rom-data.py`. From the prepared Genode root I ran `/usr/bin/python3 -B <ticket>/scripts/04-rom-data.py > <ticket>/sources/rom-data.txt` under tmux. It reread the pinned disk and used the prepared Chromium tree’s own GRIT parser. No build or guest was needed.
+- Extended `scripts/03-replay.py` to cross-check payload sizes, mapping extents, the role byte count, resource IDs and aliases. Recorded the output and checked a repeat with `diff -u`.
+- Completed the draft, read through the guide, took review notes and revised it. The GENODE-061 investigator checked the startup comparison, roles, pack overloads, memory mapping, thread and timeout code. I checked these sources directly too. I added the experimental commands and explicit limits, clarified the startup owner and thread ordering, defined unfamiliar terms, and reconciled the pseudocode and diagnostics with the implementation under test.
+- Ran `docmgr milestone record --ticket GENODE-062` for operation `guide-reviewed` with and without `--dry-run`. Task `rdux` is complete. Ran `docmgr doctor --ticket GENODE-062 --stale-after 30`. It reported `All checks passed`.
+
+### Why
+
+- The role is the smallest asset. Step 2 already reached it from a real native component. The packs test the next missing contract, handing borrowed bytes to a retained Chromium consumer in both Atlas and the application.
+- The current code maps read-only files with `MAP_SHARED`. The depot’s `Libc::Fs::mmap` retains a second VFS handle and calls `_vfs.dataspace`. Direct attachment can remove that dependency yet save little private RAM. Only a paired renderer trial can measure the effect.
+
+### What worked
+
+- For the five ROM labels the guest’s attachment extents were all larger than the on-disk files. Both packs and ICU had their first zero byte at offset one. The unpadded packs were 231,280 and 4,279 bytes, compared with 233,472 and 8,192 mapped bytes. Both host parses returned identical resource values before and after simulated padding. There were 42 resource IDs and 173 locale IDs including 10 aliases.
+- GENODE-061 commit `35b6eaa` includes `scripts/packs.patch` and the reported test inputs. The parent investigator confirmed compilation of the affected document object. The `scripts/20-packs.py` checked the generated English reset label and tested the two configurations with `tool/hid check`. I read the patch and the positive and negative test commands. The work is isolated from the production build.
+
+### What didn't work
+
+- A successful host parse could not distinguish padded and original payloads. The C++ reader bounds offsets against the length supplied, so accepting padded lengths would change the range considered valid. The design uses exact lengths from trusted staging.
+- Neither an actual no-NSS guest comparison nor the complete resource-pack renderer run was available for the review. The guide identifies the guest and link checks as work to perform. The parent’s full build resumed after the pause. I did not launch another build.
+
+### What I learned
+
+- A standard library’s transitive dependencies matter even after the window no longer directly requests them. The proposed thread switch depends on an earlier experiment with the selected C++ runtime. Removing libc’s own startup belongs last.
+- The existing code already supplies native PartitionAlloc and V8 page owners. They do not own every remaining `mmap` or heap call.
+
+### What was tricky to build
+
+- The proposed timed wait must publish the waiter before releasing its mutex and retire the timeout outside the queue lock. Genode’s timeout handler lock is held through callbacks. Early delivery also needs a deadline check. These are reviewed design requirements, not an implemented synchronization primitive.
+- The same Blink ROM backs two different entry roles. Fleet’s Tasks configuration cannot stand in for the desktop shell’s. The proposed negative case changes only Tasks.
+
+### What warrants a second pair of eyes
+
+- Verify real client behavior behind the remaining names with the linker map. Check the nominally unused NSS library for initialization work and dynamic requests. Check that no worker loses its route when the UI’s policies change.
+
+### What should be done in the future
+
+- Run the stock and no-NSS comparison, then the stock and native-packs comparison. Keep these separate so each result has one changed dependency. Exercise both roles and an excessive size.
+
+### Code review instructions
+
+- Start at sections 1–3 of the design, then compare sections 5–6 with GENODE-061’s `scripts/14-variant.py`, `scripts/02-run.py` and `scripts/packs.patch`. Use `/usr/bin/python3 scripts/05-check-guide.py` to check the links and example syntax. This check does not execute any proposed build or guest.
+
+### Technical details
+
+- The prepared source revision remained `e9d3b36147b8a225de9b015bdb1a540d7165bd02`. The host reader lived under `build/blink/tree/tools/grit`. Python bytecode generation was disabled and all temporary files stayed under the ticket. `sources/local` was empty after verification. The shared volume still showed 140 GiB free.

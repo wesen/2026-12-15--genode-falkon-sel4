@@ -9,3 +9,9 @@
 Verified the image dependency closure, simulated individual link removals and built a Genode base-only ROM and Timer control.
 
 Operation: `dependencies`
+
+## 2026-12-20
+
+Reviewed the incremental native port against the audited ELF graph, Tasks control and the two Chromium resource packs.
+
+Operation: `guide-reviewed`

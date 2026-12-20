@@ -59,6 +59,29 @@ def native():
     print("role_bytes=" + trace.split("NATIVE62 role_bytes=")[1].splitlines()[0])
 
 
+def packs():
+    lengths = dict(re.findall(r"(\w+)_mapping=(\d+)", read("native-serial.txt")))
+    names = {"role": "role", "index.html": "html", "icudtl.dat": "icu",
+             "blink_resources.pak": "resources", "blink_strings_en-US.pak": "strings"}
+    checked = {}
+    data = read("rom-data.txt")
+    for line in data.splitlines()[1:]:
+        if line.startswith("  GRIT"):
+            continue
+        name, n, extent, pad, first = line.split()
+        assert name not in checked
+        assert int(extent) == int(lengths[names[name]]) == int(n) + int(pad)
+        assert int(first) == (-1 if name in ("role", "index.html") else 1)
+        checked[name] = int(n)
+    assert checked.keys() == names.keys()
+    assert checked["role"] == int(re.search(r"role_bytes=(\d+)", read("native-serial.txt"))[1])
+    counts = re.findall(r"GRIT version 5 resource IDs (\d+) including (\d+) aliases", data)
+    assert counts == [("42", "0"), ("173", "10")]
+    assert data.count("zero-padded resources identical") == len(counts)
+    print("ROM extents agree with serial", len(checked), "pack payload bytes",
+          checked["blink_resources.pak"], checked["blink_strings_en-US.pak"])
+
+
 def startup():
     print("Instrumented Blink startup from GENODE-061, used bytes and stage deltas")
     for name, key in [("entry", "Hempty"), ("entryapp", "A1")]:
@@ -78,4 +101,5 @@ def startup():
 
 audit()
 native()
+packs()
 startup()

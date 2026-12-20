@@ -10,7 +10,7 @@ Owners: []
 RelatedFiles: []
 ExternalSources: []
 Summary: "A dependency-by-dependency plan for the packaged Blink window, with a verified ELF audit and a native component experiment."
-LastUpdated: 2026-12-20T15:44:14.632499791-05:00
+LastUpdated: 2026-12-20T16:13:08-05:00
 WhatFor: "Choose the next independent slice of a libc-free Blink port."
 WhenToUse: "Before changing the renderer, service routes or runtime libraries."
 ---
@@ -35,4 +35,8 @@ Run `/usr/bin/python3 scripts/03-replay.py` from this ticket in the lab checkout
 - [Base-only test component](scripts/probe/src/app/native62/main.cc), [build script](scripts/02-probe.sh) and [tested ELF properties](sources/probe.txt).
 - [Selected serial output](sources/native-serial.txt), [independent parent observation](sources/native.report), [trial inputs](sources/native-inputs.json) and [module hashes](sources/native-series.json).
 
-The control exercised Genode ROM and Timer in the Tasks UI slot. It contained no renderer. Implementation of the incremental Blink port remains future work.
+The control exercised Genode ROM and Timer in the Tasks UI slot. It contained no renderer. The complete Blink port remains future work.
+
+- [ROM payload and GRIT test](scripts/04-rom-data.py) and [the actual lengths and resource counts](sources/rom-data.txt).
+- [Guide checks](scripts/05-check-guide.py) for relative links, code blocks and shell syntax.
+- GENODE-061 contains the [test-only pack implementation](../GENODE-061--investigate-a-10-mib-budget-per-blink-window/scripts/packs.patch) and [generated configuration and English string checks](../GENODE-061--investigate-a-10-mib-budget-per-blink-window/scripts/20-packs.py). The modified document object compiled. The complete renderer link and guest test were still pending at review.

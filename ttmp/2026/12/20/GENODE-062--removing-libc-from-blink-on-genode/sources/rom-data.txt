@@ -1,0 +1,8 @@
+asset  file-B  mapped-B  padding-B  first-zero-offset (-1 means none)
+role 6 4096 4090 -1
+index.html 356589 360448 3859 -1
+icudtl.dat 10717680 10719232 1552 1
+blink_resources.pak 231280 233472 2192 1
+  GRIT version 5 resource IDs 42 including 0 aliases, zero-padded resources identical
+blink_strings_en-US.pak 4279 8192 3913 1
+  GRIT version 5 resource IDs 173 including 10 aliases, zero-padded resources identical
