@@ -59,3 +59,7 @@ Compared five variants of the UI malloc backing store, exercised the automatic V
 ## 2026-12-20
 
 Matched all four screen states on two clean stock boots and two using the selected changes. The mean edited Tasks charge fell from 39.85 to 20.51 MiB. Six separately edited clients used 118.24 MiB, down from 224.13 MiB. Measured another 2,608 KiB of private font backing in a diagnostic build and tested read-only ROM mappings. Added the clean and edited measurements to Tap.
+
+## 2026-12-20
+
+Measured one and two starting V8 pages per semispace. The text control reached 9.73 MiB with no main-world binding and 11.69 MiB when it displayed a worker update. Added a clean repeat sequence, offline replay checks, two figures and the young-generation comparison on Tap.

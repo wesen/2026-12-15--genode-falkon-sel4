@@ -8,3 +8,4 @@ minheap C1 before, after GC, after PA purge, settled KiB 13292 13512 13448 13480
 minheap D1 before, after GC, after PA purge, settled KiB 12432 12664 12584 12600 JS used bytes 1460848 1093184 1093184 {'gc_us': 63630, 'purge_us': 1345}
 nativefloor D1 before, after GC, after PA purge, settled KiB 11936 12160 12080 12096 JS used bytes 1460848 1093184 1093184 {'gc_us': 90342, 'purge_us': 1210}
 hushapp A1 before, after GC, after PA purge, settled KiB 19448 18480 18480 18480 JS used bytes 2760016 2555368 2555368 {'gc_us': 108311, 'purge_us': 4066}
+fontlite A1 before, after GC, after PA purge, settled KiB 16840 15872 15872 15872 JS used bytes 2760056 2555376 2555376 {'gc_us': 98509, 'purge_us': 3340}

@@ -325,7 +325,7 @@ if __name__ == '__main__':
     local.mkdir(parents=True, exist_ok=True)
     pkg = build_package(studio / 'apps/tasks', quiet=True)
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--play', choices=['gtk','sdl','none'], help='open Tasks on a disposable overlay of cleanlean/desktop.img')
+    cli.add_argument('--play', choices=['gtk','sdl','none'], help='open Tasks on a disposable overlay of reduced/desktop.img')
     cli.add_argument('--zoom', action='store_true')
     cli.add_argument('--fill', action='store_true', help='grow the list to 100 items after the zoom test')
     cli.add_argument('--keep-image', action='store_true',
@@ -347,8 +347,8 @@ if __name__ == '__main__':
     if args.play:
         if args.cases != ['A1'] or any(value for key,value in vars(args).items() if key not in ('cases','play')):
             cli.error('use --play DISPLAY A1 on its own')
-        base = (local / 'cleanlean/desktop.img').resolve(strict=True)
-        args.packs = True  # the saved cleanlean image uses the native pack configuration
+        base = (local / 'reduced/desktop.img').resolve(strict=True)
+        args.packs = True  # the saved reduced image uses the native pack configuration
         with tempfile.TemporaryDirectory(dir=local) as play:
             local = Path(play)
             trial('A1', pkg, False)

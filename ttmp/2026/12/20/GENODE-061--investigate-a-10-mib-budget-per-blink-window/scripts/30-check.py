@@ -26,7 +26,8 @@ def table(name, tool, *args):
 
 
 def screenshot(name, point, filename):
-    checkpoint = json.loads((out/(name+'.json')).read_text())['runs']['A1']['checkpoints'][point]
+    checkpoint = json.loads((out/(name+'.json')).read_text())['runs']['A1']
+    checkpoint = checkpoint['fill' if point.startswith('rows') else 'checkpoints'][point]
     with Image.open(out/'screenshots'/filename) as png:
         assert png.size == (1920,1080)
         rgb = png.convert('RGB')
@@ -53,3 +54,10 @@ screenshot('cleanlean', 'zoom', 'probe61A1zoom.png')
 print(table('clean', '29-assess.py', 'visual', 'cleanref', 'cleanlean', 'cleanlean2', 'cleanref2').rstrip())
 table('growth', '29-assess.py', 'growth', 'original', 'combined6', 'tight6', 'realstock6', 'reallean6')
 print(table('edit-six', '29-assess.py', 'edited', 'realstock6', 'reallean6').rstrip())
+table('balance-fonts', '29-assess.py', 'balance', 'filetasks', 'fonttasks', 'filetiny', 'fonttiny')
+table('balance-young', '29-assess.py', 'balance', 'fonttasks', 'youngone', 'youngtwo', 'fonttiny', 'tinyone', 'tinytwo')
+table('young', '29-assess.py', 'young', 'fonttasks', 'youngone', 'youngtwo')
+table('balance-floor', '29-assess.py', 'balance', 'minimal', 'floorone', 'liveone')
+table('small-final', '29-assess.py', 'simple', 'emptystore', 'minimal', 'floorone', 'fonttiny', 'tinyone', 'tinytwo', 'liveone')
+table('trials-finals', '26-results.py', 'trials', 'kernelstore', 'hushapp', 'middlelean', 'filetasks', 'fonttasks', 'youngone', 'youngtwo')
+table('pressure', '29-assess.py', 'pressure', 'pressureapp', 'nativeleaf', 'sweep', 'sweepapp', 'minheap', 'nativefloor', 'hushapp', 'fontlite')

@@ -1218,3 +1218,57 @@ The remaining charge suggested an additional investigation. Genode libc contains
 ### Technical details
 
 - `30-check.py` reuses the existing replay commands. It checks tracked tables and compares decoded screen and interior hashes. Tap update 8 imported 30 rows with the explicit `startup61` label. All 18 panels returned data, including the table that separates the file pool, libc kernel and unexplained charge.
+
+## Step 22: Separate V8 starting capacity from the live application
+
+I repeated the same edit and resize with the initial young generation changed at isolate creation. The smaller setting gave a useful diagnostic result, but the capacity did not remain constant. A separate script-free program let me test the 10 MiB goal without treating an empty JavaScript world as the cost of displaying static content.
+
+### Prompt Context
+
+**User prompts** — See Steps 7, 8, 10 and 12.
+
+**Assistant interpretation** — Determine whether a window needs its starting allocation and how much of it is attributable to the application.
+
+**Inferred user intent** — Keep the interactive runtime functional and explain the limits of the budget after drawing the UI.
+
+**Commit (code)** — `173ca5e` contains the V8 change, the original comparisons and the larger-list driver. This step adds the last small controls and the repeatable clean sequence.
+
+### What I did
+
+- Probed the changed object separately with `--objects-only`. Linked variants with one and two 256 KiB V8 pages per initial semispace. Used `29-assess.py young` to compare heap spaces and parent charge before and after an edit, expansion and restore. Built an uninstrumented version. Added `31-reproduce.sh` and generated two plots with `32-figures.py` after testing Matplotlib with the Agg backend.
+
+### Why
+
+- Reducing an initial value preserves the usual growth path. A hard heap limit or a forced collection changes the conditions that a real application experiences. The clean runs use ordinary V8 threads and code generation.
+
+### What worked
+
+- The measured one-page launch used 16,328 KiB at the edit versus 18,244 KiB with four initial pages. The small static controls displayed a blank page and text at 9,640 and 9,964 KiB. The live cases used 11,520 and 11,972 KiB. `30-check.py` replayed the additional tables. Tap accepted 89 records in update 9. All 19 panels returned data.
+
+### What didn't work
+
+- The original source anchor failed with `ValueError: expected one source match for '  params->array_buffer_allocator = g_array_buffer_allocator;'` because the assignment occurs twice. I selected the site using the `allow_atomics_wait` context. Two initial pages actually used more RAM than four in the recorded edit. A forced collection in `fontlite` took 98,509 microseconds to reach 15.50 MiB.
+
+### What I learned
+
+- The one-page setting allowed a 1,024 KiB new space before the edit. V8 reduced that to 256 KiB at the edit. The four-page setting also shrank on resize. The starting value describes only the construction of the heap.
+
+### What was tricky to build
+
+- Comparing the parent with V8 required selecting the last complete idle sample at each report. For the text control one smaller anonymous allocation coincided with another thread allocation. Looking only at one map would have overstated the benefit.
+
+### What warrants a second pair of eyes
+
+- The small static program omits the binding and the two small live programs use a constrained Lite configuration. Only the clean Tasks experiment tests the full application and normal V8 execution together.
+
+### What should be done in the future
+
+- Repeat with uninstrumented programs, compare the complete displays and grow the real task list. Track the worker and the view separately. Verify the same program in six protection domains.
+
+### Code review instructions
+
+- Read the `young_pages` change in `14-variant.py`, then compare `young.txt`, `young-small.txt`, `balance-floor.txt` and `pressure.txt` in `sources/startup`. Run `python3 -B scripts/30-check.py` on the archived data.
+
+### Technical details
+
+- `31-reproduce.sh run` starts each series with a fresh image, an overlay and two virtual CPUs. The host keeps only the selected base for `02-run.py --play` in the final sequence.
