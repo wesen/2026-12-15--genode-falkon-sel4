@@ -1,0 +1,5 @@
+normal tasks 100 input and final screen identical True
+  initial    UI 44.152 MiB worker  6.781 MiB 321 UI caps 024e2e5e083f
+  toggle1    UI 44.012 MiB worker  6.781 MiB 317 UI caps b4e944c14fed
+  toggle2    UI 47.461 MiB worker  6.781 MiB 346 UI caps 024e2e5e083f
+  toggle100  UI 60.309 MiB worker  6.781 MiB 447 UI caps 024e2e5e083f

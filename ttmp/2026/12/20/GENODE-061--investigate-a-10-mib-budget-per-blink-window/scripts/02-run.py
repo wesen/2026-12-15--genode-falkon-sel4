@@ -342,7 +342,7 @@ if __name__ == '__main__':
     local.mkdir(parents=True, exist_ok=True)
     pkg = build_package(studio / 'apps/tasks', quiet=True)
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--play', choices=['gtk','sdl','none'], help='open Tasks on a disposable overlay of reduced/desktop.img')
+    cli.add_argument('--play', choices=['gtk','sdl','none'], help='open Tasks on a disposable overlay of normal/desktop.img')
     cli.add_argument('--zoom', action='store_true')
     cli.add_argument('--fill', action='store_true', help='grow the list to 100 items after the zoom test')
     cli.add_argument('--cycle', action='store_true', help='toggle the newest task 100 times after restore or fill')

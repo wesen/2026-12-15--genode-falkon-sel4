@@ -1,0 +1,2 @@
+romref normal rows10 different pixels 0 of 2073600 max absolute RGB (0, 0, 0) bounds None
+romref normal rows100 different pixels 0 of 2073600 max absolute RGB (0, 0, 0) bounds None

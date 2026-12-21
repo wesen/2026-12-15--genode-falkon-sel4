@@ -71,3 +71,7 @@ Replicated the full Tasks comparison and the six edited clients. Preserved the f
 ## 2026-12-20
 
 Fixed band-edge antialiasing and scheduled animation frames in the experimental Genode branch. Matched full displays at ten and 100 tasks and after 100 toggles. Measured a 12.74 MiB settled release following 91.4 ms of pressure work. Audited the routed UI's remaining libc imports. Kept Chromium's 1,008 KiB thread requests as the default in the build and launcher. The earlier experiment is opt-in via `--small-stacks`.
+
+## 2026-12-20
+
+Verified the retained 1,008 KiB stack configuration at 18.92 MiB per edited window on average and 114.07 MiB for six independently edited clients. Recorded 44.15 to 60.31 MiB across 100 checkbox changes at fixed list length. Replayed the first edit on the retained launcher, reconciled the diagnostic sample and updated the Tap measurements and figures.

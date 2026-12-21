@@ -27,7 +27,8 @@ def table(name, tool, *args):
 
 def screenshot(name, point, filename):
     checkpoint = json.loads((out/(name+'.json')).read_text())['runs']['A1']
-    checkpoint = checkpoint['fill' if point.startswith('rows') else 'checkpoints'][point]
+    group = 'fill' if point.startswith('rows') else 'cycle' if point.startswith('toggle') else 'checkpoints'
+    checkpoint = checkpoint[group][point]
     with Image.open(out/'screenshots'/filename) as png:
         assert png.size == (1920,1080)
         rgb = png.convert('RGB')
@@ -100,3 +101,14 @@ def linkage(name):
 
 
 linkage('reduced')
+linkage('normal')
+table('default-visual', '29-assess.py', 'visual', 'romref', 'romref2', 'normal', 'normal2')
+table('default-list', '29-assess.py', 'filled', 'romref', 'normal')
+table('default-pixels', '33-scroll.py', 'romref', 'normal')
+table('default-toggles', '29-assess.py', 'transition', 'normal')
+table('default-six', '29-assess.py', 'edited', 'realstock6', 'activesix', 'normalsix')
+table('default-growth', '29-assess.py', 'growth', 'realstock6', 'activesix', 'normalsix')
+table('default-account', '29-assess.py', 'balance', 'normalprobe')
+for mark in ('after', 'zoom', 'rows10', 'rows100', 'toggle1', 'toggle100'):
+    screenshot('normal', mark, 'normal-'+mark.removeprefix('rows')+'.png')
+print('Checked retained desktop screenshots')

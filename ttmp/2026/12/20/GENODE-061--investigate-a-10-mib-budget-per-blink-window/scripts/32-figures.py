@@ -103,6 +103,37 @@ def capacity():
     save(fig,'capacity')
 
 
+def default_budget():
+    measured = data('visual','romref','romref2','normal','normal2')
+    filled = data('filled','romref','normal')
+    def cost(name, point):
+        return next(row[point] for row in measured if row['build']==name)/MIB
+    def tasks(name, count):
+        return next(row['PD'] for row in filled if row['build']==name and row['items']==count)/MIB
+    labels = ('First edit','After resize','10 tasks','100 tasks')
+    fig = plt.figure(figsize=(10,4.5))
+    label(fig,.045,.912,'Where the new default saves memory',size=19,weight='bold')
+    label(fig,.045,.824,'One 952 × 1023 window in each build, with the upstream Chromium thread stacks',QUIET,10)
+    ax = fig.add_axes([.104,.245,.86,.46])
+    axes(ax)
+    ax.yaxis.grid(color=GRID)
+    ax.set_xticks(range(len(labels)),labels)
+    ax.set_ylabel('MiB',rotation=0,ha='right',va='bottom',color=QUIET,labelpad=1)
+    ax.yaxis.set_label_coords(-.032,1.02)
+    high = 0
+    for i,(name,color,title) in enumerate([('romref',QUIET,'Stock'),('normal',ACCENT,'Default')]):
+        values = [cost(name,'after'), cost(name,'restore'), tasks(name,10), tasks(name,100)]
+        high = max(high,*values)
+        bars = ax.bar([j+(i-.5)*.366 for j in range(len(values))],values,width=.326,color=color)
+        for bar,value in zip(bars,values):
+            ax.annotate(f'{value:.2f}',(bar.get_x()+bar.get_width()/2,value),xytext=(0,5),
+                        textcoords='offset points',ha='center',color=color,fontsize=10)
+        label(fig,.045+i*.145,.075,'●  '+title,color,10,'bold')
+    ax.set_ylim(0,high*1.19)
+    label(fig,.96,.075,'Private UI charge only. Both lists were filled in the running guest.',QUIET,9,align='right')
+    save(fig,'default')
+
+
 def scale():
     pairs = [('romref','romref2'), ('reduced','reduced2')]
     lists = [data('filled',*names) for names in pairs]
@@ -148,3 +179,4 @@ if __name__ == '__main__':
     budget()
     capacity()
     scale()
+    default_budget()

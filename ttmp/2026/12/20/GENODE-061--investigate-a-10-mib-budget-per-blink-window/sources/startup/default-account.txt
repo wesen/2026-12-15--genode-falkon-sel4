@@ -1,0 +1,3 @@
+All values in KiB. Rounded malloc chunks and JS used are nested counters.
+build         doc          PD  entry   heap   anon stacks     PA   code V8data pixels  other   chunks  JS used
+normalprobe   A1        19484   2916   2272   7052   3024   2048    512      0    248   1412   1870.0   3372.1

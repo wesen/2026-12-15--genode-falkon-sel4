@@ -1380,3 +1380,59 @@ The long list let me reproduce a second visual error and separate two memory eff
 ### Technical details
 
 - The original UI import graph contained 324 matching names. Removing NSS dropped 34 indirect names. The new graph has 251 direct matches including 42 pthread names, plus 39 indirect matches. The direct list contains 242 functions and nine objects. Tap update 11 added the fixed-length controls and final six-client measurements. All 21 data panels returned values.
+
+## Step 25: Verify the 1,008 KiB default in the guest and in the retained launcher
+
+The best earlier configuration and the configuration we chose to keep answer different questions. The earlier run reduced Chromium’s stack requests to the Genode libc default of 256 KiB. This is attractive on an empty window. We have no worst-case observation of stack use on the relevant native call paths. The retained experiment therefore leaves the Chromium requests at 1,008 KiB. I checked the actual request size in a separate build so that the claim does not depend on a command-line switch alone.
+
+The other question is whether a small UI at its first edit remains small. I gave the retained build the same title, resized it, added items through the 100-task limit and changed the newest task 100 times. The last frame matched the frame before those changes. The application used substantially more memory to show it.
+
+### Prompt Context
+
+**User prompts** — “ok smaller stacks should be default 1008 also.” “then write the report and then call do yu think we are at a point of diminishing returns?” “what's the toggles mean?”
+
+**Assistant interpretation** — Keep the upstream 1,008 KiB stack request as the default of the lab image. Keep the 256 KiB comparison explicit. Report sustained behavior alongside the first edit and finish this investigation.
+
+**Inferred user intent** — Make a reasonable tradeoff for an interactive prototype, quantify the cost of that choice and identify where further work has a better chance of paying off.
+
+**Commit (code)** — [5bbffc9](https://github.com/wesen/2026-12-15--genode-falkon-sel4/commit/5bbffc912deed1bff03931918d5da0f693c6a48d) selected the stack policy and [91b80bf](https://github.com/wesen/genode-sculpt/commit/91b80bf873bac5b7e95640c324b464994a1028e9) contains the experimental animation fix. The measurements and replay checks accompany this entry.
+
+### What I did
+
+- Used the prepared tree from `09-build.sh` at e9d3b36147b8a225de9b015bdb1a540d7165bd02. The tmux job `gen61-normal` linked `normal61` and `normalobs61` from the same source-built Chromium, Blink and V8 units as the earlier trials. The flags are in `31-reproduce.sh`. I omitted `--threads`, kept both rendering corrections and the single initial semispace page setting, and used the private UI library built with `10-libc.py`. The underlying Genode image, infrastructure and resources are inherited from the prepared GENODE-060 lab. No third-party prebuilt renderer was substituted.
+
+### Why
+
+- The chosen stack setting needed an independent test. A four-thread observation in one build is insufficient to predict the net charge on another launch. The first edit, list limit, reversal of a visible checkbox change and six separate workers exercise substantially different states.
+
+### What worked
+
+- The tmux job `gen61-qoptN` ran `bash "$S/31-reproduce.sh" run` serially on two vCPUs. I ran the matching `collect` step. The two normal UI charges after the first edit were 19.027 and 18.820 MiB. Both matched stock at all four checkpoints. At ten and 100 tasks there were zero different pixels out of 2,073,600. Six edited client charges summed to 114.066 MiB against 224.125 MiB for stock. The six-worker sum was 34.523 MiB in both cases. The ready and edited six-client screenshots matched stock.
+
+### What didn't work
+
+- Using the same list and ending in the same state did not keep the charge constant. On the default build the first, second and hundredth changes cost 44.012, 47.461 and 60.309 MiB in the UI, from 44.152 MiB at the start. The worker stayed at 6.781 MiB. The UI used 126 more capabilities at the end. Calling this a leak would require evidence about object lifetime beyond these observations.
+
+### What I learned
+
+- A toggle calls `tasks.toggle(100)` through the operator and reverses the completion flag on the newest item. The driver checks the returned identifier and the next committed generation before making the next call. Fifty complete and undo pairs take the original task list back to the same image. This isolates update history from the number of tasks. It does not require driving the mouse.
+
+### What was tricky to build
+
+- The 91.4 ms collection and purge that returned 12.74 MiB belong to the earlier `purgefull` run with smaller stacks. The measured retained image contains no automatic purge on this path. Another distinction is between presentation time and response time. The two new 111-row paint and publish intervals were 3,817 and 4,334 microseconds. They contain no end-to-end timing of the worker or JavaScript.
+
+### What warrants a second pair of eyes
+
+- Check the parent snapshot against the idle engine sample in `normalprobe.json`. There are 3,096,576 bytes in three reported stack requests, or 1,032,192 bytes each. This counter measures backing for the tracked requests. It does not tell us the deepest call on any stack. The complete charge of 19,484 KiB already includes storage occupied by the reported V8 objects.
+
+### What should be done in the future
+
+- Stop optimizing this first-edit target for now. The 348 KiB gain from smaller PA groups came with 88 more capabilities. An investigation of the 16.16 MiB increase at a fixed task count would need a retention profile over repeated collection cycles. A trusted panel group could instead use one document with separate Genode views when the panels need no independent authority.
+
+### Code review instructions
+
+- Run `python3 -B "$S/30-check.py"` from the ticket or a clean checkout. The new section checks both linkage inventories, default series, row counts, current and historical multiview data, six full-screen and interior image hashes, and the account table. Inspect `default-visual.txt`, `default-toggles.txt`, `default-account.txt`, `default-growth.txt` and `default-six.txt` in `sources/startup`. The three control images are recorded separately from the retained image.
+
+### Technical details
+
+- I booted the retained raw disk from the source checkout with `python3 -B "$S/02-run.py" --play none A1` in tmux session `gen61-play`. The operator returned 1 for adding “First light”. GENODE-006’s `04-monitor.py` captured the 1920 × 1080 display and stopped the guest. Its decoded RGB SHA-256 equaled `9b5bbf5cca4923d45edfade77fa3eaf69abe7886fde9712dfd4b09087c5bc2cc`, matching `normal-after.png`. The job exited successfully. I also corrected the stale image name in the launcher's help text. The raw disk SHA-256 is `b5f26758396ecabdf522112381ed58bbb8a0eecf4f69d3a784f9ec68abc7ddaa`.
