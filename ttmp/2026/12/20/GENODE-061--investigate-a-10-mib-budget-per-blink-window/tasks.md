@@ -8,4 +8,4 @@
 - [x] Measure minimal markup and larger HTML and CSS payloads in a fixed tile. <!-- t:u5oq -->
 - [x] Measure multiple Genode views from a single Blink document against independent Fleet windows and publish the follow-up. <!-- t:bh0a -->
 - [x] Trace a new process from the loader through Blink initialization, first paint and the displayed tile. <!-- t:kz9i -->
-- [ ] Test startup reductions in a private build and publish a reproducible breakdown. <!-- t:7gdk -->
+- [x] Test startup reductions in a private build and publish a reproducible breakdown. <!-- t:7gdk -->

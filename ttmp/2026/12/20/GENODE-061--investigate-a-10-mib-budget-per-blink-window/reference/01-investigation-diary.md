@@ -1436,3 +1436,59 @@ The other question is whether a small UI at its first edit remains small. I gave
 ### Technical details
 
 - I booted the retained raw disk from the source checkout with `python3 -B "$S/02-run.py" --play none A1` in tmux session `gen61-play`. The operator returned 1 for adding “First light”. GENODE-006’s `04-monitor.py` captured the 1920 × 1080 display and stopped the guest. Its decoded RGB SHA-256 equaled `9b5bbf5cca4923d45edfade77fa3eaf69abe7886fde9712dfd4b09087c5bc2cc`, matching `normal-after.png`. The job exited successfully. I also corrected the stale image name in the launcher's help text. The raw disk SHA-256 is `b5f26758396ecabdf522112381ed58bbb8a0eecf4f69d3a784f9ec68abc7ddaa`.
+
+## Step 26: Publish the default comparison, check the evidence and retire the test builds
+
+I treated the retained launch as the result a reader should be able to reproduce. Report 04 starts with its two-boot mean and closes with a detailed ledger for one client. The older 16.83 MiB measurement remains useful as a controlled experiment with smaller thread stacks. It would give the wrong expectation for someone launching the saved image today.
+
+I kept the charts and raw tables together. The markup for the report is the source for both the reMarkable upload and the vault publication. The Tap board shows the original diagnostic counters alongside the measurements of the retained desktop.
+
+### Prompt Context
+
+**User prompts** — “then write the report and then call do yu think we are at a point of diminishing returns?” “what's the toggles mean?”
+
+**Assistant interpretation** — Write a complete technical account, explain the update experiment in terms of the visible UI, and bring this pass to a close.
+
+**Inferred user intent** — Leave a testable result, the limits of the evidence and a clear recommendation. Avoid carrying the disk usage of an entire Chromium development build into the next experiment.
+
+**Commit (code)** — [98b8d97](https://github.com/wesen/2026-12-15--genode-falkon-sel4/commit/98b8d978cdf5071c4735d4a4a8b3a3289a46a5e2) includes the guest samples, checks, dashboard, fourth figure and publication program. The fourth guide and closure accompany this entry.
+
+### What I did
+
+- Completed the second reading of the report, added the stack and cap counts, distinguished observed RAM from V8 object counters and included the actual operator path. The review and first drafts stay under ignored ticket-local storage. The published text includes 13 sections, four charts, four screen captures and the reproduction commands. It uses the measured full application to explain why the static 10 MiB result does not generalize.
+
+### Why
+
+- The report needs to answer three different questions. How much memory is charged for a new view? How does that change with six clients? What does a running application retain after updates? The first answer alone could hide the strongest remaining reason to investigate runtime memory.
+
+### What worked
+
+- The final batch added 42 new observations to run `startup61` on [Tap](https://apps.slop.f.scapegoat.dev/sculpt-mem/#/b/blink-startup), sequences 5847 through 5888. Board version 12 passed both the preview and stored data checks. Each of its 21 data panels displayed a value. `35-publication.py` resolved 86 local paths and verified eight images. The reMarkable client acknowledged `OK: uploaded GENODE-061 - Reducing private memory in independent Blink windows.pdf -> /ai/2026/12/20/GENODE-061`. This confirms the upload, without a device sync check.
+
+### What didn't work
+
+- Tap continued to warn that this existing named run had no explicit start event. The batch was accepted. I checked earlier batches before writing the new records and compared panel row counts afterward. I did not replay existing samples or send another copy of the batch. The docmgr close command also left the body of the ticket index showing “active” after updating the metadata. I synchronized the text with the completed status.
+
+### What I learned
+
+- With the intended stack policy the code still saves 52.4% at the first edit and renders the stock screens. The single largest isolated change is script delivery at 6.64 MiB. Code reuse, memory ownership and the number of isolated components can matter more than changing the allocation API. The repeated update experiment gives a concrete question for later work without assuming that 16.16 MiB is a leak.
+
+### What was tricky to build
+
+- The central checkout and the renderer branch are different repositories. I verified the remote `sculpt-source` and `genode-061-startup` refs before removing the two clean ticket worktrees. The detached `b61-stage` worktree contained ignored build and depot outputs. The `b61-render` worktree contained the already published renderer changes. Both were removed with non-forced `git worktree remove`. The branch and the checked-in patch copies remain available. The unrelated UI worktree was left alone.
+
+### What warrants a second pair of eyes
+
+- Check that the timing, reclamation and first-edit figures refer to the correct builds. The default uses a per-application library and a source-built Blink binary installed only in the test image. The host launcher check was headless. It exercised the operator and captured an actual display. I did not manually type into a GUI window.
+
+### What should be done in the future
+
+- For a repeat run use the guide's build procedure with the existing prepared source, SDK and depot. The stage tree, linker intermediates, libc build outputs, obsolete binaries and older raw disks have been deleted. Retain `sources/local/normal/desktop.img` as the current 061 launcher input until a verified replacement is available. Preserve GENODE-060’s `desk62.qcow2` and `mem62.img` together.
+
+### Code review instructions
+
+- Start with [the guide](../design-doc/04-reducing-private-memory-in-independent-blink-windows-on-genode.md). Run `python3 -B scripts/30-check.py` and `python3 -B scripts/35-publication.py` from this ticket. Both passed again after the cleanup. `docmgr task check --ticket GENODE-061 --id 7gdk`, `docmgr ticket close --ticket GENODE-061 --status complete` and `docmgr doctor --ticket GENODE-061 --stale-after 30` completed with all checks passing.
+
+### Technical details
+
+- Before cleanup the stage, branch and ignored local directory used 13,938,507,776, 67,104,768 and 14,410,555,392 allocated bytes. After cleanup the local directory used 1,128,488,960 bytes. The difference is 25.41 GiB. Host free space rose from 116 to 141 GiB. Removed the `cleanlean`, `reduced` and `visible` raw image copies, generated renderer binaries and packs, extracted binary copies and eleven generated libc build directories. Kept the manifests, logs, source recipes, review notes, all measurements and the verified raw disk. `sha256sum -c` passed before and after. `qemu-img info --backing-chain` confirmed the independent raw image and the original GENODE-060 chain. Report source SHA-256 at upload was `ed9842f4c554c7b0afd2ca0a5f9b9753efa6cec19f3483428cd0bc1fbca945bc`.

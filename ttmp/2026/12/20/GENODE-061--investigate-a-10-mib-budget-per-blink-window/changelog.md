@@ -75,3 +75,7 @@ Fixed band-edge antialiasing and scheduled animation frames in the experimental 
 ## 2026-12-20
 
 Verified the retained 1,008 KiB stack configuration at 18.92 MiB per edited window on average and 114.07 MiB for six independently edited clients. Recorded 44.15 to 60.31 MiB across 100 checkbox changes at fixed list length. Replayed the first edit on the retained launcher, reconciled the diagnostic sample and updated the Tap measurements and figures.
+
+## 2026-12-20
+
+Published the Blink RAM investigation and reproducible 1,008 KiB stack default with measurements for one and six independent windows and repeated updates.
