@@ -17,6 +17,25 @@ try{
     browser:{address:'https://www.example.com/',back:true,frame:true}}],pending:[],events:[],settings:{layout:[],apps:[],theme:'sage'}}
   await send('windows',{serial:1,windows:[{id:8,app:'fleet/web_a',w:960,h:640}]})
   await send('fleet',reply)
+  // Use the shell's own geometry rather than assuming the default gap or bar size.
+  if(mode){
+    const panel=page.locator('article').filter({has:page.getByLabel('Web address')})
+    const w=await panel.boundingBox()
+    const body=await panel.locator('section').boundingBox()
+    const width=Math.round(w.width-2),height=Math.round(w.y+w.height-body.y-1)
+    const resizes=await page.evaluate(()=>sent.filter(line=>line.startsWith('request |')))
+    assert.ok(resizes.some(line=>line.includes('id: 8 | width: '+width+' | height: '+height)),resizes.join(' / '))
+    console.log('PASS resize Tiles',width,height)
+  }else{
+    const grip=await page.getByRole('button',{name:'Resize Web A'}).boundingBox()
+    const body=await page.locator('article section').boundingBox()
+    await page.mouse.move(grip.x+grip.width/2,grip.y+grip.height/2)
+    await page.mouse.down()
+    await page.mouse.move(body.x+633,body.y+497)
+    await page.mouse.up()
+    assert.match(await page.evaluate(()=>sent.at(-1)),/id: 8 \| width: 633 \| height: 497/)
+    console.log('PASS resize Atlas',633,497)
+  }
   const address=page.getByLabel('Web address')
   await address.click()
   assert.match(await page.evaluate(()=>scene),/focus: 0/)

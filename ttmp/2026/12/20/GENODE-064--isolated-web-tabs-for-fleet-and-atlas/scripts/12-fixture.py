@@ -13,9 +13,12 @@ small{letter-spacing:.17em;color:#667a72}h1{font-size:34px;font-weight:400}
 section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 p{display:flex;justify-content:space-between;background:white;padding:22px;margin:0}
 b{color:#237154}b.bad{color:#b0473c}
+#size{margin-top:24px;display:block;font-variant-numeric:tabular-nums}
+/* Two 320px cards, a 12px gap and both 52px page margins. */
+@media(width < 756px){section{grid-template-columns:1fr}body{margin:24px}p{padding:12px}h1{font-size:24px}}
 </style>
 <small>SCULPT / CONTENT</small>
-<h1 id=heading>Private tab</h1><section id=results></section>
+<h1 id=heading>Private tab</h1><section id=results></section><small id=size></small>
 <script>
 (async()=>{
  const mode=location.pathname.slice(1)
@@ -66,6 +69,13 @@ b{color:#237154}b.bad{color:#b0473c}
  await check('deny','CORS · deny',async()=>{
     try{await (await fetch(other+'deny')).text();return false}catch(e){return e instanceof TypeError}
  })
+ const reportSize=()=>{
+   const columns=getComputedStyle(document.querySelector('#results')).gridTemplateColumns.split(' ').length
+   document.querySelector('#size').textContent=innerWidth+' × '+innerHeight+'  /  '+columns+' COLUMN'+(columns>1?'S':'')
+   fetch('/viewport/'+[mode,innerWidth,innerHeight,columns].join('/'))
+ }
+ addEventListener('resize',reportSize)
+ reportSize()
  await fetch('/result/'+mode,{method:'POST',body:JSON.stringify(fields)})
 })()
 </script>"""
@@ -89,6 +99,9 @@ class Handler(BaseHTTPRequestHandler):
             headers=[('Set-Cookie','server_marker=yes; HttpOnly; SameSite=Lax; Path=/')] if self.path=='/seed' else []
             print('page',self.path,flush=True)
             return self.reply(PAGE.replace('@OTHER@',str(second.server_port)),'text/html',headers)
+        if self.server is first and re.fullmatch(r'/viewport/(seed|read|empty)/[0-9]+/[0-9]+/[12]',self.path):
+            print(self.path,flush=True)
+            return self.reply('done')
         if self.server is first and self.path=='/check':
             return self.reply('present' if 'server_marker=yes' in self.headers.get('Cookie','') else 'absent')
         if self.server is second and self.path in ('/allow','/deny'):

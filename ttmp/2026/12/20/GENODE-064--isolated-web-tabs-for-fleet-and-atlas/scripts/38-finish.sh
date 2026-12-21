@@ -6,6 +6,8 @@ l=$s/../sources/local
 x=repos/gems/experiments
 split=$x/split_browser
 export PATH="$PWD/build/venv/bin:$PWD/build/utils/usr/bin:$PATH"
+# Recheck the three browser objects in case the shell work changed during a long build.
+bash "$s/37-incremental.sh"
 python3 -B "$split/proof.py" --graph
 "$split/link"
 node "$s/04-manager.mjs"

@@ -363,3 +363,61 @@ Published sixteen selected guest captures in [Atlas Shots](https://apps.slop.f.s
 ### Technical details
 
 - Steps 064.3, 064.4 and 064.5 cover two tabs, memory changes and a repeat visit. Each manifest row contains the source filename, assigned ID and SHA-256.
+
+## Step 7: Carry shell geometry through Chromium and test reflow
+
+The gallery made two integration gaps visible. Sketch and a pair of browsers shared a screen with Tasks. Web A occupied less than its column height and Web B was clipped at the bottom. Both showed two address fields. The control executable still paints its own 960 × 640 surface. Its second toolbar belongs to the previous embedder. Only the local header should survive in Fleet.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> also does the resize of the window / responsive not make it through to the renderer? [Image #1]
+>
+> also why the double chrome for the address bar? [Image #1] which one is supposed to be the right one?
+
+**Assistant interpretation** — Explain which toolbar has authority and follow a size change down to the document.
+
+**Inferred user intent** — Make page layout track the visible body of the window while preserving tab state.
+
+**Commit (code)** — `da408f1d29e0f87764c971b9671537215ebabd46` on genode-064-tabs.
+
+### What I did
+
+- Read Tiles fit(), the Atlas grip, atlas.cc, Gui::Connection::window(), the browser’s input pump and HeadlessWebContentsImpl::SetBounds(). Removed the web exclusions, retained the legacy area fallback only for ordinary Fleet workers, and reset remembered sizes when a window ID goes away.
+
+### Why
+
+- The previous guest logged resize requests for Sketch and Tasks alone. Even if the shell had published the request, Window::changed() checked only for close and the Viz consumer expected its startup dimensions.
+
+### What worked
+
+- All three Genode target objects compiled with the generated flags. Both shell bundles passed TypeScript, desktop regressions and Playwright. The Atlas grip requested 633 × 497 and the single Tiles body requested 1910 × 1023. On the host, one live document reported two columns at 960 × 640, one at 633 × 497 and two again at 1910 × 1023.
+
+### What didn't work
+
+- The older comparison binary cannot consume shell navigation or window sizes. Its lower native bar is operational and its upper bar never gets a Report. The first fixture restart command used a session selector where tmux expected a pane. I verified the owner and targeted its particular pane.
+
+### What I learned
+
+- HeadlessBrowserImpl::PlatformSetWebContentsBounds in headless_browser_impl_aura.cc resizes the native view and calls RenderWidgetHostView::SetSize. Reconfiguring the capture dimensions alone would not trigger CSS reflow.
+
+### What was tricky to build
+
+- The Genode entrypoint runs concurrently with Chromium. An atomic area transfers the latest request to the UI pump. The same thread changes the GUI mapping, sets the view area, drops the previous capture generation and sets bounds. Only an active stream restarts. This preserves the document and pending input.
+
+### What warrants a second pair of eyes
+
+- Check odd-sized frames and a resize while the first navigation is pending. Confirm that the lower toolbar disappears in the actual new image. At this checkpoint those guest checks are pending.
+
+### What should be done in the future
+
+- Run `41-viewport.py` after `28-accept.py` and compare DESK request lines, web_browser content frame dimensions, JS innerWidth/innerHeight and computed grid columns. Check that the same process IDs survived and /seed was delivered only once.
+
+### Code review instructions
+
+- Inspect `desktop_shell/ui/{main,tiles/main}.tsx`, the split_browser browser and main.cc patches, `10-controls.mjs` and `12-fixture.py`. `38-finish.sh` rechecks the incremental graph after the preceding full compile so changes during a build cannot silently miss the final link.
+
+### Technical details
+
+- The lab uses the same 4096-per-edge cap as blink_window. The fixture breakpoint of 756 CSS px is two 320 px cards, one 12 px gap and two 52 px margins. See `sources/resize-controls.txt`.
