@@ -1,0 +1,85 @@
+{
+  "url": "https://apps.slop.f.scapegoat.dev/atlas-shots",
+  "results": [
+    {
+      "file": "loaded.png",
+      "id": "064-two-web-pairs-and-tasks-mxwsu6zl",
+      "sha256": "5e4a1dfa0d28393a2e419c2fe10f0bcadc041aece23186b471bda31cf4ac82c6"
+    },
+    {
+      "file": "peer.png",
+      "id": "064-private-tabs-on-the-same-origin-mxwsxfbs",
+      "sha256": "290d928a2fef92e3d42fc2de09be4a847e3d090ee5f06203e3b7db69d972e26c"
+    },
+    {
+      "file": "zoom.png",
+      "id": "064-one-tab-after-closing-its-peer-mxwsxgod",
+      "sha256": "9d27a63a9a340f31f7166c9190eaac500116d767140118a8a4d8b746ac61b611"
+    },
+    {
+      "file": "amazon.png",
+      "id": "064-amazon-home-mxwsxhun",
+      "sha256": "8bc2b4974fe342d0bfb6496f6a52e2fd5f308e257956f28613ccbe873ab173e8"
+    },
+    {
+      "file": "notebooks.png",
+      "id": "064-amazon-search-mxwsxl8m",
+      "sha256": "8b6e7eb237a58ad971bbf495581f59433ed647b259f2cd45a4c60d7bc9e7540e"
+    },
+    {
+      "file": "product.png",
+      "id": "064-amazon-product-detail-mxwsxmoq",
+      "sha256": "513c0295efaa27810f5d85311d63ff00c3efdadbb31bb64d3fadbc7421b481fd"
+    },
+    {
+      "file": "yt.png",
+      "id": "064-youtube-at-the-old-limit-mxwsxodg",
+      "sha256": "305727170bc0b583109ca590f822db713fbf42a2c8c10001a9990e46a6290274"
+    },
+    {
+      "file": "yt-home.png",
+      "id": "064-youtube-with-more-renderer-memory-mxwsxph9",
+      "sha256": "f9fce7ba6c3bc8b7e45159c5e7fe365d4aa48daa906eaa3ea3e6dea7245b9ae6"
+    },
+    {
+      "file": "ytresults.png",
+      "id": "064-youtube-search-for-genode-mxwsxqjo",
+      "sha256": "13ef1c4c79523c78dddf04d4fe2d2680643a2624639b2ed6bf75ff3b981395e0"
+    },
+    {
+      "file": "watch1.png",
+      "id": "064-opening-the-watch-page-mxwsxrpe",
+      "sha256": "2bf384b924e340ed2a20b3e311940a200bc5ca9b48df9b5359cad70627bc7101"
+    },
+    {
+      "file": "watch3.png",
+      "id": "064-talk-still-waiting-mxwsxsqd",
+      "sha256": "7423e6ee484c8ee51c8c78e6b6cdc69bcd8eaa5691dc3c162292970ccdcfbbc4"
+    },
+    {
+      "file": "media.png",
+      "id": "064-local-vp8-playback-mxwsxtpx",
+      "sha256": "68ffebcfcb12443179af80be40a566797f8eb8e551a657064c7a174143ec2e79"
+    },
+    {
+      "file": "second-home.png",
+      "id": "064-repeat-run-amazon-home-mxwsxuwf",
+      "sha256": "6349afc7cd2361065cf30708083ff502349e449c9b9cd854f2297c5fa3265ac3"
+    },
+    {
+      "file": "second-search.png",
+      "id": "064-repeat-run-amazon-results-mxwsxxb0",
+      "sha256": "0b94305913225100cca8e1083ab9d1fbf684e3a730368859d9799f28924e2598"
+    },
+    {
+      "file": "second-yt.png",
+      "id": "064-repeat-run-youtube-home-mxwsxyt7",
+      "sha256": "22adc1deaa9b7b1856ceb4d4a1e6a36f5a76c2be322cc816181e815c502499cc"
+    },
+    {
+      "file": "second-results.png",
+      "id": "064-repeat-run-youtube-results-mxwsxzmy",
+      "sha256": "a91bcac59fef56960a1e1b6bd45ad22ed1e7de799c54e8a8cf3bc25eeae8180c"
+    }
+  ]
+}

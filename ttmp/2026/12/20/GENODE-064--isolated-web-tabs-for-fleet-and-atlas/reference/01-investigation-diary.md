@@ -303,3 +303,63 @@ I navigated from Amazon search directly to YouTube in a fresh web pair. Both You
 ### Technical details
 
 - Before and after the control cleanup, free capacity on the root filesystem was approximately 130 and 133 GiB. The selected files used 2.4 GiB. The verified application extracts in g64/build/retained remain available. The terminal control disk can be reproduced using GENODE-063’s retained disk and the previous browser binaries.
+
+## Step 6: Publish the comparison gallery through its own Slop verb
+
+Published sixteen selected guest captures in [Atlas Shots](https://apps.slop.f.scapegoat.dev/atlas-shots). The gallery already had forty items. The published frames use the GENODE-011 control engine in Fleet. Its native toolbar and an unconnected shell strip are visible in the same image.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> can you publish the screenshots to https://apps.slop.f.scapegoat.dev/atlas-shots ?
+>
+> it's maybe in a past diary or script or overall it's through `slop help --all` and jsverbs
+>
+> what's the command to `slop` ?
+
+**Assistant interpretation** — Publish the tested control set and show the command.
+
+**Inferred user intent** — Use the existing Atlas gallery and preserve the earlier captures.
+
+**Commit (code)** — Ticket script and verified manifest in this commit. The shared client is `repos/gems/experiments/host/publish.mjs`.
+
+### What I did
+
+- Checked `slop mount ls apps.slop.f.scapegoat.dev --server local -o json` and `slop on atlas-shots ls --server local --format json`. Used the existing client on each reviewed PNG.
+
+### Why
+
+- The app defines its own add verb. Reusing it preserves its caption and chunk conventions.
+
+### What worked
+
+- All 16 PNGs reconstructed from stored parts matched the ticket byte for byte. The final list contained the 40 original IDs and 16 new ones.
+
+### What didn't work
+
+- The first upload succeeded but `assert.ok(id)` failed. JSON output for `add` is an array of one row. On retry, the unique chapter and caption matched the first upload and prevented a duplicate. Automatic review also declined a push directly to the default branch, so I recorded the addendum on a local ticket branch.
+
+### What I learned
+
+- The correct direct call for a new PNG is `base64 -w0 shot.png | slop on atlas-shots add "Window resize" --caption "Web A after resizing" --step 064.6 --server local --format json`.
+
+### What was tricky to build
+
+- Images can span several documents. Concatenate the data fields in part number order before decoding base64.
+
+### What warrants a second pair of eyes
+
+- Compare `sources/gallery.json` and `sources/screens/` before sharing a capture. Each caption distinguishes control behavior from later integration.
+
+### What should be done in the future
+
+- Keep separate chapter labels for the rebuilt service and test responsive layout.
+
+### Code review instructions
+
+- From the fork root run `SHOTS_SERVER=local node "$s/40-gallery.mjs"` with `s` set to the absolute ticket scripts directory. The command writes missing entries.
+
+### Technical details
+
+- Steps 064.3, 064.4 and 064.5 cover two tabs, memory changes and a repeat visit. Each manifest row contains the source filename, assigned ID and SHA-256.

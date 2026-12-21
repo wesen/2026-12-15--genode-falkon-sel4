@@ -34,6 +34,8 @@ Read the [intern guide](../design-doc/01-a-browser-service-for-fleet-and-atlas.m
 
 Chromium for Linux does not run directly inside the Genode component ABI. The earlier Content embedder tests a different question from the Linux build. It removes the inter-process transport while retaining a Genode network stack and guest display. `23-compare.py` replaces the executable, its matching packs, the role configuration and required shared-memory plugin on a private disk. It verifies all changed bytes and checks the filesystem. That control has a plugin named `vfs_qtwebengine_shm.lib.so`. The split deployment needs neither that plugin nor Qt.
 
+[Browse the 16 control screenshots in Atlas Shots](https://apps.slop.f.scapegoat.dev/atlas-shots) under steps 064.3 through 064.5. The [readback manifest](../sources/gallery.json) maps filenames to gallery IDs and SHA-256 digests.
+
 **How to read the control screenshots.** The two-process control contains the earlier native toolbar. The shell’s new address field remains at Starting because the old binary has no Report client. The lower toolbar was used in these tests. The 960×640 window reserves 60 rows for that earlier toolbar. In Tiles a narrow column clips the surface. Super+F reveals the full viewport. Super+W switches between Tiles and Atlas.
 
 ## Public site trials on the earlier engines

@@ -1,0 +1,67 @@
+// Run from the fork root with SHOTS_SERVER=local. Add exactly the named guest PNGs.
+// A digest and server-side id are recorded only after reading back all the parts.
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {readFileSync,writeFileSync} from 'node:fs'
+import {pathToFileURL,fileURLToPath} from 'node:url'
+import {resolve} from 'node:path'
+import {createHash} from 'node:crypto'
+const {publish}=await import(pathToFileURL(resolve('repos/gems/experiments/host/publish.mjs')))
+const dir=fileURLToPath(new URL('../sources/',import.meta.url))
+const store='atlas-shots',server='local'
+assert.equal(process.env.SHOTS_SERVER,server)
+const slop=(...args)=>JSON.parse(execFileSync('slop',[...args,'--server',server,'-o','json'],{encoding:'utf8'}))
+const list=()=>slop('on',store,'ls')
+const doc=p=>slop('docs','get',store,p).body
+const url='https://apps.slop.f.scapegoat.dev/atlas-shots'
+assert.ok(slop('mount','ls','apps.slop.f.scapegoat.dev').some(m=>m.url===url&&m.mount.store===store))
+const series=[
+  [3,'loaded','Two web pairs and Tasks','Both independent browser processes loaded genode.org. The control uses the old native toolbar below the new shell strip. Starting indicates that this binary predates status reports.'],
+  [3,'peer','Private tabs on the same origin','A reads the saved test markers. B sees empty private state. Cookie, storage, IndexedDB, boundary and CORS checks passed.'],
+  [3,'zoom','One tab after closing its peer','Web B retained both Genode component IDs after Web A closed. Zoom reveals the fixed 960 × 640 surface.'],
+  [3,'amazon','Amazon home','The browser followed HTTP 202 with 200 and rendered the public homepage, search field and product artwork.'],
+  [3,'notebooks','Amazon search','A keyboard search for notebook populated the filter column, results, ratings and images.'],
+  [3,'product','Amazon product detail','Selecting a search result opened its detail page. No sign-in, cart change or purchase.'],
+  [4,'yt','YouTube at the old limit','The renderer reached its 1 GiB allowance after the shopping sequence. The page was still showing placeholders.'],
+  [4,'yt-home','YouTube with more renderer memory','A new tab on the same 2 GiB total allowance, now split 512 MiB for the browser and 1,536 MiB for rendering. The signed-out page is populated.'],
+  [4,'ytresults','YouTube search for Genode','Search results with thumbnails and a Genode Labs presentation on Sculpt OS.'],
+  [4,'watch1','Opening the watch page','Watch-page navigation and controls loaded. The player was still waiting for the initial stream.'],
+  [4,'watch3','Talk still waiting','After the ad, the talk was still at 0:00. Playback of the talk remains unverified.'],
+  [4,'media','Local VP8 playback','A ten-second 640 × 360 silent WebM reached the end. Chromium reported 240 total frames and 58 dropped under compiler load.'],
+  [5,'second-home','Repeat run · Amazon home','A new web pair starts the mixed browsing sequence with the revised memory split.'],
+  [5,'second-search','Repeat run · Amazon results','The same tab loads search results before switching sites.'],
+  [5,'second-yt','Repeat run · YouTube home','The tab moves directly from Amazon search to a populated YouTube homepage.'],
+  [5,'second-results','Repeat run · YouTube results','Thumbnail search results after Amazon. The renderer reached 1,247,293,440 bytes, above the previous hard limit.']
+]
+const initial=list()
+const results=[]
+for(const [step,file,label,details] of series){
+  const name='064 · '+label
+  const caption='GENODE-064 · Fleet control · '+details
+  const chapter='064.'+step
+  const path=dir+'screens/'+file+'.png'
+  const found=initial.filter(item=>item.step===chapter&&item.caption===caption)
+  assert.ok(found.length<=1)
+  let id=found[0]?.id
+  if(!id){
+    const reply=JSON.parse(await publish(path,{name,caption,step:chapter,store}))
+    assert.equal(reply.length,1)
+    id=reply[0].id
+  }
+  assert.ok(id)
+  const saved=doc('shots/'+id)
+  assert.equal(saved.caption,caption)
+  assert.equal(saved.name,name)
+  assert.equal(saved.step,chapter)
+  const parts=[]
+  for(let n=0;n<saved.parts;n++)parts.push(doc('parts/'+id+'-'+n).data)
+  const bytes=Buffer.from(parts.join(''),'base64')
+  assert.ok(bytes.equals(readFileSync(path)),'readback mismatch '+id)
+  results.push({file:file+'.png',id,sha256:createHash('sha256').update(bytes).digest('hex')})
+  writeFileSync(dir+'gallery.json',JSON.stringify({url,results},null,2)+'\n')
+  console.log('Verified',id,bytes.length)
+}
+const final=new Set(list().map(x=>x.id))
+assert.ok(initial.every(item=>final.has(item.id)))
+assert.ok(results.every(item=>final.has(item.id)))
+console.log('PASS',results.length,'verified shots. Total',final.size)
