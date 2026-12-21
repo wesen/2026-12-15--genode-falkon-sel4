@@ -249,7 +249,7 @@ From a prepared checkout, the existing graph preparation starts with these comma
 ```bash
 x=repos/gems/experiments
 build/venv/bin/python3 "$x/blink/configure.py" --browser
-build/venv/bin/python3 "$x/split_browser/generate.py"
+build/venv/bin/python3 "$x/split_browser/generate.py" --sparse-pool
 python3 -B "$x/split_browser/proof.py" --graph
 ```
 

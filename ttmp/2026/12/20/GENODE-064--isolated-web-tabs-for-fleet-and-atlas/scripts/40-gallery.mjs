@@ -31,13 +31,17 @@ const series=[
   [5,'second-home','Repeat run · Amazon home','A new web pair starts the mixed browsing sequence with the revised memory split.'],
   [5,'second-search','Repeat run · Amazon results','The same tab loads search results before switching sites.'],
   [5,'second-yt','Repeat run · YouTube home','The tab moves directly from Amazon search to a populated YouTube homepage.'],
-  [5,'second-results','Repeat run · YouTube results','Thumbnail search results after Amazon. The renderer reached 1,247,293,440 bytes, above the previous hard limit.']
+  [5,'second-results','Repeat run · YouTube results','Thumbnail search results after Amazon. The renderer reached 1,247,293,440 bytes, above the previous hard limit.'],
+  [6,"profiles","Atlas · one address bar per tab","The source-built browser on base-hw. Web A reads its own markers and Web B sees empty private state on the same origin. Both addresses are reported to the trusted Atlas header. The lower toolbar is gone."],
+  [6,"tasks","Tasks next to Web B","After restarting and retiring Web A, Web B still reads its original private data. The Tasks application runs in a separate Fleet worker and view."],
+  [6,"wide","Two-column layout at 952 pixels","The document reads 952 × 1023 CSS pixels in the tile next to Sketch. Two cards fit on each row."],
+  [6,"resize-check","First resize test · surface error","Diagnostic capture before the frame fix. The page in A already reported 632 × 1023 and one column, but its display stopped at a surface error. B opened at 633 × 1023."]
 ]
 const initial=list()
 const results=[]
 for(const [step,file,label,details] of series){
   const name='064 · '+label
-  const caption='GENODE-064 · Fleet control · '+details
+  const caption='GENODE-064 · '+(step<6?'Fleet control':'Fleet build')+' · '+details
   const chapter='064.'+step
   const path=dir+'screens/'+file+'.png'
   const found=initial.filter(item=>item.step===chapter&&item.caption===caption)
@@ -58,10 +62,10 @@ for(const [step,file,label,details] of series){
   const bytes=Buffer.from(parts.join(''),'base64')
   assert.ok(bytes.equals(readFileSync(path)),'readback mismatch '+id)
   results.push({file:file+'.png',id,sha256:createHash('sha256').update(bytes).digest('hex')})
-  writeFileSync(dir+'gallery.json',JSON.stringify({url,results},null,2)+'\n')
   console.log('Verified',id,bytes.length)
 }
 const final=new Set(list().map(x=>x.id))
 assert.ok(initial.every(item=>final.has(item.id)))
 assert.ok(results.every(item=>final.has(item.id)))
+writeFileSync(dir+'gallery.json',JSON.stringify({url,results},null,2)+'\n')
 console.log('PASS',results.length,'verified shots. Total',final.size)

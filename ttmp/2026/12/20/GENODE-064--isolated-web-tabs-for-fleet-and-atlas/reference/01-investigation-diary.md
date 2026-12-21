@@ -421,3 +421,57 @@ The gallery made two integration gaps visible. Sketch and a pair of browsers sha
 ### Technical details
 
 - The lab uses the same 4096-per-edge cap as blink_window. The fixture breakpoint of 756 CSS px is two 320 px cards, one 12 px gap and two 52 px margins. See `sources/resize-controls.txt`.
+
+## Step 8: Link the Fleet allocator and observe two independent browser pairs
+
+The fresh GN build completed. It selected a Qt-free split executable, its direct entry object and 12,920 thin-archive members before enabling the allocator. The first link exposed two dependency mismatches. Once resolved, the desktop booted and served two independent private tabs under a single set of Atlas controls. Its first live resize also exposed an incorrect assumption in the frame consumer.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-identify-the-browser-and-define-the-trials).
+
+**Assistant interpretation** — Integrate the isolated Chromium browsing path with the current Fleet desktop and exercise live sites in the guest.
+
+**Inferred user intent** — Browse public websites with trusted desktop controls and distinguish real process separation, profile behavior and site support.
+
+**Commit (code)** — `4dd45981002e5a0a982b351c25aa4ddb450cc095` and the browser integration in `da408f1`.
+
+### What I did
+
+- Reused the ABI-only repository pattern in `mojo_renderer/check`. Selected `--sparse-pool` for the Fleet Chromium tree and compiled pool.cc with BLINK_WINDOW_POOL so the Gin provider has a Genode environment. Updated the guide’s GN command for this source selection.
+
+### Why
+
+- Genode’s final link consumes compiled objects. Importing whole API build rules pulled in optional ports. The Fleet Gin and PA implementations both call the project pool. The provisional graph had omitted it.
+
+### What worked
+
+- The private program was 212,376,040 bytes. The image audit checked 30 ELF files and found no Qt. A started at component IDs 1 and 2, B at 3 and 4. Restart changed only A, to 5 and 6. Stopping both left Tasks running. Both profiles passed HTTP-only and JS cookies, local and session storage, IndexedDB, CORS allow and deny, and absence of a desktop binding. Published and read back four more images in 064.6.
+
+### What didn't work
+
+- First `Ports not prepared or outdated: expat libc stdcxx`, then unresolved `genode_pa_*`, `Genode_code::*` and `_M_pbump`. I repaired a quoting mistake in the generated link script before rerunning. The first viewport test timed out on Web A. A had requested 632 × 1023 and its JavaScript reported one column but the browser latched `Surface error`. B delivered the expected 633 × 1023 frame.
+
+### What I learned
+
+- `genode-x86-g++ -dM` gives `long long int` for the signed 64-bit type. The runtime DSO exports the streamoff overload with mangling ending in x. The API list names the overload ending in l. The private stub checks the real DSO and changes this one entry. The shared library and original API file remain unchanged.
+
+### What was tricky to build
+
+- Generating the GN archive takes time even with one changed source. `42-sparse.sh` restored the distributed build rules after GN regeneration and `38-finish.sh` rechecked the source graph before linking. The regular Sculpt packer also creates its dated image under the shared genodelabs depot.
+
+### What warrants a second pair of eyes
+
+- The new browser must discard transient content rectangles without accessing memory through incompatible strides. Decoding the layout change and displaying it are separate tests.
+
+### What should be done in the future
+
+- Repeat the identical viewport sequence, including the one-column pair, zoom and restore. Retain only the tested final desktop image once the check passes.
+
+### Code review instructions
+
+- Inspect `scripts/42-sparse.sh`, `split_browser/link`, `split_browser/gn/native.gn`, and `sources/first-source.txt`. Check `sources/screens/profiles.png` for the single header and `resize-check.png` for the first reflow failure.
+
+### Technical details
+
+- The browser and renderer each initialize a private pool. The archive is thin, so its objects must survive through linking. `nm -D --defined-only` checked the installed stdcxx. The V8 and Chromium toolchain trees are independent of the runtime library.

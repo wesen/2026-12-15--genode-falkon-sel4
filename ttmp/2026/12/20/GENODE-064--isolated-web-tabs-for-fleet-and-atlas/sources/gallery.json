@@ -80,6 +80,26 @@
       "file": "second-results.png",
       "id": "064-repeat-run-youtube-results-mxwsxzmy",
       "sha256": "a91bcac59fef56960a1e1b6bd45ad22ed1e7de799c54e8a8cf3bc25eeae8180c"
+    },
+    {
+      "file": "profiles.png",
+      "id": "064-atlas-one-address-bar-per-tab-mxwu8uz9",
+      "sha256": "278c5b8ba80810f26830cbc22842cace05290fd541204147b038840747180f56"
+    },
+    {
+      "file": "tasks.png",
+      "id": "064-tasks-next-to-web-b-mxwu8vjk",
+      "sha256": "2cc80d607502c17277a02f8425c054b306bbacd0a3741392d0f9c988e456eb2c"
+    },
+    {
+      "file": "wide.png",
+      "id": "064-two-column-layout-at-952-pixels-mxwu8w5a",
+      "sha256": "8e655361e7ac3774553e079891f3ab99bcd695b97f1dee2bd8eece3fb6e76099"
+    },
+    {
+      "file": "resize-check.png",
+      "id": "064-first-resize-test-surface-error-mxwu8wi1",
+      "sha256": "8743b6bc9224d59cb55c88bc2676e7ef47be0a931698ecb79077b95b128cc5a2"
     }
   ]
 }
