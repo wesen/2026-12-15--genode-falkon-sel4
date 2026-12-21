@@ -133,3 +133,59 @@ I also split the build workload across the local machine and uu. This graph has 
 ### Technical details
 
 - The worktree uses the prepared checkout's immutable package inputs. The private GN overlay and all generated objects live under `build/`. The optional distributed harness stays in this ticket. The fork builds with ordinary Ninja.
+
+## Step 3: Stage the new Fleet packages and replay the reference guest
+
+I separated the installation of service assets from the build of the standalone V8 service. This let the fork assemble a new desktop while using the existing service binary. I compiled the native window manager from this branch and built the UI and worker libraries from separate private copies of the same depot archive. No code in the fork imports a research script.
+
+The first test of the workload ran against the previous retained disk. I could therefore check the pixel comparison independently of the new link. The image did not change. The memory sample did.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-start-a-clean-desktop-build).
+
+**Assistant interpretation** — Integrate GENODE-061 into the standard Genode desktop build and verify the resulting system. Record the source, inputs and test outcomes in both repositories.
+
+**Inferred user intent** — A maintainable desktop that can be rebuilt from the Genode fork with fresh application code and without replaying a research ticket.
+
+**Commit (code)** — `wesen/genode-sculpt` a946ff730d38463562d72d54c847cb728d33ec36
+
+### What I did
+
+- Added `tool/stage-fleet`, split `js_services/stage` out of the build, and taught the graph to select `ui_libc.lib.so` for views. The package includes the two versions of the Studio document for their respective consumers. Recorded the exact inputs and probe in scripts 04–07.
+
+### Why
+
+- Copying the whole lab depot would pull in other experiments and stale build directories. `04-bootstrap.sh` imports only the required service inputs, boot material, UART source and the example Sketch binary used in dependency checks. The engine build remains in its own output tree.
+
+### What worked
+
+- Both staging modes passed `05-packages.sh`. The static manager graph routed the two child types to distinct libraries. Only the UI library exports `Genode::Ui_heap` methods. The reference run’s edit and expansion had zero RGB differences from the corresponding archived frames.
+
+### What didn't work
+
+- `cp` reported a missing `sketch/local.hash` so the bootstrap now checks for this optional side file and hashes every imported binary directly. `tool/depot/dependencies lab/pkg/x86_64/notes/local` initially reported missing `lab/src/blink_window/local`. The bootstrap now provides its source. `stage.py` caught an extra opening brace at line 67 in an early version. Editing the libc shell script while a test was executing it also left the old reader with an unmatched quote. I verified the finished script with `bash -n` and restarted staging after the builds exited.
+
+### What I learned
+
+- The old disk’s first edit charged 20,987,904 bytes and 172 caps in this execution. Its earlier saved executions reported 19.027 and 18.820 MiB. The expansion and restore both charged 20,262,912 bytes this time. The same image can render identical pixels with a different RAM charge.
+
+### What was tricky to build
+
+- The libc cache used the output of `sha256sum` including the path. The relative and absolute script paths created two build directories with identical inputs. I changed the key to use only content hashes, then compared both products using both spellings.
+
+### What warrants a second pair of eyes
+
+- Review the UI specialization in `ui_heap.py`. It relies on the existing non-forking service contract and on whole, read-only font files with exactly the checked immutable VFS subtree. The shell and manager keep their existing library routes.
+
+### What should be done in the future
+
+- Pack and verify a fresh base-hw disk after the engine link passes. The packaging preflight uses the earlier window binary only as a file input, and must never be used for the new desktop measurements.
+
+### Code review instructions
+
+- Read `git show a946ff7`. Compare the stages with `bash scripts/05-packages.sh` and `bash scripts/05-packages.sh documents` from the checkout using the ticket’s absolute script paths. `sources/reference.json` contains the guest reports and image hashes.
+
+### Technical details
+
+- The reference uses two virtual CPUs, a 12,288 MiB demand-backed guest and a temporary qcow2 overlay. A smoke run takes four samples. A growth run adds two list lengths and three update checkpoints. Measurements use the same 12-second settling interval as GENODE-061.
