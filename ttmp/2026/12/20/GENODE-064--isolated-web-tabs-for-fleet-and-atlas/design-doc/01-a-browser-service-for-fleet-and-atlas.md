@@ -7,12 +7,20 @@ Topics:
 DocType: design-doc
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://genode/repos/gems/experiments/split_browser/generate.py
+      Note: Native GN source overlay
+    - Path: repo://genode/repos/gems/experiments/web_browser/gn/browser.cc
+      Note: Content observer
+    - Path: repo://genode/repos/gems/experiments/workspace/studio/fleet/policy.js
+      Note: Fleet admission and routes
+    - Path: repo://ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/01-engine.sh
+      Note: Compiler verification and source build
 ExternalSources: []
-Summary: "Architecture, implementation sequence and guest acceptance trials for isolated browser tabs."
+Summary: Architecture, implementation sequence and guest acceptance trials for isolated browser tabs.
 LastUpdated: 2026-12-20T22:37:56.045692061-05:00
-WhatFor: "Teach the Fleet and Chromium integration"
-WhenToUse: "Read before changing tab lifecycle, network access, policy or web storage."
+WhatFor: Teach the Fleet and Chromium integration
+WhenToUse: Read before changing tab lifecycle, network access, policy or web storage.
 ---
 
 # A browser service for Fleet and Atlas

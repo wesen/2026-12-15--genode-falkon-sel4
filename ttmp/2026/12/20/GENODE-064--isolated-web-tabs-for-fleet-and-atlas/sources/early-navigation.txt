@@ -1,0 +1,12 @@
+[init -> runtime -> browser -> content_renderer] Content native endpoint pid=2
+[init -> runtime -> browser -> content_browser] Content native endpoint pid=1
+[init -> runtime -> browser -> content_browser] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> browser -> content_browser] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> browser -> content_browser] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> browser -> content_browser] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> browser -> content_browser] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> browser -> content_browser] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> browser -> content_browser] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> browser -> content_browser] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> browser -> content_browser] Web split browser pid=1 renderer pid=2 status=403
+[init -> runtime -> browser -> content_browser] web_browser navigation origin=https://www.nytimes.com committed=1 net=0
