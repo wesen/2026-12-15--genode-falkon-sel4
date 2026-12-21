@@ -1,7 +1,7 @@
 ---
 Title: Integrate the low memory Blink desktop
 Ticket: GENODE-063
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: index
@@ -15,10 +15,10 @@ RelatedFiles:
     - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/20-publication.py
       Note: Validate and render the report
 ExternalSources: []
-Summary: "Integrate the measured Blink and standalone V8 build in the Genode fork and verify the resulting Fleet image."
-LastUpdated: 2026-12-20T20:08:22.600825029-05:00
-WhatFor: "Find the release commands, source revision, article and measurements."
-WhenToUse: "When reproducing the Fleet build or checking a memory regression."
+Summary: Integrate the measured Blink and standalone V8 build in the Genode fork and verify the resulting Fleet image.
+LastUpdated: 2026-12-20T21:43:14.001706434-05:00
+WhatFor: Find the release commands, source revision, article and measurements.
+WhenToUse: When reproducing the Fleet build or checking a memory regression.
 ---
 
 # Integrate the low memory Blink desktop
@@ -29,6 +29,7 @@ Move the GENODE-061 memory reductions into the Genode fork. The supported target
 
 - [Investigation diary](reference/01-investigation-diary.md)
 - [Build and evaluation report](design-doc/01-building-the-low-memory-blink-desktop-in-genode.md)
+- [Published Obsidian article with screenshots](https://github.com/go-go-golems/go-go-parc/blob/bc579cbc8d5508ec2b17b1f718e08c8929990c16/Research/2026/12/20/ARTICLE%20-%20GENODE-063%20-%20Building%20a%20low-memory%20Blink%20desktop%20on%20Genode.md)
 
 ## Current build
 

@@ -475,3 +475,57 @@ The Tasks window grew by 15.520 MiB and 123 used capabilities while toggling a s
 ### Technical details
 
 - Cleanup via `scripts/24-clean.sh` removed 9.38 GiB of allocated files by du. Free space rose from 131 to 141 GiB. The pre-label image and its boot tree matched the copied outputs byte for byte. I removed the isolated g63 worktree, those copies, four superseded disks, temporary worker and test profile. `sources/local/desktop.img` remains a 227 MiB allocated standalone raw image. It needs no backing file. The post-cleanup launcher check and evidence replay passed. Engine objects, application document builds and link maps need rebuilding for new images.
+
+## Step 9: Publish the report and verify the source pins
+
+The [vault article](https://github.com/go-go-golems/go-go-parc/blob/bc579cbc8d5508ec2b17b1f718e08c8929990c16/Research/2026/12/20/ARTICLE%20-%20GENODE-063%20-%20Building%20a%20low-memory%20Blink%20desktop%20on%20Genode.md) and its five embedded screenshots are on go-go-parc main. The article follows one Tasks operation through the source, the loader, the graphics path and the guest reports. It also records the failed worker and ROM experiments so that the successful boot is interpretable.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-start-a-clean-desktop-build).
+
+**Assistant interpretation** — Integrate GENODE-061 into the standard Genode desktop build and verify the resulting system. Record the source, inputs and test outcomes in both repositories.
+
+**Inferred user intent** — A maintainable desktop that can be rebuilt from the Genode fork with fresh application code and without replaying a research ticket.
+
+**Commit (code)** — `wesen/2026-12-15--genode-falkon-sel4` `23e0ee4`, `go-go-golems/go-go-parc` `bc579cb`
+
+### What I did
+
+- Ran `python3 -B "$s/20-publication.py" --vault "$vault" --commit 23e0ee48ab536739891e7f6baf793555328d712a` from the merged Genode root. Checked the frontmatter, committed exactly six files and pushed vault main.
+
+### Why
+
+- Keep the report and its inputs synchronized. Pinned links allow readers to check the source and measurements even after the branches move.
+
+### What worked
+
+- The verification covered 50 distinct source paths, 39 local references and five embedded PNGs. The vault remote returned `bc579cbc8d5508ec2b17b1f718e08c8929990c16` for main.
+
+### What didn't work
+
+- The broader goal of a constant ten MiB per independent view remains open. The report does not claim that boot-time accounting establishes working-set size or that the final screen proves the absence of retained memory.
+
+### What I learned
+
+- Comparing child charges, program manifests, serial observations and decoded pixels identifies different changes. A screen capture alone failed to reveal the older worker.
+
+### What was tricky to build
+
+- The vault and research checkouts have different relative paths. The publishing script resolves every local reference in the committed research tree and copies images beside the article.
+
+### What warrants a second pair of eyes
+
+- Verify the boundaries of the 13-child total. The native Sketch window is outside Fleet and the indexer lacks a visible window.
+
+### What should be done in the future
+
+- Use the retained disk for comparison before changing the allocation policy again. Keep subsequent captures under a fresh run name.
+
+### Code review instructions
+
+- Start at the report's sections 10 and 11 for the controls and measurements. Section 12 and the ticket index have build and launch instructions.
+
+### Technical details
+
+- The measured source pin is `f74d0f7c9ca8861931f4d5f382216148bb1d1750`. The repository excludes build objects and bootable disks. The local raw disk is the launch target.
