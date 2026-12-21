@@ -7,9 +7,15 @@ Topics:
 DocType: reference
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/04-bootstrap.sh
+      Note: Bootstrap of the isolated working depot
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/07-evidence.py
+      Note: RGB comparison and per-child RAM records
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/09-profiles.sh
+      Note: Clean and mixed GN profiles
 ExternalSources: []
-Summary: "Integration decisions, failed attempts, boot evidence, checks and publication."
+Summary: Integration decisions, failed attempts, boot evidence, checks and publication.
 LastUpdated: 2026-12-20T20:08:34.201264562-05:00
 WhatFor: ""
 WhenToUse: ""
@@ -189,3 +195,59 @@ The first test of the workload ran against the previous retained disk. I could t
 ### Technical details
 
 - The reference uses two virtual CPUs, a 12,288 MiB demand-backed guest and a temporary qcow2 overlay. A smoke run takes four samples. A growth run adds two list lengths and three update checkpoints. Measurements use the same 12-second settling interval as GENODE-061.
+
+## Step 4: Check package freshness, profile selection and UI behavior
+
+A rehearsal of the whole image build caught a gap in the existing disk audit. The old executable listed nss3.lib.so, while the new package had dropped NSS. The audit permitted that library name for a Blink executable, so it accepted this deliberate mix. I made the new Fleet stage check the renderer first, tightened the disk check and repeated the failure against the very same preview disk.
+
+There was also an avoidable dependency on copied programs from an older worktree. The fork now builds its serial provider, the SQLite records service and the native window manager from source. I moved the entire preflight depot out of the way and populated a new lab directory with only the unchanged standalone service, its ICU data and source/API links.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-start-a-clean-desktop-build).
+
+**Assistant interpretation** — Integrate GENODE-061 into the standard Genode desktop build and verify the resulting system. Record the source, inputs and test outcomes in both repositories.
+
+**Inferred user intent** — A maintainable desktop that can be rebuilt from the Genode fork with fresh application code and without replaying a research ticket.
+
+**Commit (code)** — `wesen/genode-sculpt` 7616f2d4ccaa2b4a39000aa5bb06b7da9e51610c, pushed on `genode-063-desktop`
+
+### What I did
+
+- Added `fleet/build-serial` using the existing `pc_uart` sources and the UART1 policy from GENODE-028. The service build now accepts the Fleet composition and stages the existing JS engine. Added a short build guide next to the Fleet code.
+
+### Why
+
+- Tests of a clean stage must cover the host toolchain, the active GN policy, the program actually selected by the depot, and the package after it has been copied to a disk.
+
+### What worked
+
+- Fresh desktop, stock, browser and desktop again produced the expected profile selections. The final two source hashes agreed with the initially generated desktop. The controlled script edit added 31 bytes. Only `studio.js` and `notes.config` changed in Fleet. Replacing the final byte stream with a zero-padded one produced `invalid one-byte Studio bundle`. Restaging restored all initial hashes.
+
+### What didn't work
+
+- `tool/check-sculpt-image` initially passed the preview image. After the change the exact diagnostic starts with `Unexpected blink_window dependencies` and includes `nss3.lib.so`. Running `node test.mjs` on the Fleet menu expected `/focus: 9/` and received `focus: 0`. That fixture needs the standalone Desktop build with Sketch. Fleet uses a manager-supplied catalog. A separate `browserType.launch: Target page, context or browser has been closed` reproduced with the long temporary profile path. Switching only the temporary path in the launch probe worked.
+
+### What I learned
+
+- The reference guest served the first Tasks mutation, started six actual UI clients and seven workers and kept the task across two changes of shell. The last window is the separate Desktop Notes document. Four checkpoints let us compare the forthcoming image under the same workloads.
+
+### What was tricky to build
+
+- Both UI variants build into the shell output directory. Run standalone tests before the final Fleet stage. `10-ui.sh` now uses its own short temporary home and profile tree. Both TypeScript checks, the legacy workspace and desktop tests, and all 37 Fleet host tests passed.
+
+### What warrants a second pair of eyes
+
+- The mixed workload deliberately avoids credentials and models. Its worker test checks the visible task count and client roster. It cannot establish anything about external provider connectivity or durability across reboot.
+
+### What should be done in the future
+
+- Check the real linker output and both production package modes. Repeat the guest tests on an image produced without any of the preflight application files.
+
+### Code review instructions
+
+- Read the fork's `tool/stage-fleet` and the exact loader assumptions in `blink/verify-layout.py`. The ticket's `08-edit.py` measures the effects of a changed UI. `09-profiles.sh` runs the configure matrix separately from the active Ninja writer. `11-desktop.py` uses the real catalog and shell.
+
+### Technical details
+
+- `12-fresh.sh` operates only in the integration worktree. The unchanged worker has SHA-256 `e92051a6ad98a6b427fb7548149b4e3180af399d3fa354fcba95caf210191ee7`. The packaged worker ICU input has SHA-256 `7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9`. The final link and production pack sequence is `13-link.sh`.

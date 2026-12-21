@@ -1,0 +1,34 @@
+Clean overlay and round trip
+Done. Made 19230 targets from 3116 files in 10291ms
+desktop
+Done. Made 19230 targets from 3116 files in 8255ms
+stock
+Done. Made 19231 targets from 3117 files in 7546ms
+stock
+Done. Made 19230 targets from 3116 files in 10331ms
+desktop
+base/allocator/partition_allocator/src/partition_alloc/page_allocator_internals_posix.h: OK
+gin/isolate_holder.cc: OK
+base/allocator/partition_allocator/src/partition_alloc/page_allocator_internals_posix.h: OK
+gin/isolate_holder.cc: OK
+PASS
+23c5cd0ac1a8e9ffa064461712a6b0fa0ff3db216a138413f199ce484cadcd6c  base/allocator/partition_allocator/src/partition_alloc/page_allocator_internals_posix.h
+5e6395b3798d21750506d7b9e46718ed2579f68ecf60153744a204e700892685  gin/isolate_holder.cc
+Isolated edit
+original 341251
+edited 341282 changed ['notes.config', 'studio.js']
+zero-padded source rejected
+all Fleet files restored
+PASS
+Stale binary after tightening audit
+Unexpected blink_window dependencies: ['expat.lib.so', 'ld.lib.so', 'libc.lib.so', 'libm.lib.so', 'nss3.lib.so', 'stdcxx.lib.so']
+Browser fixtures
+PASS 138.0.7204.168 Eight store operations, four expressions, checked drafts, search, restart state, deletion and address policy
+PASS offer policy, Report limits, independent drafts, explicit save, cancellation, acknowledgment and replacement at 800×992 and 1024×768
+PASS inspector navigation, deduplication, paging, filtering, live counters and focus restoration
+PASS measured geometry, search, drag, minimize, restore, resize, removal, new identity
+PASS concurrent fleet windows, minimize, replacement, arbitrary ID, stop { x: 148, y: 173, width: 800, height: 768 } { x: 972, y: 173, width: 800, height: 768 }
+ℹ tests 37
+ℹ pass 37
+ℹ fail 0
+ℹ skipped 0
