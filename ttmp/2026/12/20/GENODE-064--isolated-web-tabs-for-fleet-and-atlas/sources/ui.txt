@@ -1,0 +1,10 @@
+Folio document 282151 bytes
+PASS inspector navigation, deduplication, paging, filtering, live counters and focus restoration
+PASS measured geometry, search, drag, minimize, restore, resize, removal, new identity
+PASS concurrent fleet windows, minimize, replacement, arbitrary ID, stop { x: 148, y: 173, width: 800, height: 768 } { x: 972, y: 173, width: 800, height: 768 }
+Folio document 286452 bytes
+Folio document 274172 bytes
+Desktop document 564868 bytes
+PASS atlas focus, draft survives refresh, URL, back, close
+PASS tiles/ focus, draft survives refresh, URL, back, close
+PASS

@@ -1,0 +1,9 @@
+Host control 159.0.8154.58
+main nytimes https://www.nytimes.com 403
+nytimes {"text":0,"search":false,"links":0,"images":0,"watchLinks":0}
+main amazon https://www.amazon.com 202
+main amazon https://www.amazon.com 200
+amazon {"text":4897,"search":false,"links":129,"images":37,"watchLinks":0}
+main youtube https://www.youtube.com 200
+youtube {"text":151,"search":true,"links":8,"images":0,"watchLinks":0}
+PASS

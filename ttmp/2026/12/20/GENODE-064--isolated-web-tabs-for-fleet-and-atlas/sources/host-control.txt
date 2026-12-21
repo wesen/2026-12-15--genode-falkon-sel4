@@ -1,0 +1,9 @@
+Host control 138.0.7204.168
+main amazon https://www.amazon.com 200
+main amazon https://www.amazon.com 200
+amazon {"title":"Amazon.com. Spend less. Smile more.","text":5454,"search":false,"links":134,"images":37,"watchLinks":0}
+main youtube https://www.youtube.com 200
+youtube {"title":"YouTube","text":133,"search":false,"links":8,"images":0,"watchLinks":0}
+main nytimes https://www.nytimes.com 403
+nytimes {"title":"nytimes.com","text":0,"search":false,"links":0,"images":0,"watchLinks":0}
+PASS

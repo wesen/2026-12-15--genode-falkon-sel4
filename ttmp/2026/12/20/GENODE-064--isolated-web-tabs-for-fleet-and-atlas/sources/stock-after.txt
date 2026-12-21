@@ -1,0 +1,4 @@
+Host control 159.0.8154.58
+main nytimes https://www.nytimes.com 403
+nytimes {"text":0,"search":false,"links":0,"images":0,"watchLinks":0,"errors":0,"failed":0,"documents":2,"scripts":1}
+PASS

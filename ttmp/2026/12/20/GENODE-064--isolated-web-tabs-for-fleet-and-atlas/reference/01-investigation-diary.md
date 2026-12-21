@@ -133,3 +133,59 @@ I added Web A and Web B as built-in slots. Each generation owns a browser and a 
 ### Technical details
 
 - 01–03 drive build, verification and guest. 05 regenerates patches from edited files in build/controls. 06 handles only the initial script-root migration. 08 records control timing. Five local preprocessor slots limit host CPU use. The 24 and 35 second waits describe the samples and do not establish performance limits.
+
+## Step 3: Exercise the two processes per tab on the current Fleet disk
+
+The manager and trusted HTML were ready before the new engine. I put the earlier GENODE-011 split executable in a separate Fleet image with its original matching packs. This is a control. It retains its own native toolbar and cannot send the new browser status report. The extra address field in the pictures belongs to the new shell and will say Starting for this old binary. I used the native input path to test the deployment independently of the new browser interface.
+
+A control run captured two browser components, two renderer components and Tasks. I used Web A to seed synthetic state, navigated again and read the state, and verified Web B remained empty on the same origin. I retired A, verified that B kept init IDs 5 and 6, searched Amazon for notebook and followed a product link. No account was used.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-identify-the-browser-and-define-the-trials).
+
+**Assistant interpretation** — Integrate the isolated Chromium browsing path with the current Fleet desktop and exercise live sites in the guest.
+
+**Inferred user intent** — Browse public websites with trusted desktop controls and distinguish real process separation, profile behavior and site support.
+
+**Commit (code)** — `1ed2aac`, `4c1bdb6`, `fe59b18` on wesen/genode-sculpt
+
+### What I did
+
+- Implemented both HTML control strips, reserved browser labels, checked real ROM content and linked the new product into Fleet’s packaging path. Reused each browser’s standard font and NSS routes. Used the existing public split binary as the first input to the image audit.
+
+### Why
+
+- The inbound HTTP service occupies the http network domain, which leases only a single address and has no general outbound rule. Sending both browsers through it would give misleading network failures. The named outbound route now uses the network component’s default domain.
+
+### What worked
+
+- Both web applications obtained leases and rendered genode.org. All eight checks passed on seed, read and empty. Verified CORS server requests for both allowed and denied responses, HTTP-only cookie round trip and invisibility to scripts, JS cookie, local and session storage, IndexedDB and absence of window.genode. TypeScript, desktop regressions and both Playwright control tests passed.
+
+### What didn't work
+
+- Packaging first complained about missing source archives and used_apis. I restored the matching metadata. Readback caught an index.html mismatch during an overlapping UI rebuild. I waited for both layouts and repacked. The first boot then showed `fleet: configured caps exceed available caps, proceed with 34715` and `illegal READ at address 0x0` in runtime. The corrected image passed the audit and booted.
+
+### What I learned
+
+- The parent supplies 50,000 capabilities across the desktop. The old 5,000 per browser role did not fit together with a 22,528 capability Fleet and the 7,952 shell. The control measured up to 1,150 per role. I reused Fleet’s 2,048 view allowance for each, giving Fleet 30,720 and the shell 2,048. These are policy ceilings.
+
+### What was tricky to build
+
+- Tiles allocates space independently of fixed 960×640 browser surfaces. Super+F shows an unobscured viewport. The first impatient click opened language preferences. I entered a search in that page’s search bar. The results and actual product detail are in the screenshots. I did not change any preferences.
+
+### What warrants a second pair of eyes
+
+- Check the label-specific Nic route before the general one. Verify that web content never sees a Fleet Report or the local V8 bindings. Treat the Playwright controller tests separately from the guest’s original native navigation.
+
+### What should be done in the future
+
+- Investigate the renderer memory limit hit on a YouTube navigation following the shopping sequence. Test the clean graph when complete and compare private tab replacement.
+
+### Code review instructions
+
+- Compare `sources/guest-control.txt` with `scripts/16-early-smoke.sh` through `19-early-site.sh`. Follow the two role labels, epoch and child IDs. Review the three browser screenshots for loaded state. The control executable SHA starts ea0ef0b5.
+
+### Technical details
+
+- The fixture uses QEMU’s host alias over two loopback ports. It keeps only booleans and deliberately fixed marker values. The initial clean GN probes compiled entry.o and window.o but browser.o still needed a generated Mojo header. The real graph remained in progress.

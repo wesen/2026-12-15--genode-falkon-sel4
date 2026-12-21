@@ -1,0 +1,110 @@
+Control binary
+ea0ef0b56491da988559f5376d7330cce6d4b6d6759071e3e50d675178182b5a  build/early/x86_64/app/web_browser/web_browser
+blink_window NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+js_service NEEDED ld.lib.so libc.lib.so libm.lib.so stdcxx.lib.so
+web_browser NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+Checked 30 ELF files and all depot paths for Qt
+db45059ffd6849a282e291a187d98b35a530641806d2bdf5646b550cd98efb25  early.img
+Exhausted budget
+[init -> runtime] Warning: fleet: configured caps exceed available caps, proceed with 34715
+[init -> runtime] Warning: recall_fs: configured caps exceed available caps, proceed with 0
+Error: illegal READ at address 0x0 by pager_object: pd='init -> runtime' thread='ep' ip=0x736e0
+Revised budget
+[init -> runtime -> manager] Fleet ready packages=0
+[init -> runtime -> shell] DESK JS Tiles ready
+[init -> runtime -> manager] Web web_a start epoch=1
+[init -> runtime -> manager] Web web_b start epoch=2
+[init -> runtime -> shell] DESK mounted pad id=1
+[init -> runtime -> fleet -> web_a_ui] Using DHCP for interface configuration.
+[init -> runtime -> fleet -> web_b_ui] Using DHCP for interface configuration.
+[init -> runtime -> fleet -> web_a_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_b_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_a_ui] Content native endpoint pid=1
+[init -> runtime -> fleet -> web_b_ui] Content native endpoint pid=1
+[init -> runtime -> shell] DESK mounted fleet/web_a id=3
+[init -> runtime -> shell] DESK mounted fleet/web_b id=4
+[init -> runtime -> fleet -> web_a_render] Genode ChildThreadImpl accepted Content invitation pipes=3
+[init -> runtime -> shell] DESK mounted fleet/tasks id=2
+[init -> runtime -> fleet -> web_b_render] Genode ChildThreadImpl accepted Content invitation pipes=3
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=1
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=1
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=2
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=http://10.0.2.2:45489 committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=3
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=http://10.0.2.2:45489 committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=4
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=2
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=http://10.0.2.2:45489 committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=3
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=202
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=4
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=5
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=6
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=7
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=8
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=9
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=10
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=11
+Profiles before and after retiring A
++ child web_b_render | binary: web_browser | version: 2 | id: 6
++ child web_b_ui | binary: web_browser | version: 2 | id: 5
++ child tasks_ui | binary: blink_window | version: 3 | id: 4
++ child tasks | binary: js_service | version: 3 | id: 3
++ child web_a_render | binary: web_browser | version: 1 | id: 2
++ child web_a_ui | binary: web_browser | version: 1 | id: 1
++ child web_b_render | binary: web_browser | version: 2 | id: 6
++ child web_b_ui | binary: web_browser | version: 2 | id: 5
++ child tasks_ui | binary: blink_window | version: 3 | id: 4
++ child tasks | binary: js_service | version: 3 | id: 3
+First three groups are host checks. Last three are the guest.
+ports 45489 42727
+page /seed
+cross-origin /allow
+cross-origin /deny
+/result/seed {"allow": true, "deny": true, "http_cookie": true, "idb": true, "isolated": true, "js_cookie": true, "localStorage": true, "sessionStorage": true}
+page /empty
+cross-origin /allow
+cross-origin /deny
+/result/empty {"allow": true, "deny": true, "http_cookie": true, "idb": true, "isolated": true, "js_cookie": true, "localStorage": true, "sessionStorage": true}
+page /read
+cross-origin /allow
+cross-origin /deny
+/result/read {"allow": true, "deny": true, "http_cookie": true, "idb": true, "isolated": true, "js_cookie": true, "localStorage": true, "sessionStorage": true}
+page /seed
+cross-origin /allow
+cross-origin /deny
+/result/seed {"allow": true, "deny": true, "http_cookie": true, "idb": true, "isolated": true, "js_cookie": true, "localStorage": true, "sessionStorage": true}
+page /read
+cross-origin /allow
+cross-origin /deny
+/result/read {"allow": true, "deny": true, "http_cookie": true, "idb": true, "isolated": true, "js_cookie": true, "localStorage": true, "sessionStorage": true}
+page /empty
+cross-origin /allow
+cross-origin /deny
+/result/empty {"allow": true, "deny": true, "http_cookie": true, "idb": true, "isolated": true, "js_cookie": true, "localStorage": true, "sessionStorage": true}

@@ -19,6 +19,15 @@ debugfs -R "rdump /depot build/retained" build/retained/volume
 for name in bin raw pkg;do
     cp -a "build/retained/depot/lab/$name" depot/lab/
 done
+for item in blink_window:blink records:services js_service:js_services;do
+    folder=depot/lab/src/${item%:*}
+    mkdir -p "$folder"
+    test -e "$folder/local" || ln -s "$PWD/repos/gems/experiments/${item#*:}" "$folder/local"
+done
+cp -a "$from/depot/lab/src/studio_serial" depot/lab/src/
+mkdir -p depot/lab/src/sketch
+ln -s "$PWD/repos/gems/experiments/desktop_shell/sketch" depot/lab/src/sketch/local
+cp -a "$from/depot/lab/src/html_wm" depot/lab/src/
 for kind in desktop_shell/ui workspace;do
     (cd "repos/gems/experiments/$kind";pnpm install --frozen-lockfile --offline)
 done
