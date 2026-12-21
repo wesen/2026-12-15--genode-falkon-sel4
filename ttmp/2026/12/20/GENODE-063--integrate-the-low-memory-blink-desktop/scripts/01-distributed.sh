@@ -18,4 +18,8 @@ sed -e "s|^here=.*|here=$previous|" \
     -e '/^python3 .*graph.py/a python3 -B '"$policy" \
     "$previous/09-compile.sh" > build/remote/compile.sh
 sed -i '/^chmod +x .*work\/dispatch/i sed -i "s|@uu/|--localslots_cpp=5 @uu/|" "$work/dispatch"' build/remote/compile.sh
+if [[ ${3:-} == native ]]; then
+    sed -i -e 's|cd build/blink/out|cd build/native-v8/out|' \
+        -e '/^targets=(/,/pak)/c targets=(v8_monolith icudtl.dat)' build/remote/compile.sh
+fi
 bash build/remote/compile.sh "$@"

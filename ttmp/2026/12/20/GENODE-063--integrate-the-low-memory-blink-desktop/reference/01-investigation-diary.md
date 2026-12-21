@@ -251,3 +251,59 @@ There was also an avoidable dependency on copied programs from an older worktree
 ### Technical details
 
 - `12-fresh.sh` operates only in the integration worktree. The unchanged worker has SHA-256 `e92051a6ad98a6b427fb7548149b4e3180af399d3fa354fcba95caf210191ee7`. The packaged worker ICU input has SHA-256 `7bf96c193befbf23514401f8f6568076450ade52dd1595b85e4dfcf3de5f6fb9`. The final link and production pack sequence is `13-link.sh`.
+
+## Step 5: Boot a source-built Blink and identify the older worker
+
+The first linked Blink client passed the ELF checks. Booting a clean image exposed two dependencies that a working depot had concealed. The first was the native drawing component. The second was more expensive. The worker executable in the original prepared depot came from an earlier build than the worker in the GENODE-061 disk. I retained the first measurements as a separate comparison and started a new standalone V8 build.
+
+I also removed the unconditional diagnostic mmap wrappers from the desktop link. They used a mutex and a live mapping table even when the heap sampler was absent. The allocation code in the pool and the code range is independent of those switches.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-start-a-clean-desktop-build).
+
+**Assistant interpretation** — Integrate GENODE-061 into the standard Genode desktop build and verify the resulting system. Record the source, inputs and test outcomes in both repositories.
+
+**Inferred user intent** — A maintainable desktop that can be rebuilt from the Genode fork with fresh application code and without replaying a research ticket.
+
+**Commit (code)** — `wesen/genode-sculpt` 6dcddce51da53b2b6c2f6cfd5b71b2f16418c466
+
+### What I did
+
+- Finished the 21,193-action Blink build. The thin document archive referenced 696,182 symbols. Linked the window, staged both document modes and audited all 25 deployed ELF files. The disk verifier then checked 26 binary file hashes against the staging tree.
+
+### Why
+
+- One measurement must include a worker and its graphical child. A UI that looks correct can coexist with a worker that has lost a memory optimization. A benchmark that only totals application memory could misattribute that change to the renderer.
+
+### What worked
+
+- The first edited window used 19.012 MiB, then 19.016 MiB in the repeat. All available RGB comparisons passed, including the final frame after the hundredth toggle. The six real UI children used 128.176 MiB in Tiles. The worker total in this run was 117.770 MiB compared with 40.141 MiB in the previous disk.
+
+### What didn't work
+
+- `tool/depot/dependencies lab/pkg/x86_64/sketch/local` identified `lab/bin/x86_64/sketch/local` as missing. I initially believed Sketch was limited to the earlier standalone profile. Skipping its stage let the image builder reach the same error. `repos/gems/sculpt/option/atlas_wm` explicitly starts the pad child. I corrected the common shell stage to build it from source. An initial queue also waited on its own session because tmux accepted a prefix match. I renamed the waiting session and used exact targets on subsequent runs.
+
+### What I learned
+
+- The guest reported 17,248 KiB for the first worker, compared with 5,892 KiB in the reference. `18-worker.sh` compared the on-disk ELFs. In the original depot binary the unwind tables were in a writable load interval. Only the retained build carried the ICU mapping diagnostics. The worker source now uses a read-only shared mapping of the ROM.
+
+### What was tricky to build
+
+- Removing the tracer requires checking the final link map. The existence of `mapping_probe.h` in the source tree is not evidence that the current program wraps mmap. The 135,369,904-byte executable had no such wrapper in its map.
+
+### What warrants a second pair of eyes
+
+- Review the initial logs and the later corrected runs separately. The earlier guest consumed more worker RAM. No controlled trial isolated the allocator changes from the other worker binary differences.
+
+### What should be done in the future
+
+- Move the common unwind layout into the fork, build the dedicated V8 monolith from source and rerun the full application tests. Keep the private scripts for reproducing the older inputs separate from the final build guide.
+
+### Code review instructions
+
+- Inspect `git show 6dcddce`, the [worker comparison](../sources/worker-comparison.txt) and the first source-build checkpoint data. The finished production recipe follows the worker correction.
+
+### Technical details
+
+- The original disk hash starts with `bf601c21`. It reached a stable service state after the same Sculpt preparation warnings about unsupported file descriptor operations as the earlier reference. Both logs contained 17 lines with `Error: unknown fd` in the prepare shell. I did not change this upstream issue.

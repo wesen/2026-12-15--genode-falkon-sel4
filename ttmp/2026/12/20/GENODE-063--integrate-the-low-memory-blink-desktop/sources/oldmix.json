@@ -1,0 +1,253 @@
+{
+  "markers": [
+    "[init -> runtime -> shell] DESK JS Blink native packs en-US ready",
+    "[init -> runtime -> shell] DESK JS Tiles ready",
+    "[init -> runtime -> fleet -> tasks_ui] blink Blink native packs en-US ready",
+    "[init -> runtime -> fleet -> tasks_ui] blink Studio ran the external source in the main world",
+    "[init -> runtime -> fleet -> notebook_ui] blink Blink native packs en-US ready",
+    "[init -> runtime -> fleet -> notebook_ui] blink Studio ran the external source in the main world",
+    "[init -> runtime -> fleet -> files_ui] blink Blink native packs en-US ready",
+    "[init -> runtime -> fleet -> files_ui] blink Studio ran the external source in the main world",
+    "[init -> runtime -> fleet -> monitor_ui] blink Blink native packs en-US ready",
+    "[init -> runtime -> fleet -> monitor_ui] blink Studio ran the external source in the main world",
+    "[init -> runtime -> fleet -> console_ui] blink Blink native packs en-US ready",
+    "[init -> runtime -> fleet -> console_ui] blink Studio ran the external source in the main world",
+    "[init -> runtime -> fleet -> desktop_notes_ui] blink Blink native packs en-US ready",
+    "[init -> runtime -> fleet -> desktop_notes_ui] blink Notes ready total=0 unread=0",
+    "[init -> runtime -> fleet -> desktop_notes_ui] blink Notes ready total=0 unread=0",
+    "[init -> runtime -> shell] DESK JS Atlas ready",
+    "[init -> runtime -> fleet -> desktop_notes_ui] blink Notes ready total=0 unread=0",
+    "[init -> runtime -> shell] DESK JS Tiles ready",
+    "[init -> runtime -> fleet -> desktop_notes_ui] blink Notes ready total=0 unread=0"
+  ],
+  "samples": {
+    "first": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729148136 | used: 19484K | avail: 709196520\n  + caps | assigned: 2048 | quota: 1371      | used: 171    | avail: 1200\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "views": {
+        "tasks_ui": {
+          "used_bytes": 19951616,
+          "used_caps": 171
+        }
+      },
+      "views_bytes": 19951616,
+      "views_caps": 171,
+      "workers": {
+        "tasks": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        }
+      },
+      "workers_bytes": 6033408,
+      "workers_caps": 76,
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "530b50aa45c374f604ac19505e9244a186c38a2b74eaf589722c278feebcbbbd"
+    },
+    "tiles": {
+      "report": "state\n+ child desktop_notes_ui | binary: blink_window | version: 7 | id: 13\n  + ram  | assigned: 704M | quota: 729929864 | used: 16224K | avail: 713316488\n  + caps | assigned: 2048 | quota: 1376      | used: 149    | avail: 1227\n+ child desktop_notes | binary: js_service | version: 7 | id: 12\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child console_ui | binary: blink_window | version: 6 | id: 11\n  + ram  | assigned: 704M | quota: 730553352 | used: 24804K | avail: 705154056\n  + caps | assigned: 2048 | quota: 1367      | used: 199    | avail: 1168\n+ child console | binary: js_service | version: 6 | id: 10\n  + ram  | assigned: 64M  | quota: 66751924 | used: 5892K | avail: 60718516\n  + caps | assigned: 1024 | quota: 950      | used: 75    | avail: 875\n+ child monitor_ui | binary: blink_window | version: 5 | id: 9\n  + ram  | assigned: 704M | quota: 730536968 | used: 29844K | avail: 699976712\n  + caps | assigned: 2048 | quota: 1361      | used: 228    | avail: 1133\n+ child monitor | binary: js_service | version: 5 | id: 8\n  + ram  | assigned: 64M  | quota: 66751924 | used: 5892K | avail: 60718516\n  + caps | assigned: 1024 | quota: 950      | used: 75    | avail: 875\n+ child files_ui | binary: blink_window | version: 4 | id: 7\n  + ram  | assigned: 704M | quota: 730569736 | used: 20620K | avail: 709454856\n  + caps | assigned: 2048 | quota: 1369      | used: 174    | avail: 1195\n+ child files | binary: js_service | version: 4 | id: 6\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child notebook_ui | binary: blink_window | version: 3 | id: 5\n  + ram  | assigned: 704M | quota: 729753736 | used: 20456K | avail: 708806792\n  + caps | assigned: 2048 | quota: 1369      | used: 172    | avail: 1197\n+ child notebook | binary: js_service | version: 3 | id: 4\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child indexer | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66526216 | used: 5752K | avail: 60636168\n  + caps | assigned: 1024 | quota: 941      | used: 67    | avail: 874\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729131752 | used: 19588K | avail: 709073640\n  + caps | assigned: 2048 | quota: 1369      | used: 169    | avail: 1200\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "views": {
+        "desktop_notes_ui": {
+          "used_bytes": 16613376,
+          "used_caps": 149
+        },
+        "console_ui": {
+          "used_bytes": 25399296,
+          "used_caps": 199
+        },
+        "monitor_ui": {
+          "used_bytes": 30560256,
+          "used_caps": 228
+        },
+        "files_ui": {
+          "used_bytes": 21114880,
+          "used_caps": 174
+        },
+        "notebook_ui": {
+          "used_bytes": 20946944,
+          "used_caps": 172
+        },
+        "tasks_ui": {
+          "used_bytes": 20058112,
+          "used_caps": 169
+        }
+      },
+      "views_bytes": 134692864,
+      "views_caps": 1091,
+      "workers": {
+        "desktop_notes": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        },
+        "console": {
+          "used_bytes": 6033408,
+          "used_caps": 75
+        },
+        "monitor": {
+          "used_bytes": 6033408,
+          "used_caps": 75
+        },
+        "files": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        },
+        "notebook": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        },
+        "indexer": {
+          "used_bytes": 5890048,
+          "used_caps": 67
+        },
+        "tasks": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        }
+      },
+      "workers_bytes": 42090496,
+      "workers_caps": 521,
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "c2d5e3bd2440aba2403c0fa21be25dd705149302bbc4d5f46b3c7aa32fddd64e"
+    },
+    "atlas": {
+      "report": "state\n+ child desktop_notes_ui | binary: blink_window | version: 7 | id: 13\n  + ram  | assigned: 704M | quota: 729929864 | used: 16620K | avail: 712910984\n  + caps | assigned: 2048 | quota: 1376      | used: 153    | avail: 1223\n+ child desktop_notes | binary: js_service | version: 7 | id: 12\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child console_ui | binary: blink_window | version: 6 | id: 11\n  + ram  | assigned: 704M | quota: 730553352 | used: 24948K | avail: 705006600\n  + caps | assigned: 2048 | quota: 1367      | used: 203    | avail: 1164\n+ child console | binary: js_service | version: 6 | id: 10\n  + ram  | assigned: 64M  | quota: 66751924 | used: 5892K | avail: 60718516\n  + caps | assigned: 1024 | quota: 950      | used: 75    | avail: 875\n+ child monitor_ui | binary: blink_window | version: 5 | id: 9\n  + ram  | assigned: 704M | quota: 730536968 | used: 29560K | avail: 700267528\n  + caps | assigned: 2048 | quota: 1361      | used: 236    | avail: 1125\n+ child monitor | binary: js_service | version: 5 | id: 8\n  + ram  | assigned: 64M  | quota: 66751924 | used: 5892K | avail: 60718516\n  + caps | assigned: 1024 | quota: 950      | used: 75    | avail: 875\n+ child files_ui | binary: blink_window | version: 4 | id: 7\n  + ram  | assigned: 704M | quota: 730569736 | used: 19656K | avail: 710441992\n  + caps | assigned: 2048 | quota: 1369      | used: 170    | avail: 1199\n+ child files | binary: js_service | version: 4 | id: 6\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child notebook_ui | binary: blink_window | version: 3 | id: 5\n  + ram  | assigned: 704M | quota: 729753736 | used: 19628K | avail: 709654664\n  + caps | assigned: 2048 | quota: 1369      | used: 169    | avail: 1200\n+ child notebook | binary: js_service | version: 3 | id: 4\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child indexer | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66526216 | used: 5752K | avail: 60636168\n  + caps | assigned: 1024 | quota: 941      | used: 67    | avail: 874\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729131752 | used: 19588K | avail: 709073640\n  + caps | assigned: 2048 | quota: 1369      | used: 169    | avail: 1200\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "views": {
+        "desktop_notes_ui": {
+          "used_bytes": 17018880,
+          "used_caps": 153
+        },
+        "console_ui": {
+          "used_bytes": 25546752,
+          "used_caps": 203
+        },
+        "monitor_ui": {
+          "used_bytes": 30269440,
+          "used_caps": 236
+        },
+        "files_ui": {
+          "used_bytes": 20127744,
+          "used_caps": 170
+        },
+        "notebook_ui": {
+          "used_bytes": 20099072,
+          "used_caps": 169
+        },
+        "tasks_ui": {
+          "used_bytes": 20058112,
+          "used_caps": 169
+        }
+      },
+      "views_bytes": 133120000,
+      "views_caps": 1100,
+      "workers": {
+        "desktop_notes": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        },
+        "console": {
+          "used_bytes": 6033408,
+          "used_caps": 75
+        },
+        "monitor": {
+          "used_bytes": 6033408,
+          "used_caps": 75
+        },
+        "files": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        },
+        "notebook": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        },
+        "indexer": {
+          "used_bytes": 5890048,
+          "used_caps": 67
+        },
+        "tasks": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        }
+      },
+      "workers_bytes": 42090496,
+      "workers_caps": 521,
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "c4ccb65e8cbd83cfe0594ef30cad941334c388fd5d061c31746857a9c0844e33"
+    },
+    "restored": {
+      "report": "state\n+ child desktop_notes_ui | binary: blink_window | version: 7 | id: 13\n  + ram  | assigned: 704M | quota: 729929864 | used: 16620K | avail: 712910984\n  + caps | assigned: 2048 | quota: 1376      | used: 153    | avail: 1223\n+ child desktop_notes | binary: js_service | version: 7 | id: 12\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child console_ui | binary: blink_window | version: 6 | id: 11\n  + ram  | assigned: 704M | quota: 730553352 | used: 22436K | avail: 707578888\n  + caps | assigned: 2048 | quota: 1367      | used: 189    | avail: 1178\n+ child console | binary: js_service | version: 6 | id: 10\n  + ram  | assigned: 64M  | quota: 66751924 | used: 5892K | avail: 60718516\n  + caps | assigned: 1024 | quota: 950      | used: 75    | avail: 875\n+ child monitor_ui | binary: blink_window | version: 5 | id: 9\n  + ram  | assigned: 704M | quota: 730536968 | used: 30100K | avail: 699714568\n  + caps | assigned: 2048 | quota: 1361      | used: 241    | avail: 1120\n+ child monitor | binary: js_service | version: 5 | id: 8\n  + ram  | assigned: 64M  | quota: 66751924 | used: 5892K | avail: 60718516\n  + caps | assigned: 1024 | quota: 950      | used: 75    | avail: 875\n+ child files_ui | binary: blink_window | version: 4 | id: 7\n  + ram  | assigned: 704M | quota: 730569736 | used: 20036K | avail: 710052872\n  + caps | assigned: 2048 | quota: 1369      | used: 174    | avail: 1195\n+ child files | binary: js_service | version: 4 | id: 6\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child notebook_ui | binary: blink_window | version: 3 | id: 5\n  + ram  | assigned: 704M | quota: 729753736 | used: 19372K | avail: 709916808\n  + caps | assigned: 2048 | quota: 1369      | used: 168    | avail: 1201\n+ child notebook | binary: js_service | version: 3 | id: 4\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n+ child indexer | binary: js_service | version: 2 | id: 3\n  + ram  | assigned: 64M  | quota: 66526216 | used: 5752K | avail: 60636168\n  + caps | assigned: 1024 | quota: 941      | used: 67    | avail: 874\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729131752 | used: 20036K | avail: 708614888\n  + caps | assigned: 2048 | quota: 1369      | used: 172    | avail: 1197\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "views": {
+        "desktop_notes_ui": {
+          "used_bytes": 17018880,
+          "used_caps": 153
+        },
+        "console_ui": {
+          "used_bytes": 22974464,
+          "used_caps": 189
+        },
+        "monitor_ui": {
+          "used_bytes": 30822400,
+          "used_caps": 241
+        },
+        "files_ui": {
+          "used_bytes": 20516864,
+          "used_caps": 174
+        },
+        "notebook_ui": {
+          "used_bytes": 19836928,
+          "used_caps": 168
+        },
+        "tasks_ui": {
+          "used_bytes": 20516864,
+          "used_caps": 172
+        }
+      },
+      "views_bytes": 131686400,
+      "views_caps": 1097,
+      "workers": {
+        "desktop_notes": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        },
+        "console": {
+          "used_bytes": 6033408,
+          "used_caps": 75
+        },
+        "monitor": {
+          "used_bytes": 6033408,
+          "used_caps": 75
+        },
+        "files": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        },
+        "notebook": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        },
+        "indexer": {
+          "used_bytes": 5890048,
+          "used_caps": 67
+        },
+        "tasks": {
+          "used_bytes": 6033408,
+          "used_caps": 76
+        }
+      },
+      "workers_bytes": 42090496,
+      "workers_caps": 521,
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "f979453abded435dbd10e74210d4e27d0994e082de47b5a9b6ef0686e4f745f8"
+    }
+  }
+}
