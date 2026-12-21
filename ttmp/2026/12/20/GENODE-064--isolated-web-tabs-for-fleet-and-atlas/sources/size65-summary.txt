@@ -34,6 +34,18 @@
 [init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
 [init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
 [init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=3
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=4
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=5
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=6
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=7
 {
   "web_a_render": {
     "cap_limit_at_ram_peak": 1901,
@@ -48,15 +60,15 @@
     "ram_limit_at_peak": 530135262
   },
   "web_b_render": {
-    "cap_limit_at_ram_peak": 1917,
-    "caps": 491,
-    "ram": 887521280,
-    "ram_limit_at_peak": 1609944072
+    "cap_limit_at_ram_peak": 1897,
+    "caps": 1050,
+    "ram": 1247293440,
+    "ram_limit_at_peak": 1609780232
   },
   "web_b_ui": {
     "cap_limit_at_ram_peak": 1892,
-    "caps": 347,
-    "ram": 211152896,
+    "caps": 363,
+    "ram": 311939072,
     "ram_limit_at_peak": 530069726
   }
 }

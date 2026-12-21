@@ -1,0 +1,4 @@
+Trial compile obj/genode_browser/window/window.o
+Trial compile obj/genode_browser/browser/browser.o
+Trial compile obj/genode_browser/entry/entry.o
+PASS

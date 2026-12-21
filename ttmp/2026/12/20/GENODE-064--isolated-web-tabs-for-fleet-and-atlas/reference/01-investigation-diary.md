@@ -249,3 +249,57 @@ I tested video independently of web service policy. A local VP8 clip is small, h
 ### Technical details
 
 - The native observer records request destination enum, net error and status once per distinct combination per loading interval. It omits URLs and bodies. The compile probe passed with the generated Mojo headers. The new executable still needed to link and boot at this point.
+
+## Step 5: Repeat the high-memory transition and prepare the release trial
+
+I navigated from Amazon search directly to YouTube in a fresh web pair. Both YouTube home and search rendered after the shopping page, with the renderer using more than the original 1 GiB allowance. The repeat omits the extra product click. I retained separate evidence rather than treating it as a byte-for-byte replay.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-identify-the-browser-and-define-the-trials).
+
+**Assistant interpretation** — Integrate the isolated Chromium browsing path with the current Fleet desktop and exercise live sites in the guest.
+
+**Inferred user intent** — Browse public websites with trusted desktop controls and distinguish real process separation, profile behavior and site support.
+
+**Commit (code)** — `cd0a1e6` and the release scripts in this ticket
+
+### What I did
+
+- Captured the second sequence and wrote a table identifying the controls, inputs, resource units and remaining gaps. Added an interactive launcher and scripted the clean link, deployment and guest trial.
+
+### Why
+
+- Heavy page transitions can fail even with a working isolated page. The revised run must include earlier site activity before interpreting the larger allowance.
+
+### What worked
+
+- Web B reached 1,247,293,440 bytes charged in the renderer and 311,939,072 bytes in its browser. Both home and results included real controls. Entry, browser and window compiled with the generated GN flags. I queued full assembly after the graph and incremental retry.
+
+### What didn't work
+
+- Automatic approval review declined a cleanup list that included build/retained. I left the verified application inputs and the build trees intact and changed cleanup to operate on closed, individually named control images and two dedicated temporary profiles only. The narrowed cleanup was approved.
+
+### What I learned
+
+- The earlier trial’s failed allocation is consistent with the revised peak. The two trials do not have identical site responses, so I avoid causal claims about performance or every other failure.
+
+### What was tricky to build
+
+- The full build needs generated Mojo headers. I used the final GN compiler invocation with output redirected into a private probe directory. Retrying only after the missing header appeared avoided creating a second concurrent Ninja writer.
+
+### What warrants a second pair of eyes
+
+- Review `sources/size65-summary.txt`, particularly the two roles on the second tab. Verify the HTTP control count and that no old Headless pack is paired with the clean graph.
+
+### What should be done in the future
+
+- Keep the final runnable desktop and launcher, finish guest validation and report any remaining unsupported site features.
+
+### Code review instructions
+
+- Read `reference/02-browser-compatibility-and-reproduction-notes.md`, then inspect scripts 28, 30, 35 and 36. Check the startup deadline against the lab’s existing trials.
+
+### Technical details
+
+- Before and after the control cleanup, free capacity on the root filesystem was approximately 130 and 133 GiB. The selected files used 2.4 GiB. The verified application extracts in g64/build/retained remain available. The terminal control disk can be reproduced using GENODE-063’s retained disk and the previous browser binaries.

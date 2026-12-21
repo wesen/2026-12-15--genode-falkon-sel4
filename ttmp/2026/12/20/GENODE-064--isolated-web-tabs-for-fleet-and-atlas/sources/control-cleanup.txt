@@ -1,0 +1,38 @@
+PASS
+PASS
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.8T  1.6T  130G  93% /
+file format: qcow2
+backing file: /home/manuel/code/others/sculpt-lab/source/build/split-browser/split-04.img
+backing file format: raw
+file format: raw
+file format: qcow2
+backing file: local/early.img
+backing file format: raw
+file format: raw
+file format: qcow2
+backing file: local/early.img
+backing file format: raw
+file format: raw
+file format: qcow2
+backing file: local/size.img
+backing file format: raw
+file format: raw
+file format: qcow2
+backing file: local/single.img
+backing file format: raw
+file format: raw
+1.3M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/../sources/local/control64/session.qcow2
+452K	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/../sources/local/stage64/session.qcow2
+1.5M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/../sources/local/stage65/session.qcow2
+1.4M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/../sources/local/size65/session.qcow2
+1.4M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/../sources/local/single65/session.qcow2
+437M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/../sources/local/early.img
+1.1G	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/../sources/local/single.img
+437M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/../sources/local/size.img
+445M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/scripts/../sources/local/comparison/volume
+62M	snap-test-profile
+3.9M	snap-test-profile
+2.4G	total
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.8T  1.6T  133G  93% /
