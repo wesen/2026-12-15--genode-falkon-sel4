@@ -419,3 +419,59 @@ The first fix was insufficient. I confirmed 192M in the boot module and still sa
 ### Technical details
 
 - Release disk SHA-256 `c1a09d00e7ce4a288be422c63e00056cf7babe47efecdabff7672be3dd633cb9`. The 192 MiB assignment adds 168 MiB to the initial shared quota for Fleet. The existing managed ceiling remains 2 GiB.
+
+## Step 8: Verify a fresh desktop, fast-forward the fork and reclaim the build space
+
+I ran the same applications with the corrected shared provider budget. All three guests reached their last checkpoints without additional depot_rom RAM requests, failed filesystem upgrades or the PD warning. The image was then exercised from the main source checkout as a fourth independent guest.
+
+The Tasks window grew by 15.520 MiB and 123 used capabilities while toggling a single row 100 times. The result is worth preserving alongside the successful startup reduction. At the two endpoints the list length, content and the rendered RGB triples matched. These checkpoints do not establish whether the retained pages would be reused.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-start-a-clean-desktop-build).
+
+**Assistant interpretation** — Integrate GENODE-061 into the standard Genode desktop build and verify the resulting system. Record the source, inputs and test outcomes in both repositories.
+
+**Inferred user intent** — A maintainable desktop that can be rebuilt from the Genode fork with fresh application code and without replaying a research ticket.
+
+**Commit (code)** — `wesen/genode-sculpt` `f74d0f7` on `sculpt-source`, pinned by lab `396da0f`
+
+### What I did
+
+- Used `scripts/15-guests.sh` and `22-acceptance.py` for the release comparison. Checked the actual PNGs and tested the retained image with `python3 -B "$s/06-trial.py" retained --quick` from the merged source checkout. Wrote the report and checked the paths before publication.
+
+### Why
+
+- The desktop is useful only if it runs from the primary checkout without the research worktree. Both the package hashes and the child state need to agree.
+
+### What worked
+
+- The first edits measured 19.016 and 20.004 MiB, plus 5.754 MiB for the worker. All reference comparisons passed. Tiles used 124.809 MiB in six views and 40.141 MiB in seven services. Super+W switched twice without losing the task. `docmgr doctor` passed.
+
+### What didn't work
+
+- The 100-row UI reached 44.109 MiB before toggles and 59.629 MiB after. Each final boot retained 17 unknown-fd reports from preparation. `readelf -Ws` confirmed weak undefined allocation hooks. Failed munmap lookups and nested signal warnings remain visible in `sources/startup.json`.
+
+### What I learned
+
+- Deferring the ROM provider's upgrades introduced avoidable requests. Restoring the configured quota eliminated those requests in all three samples. That observation says nothing quantitative about elapsed time or host RSS.
+
+### What was tricky to build
+
+- The original stock option, intermediate 192M option and corrected reset needed separate directories. The common artifact manifest makes it possible to see that the same staged binaries participated in all three trials.
+
+### What warrants a second pair of eyes
+
+- Mixed results exclude Sketch, shell, manager and other system PDs. The monitor rounds the sum and the live sample can move. Neither a child total nor a parent quota is a physical memory measurement for the machine.
+
+### What should be done in the future
+
+- Study retained memory after repeated edits and idle intervals. Consider smaller-host tests of the initial ROM assignment before extending it to other profiles.
+
+### Code review instructions
+
+- Compare `sources/default-quota`, `sources/option-only`, `sources/startup.json` and `sources/retained.json`. The report links to exact source objects in the fork. Recheck the pin with `git ls-tree HEAD genode`.
+
+### Technical details
+
+- Cleanup via `scripts/24-clean.sh` removed 9.38 GiB of allocated files by du. Free space rose from 131 to 141 GiB. The pre-label image and its boot tree matched the copied outputs byte for byte. I removed the isolated g63 worktree, those copies, four superseded disks, temporary worker and test profile. `sources/local/desktop.img` remains a 227 MiB allocated standalone raw image. It needs no backing file. The post-cleanup launcher check and evidence replay passed. Engine objects, application document builds and link maps need rebuilding for new images.

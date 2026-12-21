@@ -1,0 +1,175 @@
+{
+  "default-quota": {
+    "growth/A1": {
+      "ram_requests": 45,
+      "requested_bytes": 175045322,
+      "rom_pd_warnings": 1,
+      "failed_fs_upgrades": 7,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 2,
+      "nested_signals": 5
+    },
+    "repeat/A1": {
+      "ram_requests": 36,
+      "requested_bytes": 175163204,
+      "rom_pd_warnings": 1,
+      "failed_fs_upgrades": 5,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 2,
+      "nested_signals": 5
+    },
+    "mixed": {
+      "ram_requests": 36,
+      "requested_bytes": 175189125,
+      "rom_pd_warnings": 1,
+      "failed_fs_upgrades": 4,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 7,
+      "nested_signals": 6
+    }
+  },
+  "option-only": {
+    "growth/A1": {
+      "ram_requests": 37,
+      "requested_bytes": 175164091,
+      "rom_pd_warnings": 1,
+      "failed_fs_upgrades": 6,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 2,
+      "nested_signals": 4
+    },
+    "repeat/A1": {
+      "ram_requests": 47,
+      "requested_bytes": 175093061,
+      "rom_pd_warnings": 1,
+      "failed_fs_upgrades": 10,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 2,
+      "nested_signals": 5
+    },
+    "mixed": {
+      "ram_requests": 46,
+      "requested_bytes": 175093061,
+      "rom_pd_warnings": 1,
+      "failed_fs_upgrades": 8,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 7,
+      "nested_signals": 7
+    }
+  },
+  "release": {
+    "growth/A1": {
+      "ram_requests": 0,
+      "requested_bytes": 0,
+      "rom_pd_warnings": 0,
+      "failed_fs_upgrades": 0,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 2,
+      "nested_signals": 4
+    },
+    "repeat/A1": {
+      "ram_requests": 0,
+      "requested_bytes": 0,
+      "rom_pd_warnings": 0,
+      "failed_fs_upgrades": 0,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 2,
+      "nested_signals": 5
+    },
+    "mixed": {
+      "ram_requests": 0,
+      "requested_bytes": 0,
+      "rom_pd_warnings": 0,
+      "failed_fs_upgrades": 0,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 7,
+      "nested_signals": 6
+    }
+  },
+  "reference": {
+    "reference/A1": {
+      "ram_requests": 0,
+      "requested_bytes": 0,
+      "rom_pd_warnings": 0,
+      "failed_fs_upgrades": 0,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 2,
+      "nested_signals": 3
+    },
+    "oldmix": {
+      "ram_requests": 0,
+      "requested_bytes": 0,
+      "rom_pd_warnings": 0,
+      "failed_fs_upgrades": 0,
+      "fcntl_errors": 17,
+      "missing_symbols": [
+        "OPENSSL_memory_alloc",
+        "OPENSSL_memory_free",
+        "OPENSSL_memory_get_size",
+        "sdallocx"
+      ],
+      "munmap_warnings": 7,
+      "nested_signals": 8
+    }
+  }
+}
