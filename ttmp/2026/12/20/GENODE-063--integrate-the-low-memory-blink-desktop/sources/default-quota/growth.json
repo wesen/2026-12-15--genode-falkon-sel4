@@ -1,0 +1,181 @@
+{
+  "id": "A1",
+  "html_override": null,
+  "view_sha256": "dd48f8bfe80a66825cbb5651b03722baa0bb094d6cc26053bcd433c8fdaf9973",
+  "package_sha256": "e3aba41c2302ad99f0136a08a9c127bef553a5daae440940ec5e8e21937d377b",
+  "checkpoints": {
+    "before": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729135848 | used: 19212K | avail: 709462760\n  + caps | assigned: 2048 | quota: 1365      | used: 171    | avail: 1194\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "ram_bytes_and_caps": {
+        "tasks_ui": [
+          19673088,
+          171
+        ],
+        "tasks": [
+          6033408,
+          76
+        ]
+      },
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "c50a2487344ca407ba8dc587035dd08783f2d015b07f49a1bb21713c318b05ee",
+      "reference_pixel_differences": 0
+    },
+    "after": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 729135848 | used: 19472K | avail: 709196520\n  + caps | assigned: 2048 | quota: 1365      | used: 173    | avail: 1192\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "ram_bytes_and_caps": {
+        "tasks_ui": [
+          19939328,
+          173
+        ],
+        "tasks": [
+          6033408,
+          76
+        ]
+      },
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "9b5bbf5cca4923d45edfade77fa3eaf69abe7886fde9712dfd4b09087c5bc2cc",
+      "archived_pixel_differences": 0,
+      "reference_pixel_differences": 0
+    },
+    "zoom": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725105216 | used: 19776K | avail: 704854592\n  + caps | assigned: 2048 | quota: 1363      | used: 170    | avail: 1193\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "ram_bytes_and_caps": {
+        "tasks_ui": [
+          20250624,
+          170
+        ],
+        "tasks": [
+          6033408,
+          76
+        ]
+      },
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "3dce0f9301a4da4c7b013eedadeea3df552bcaf38d910efcb623099f77941bb3",
+      "archived_pixel_differences": 0,
+      "reference_pixel_differences": 0
+    },
+    "restore": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725105216 | used: 19776K | avail: 704854592\n  + caps | assigned: 2048 | quota: 1363      | used: 170    | avail: 1193\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "ram_bytes_and_caps": {
+        "tasks_ui": [
+          20250624,
+          170
+        ],
+        "tasks": [
+          6033408,
+          76
+        ]
+      },
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "9b5bbf5cca4923d45edfade77fa3eaf69abe7886fde9712dfd4b09087c5bc2cc",
+      "reference_pixel_differences": 0
+    },
+    "rows10": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725088832 | used: 22944K | avail: 701594176\n  + caps | assigned: 2048 | quota: 1361      | used: 182    | avail: 1179\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 5892K | avail: 60642740\n  + caps | assigned: 1024 | quota: 947      | used: 76    | avail: 871\n-\n",
+      "ram_bytes_and_caps": {
+        "tasks_ui": [
+          23494656,
+          182
+        ],
+        "tasks": [
+          6033408,
+          76
+        ]
+      },
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "40dac7dc8fa539c138883f7a53bc66adc9b9bb4d7dcd8e022b269575d974017d",
+      "archived_pixel_differences": 0
+    },
+    "rows100": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725056064 | used: 45204K | avail: 678767168\n  + caps | assigned: 2048 | quota: 1351      | used: 323    | avail: 1028\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 6944K | avail: 59565492\n  + caps | assigned: 1024 | quota: 947      | used: 83    | avail: 864\n-\n",
+      "ram_bytes_and_caps": {
+        "tasks_ui": [
+          46288896,
+          323
+        ],
+        "tasks": [
+          7110656,
+          83
+        ]
+      },
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "024e2e5e083f74f12fcaeae9b78713cfa548cba034f9fcb032b4d2de16a4a6d6",
+      "archived_pixel_differences": 0
+    },
+    "toggle1": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725056064 | used: 45060K | avail: 678914624\n  + caps | assigned: 2048 | quota: 1351      | used: 319    | avail: 1032\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 6944K | avail: 59565492\n  + caps | assigned: 1024 | quota: 947      | used: 83    | avail: 864\n-\n",
+      "ram_bytes_and_caps": {
+        "tasks_ui": [
+          46141440,
+          319
+        ],
+        "tasks": [
+          7110656,
+          83
+        ]
+      },
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "b4e944c14fed205f0635d80d1dbb342f627b6dde0c1d6fa951c4b391d511a05f",
+      "archived_pixel_differences": 0
+    },
+    "toggle2": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725056064 | used: 48596K | avail: 675293760\n  + caps | assigned: 2048 | quota: 1351      | used: 349    | avail: 1002\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 6944K | avail: 59565492\n  + caps | assigned: 1024 | quota: 947      | used: 83    | avail: 864\n-\n",
+      "ram_bytes_and_caps": {
+        "tasks_ui": [
+          49762304,
+          349
+        ],
+        "tasks": [
+          7110656,
+          83
+        ]
+      },
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "024e2e5e083f74f12fcaeae9b78713cfa548cba034f9fcb032b4d2de16a4a6d6"
+    },
+    "toggle100": {
+      "report": "state\n+ child tasks_ui | binary: blink_window | version: 1 | id: 2\n  + ram  | assigned: 704M | quota: 725035584 | used: 61048K | avail: 662522432\n  + caps | assigned: 2048 | quota: 1347      | used: 444    | avail: 903\n+ child tasks | binary: js_service | version: 1 | id: 1\n  + ram  | assigned: 64M  | quota: 66676148 | used: 6944K | avail: 59565492\n  + caps | assigned: 1024 | quota: 947      | used: 83    | avail: 864\n-\n",
+      "ram_bytes_and_caps": {
+        "tasks_ui": [
+          62513152,
+          444
+        ],
+        "tasks": [
+          7110656,
+          83
+        ]
+      },
+      "size": [
+        1920,
+        1080
+      ],
+      "rgb_sha256": "024e2e5e083f74f12fcaeae9b78713cfa548cba034f9fcb032b4d2de16a4a6d6",
+      "archived_pixel_differences": 0,
+      "differences_from_rows100": 0
+    }
+  }
+}

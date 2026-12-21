@@ -363,3 +363,59 @@ The first edit on the rebuilt disk charged 6,033,408 bytes to the worker again. 
 ### Technical details
 
 - Disk SHA-256 `82df364974836d48d3857e0964cd8c7bbefc30ed765a06683b6e4bbdff53f7d3`. The 26-entry deployment manifest passed `sha256sum -c`. The running guest reached generation 200. I reserved final acceptance for the independent repeat and mixed workload.
+
+## Step 7: Restore the initial ROM budget across storage selection
+
+The first release guest was functionally correct. Reading its serial trace before declaring it final revealed a recurring resource warning that the reference disk did not emit. The service was depot_rom, which supplies files to many consumers, so its costs are outside the Tasks PD.
+
+The first fix was insufficient. I confirmed 192M in the boot module and still saw 37, 47 and 46 RAM requests during the three runs. The storage selection path rewrote the running option. The second fix changed the reset to read the initial RAM values from the immutable model. The next guest had no ROM request through the first edit.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-start-a-clean-desktop-build).
+
+**Assistant interpretation** — Integrate GENODE-061 into the standard Genode desktop build and verify the resulting system. Record the source, inputs and test outcomes in both repositories.
+
+**Inferred user intent** — A maintainable desktop that can be rebuilt from the Genode fork with fresh application code and without replaying a research ticket.
+
+**Commit (code)** — `wesen/genode-sculpt` `f74d0f7` — Restore the configured ROM budgets at storage selection and size Fleet for its deployed files
+
+### What I did
+
+- Started with `repos/base-hw/src/core/platform_pd.cc`, followed the managed child through `repos/gems/run/sculpt.run`, then inspected `sculpt_manager/main.cc` and `deploy.h`. Recorded the three original reports in `sources/default-quota/` and the intermediate experiment in `sources/option-only/`.
+
+### Why
+
+- A request for 135,374,000 bytes appeared just before the PD RAM warning. The desktop executable occupied 135,369,904 bytes. The warning was in the shared provider, so changing the application allocator would have addressed the wrong account.
+
+### What worked
+
+- `tool/hid` read 24M from a temporary copy, set 192M and read that value back. Checking `build/hw/var/run/sculpt_image.boot_modules.o` found the updated child. The release disk and both controls passed a byte-for-byte comparison of the 26-item manifest.
+
+### What didn't work
+
+- With only the image option changed, base-hw still printed `No more ram available in PD session of init -> runtime -> depot_rom to resolve page-faults.` The earlier `Deploy::reset` overwrote the boot model's choice with a literal 24 MiB.
+
+### What I learned
+
+- The upper bound of the observed request sums is 167.0734 MiB. I rounded 24 + 167.0734 upward to 192 MiB. There may be retries in this sum. It sizes an experiment. It cannot estimate the live memory of the cache.
+
+### What was tricky to build
+
+- Resetting with the running option would keep earlier upgrades. Reading `/model/orig/option/sculpt` restores the scenario's original static and dynamic ROM quotas while preserving the existing version bumps. The default option itself is unchanged.
+
+### What warrants a second pair of eyes
+
+- Check other storage target changes and smaller machines. Only Fleet sets the new ingredient. The reset logic is common to other profiles, where the original model supplies their expected budgets.
+
+### What should be done in the future
+
+- Compare startup timing independently. A warning is printed at most once per PD, so a count of one cannot reveal the number or cost of flushes.
+
+### Code review instructions
+
+- Review `repos/gems/sculpt/fleet-pc.sculpt`, `repos/gems/run/sculpt.run` and `repos/gems/src/app/sculpt_manager/deploy.h` with `scripts/21-quota.sh`, `22-acceptance.py` and `23-reset-trial.sh`. The manager build ran via `tool/pack-sculpt-image fleet hw` with the same staged assets.
+
+### Technical details
+
+- Release disk SHA-256 `c1a09d00e7ce4a288be422c63e00056cf7babe47efecdabff7672be3dd633cb9`. The 192 MiB assignment adds 168 MiB to the initial shared quota for Fleet. The existing managed ceiling remains 2 GiB.

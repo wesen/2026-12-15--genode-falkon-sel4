@@ -18,7 +18,7 @@ URL = 'https://github.com/wesen/2026-12-15--genode-falkon-sel4'
 pattern = re.compile(r'(!?)\[([^\]\n]+)\]\(([^)\n]+)\)')
 older = 'ARTICLE - GENODE-061 - Reducing private memory in independent Blink windows on Genode'
 fork = 'https://github.com/wesen/genode-sculpt/'
-revision = 'b80d4f714307998aebbdd238601c6752e5afc268'
+revision = 'f74d0f7c9ca8861931f4d5f382216148bb1d1750'
 
 
 def check_source(draft):

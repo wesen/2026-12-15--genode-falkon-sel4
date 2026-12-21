@@ -7,7 +7,15 @@ Topics:
 DocType: design-doc
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/15-guests.sh
+      Note: Exercise the actual Fleet disk on KVM
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/21-quota.sh
+      Note: Compare the initial ROM budgets
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/22-acceptance.py
+      Note: Compare RAM, child names, boot diagnostics and frames
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/sources/build.txt
+      Note: Source revision, ELF layout and deployed hashes
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-20T20:08:45.767599489-05:00

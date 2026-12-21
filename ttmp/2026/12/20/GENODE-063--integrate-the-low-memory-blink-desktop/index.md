@@ -7,7 +7,13 @@ Topics:
 DocType: index
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/06-trial.py
+      Note: Launch or test the retained disk
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/16-proof.sh
+      Note: Verify the artifact inventory
+    - Path: repo://ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/scripts/20-publication.py
+      Note: Validate and render the report
 ExternalSources: []
 Summary: ""
 LastUpdated: 2026-12-20T20:08:22.600825029-05:00

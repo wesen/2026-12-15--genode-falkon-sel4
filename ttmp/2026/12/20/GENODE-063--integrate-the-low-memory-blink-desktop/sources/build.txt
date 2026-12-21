@@ -1,4 +1,4 @@
-b80d4f714307998aebbdd238601c6752e5afc268
+f74d0f7c9ca8861931f4d5f382216148bb1d1750
 build/blink/out/obj/third_party/blink/genode/libdocument.a: thin archive with 696182 symbol entries
 desktop
 #pragma once
@@ -47,4 +47,4 @@ d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34  depot/lab/raw/
 54ec7e12af7f32dd1697395754cf63938cd06f265dd493260fa2b86033f432dc  depot/lab/bin/x86_64/studio_serial/local/pc_uart
 27b49c87271936b6759576a1bed0723410b061e5e28615e0a1fca7988dce4208  depot/lab/bin/x86_64/html_wm/local/wm
 519ca9f50d963b4e5dddb8afd375cbeb573097f2ebb749c44b610cee9dfde6ff  depot/lab/bin/x86_64/sketch/local/sketch
-82df364974836d48d3857e0964cd8c7bbefc30ed765a06683b6e4bbdff53f7d3  desktop.img
+c1a09d00e7ce4a288be422c63e00056cf7babe47efecdabff7672be3dd633cb9  desktop.img
