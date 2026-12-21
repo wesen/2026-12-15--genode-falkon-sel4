@@ -77,3 +77,59 @@ I tested that the same guest C++ compilation produced identical object bytes loc
 ### Technical details
 
 - Session g63-engine2 runs `bash "$s/01-distributed.sh" "$src" 28` after configuration. The 28 dispatch slots fit the tested four groups of eight SSH leases on a 32-core host. The local preprocessing limit is five. Chromium, Blink and its V8 engine compile from the prepared Chromium sources. The SDK, OS libraries, host tools and prior deployment inputs come from the existing source depot.
+
+## Step 2: Promote the renderer and check both compilers
+
+I moved the selected settings into the Blink build and made the optimized desktop the default. The generated Studio script and both resource packs now derive their lengths from the build. A developer can change the UI without finding an old byte count in a ticket.
+
+I also split the build workload across the local machine and uu. This graph has two compilers. A matching Genode object tells us nothing about the Linux executables that generate snapshot data during the build.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-start-a-clean-desktop-build).
+
+**Assistant interpretation** — Integrate GENODE-061 into the standard Genode desktop build and verify the resulting system. Record the source, inputs and test outcomes in both repositories.
+
+**Inferred user intent** — A maintainable desktop that can be rebuilt from the Genode fork with fresh application code and without replaying a research ticket.
+
+**Commit (code)** — `wesen/genode-sculpt` 522abc6c76727824e13778a3ac5fe88ba0794ce0
+
+### What I did
+
+- Integrated the GN patches, pack ROMs, external one-byte Studio source, executable layout check and stack policy. Built the Studio and desktop UI with offline pnpm and ran their checks.
+
+### Why
+
+- The earlier proof consumed a prebuilt executable, patched a private overlay and knew exact sizes from one build. Each of those assumptions could silently invalidate a later build.
+
+### What worked
+
+- Both UI checks passed. The extracted 341,251-byte script has SHA-256 `1504a15095724f0a6179bdcd498250bda9e305d28a4632e49f08d11ea00a515a`. The two 7,752-byte Linux ICU objects from `03-host.sh check` both hashed to `0f3015b285028567e13b358cb2ba6e23c8a585fb695730837b78ee2bf487ba9c`. The target compiler probe passed too.
+
+### What didn't work
+
+- `python3 repos/gems/experiments/blink/configure.py --desktop` after the browser configuration raised `FileExistsError` on `components/omnibox`. I retained the existing browser overlay on reconfiguration. The first `git diff --cached --check` flagged a blank line at the end of `desktop.ld.patch`. I expanded the hunk context. The host graph edit then hit `01-distributed.sh: line 20: unexpected EOF while looking for matching \`'` before launching Ninja. I removed the stray quote and reran `bash -n`.
+
+### What I learned
+
+- The initial host compile used five local jobs. The new graph preserved 1,382 host objects with their original commands. The remote rule is eligible for 3,202 C++ outputs across the full graph.
+
+### What was tricky to build
+
+- I stopped the first writer at 9,732 of 21,193 steps and verified that the next Ninja invocation requested the remaining 11,461. The new script changes commands only for unfinished host objects.
+
+### What warrants a second pair of eyes
+
+- Review the ELF checks around relocations and fixed tables. Check that mappings for read-only ROMs outlive all V8 references to those bytes.
+
+### What should be done in the future
+
+- Verify the actual linked binary, switch profiles in both directions and run a real desktop workload. Remove the temporary Linux toolchain on uu after the last compile.
+
+### Code review instructions
+
+- Read `git show 522abc6` in the Genode worktree, particularly `blink/link`, `blink/verify-layout.py`, `blink/configure.py` and `workspace/studio/build.mjs`. See the ticket scripts 01 through 03 for optional distcc steps.
+
+### Technical details
+
+- The worktree uses the prepared checkout's immutable package inputs. The private GN overlay and all generated objects live under `build/`. The optional distributed harness stays in this ticket. The fork builds with ordinary Ninja.
