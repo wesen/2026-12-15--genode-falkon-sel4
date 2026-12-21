@@ -475,3 +475,57 @@ The fresh GN build completed. It selected a Qt-free split executable, its direct
 ### Technical details
 
 - The browser and renderer each initialize a private pool. The archive is thin, so its objects must survive through linking. `nm -D --defined-only` checked the installed stdcxx. The V8 and Chromium toolchain trees are independent of the runtime library.
+
+## Step 9: Verify the one-bar desktop, distinguish a partial frame from failure and locate a resolver mismatch
+
+The second build preserved the same browser and renderer while the visible grid changed from two columns to one and back. Full-size painting followed each partial frame. The single Atlas bar accepted a typed URL. The resulting DNS error was visible on the native side of the request.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-identify-the-browser-and-define-the-trials).
+
+**Assistant interpretation** — Integrate the isolated Chromium browsing path with the current Fleet desktop and exercise live sites in the guest.
+
+**Inferred user intent** — Browse public websites with trusted desktop controls and distinguish real process separation, profile behavior and site support.
+
+**Commit (code)** — `42bcd2c6d84dede55f2495e78df1896334907d72` for presentation. Resolver verification follows.
+
+### What I did
+
+- Ran the private-state and layout suites on a new overlay. Sent mouse and keyboard input to the actual HTML field, captured the URL origin in the serial log, and compared the ELF symbol tables to the older control.
+
+### Why
+
+- The original guest observation could only distinguish a size mismatch from a stopped stream by recording both visible and coded rectangles. A successful host Playwright test cannot establish the guest’s CSS layout.
+
+### What worked
+
+- Web A requested 632 × 1023 and first received visible pixels of 632 × 679 in a 632 × 1023 buffer. The next frame fit. Web B was 633 × 1023. A expanded to 1918 × 1031 then returned to 960 × 640. The /seed document was requested exactly once, and A’s two component IDs stayed 9 and 10. Published and verified 23 gallery items in total through 064.7.
+
+### What didn't work
+
+- Typed www.amazon.com produced net=-105. The network had a DHCP lease and 10.0.2.3 nameserver. Chromium’s `libc_interceptor.cc` logged `Cannot find getaddrinfo with dlsym.` The earlier control had the same DNS file-watcher warnings but no such lookup failure.
+
+### What I learned
+
+- `nm -D` on the old program showed `U getaddrinfo`. On the failed build it showed `T getaddrinfo`. The deployed libc already exports the resolver. The Qt-free graph had compiled a Linux forwarding wrapper whose RTLD_NEXT lookup did not work on this system.
+
+### What was tricky to build
+
+- A letterboxed frame belongs to the new capture generation. A generation counter alone cannot guarantee that the content rectangle has settled. Keep the frame checks and wait for the full rectangle during the transition.
+
+### What warrants a second pair of eyes
+
+- Inspect the full-size path on a non-animated page. Inspect the renderer routes independently of DNS in the browser PD. No new renderer service is required.
+
+### What should be done in the future
+
+- Check the direct resolver import and repeat the typed Amazon request before accepting the disk. Run the other public sites independently and report their exact support.
+
+### Code review instructions
+
+- Read `sources/second-source.txt` and compare `screens/resize-check.png` with `screens/narrow.png`. Review `scripts/41-viewport.py`, `44-resolver.sh` and `45-address.sh` in order.
+
+### Technical details
+
+- QEMU uses the base-hw desktop, two virtual CPUs and a private overlay. The browser uses its own NIC session. No rendering test read page content from a logged-in account.

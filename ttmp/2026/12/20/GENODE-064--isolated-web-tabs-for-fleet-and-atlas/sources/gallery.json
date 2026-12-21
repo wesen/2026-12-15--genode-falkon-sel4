@@ -100,6 +100,21 @@
       "file": "resize-check.png",
       "id": "064-first-resize-test-surface-error-mxwu8wi1",
       "sha256": "8743b6bc9224d59cb55c88bc2676e7ef47be0a931698ecb79077b95b128cc5a2"
+    },
+    {
+      "file": "narrow.png",
+      "id": "064-responsive-two-private-tabs-mxwudt46",
+      "sha256": "074ad5ad2c33f9e91186dcd3363399de0ea4df56c0289c6f4575f120fc64a78a"
+    },
+    {
+      "file": "expanded.png",
+      "id": "064-responsive-zoomed-to-1918-1031-mxwudth7",
+      "sha256": "7d38c34bc6546d2f1764aa615ebcef1c0d40b942997a790fc5fe54c7696582e9"
+    },
+    {
+      "file": "restored.png",
+      "id": "064-responsive-restored-to-atlas-mxwudtrp",
+      "sha256": "b50f2545f9d0a35ec66947f45be839db080a65c763a221716f76d680ea3e41da"
     }
   ]
 }

@@ -35,7 +35,10 @@ const series=[
   [6,"profiles","Atlas · one address bar per tab","The source-built browser on base-hw. Web A reads its own markers and Web B sees empty private state on the same origin. Both addresses are reported to the trusted Atlas header. The lower toolbar is gone."],
   [6,"tasks","Tasks next to Web B","After restarting and retiring Web A, Web B still reads its original private data. The Tasks application runs in a separate Fleet worker and view."],
   [6,"wide","Two-column layout at 952 pixels","The document reads 952 × 1023 CSS pixels in the tile next to Sketch. Two cards fit on each row."],
-  [6,"resize-check","First resize test · surface error","Diagnostic capture before the frame fix. The page in A already reported 632 × 1023 and one column, but its display stopped at a surface error. B opened at 633 × 1023."]
+  [6,"resize-check","First resize test · surface error","Diagnostic capture before the frame fix. The page in A already reported 632 × 1023 and one column, but its display stopped at a surface error. B opened at 633 × 1023."],
+  [7,"narrow","Responsive · two private tabs","Web A resized from 952 to 632 CSS pixels and Web B opened at 633. Both documents report one column and the full 1023 pixels of height. Each tab has one Atlas address bar."],
+  [7,"expanded","Responsive · zoomed to 1918 × 1031","After B closed, zooming Web A with Super+F preserved the original document. Its two-column grid expanded to the width of the display."],
+  [7,"restored","Responsive · restored to Atlas","Super+W returns to the original 960 × 640 floating window. The tab kept its browser and renderer identities and fetched the document only once."]
 ]
 const initial=list()
 const results=[]

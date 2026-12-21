@@ -199,6 +199,33 @@ A useful intermediate build keeps the existing native address bar while validati
 
 The TypeScript entry points are `desktop_shell/ui/main.tsx` and `desktop_shell/ui/tiles/main.tsx`. Their common switch is `desktop_shell/ui/switch/switch.js`. The shell and its browser commands can follow the existing port and snapshot mechanism. A native surface remains valid only while its corresponding registry entry is live. Atlas must discard it on removal and use the next registry serial after replacement.
 
+### How the Fleet build resizes a live tab
+
+In the source build, `web-controls.tsx` owns the address input. The browser receives an epoch in its config. A nonzero epoch selects the shell control connection and sets the native toolbar height to zero. The upper and lower toolbars in the archived baseline are an intermediate state. The older executable understands only the lower one.
+
+The page must be able to relayout. Cropping the original buffer hides content, while scaling a bitmap leaves CSS media queries at the original width. Use the existing window-manager request and resize the live WebContents. Each measurement below refers to a page body after subtracting the trusted header.
+
+```text
+Tiles.fit or Atlas grip → resize_request → Gui::Connection::window
+                                                │
+                               entrypoint stores requested area
+                                                │
+                                  browser UI thread drains input
+                                                │
+                    ┌───────────────────────────┴───────────────────┐
+                    ↓                                               ↓
+            remap framebuffer                         SetBounds on WebContents
+            set GUI view area                        resize widget and repaint
+                    ↑                                               │
+                    └────────── full content rectangle ← Viz ───────┘
+```
+
+The WM signal arrives on the Genode entrypoint. It stores a size, and the Chromium UI thread consumes it on the next input poll. This keeps buffer replacement and presentation on the same thread. In the private `split_browser/patches` overrides, `Browser::Input` advances the capture generation, drops the previous consumer and calls `HeadlessWebContentsImpl::SetBounds`. In this Chromium checkout, `headless_browser_impl_aura.cc` updates both the native view and `RenderWidgetHostView::SetSize`. A new consumer subscribes to the live page. No navigation occurs.
+
+A size check must use the right rectangle. The first capture after a shrink had a coded size of 632 × 1023, but the visible content was only 632 × 679. `DevToolsVideoConsumer::OnFrameCaptured` sets the visible rectangle from the content rectangle. The two rectangles differ while the previous page layout is fitted into the requested size. Treating the first short rectangle as a permanent error lost the subsequent valid frame. The fix ignores it while waiting for the first full rectangle. The mapping, format, stride and bounds checks still apply before copying pixels.
+
+Run `41-viewport.py` after `28-accept.py` in the same guest. It compares the requested dimensions, a presented frame and a page callback containing `innerWidth`, `innerHeight` and the computed number of CSS grid columns. The first tab stayed in components 9 and 10 through 952 × 1023, 632 × 1023, 952 × 1023, 1918 × 1031 and 960 × 640. The fixture recorded exactly one request for the initial document. See [measured transitions](../sources/second-source.txt) and [the paired one-column result](../sources/screens/narrow.png).
+
 ## 6. Cookies, web storage and cross-origin requests
 
 ### Where state lives
