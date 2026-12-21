@@ -1,0 +1,45 @@
+6dcddce51da53b2b6c2f6cfd5b71b2f16418c466
+build/blink/out/obj/third_party/blink/genode/libdocument.a: thin archive with 696182 symbol entries
+desktop
+#pragma once
+namespace Blink_sizes {
+    constexpr unsigned long resources = 231280;
+    constexpr unsigned long strings = 4279;
+}
+Verified desktop link, shared exception and dispatch tables, deferred codec bytes 4628480
+No direct mmap or munmap wrapper symbol in the link map
+depot/lab/bin/x86_64/blink_window/local/blink_window 135369904
+depot/lab/raw/fleet/local/index.html 15358
+depot/lab/raw/fleet/local/studio.js 341251
+depot/lab/raw/fleet/local/ui_libc.lib.so 2074632
+depot/lab/raw/fleet/local/worker_libc.lib.so 2055968
+depot/lab/raw/blink_window/local/blink_resources.pak 231280
+depot/lab/raw/blink_window/local/blink_strings_en-US.pak 4279
+ 0x0000000000000001 (NEEDED)             Shared library: [expat.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld.lib.so] program interpreter
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.lib.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [stdcxx.lib.so]
+  [19] .blink_fixed      PROGBITS        00000000081d9fe0 71dafe0 2a1b68 00   A  0   0 32
+  [20] .eh_frame         PROGBITS        000000000847bb48 747cb48 9f45ec 00   A  0   0  8
+  [21] .gcc_except_table PROGBITS        0000000008e70138 7e71138 0024c8 00   A  0   0  8
+  [27] .data             PROGBITS        00000000090ea000 80eb000 02d88c 00  WA  0   0 4096
+  [29] .bss              NOBITS          0000000009117a40 8118a14 0ccb50 00  WA  0   0 64
+  [31] .ff_tables        NOBITS          0000000018000000 000000 46a000 00 WAl  0   0 64
+  LOAD           0x001000 0x0000000001000000 0x0000000001000000 0x80981e4 0x80981e4 R E 0x1000
+  LOAD           0x809a000 0x0000000009099000 0x0000000009099000 0x07ea14 0x16c6d0 RW  0x1000
+config | raster_rows: 66 | script_bytes: 341251
+93cdf3129dd99339c69b5422d0c08a3c2d3f6c38abefd0b011effbe46f917c90  depot/lab/bin/x86_64/blink_window/local/blink_window
+06696b242212529b8914d21f5527d24b7ea50543c2aafbbacae50f88179529f0  depot/lab/raw/fleet/local/index.html
+1504a15095724f0a6179bdcd498250bda9e305d28a4632e49f08d11ea00a515a  depot/lab/raw/fleet/local/studio.js
+01bad46501b2fe223827dcdc0da1ba598c99ee17979cf24ffa9fa51438cd1eed  depot/lab/raw/fleet/local/ui_libc.lib.so
+e6e059114a9b67679b7c4e801134e8db21c7dee5cc16ca39bf5029195663d2f8  depot/lab/raw/fleet/local/worker_libc.lib.so
+1aaf9b2c2a7fe5d4fb69eab91c3a2cfd916d29e483183af60e19152f19735fd7  depot/lab/raw/desktop_shell/local/index.html
+6f54cbaf187116f7afe90285734442b36762d3dcaa4bb5aec6db80a635a6fc1a  depot/lab/raw/blink_window/local/blink_resources.pak
+d416fbad41dc8a71a627231d6008bb1805ec71635bc949c94dc52dc13cb00b34  depot/lab/raw/blink_window/local/blink_strings_en-US.pak
+e92051a6ad98a6b427fb7548149b4e3180af399d3fa354fcba95caf210191ee7  depot/lab/bin/x86_64/js_service/local/js_service
+56680c2062c941a10ac263e4b38fd0784e8f5e7fbb153df9299a5fe2d344f5af  depot/lab/bin/x86_64/records/local/records
+54ec7e12af7f32dd1697395754cf63938cd06f265dd493260fa2b86033f432dc  depot/lab/bin/x86_64/studio_serial/local/pc_uart
+27b49c87271936b6759576a1bed0723410b061e5e28615e0a1fca7988dce4208  depot/lab/bin/x86_64/html_wm/local/wm
+519ca9f50d963b4e5dddb8afd375cbeb573097f2ebb749c44b610cee9dfde6ff  depot/lab/bin/x86_64/sketch/local/sketch
+bf601c21aeef87ba13e7139a9ac6617a99874b0a0062431ce5c68aa00ace69de  desktop.img

@@ -307,3 +307,59 @@ I also removed the unconditional diagnostic mmap wrappers from the desktop link.
 ### Technical details
 
 - The original disk hash starts with `bf601c21`. It reached a stable service state after the same Sculpt preparation warnings about unsupported file descriptor operations as the earlier reference. Both logs contained 17 lines with `Error: unknown fd` in the prepare shell. I did not change this upstream issue.
+
+## Step 6: Build the standalone worker and check both binaries before staging
+
+I traced the worker regression back to the executable in the prepared depot. Its writable segment was larger and it lacked the strings for the current shared ICU path. I removed that binary as an input to the release by building V8 and linking js_service from source. A check at staging now catches the earlier executable even when its path and package name look right.
+
+The first edit on the rebuilt disk charged 6,033,408 bytes to the worker again. That is consistent with the retained reference. The new executable has its own hash. Matching behavior and a matching layout provide more useful evidence here than expecting two different builds to have identical digests.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-start-a-clean-desktop-build).
+
+**Assistant interpretation** — Integrate GENODE-061 into the standard Genode desktop build and verify the resulting system. Record the source, inputs and test outcomes in both repositories.
+
+**Inferred user intent** — A maintainable desktop that can be rebuilt from the Genode fork with fresh application code and without replaying a research ticket.
+
+**Commit (code)** — `wesen/genode-sculpt` `b80d4f7` — Share the read-only unwind layout and reject stale V8 workers before staging
+
+### What I did
+
+- Compared the two workers with `scripts/18-worker.sh`. Built the standalone monolith with `scripts/17-v8.sh`, relinked the UI with the common script and ran `scripts/19-release.sh /home/manuel/code/wesen/slop-computer`. Saved both sets of on-disk evidence under `sources/initial` and `sources`.
+
+### Why
+
+- Pixel checks had already passed on the first build. Only an independent observation of the worker made the stale binary visible.
+
+### What worked
+
+- The standalone build completed all 2,115 actions. The Blink link still produced `93cdf312…`. The worker now uses `79e805ef…`, with `.eh_frame` and `.gcc_except_table` in the read-only interval. The staging and on-disk checks passed. I removed the 42 MiB host compiler bundle on uu after the build.
+
+### What didn't work
+
+- The old worker fails the new verifier with `.eh_frame must reside entirely in ROM`. The old executable's writable load size was `0x12e644`. The current one is `0x05e644`.
+
+### What I learned
+
+- Only 832 KiB of writable segment length separates those binaries. The 11,356 KiB difference in first-edit charges also involves runtime behavior. The shared mapping of ICU data is a plausible large contributor. A one-variable experiment would be needed for a quantitative attribution.
+
+### What was tricky to build
+
+- Both links need common unwind placement. Keeping a single copy of that patch required applying the Blink-only section changes second. I compared the composed linker scripts and relinked the full UI to check the result.
+
+### What warrants a second pair of eyes
+
+- The verifier can reject the old layout. It cannot prove that a future worker maps ICU correctly. The guest measurement remains part of acceptance.
+
+### What should be done in the future
+
+- Keep the worker and UI measurements side by side on subsequent builds. Exercise a separate ICU-only comparison if the worker grows again.
+
+### Code review instructions
+
+- Review `repos/gems/experiments/ro-unwind.ld.patch`, `verify-layout.py`, `js_services/build`, `blink/link` and `tool/stage-fleet` together. Compare `sources/worker-comparison.txt` against `sources/build.txt`.
+
+### Technical details
+
+- Disk SHA-256 `82df364974836d48d3857e0964cd8c7bbefc30ed765a06683b6e4bbdff53f7d3`. The 26-entry deployment manifest passed `sha256sum -c`. The running guest reached generation 200. I reserved final acceptance for the independent repeat and mixed workload.
