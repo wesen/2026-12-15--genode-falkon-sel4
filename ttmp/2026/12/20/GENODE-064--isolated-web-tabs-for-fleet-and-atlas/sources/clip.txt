@@ -1,0 +1,19 @@
+stream|codec_name=vp8|width=640|height=360|nb_read_frames=240
+port 34551
+/stats/waiting/0/0/0/10/0
+/stats/playing/6/4/0/174/0
+/stats/sample/1835/48/0/2002/0
+/stats/sample/3834/96/0/4002/0
+/stats/sample/5834/144/0/6002/0
+/stats/sample/7835/192/0/8002/0
+/stats/sample/9834/240/0/10002/0
+/stats/ended/10000/240/0/10140/0
+/stats/waiting/0/0/0/390/0
+/stats/playing/46/4/0/1759/0
+/stats/sample/288/10/0/2001/0
+/stats/sample/2291/34/4/4005/0
+/stats/sample/4292/81/14/6005/0
+/stats/sample/6288/130/30/8001/0
+/stats/sample/8292/177/44/10005/0
+/stats/sample/10000/226/58/12006/0
+/stats/ended/10000/240/58/12720/0

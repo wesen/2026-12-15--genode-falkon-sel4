@@ -189,3 +189,63 @@ A control run captured two browser components, two renderer components and Tasks
 ### Technical details
 
 - The fixture uses QEMU’s host alias over two loopback ports. It keeps only booleans and deliberately fixed marker values. The initial clean GN probes compiled entry.o and window.o but browser.o still needed a generated Mojo header. The real graph remained in progress.
+
+## Step 4: Separate site refusal, memory pressure and video playback
+
+I compared three Chromium configurations with no borrowed sessions. The Times denied access in both the one-process and two-process Genode browsers and on the Linux host. The measurements tell us when the response arrived and when the document painted. They do not show that a particular piece of browser state was queried.
+
+I tested video independently of web service policy. A local VP8 clip is small, has a known frame count, and does not require sign-in or an audio device. I measured that clip in the host and guest and recorded their HTML media counters.
+
+### Prompt Context
+
+**User prompts (verbatim)**
+
+> does nytimes render in a the stock chromium? (if you can make that one run in the latest genode desktop too, just for comparison, even though we want to move away from it, but it could give us insight into if we broke something)
+
+> ok it was due to a captcha i guess so that points to somethiing that might have been exposing a problem with our OS, I solved it on my desktop so it might not happen again on genode, but i'm curious what it tried to fingerprint
+
+**Assistant interpretation** — Integrate the isolated Chromium browsing path with the current Fleet desktop and exercise live sites in the guest.
+
+**Inferred user intent** — Browse public websites with trusted desktop controls and distinguish real process separation, profile behavior and site support.
+
+**Commit (code)** — `abb4e9f` and `cd0a1e6`
+
+### What I did
+
+- Ran the installed Chromium snap from a new, private profile via its normal launcher. Ran GENODE-009’s single-process Chromium Content browser as an independent comparison in a copy of the current desktop. I then changed the RAM split in the experimental pair, added network and media counters and measured the guest’s ability to finish a known clip.
+
+### Why
+
+- Stock Linux Chromium requires a Linux environment. The strongest controls available here are that browser on the host and the earlier Genode Content embedder on the same base-hw desktop. They test different possible regressions.
+
+### What worked
+
+- The earlier native embedder loaded the Times response with HTTP 403, no network error, first paint at 3,906 ms and load stop at 6,212 ms. Chrome 138 and Chromium 159 each got 403 too. After the user completed a desktop challenge, another clean Chromium 159 profile still received 403. The first response preceded the page’s scripts.
+
+### What didn't work
+
+- Direct execution of the snap’s inner binary complained of missing GLIBC_2.43 and GLIBC_2.42. Running chromium-browser through its own snap resolved this. The first lock acquisition for the guest overlapped QEMU shutdown. Waiting for flock before starting the next guest resolved it.
+
+### What I learned
+
+- A 403 response does not identify a particular fingerprint. I collected the top-level status, aggregate resource observations and load events without scripts, cookies or an image of the news site. The old browser recorded four resource failures. No evidence identifies the properties, if any, tested by the challenge.
+
+### What was tricky to build
+
+- The first renderer reached 1,072,922,624 bytes and requested 266,240 more on YouTube. Browser high-water usage was much lower. I assigned the browser 512 MiB and the renderer 1,536 MiB within the original 2 GiB. A fresh trial produced a real YouTube homepage, thumbnails and the Genode Labs watch page. The talk itself was still at 0:00 at the last sample.
+
+### What warrants a second pair of eyes
+
+- Do not infer that memory explains every stall. The guest played a 640×360 silent VP8 WebM to completion in 12,720 ms. The HTML video API reported 240 total frames, 58 dropped. The equivalent host result was 10,140 ms and zero drops. The compiler was running. This is an observation under contention, not an idle benchmark or a count of physical scanouts.
+
+### What should be done in the future
+
+- Repeat the same sites with the new controls and inspect native completion categories. Separate successful demux, playback progression, audio routing, video presentation and service authorization.
+
+### Code review instructions
+
+- Read `23-compare.py` and `24-single-trial.sh`. Check the single process and the byte comparisons. Read `sources/single65-summary.txt`, `sources/stock-after.txt` and `sources/clip.txt` alongside `32-media.py`. Clip records give event, media milliseconds, total frames, dropped frames, elapsed milliseconds and the media error number.
+
+### Technical details
+
+- The native observer records request destination enum, net error and status once per distinct combination per loading interval. It omits URLs and bodies. The compile probe passed with the generated Mojo headers. The new executable still needed to link and boot at this point.

@@ -1,0 +1,28 @@
+[init -> runtime -> manager] Web web_a start epoch=1
+[init -> runtime -> shell] DESK mounted fleet/web_a id=2
+[init -> runtime -> fleet -> web_a_ui] web_browser started 960x580 single process, temporary profile
+[init -> runtime -> fleet -> web_a_ui] probe nav=0 sample=0 event=stop ms=3576 loading=0 waiting=0 progress=0 state=-1 complete=2 failed=0 memory=0
+[init -> runtime -> fleet -> web_a_ui] probe nav=0 timing_ms ready=-1 finish=2402 dom=3461 paint=-1 onload=3555 stop=3576 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> fleet -> web_a_ui] probe nav=0 console verbose=0 info=0 warning=0 error=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=1
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=2
+[init -> runtime -> fleet -> web_a_ui] probe nav=1 sample=0 event=stop ms=6212 loading=0 waiting=0 progress=0 state=-1 complete=13 failed=4 memory=0
+[init -> runtime -> fleet -> web_a_ui] probe nav=1 timing_ms ready=2832 finish=3210 dom=3905 paint=3906 onload=6208 stop=6212 redirects=0 committed=1 error=0 net=0 http=403
+[init -> runtime -> fleet -> web_a_ui] probe nav=1 console verbose=0 info=0 warning=1 error=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=3
+[init -> runtime -> fleet -> web_a_ui] probe nav=2 sample=0 event=stop ms=26365 loading=0 waiting=0 progress=0 state=-1 complete=22 failed=1 memory=0
+[init -> runtime -> fleet -> web_a_ui] probe nav=2 timing_ms ready=625 finish=948 dom=6448 paint=7462 onload=26335 stop=26365 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> fleet -> web_a_ui] probe nav=2 console verbose=0 info=1 warning=3 error=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=4
+[init -> runtime -> fleet -> web_a_ui] probe nav=3 sample=0 event=stop ms=28773 loading=0 waiting=0 progress=0 state=-1 complete=20 failed=0 memory=0
+[init -> runtime -> fleet -> web_a_ui] probe nav=3 timing_ms ready=184 finish=1112 dom=6929 paint=6946 onload=28749 stop=28773 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> fleet -> web_a_ui] probe nav=3 console verbose=0 info=1 warning=2 error=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=5
+[init -> runtime -> fleet -> web_a_ui] probe nav=4 sample=0 event=stop ms=8619 loading=0 waiting=0 progress=0 state=-1 complete=2 failed=0 memory=0
+[init -> runtime -> fleet -> web_a_ui] probe nav=4 timing_ms ready=462 finish=2430 dom=8607 paint=-1 onload=8613 stop=8619 redirects=0 committed=1 error=0 net=0 http=202
+[init -> runtime -> fleet -> web_a_ui] probe nav=4 console verbose=0 info=0 warning=0 error=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=6
+[init -> runtime -> fleet -> web_a_ui] probe nav=5 sample=0 event=stop ms=24343 loading=0 waiting=0 progress=0 state=-1 complete=78 failed=1 memory=0
+[init -> runtime -> fleet -> web_a_ui] probe nav=5 timing_ms ready=200 finish=773 dom=5635 paint=4189 onload=24321 stop=24343 redirects=0 committed=1 error=0 net=0 http=200
+[init -> runtime -> fleet -> web_a_ui] probe nav=5 console verbose=0 info=0 warning=1 error=5
+{}

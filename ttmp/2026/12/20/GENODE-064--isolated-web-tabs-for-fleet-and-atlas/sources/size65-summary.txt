@@ -1,0 +1,62 @@
+[init -> runtime -> manager] Web web_a start epoch=1
+[init -> runtime -> fleet -> web_a_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_a_ui] Content native endpoint pid=1
+[init -> runtime -> shell] DESK mounted fleet/web_a id=2
+[init -> runtime -> fleet -> web_a_ui] web_browser started 960x580 split renderer, temporary profile
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=1
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=2
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=3
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=5
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=http://10.0.2.2:34551 committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=6
+[init -> runtime -> manager] Web web_b start epoch=2
+[init -> runtime -> fleet -> web_b_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_b_ui] Content native endpoint pid=1
+[init -> runtime -> shell] DESK mounted fleet/web_b id=3
+[init -> runtime -> fleet -> web_b_ui] web_browser started 960x580 split renderer, temporary profile
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=1
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=202
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=2
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=3
+{
+  "web_a_render": {
+    "cap_limit_at_ram_peak": 1901,
+    "caps": 1127,
+    "ram": 1072570368,
+    "ram_limit_at_peak": 1609804808
+  },
+  "web_a_ui": {
+    "cap_limit_at_ram_peak": 1900,
+    "caps": 277,
+    "ram": 258895872,
+    "ram_limit_at_peak": 530135262
+  },
+  "web_b_render": {
+    "cap_limit_at_ram_peak": 1917,
+    "caps": 491,
+    "ram": 887521280,
+    "ram_limit_at_peak": 1609944072
+  },
+  "web_b_ui": {
+    "cap_limit_at_ram_peak": 1892,
+    "caps": 347,
+    "ram": 211152896,
+    "ram_limit_at_peak": 530069726
+  }
+}

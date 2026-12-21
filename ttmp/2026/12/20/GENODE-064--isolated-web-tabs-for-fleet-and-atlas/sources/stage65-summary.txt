@@ -1,0 +1,89 @@
+[init -> runtime -> manager] Web web_a start epoch=1
+[init -> runtime -> manager] Web web_b start epoch=2
+[init -> runtime -> fleet -> web_a_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_b_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_a_ui] Content native endpoint pid=1
+[init -> runtime -> fleet -> web_b_ui] Content native endpoint pid=1
+[init -> runtime -> shell] DESK mounted fleet/web_a id=3
+[init -> runtime -> shell] DESK mounted fleet/web_b id=4
+[init -> runtime -> fleet -> web_a_ui] web_browser started 960x580 split renderer, temporary profile
+[init -> runtime -> fleet -> web_b_ui] web_browser started 960x580 split renderer, temporary profile
+[init -> runtime -> shell] DESK mounted fleet/tasks id=2
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=1
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=1
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=2
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=http://10.0.2.2:45489 committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=3
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=http://10.0.2.2:45489 committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x580 generation=4
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://genode.org committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=2
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=http://10.0.2.2:45489 committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=3
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=202
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=4
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=5
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=6
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=7
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=8
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=9
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=10
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=11
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=12
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x580 generation=13
+[init -> runtime -> fleet] child "web_b_render" requests resources: ram_quota=266240
+{
+  "web_a_render": {
+    "cap_limit_at_ram_peak": 1937,
+    "caps": 177,
+    "ram": 682196992,
+    "ram_limit_at_peak": 1073208328
+  },
+  "web_a_ui": {
+    "cap_limit_at_ram_peak": 1900,
+    "caps": 217,
+    "ram": 126836736,
+    "ram_limit_at_peak": 1067006174
+  },
+  "web_b_render": {
+    "cap_limit_at_ram_peak": 1899,
+    "caps": 849,
+    "ram": 1072922624,
+    "ram_limit_at_peak": 1072937992
+  },
+  "web_b_ui": {
+    "cap_limit_at_ram_peak": 1894,
+    "caps": 339,
+    "ram": 279367680,
+    "ram_limit_at_peak": 1066957022
+  }
+}

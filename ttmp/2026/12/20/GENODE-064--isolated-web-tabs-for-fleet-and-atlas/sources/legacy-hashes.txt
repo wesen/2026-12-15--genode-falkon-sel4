@@ -1,0 +1,11 @@
+web_browser ['expat.lib.so', 'ld.lib.so', 'libc.lib.so', 'libm.lib.so', 'nss3.lib.so', 'stdcxx.lib.so']
+vfs_qtwebengine_shm.lib.so []
+93c35af1248e11d4dec6755c4b5b0126bb88f59ac3b2702544d5e3a7710282a0 depot/lab/bin/x86_64/web_browser/local/web_browser
+c36f0eb72f941d088cfff71f317a996d2c0234e85eab203c9bf53a8b81e73b79 depot/lab/raw/manager/local/service.js
+346a4670f03462eb8733ce491f279a8d485f1d2ae79c12435c1cb05f4410cc03 depot/lab/pkg/fleet/local/runtime
+3264ddeff380bdc2a53deedff8984118f31e267709f8cb8f3e0b379dc1c45efd depot/lab/pkg/fleet/local/archives
+935a254122af631e358fec0978b49a4d39dcef4b242a05ee620350619404ac8f depot/cproc/bin/x86_64/vfs_qtwebengine_shm/2026-10-22/vfs_qtwebengine_shm.lib.so
+88203f12202c556e4ff57d4e5a8e754f090aabafd9e468d2ff6eb00b75d4e8fe depot/lab/raw/web_tabs/local/start.html
+c4ad808283ff792e6f6b8e05d144023549ecc2297e2b1876532cc809c497663f depot/lab/raw/web_tabs/local/start.js
+c1a1611d9e8b725c83e28e1697a6a19a0387d7b57c61cc93de66f8f4a06b0ad0 depot/lab/raw/web_tabs/local/headless_lib_data.pak
+f636dd11a954e29eb581cf15d53534e009e5ab52b91f7c987b22f3c1d9a658b8 depot/lab/raw/web_tabs/local/headless_lib_strings.pak
