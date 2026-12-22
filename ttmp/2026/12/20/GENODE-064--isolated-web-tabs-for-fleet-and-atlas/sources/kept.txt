@@ -1,0 +1,11 @@
+candidate.img: OK
+image: candidate.img
+file format: raw
+virtual size: 1.01 GiB (1087373312 bytes)
+disk size: 439 MiB
+Child node '/file':
+    filename: candidate.img
+    protocol type: file
+    file length: 1.01 GiB (1087373312 bytes)
+    disk size: 439 MiB
+desktop.img: OK

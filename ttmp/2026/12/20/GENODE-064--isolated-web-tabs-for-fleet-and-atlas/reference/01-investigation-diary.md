@@ -529,3 +529,57 @@ The second build preserved the same browser and renderer while the visible grid 
 ### Technical details
 
 - QEMU uses the base-hw desktop, two virtual CPUs and a private overlay. The browser uses its own NIC session. No rendering test read page content from a logged-in account.
+
+## Step 10: Verify public browsing through the Atlas field and isolate renderer pressure
+
+Using the rebuilt browser, I entered www.amazon.com in the shell and followed a result to a product. I then checked a YouTube watch page in the same pair. The two source trials preserve separate evidence of the initial capability shortage and behavior after moving slots to the renderer.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-identify-the-browser-and-define-the-trials).
+
+**Assistant interpretation** — Integrate the isolated Chromium browsing path with the current Fleet desktop and exercise live sites in the guest.
+
+**Inferred user intent** — Browse public websites with trusted desktop controls and distinguish real process separation, profile behavior and site support.
+
+**Commit (code)** — `272f684989d51aa2274ac50fe6c159c8df1184b8`, `cbe0fb7a53f38645eb861d84cc9bbccee03f99b8` and `a836cb337f8bf0463159b89847fb2324b3441c8e` in wesen/genode-sculpt.
+
+### What I did
+
+- Checked the ELF import, drove the real Atlas and Amazon inputs with the mouse and keyboard, inspected a product, requested the YouTube home and results URLs from Fleet, and clicked a public talk. Replayed with the final quota split and repeated the private-state, resize, local video and log-only Times trials.
+
+### Why
+
+- A command entered via the serial operator cannot establish whether the visible address field works. A watch URL cannot prove that video time advances.
+
+### What worked
+
+- The executable now imports `U getaddrinfo`. Amazon returned 202 and then 200. Suggestions, product photos and product information appeared. Search retained 200 on a same-document update. YouTube returned 200 for home and search. A fresh Web A played a local 10-second silent VP8 file to the end, with 240 frames and one reported drop in 11,586 ms elapsed.
+
+### What didn't work
+
+- The initial pointer displacement missed the search field. Script 46 corrects the position. The original observer lost the response status on a same-document change. The web66 trace recorded `child "web_a_render" requests resources: cap_quota=4` at 1,345 slots out of 1,345. On web67 the talk was still at 0:00 of 27:38 after 42 seconds. The final Times visit returned 403.
+
+### What I learned
+
+- The replay reached 1,520 of 1,829 slots in the renderer without requesting more. This relieved the measurable pressure. It did not establish the reason for the stalled player.
+
+### What was tricky to build
+
+- A same-document change can update the address without creating a new HTTP response or capture session. I preserved both. The renderer transfers 512 capability slots to its sparse region map and the browser had sufficient headroom to give up that many slots.
+
+### What warrants a second pair of eyes
+
+- Inspect the ten 2 MiB rejections at the 128 MiB shared grant limit. All appeared during Amazon before the first YouTube navigation. Check the cap limit at the peak of the cap counter separately from the limit at the RAM peak.
+
+### What should be done in the future
+
+- Measure codec selection, media buffering transitions and decoder events around the ad to presentation transition. Keep the public tests signed out.
+
+### Code review instructions
+
+- Review `split_browser/generate.py`, `split_browser/patches/gn/browser.cc.patch`, `tool/stage-web-tabs`, scripts 45–50 and `sources/acceptance.txt`. Compare `sources/cap-limit.txt` with the last two counter lines in the replay.
+
+### Technical details
+
+- The final browser and renderer receive 512 and 1,536 MiB respectively, with 1,536 and 2,560 capabilities. The mixed sequence reached separate high-water marks of 358,424,576 and 720,953,344 bytes. The configured allowances are ceilings.

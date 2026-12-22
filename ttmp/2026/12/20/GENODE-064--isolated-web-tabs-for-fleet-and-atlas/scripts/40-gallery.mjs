@@ -38,7 +38,16 @@ const series=[
   [6,"resize-check","First resize test · surface error","Diagnostic capture before the frame fix. The page in A already reported 632 × 1023 and one column, but its display stopped at a surface error. B opened at 633 × 1023."],
   [7,"narrow","Responsive · two private tabs","Web A resized from 952 to 632 CSS pixels and Web B opened at 633. Both documents report one column and the full 1023 pixels of height. Each tab has one Atlas address bar."],
   [7,"expanded","Responsive · zoomed to 1918 × 1031","After B closed, zooming Web A with Super+F preserved the original document. Its two-column grid expanded to the width of the display."],
-  [7,"restored","Responsive · restored to Atlas","Super+W returns to the original 960 × 640 floating window. The tab kept its browser and renderer identities and fetched the document only once."]
+  [7,"restored","Responsive · restored to Atlas","Super+W returns to the original 960 × 640 floating window. The tab kept its browser and renderer identities and fetched the document only once."],
+  [8,"live-amazon","Amazon · Atlas address field","The shell accepted www.amazon.com. The Fleet guest resolved the hostname through Genode libc, followed HTTP 202 with 200 and painted the signed-out home page."],
+  [8,"search-entry","Amazon · live suggestions","Keyboard input reached the page. Typing notebook displayed Amazon autocomplete rows above the home page."],
+  [8,"live-search","Amazon · results in Web A","The guest rendered filters, prices and product thumbnails after Enter. The narrow desktop page exposes horizontal scrolling."],
+  [8,"live-product","Amazon · product page","A click on the first notebook photograph opened the product page. This sequence ends at public product details, with no sign-in or purchase."],
+  [9,"live-youtube","YouTube · signed-out home","After the Amazon product visit, the same Web A reached YouTube with HTTP 200 and rendered the search field and sign-in control."],
+  [9,"live-results","YouTube · Genode results","Search for Genode produced thumbnails and the Sculpt OS presentation. Launching a result is a separate playback test."],
+  [9,"live-watch","YouTube · renderer at its cap limit","Before adjusting the split, the watch page showed a spinner. The renderer requested four capabilities after reaching 1,345 of 1,345 slots."],
+  [10,"live-later","YouTube · watch page after cap adjustment","The renderer stayed within quota and showed the 27:38 talk. The time was still 0:00 after 42 seconds. Playback remains unverified."],
+  [10,"source-media","Local VP8 · fresh source build","The ten-second silent clip reached the end. Chromium reported 240 total frames, one dropped and 11.586 seconds elapsed."]
 ]
 const initial=list()
 const results=[]

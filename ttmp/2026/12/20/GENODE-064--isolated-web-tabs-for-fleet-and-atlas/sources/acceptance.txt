@@ -1,0 +1,147 @@
+== webtest ==
+ok shell 10.01 s
+ok Atlas 0.5 s
+web_a start seed {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_a start seed 5.0 s
+ok web_a committed frame 0.05 s
+web_a navigate read {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_a navigate read 1.0 s
+ok web_a committed frame 0.05 s
+web_b start empty {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b start empty 4.0 s
+ok web_b committed frame 0.06 s
+two-pairs {'web_b_render': ('2', '4'), 'web_b_ui': ('2', '3'), 'web_a_render': ('1', '2'), 'web_a_ui': ('1', '1')}
+web_b navigate seed {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b navigate seed 1.0 s
+ok web_b committed frame 0.07 s
+web_a restart empty {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_a restart empty 3.5 s
+ok web_a committed frame 0.13 s
+web_b reload seed {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b reload seed 1.0 s
+ok web_b committed frame 0.05 s
+web_b navigate read {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b navigate read 1.0 s
+ok web_b committed frame 0.05 s
+after-restart {'web_a_render': ('3', '6'), 'web_a_ui': ('3', '5'), 'web_b_render': ('2', '4'), 'web_b_ui': ('2', '3')}
+ok A retired 0.67 s
+web_b reload read {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b reload read 0.5 s
+ok web_b committed frame 0.03 s
+ok Tasks 0.64 s
+ok Tasks mounted 0.5 s
+ok both retired 0.62 s
+tasks-only {'tasks_ui': ('4', '8'), 'tasks': ('4', '7')}
+PASS guest isolation, storage, reload, independent recovery and Tasks
+PASS
+== viewtest ==
+ok shell Tiles 0.5 s
+web_a start seed {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_a start seed 3.5 s
+ok web_a committed frame 0.03 s
+ok web_a request, frame and JS layout 0.0 s
+MATCH web_a 952 1023 2
+web_b start empty {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b start empty 3.0 s
+ok web_b committed frame 0.65 s
+ok web_a request, frame and JS layout 0.0 s
+MATCH web_a 632 1023 1
+ok web_b request, frame and JS layout 0.0 s
+MATCH web_b 633 1023 1
+tile-pairs {'web_b_render': ('6', '12'), 'web_b_ui': ('6', '11'), 'web_a_render': ('5', '10'), 'web_a_ui': ('5', '9')}
+ok web_a request, frame and JS layout 0.5 s
+MATCH web_a 952 1023 2
+ok web_a request, frame and JS layout 0.5 s
+MATCH web_a 1918 1031 2
+ok shell Atlas 0.5 s
+ok web_a request, frame and JS layout 0.0 s
+MATCH web_a 960 640 2
+tile-restored {'web_a_render': ('5', '10'), 'web_a_ui': ('5', '9')}
+PASS shell, Viz and JS agree across tile changes and Atlas restore
+PASS
+== replay ==
+PASS
+== public2 ==
+ok youtube navigation and frame 3.41 s
+youtube committed seconds 3.41 {'http': 200, 'frame': True, 'loading': True, 'back': True, 'forward': False}
+youtube observed seconds 48.44 {'http': 200, 'frame': True, 'loading': False, 'back': True, 'forward': False}
+ok results navigation and frame 1.15 s
+results committed seconds 1.15 {'http': 200, 'frame': True, 'loading': True, 'back': True, 'forward': False}
+results observed seconds 46.19 {'http': 200, 'frame': True, 'loading': False, 'back': True, 'forward': False}
+PASS
+== watch67 ==
+PASS
+== media67 ==
+PASS
+== times67 ==
+ok times navigation and frame 3.29 s
+times committed seconds 3.29 {'http': 403, 'frame': True, 'loading': True, 'back': False, 'forward': False}
+times observed seconds 31.33 {'http': 403, 'frame': True, 'loading': False, 'back': False, 'forward': False}
+PASS
+== launcher ==
+PASS Web A committed a document and delivered a frame
+PASS
+== gallery7 ==
+PASS 32 verified shots. Total 72
+PASS
+== amazon-status ==
+  "address": "https://www.amazon.com/",
+  "error": "",
+  "loading": false,
+  "frame": true,
+  "http": 200
+== search-status ==
+  "address": "https://www.amazon.com/s",
+  "error": "",
+  "loading": false,
+  "frame": true,
+  "http": 200
+== watch-status ==
+  "address": "https://www.youtube.com/watch",
+  "error": "",
+  "loading": false,
+  "frame": true,
+  "http": 200
+== local VP8 playback ==
+/stats/waiting/0/0/0/234/0
+/stats/playing/21/4/0/413/0
+/stats/sample/1613/29/0/2004/0
+/stats/sample/3612/61/1/4004/0
+/stats/sample/5612/109/1/6003/0
+/stats/sample/7612/157/1/8004/0
+/stats/sample/9612/205/1/10004/0
+/stats/ended/10000/240/1/11586/0
+== serial events with original line numbers ==
+751:[init -> runtime -> fleet -> web_a_ui] Web viewport 952x1023
+836:[init -> runtime -> fleet -> web_a_ui] Web viewport 632x1023
+842:[init -> runtime -> fleet -> web_a_ui] Web waiting for 632x1023, visible 632x679 coded 632x1023
+865:[init -> runtime -> fleet -> web_b_ui] Web viewport 633x1023
+918:[init -> runtime -> fleet -> web_a_ui] Web viewport 952x1023
+923:[init -> runtime -> fleet -> web_a_ui] Web waiting for 952x1023, visible 632x1023 coded 952x1023
+930:[init -> runtime -> fleet -> web_a_ui] Web viewport 1918x1031
+933:[init -> runtime -> fleet -> web_a_ui] Web waiting for 1918x1031, visible 959x1031 coded 1918x1031
+943:[init -> runtime -> fleet -> web_a_ui] Web viewport 960x640
+947:[init -> runtime -> fleet -> web_a_ui] Web waiting for 960x640, visible 960x516 coded 960x640
+970:[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+990:[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+1238:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133828608 requested=2097152 limit=134217728
+1239:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133828608 requested=2097152 limit=134217728
+1240:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133828608 requested=2097152 limit=134217728
+1792:[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+1874:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133197824 requested=2097152 limit=134217728
+1875:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133197824 requested=2097152 limit=134217728
+1876:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133197824 requested=2097152 limit=134217728
+1993:[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+2166:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133951488 requested=2097152 limit=134217728
+2167:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133951488 requested=2097152 limit=134217728
+2168:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133951488 requested=2097152 limit=134217728
+2169:[init -> runtime -> fleet -> web_a_ui] Error: Web grants live=133951488 requested=2097152 limit=134217728
+2258:[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+2342:[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+4440:[init -> runtime -> fleet -> web_a_ui] Web media dimensions 640x360
+4441:[init -> runtime -> fleet -> web_a_ui] Web media playing video=1 audio=0
+4460:[init -> runtime -> fleet -> web_a_ui] Web media stopped ended=1
+4544:[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.nytimes.com committed=1 net=0
+== last sampled browser and renderer peaks in the shopping and watch sequence ==
+[init -> runtime -> fleet -> web_a_ui] Web PD sampled peaks ram=358424576 caps=414 limits=520265494/859
+[init -> runtime -> fleet -> web_a_render] Web PD sampled peaks ram=720953344 caps=1520 limits=1604996104/1829

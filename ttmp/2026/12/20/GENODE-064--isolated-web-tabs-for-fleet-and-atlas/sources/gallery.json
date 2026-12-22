@@ -115,6 +115,51 @@
       "file": "restored.png",
       "id": "064-responsive-restored-to-atlas-mxwudtrp",
       "sha256": "b50f2545f9d0a35ec66947f45be839db080a65c763a221716f76d680ea3e41da"
+    },
+    {
+      "file": "live-amazon.png",
+      "id": "064-amazon-atlas-address-field-mxwuo7s2",
+      "sha256": "f2599e7565ce67d95fb115055ecb414891af9b0ff39275aede7d2904797fb266"
+    },
+    {
+      "file": "search-entry.png",
+      "id": "064-amazon-live-suggestions-mxwuo9b2",
+      "sha256": "1b938d602712c45db13b5d0b06dfa73613752c8691829f037183427c5828e7f2"
+    },
+    {
+      "file": "live-search.png",
+      "id": "064-amazon-results-in-web-a-mxwuoalu",
+      "sha256": "de4f08985c419756df395597445dc77d3f346972b2dac733427d4f933b0a58ec"
+    },
+    {
+      "file": "live-product.png",
+      "id": "064-amazon-product-page-mxwuobpw",
+      "sha256": "5341a3b1e71a87cd99391094faedfd77a82a471e333171683777aedb9af36053"
+    },
+    {
+      "file": "live-youtube.png",
+      "id": "064-youtube-signed-out-home-mxwurr4o",
+      "sha256": "e2901e4c14000ba1a4df8b8eda4241d580013c4388c5b1191ad1bbefb02c3925"
+    },
+    {
+      "file": "live-results.png",
+      "id": "064-youtube-genode-results-mxwurryk",
+      "sha256": "7926fbba94790763a410d362210cdc9f2f982f8a0657c0141a55f9a031decca0"
+    },
+    {
+      "file": "live-watch.png",
+      "id": "064-youtube-renderer-at-its-cap-limit-mxwurt6u",
+      "sha256": "63587dc3bb759795420b40c3e13305189697e1a4f8b3ca1a2ea18703531cd3d6"
+    },
+    {
+      "file": "live-later.png",
+      "id": "064-youtube-watch-page-after-cap-adjustment-mxwv2kb7",
+      "sha256": "db58c55d49caeb21d28b162442269c37e9ce74ca90c462bd4c2670c12ac0a3d0"
+    },
+    {
+      "file": "source-media.png",
+      "id": "064-local-vp8-fresh-source-build-mxwv2kxq",
+      "sha256": "9c580f65fbe3a7f35283c480a62b69bb7f58bab00c11c8b20b677bae8d4f93e8"
     }
   ]
 }
