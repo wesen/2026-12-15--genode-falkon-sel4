@@ -1,7 +1,7 @@
 ---
 Title: Investigation diary
 Ticket: GENODE-064
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: reference
@@ -583,3 +583,57 @@ Using the rebuilt browser, I entered www.amazon.com in the shell and followed a 
 ### Technical details
 
 - The final browser and renderer receive 512 and 1,536 MiB respectively, with 1,536 and 2,560 capabilities. The mixed sequence reached separate high-water marks of 358,424,576 and 720,953,344 bytes. The configured allowances are ceilings.
+
+## Step 11: Keep the tested desktop and publish the observations
+
+The retained disk opens the new Web A in a disposable session. I verified the launcher on a fresh guest, shut it down, recorded the evidence and removed the obsolete private images and large build outputs. The gallery separates the older control from the shell that can actually drive the new browser.
+
+### Prompt Context
+
+**User prompt** — See [Step 1](#step-1-identify-the-browser-and-define-the-trials).
+
+**Assistant interpretation** — Integrate the isolated Chromium browsing path with the current Fleet desktop and exercise live sites in the guest.
+
+**Inferred user intent** — Browse public websites with trusted desktop controls and distinguish real process separation, profile behavior and site support.
+
+**Commit (code)** — `a836cb337f8bf0463159b89847fb2324b3441c8e` on the remote Genode feature branch. The preceding local ticket evidence is `a064168523fddc91eab55f3dfb171cc71b9bdf9a`.
+
+### What I did
+
+- Used `51-keep.sh` to verify the candidate against the recorded digest and choose it as the runnable desktop. Ran `36-play.py --display none --verify` under tmux. Stopped the two loopback servers. Collected GN arguments, navigation and frame events, executable imports and module hashes before reclaiming the temporary build products. Completed all five docmgr tasks and closed the ticket.
+
+### Why
+
+- The copy that a user launches has to work independently of the experimental browser binaries, control overlays and build trees. The screenshot captions distinguish different binaries, which matters because only the lower bar worked in the legacy control.
+
+### What worked
+
+- Web A committed a page and delivered a frame in a fresh guest. `git ls-remote` returned a836cb3 for `github` branch `genode-064-tabs`. Script 40 verified all 32 PNGs byte for byte after publication. The gallery contained 72 IDs. All 60 local Markdown file references resolved. The reMarkable cloud listing contains both the original guide and the new guide with measurements. `docmgr doctor --ticket GENODE-064 --stale-after 30` passed.
+
+### What didn't work
+
+- An initial byte comparison differed at byte 529. The packer renames the third GPT entry from `GENODE` to `GENODE*` on the output copy. I repeated the same rename on a disposable copy, then compared every byte successfully. The cleanup paused on three read-only files. I checked those font and license copies against the shared originals before confirming removal. Automatic review declined an earlier command to push the diary to the research repository’s main branch because the target branch was unclear. Ticket commits remain on the local branch `genode-064-gallery`. A later review of the combined local write timed out. Saving the evidence and committing locally in separate steps succeeded.
+
+### What I learned
+
+- The 1,087,373,312-byte raw image takes about 440 MiB of disk and has no backing file. The trial overlays can be discarded once the raw disk and the launcher have passed. The image’s SHA-256 is `a4134b01dba435851aed5bd7fa37b136e430aeccf28093b6f05b2579f7f91cbf`.
+
+### What was tricky to build
+
+- Reused the common packer and preserved its actual partition naming behavior. The dry run itemized 7.2 GiB. Free space on the filesystem went from 137,771,171,840 to 145,480,187,904 bytes during final cleanup. This excludes the earlier 2.4 GiB control cleanup. The remote scratch cleanup reported 43 MiB and completed.
+
+### What warrants a second pair of eyes
+
+- The generated `depot/genodelabs/image/sculpt-pc-2026-12-21.img` and its boot directory are in the shared source depot. I left that dated publishable copy in place for shared-depot lifecycle management, separate from the ticket launcher. Retire it when that depot version is superseded and no consumer depends on it. Earlier automatic review excluded `g64/build/retained` from cleanup. Its 423 MiB of verified application inputs remain available for staging future Fleet images. Revisit these inputs when replacing that baseline.
+
+### What should be done in the future
+
+- Regenerate the GN trees and distributed build graph before another browser link. The run-specific intermediate outputs, test overlays and obsolete private disks have been removed. Keep the disk for interactive public trials until a replacement passes the same launcher check.
+
+### Code review instructions
+
+- Read `reference/02-browser-compatibility-and-reproduction-notes.md`, then compare `sources/build.txt`, `sources/desktop.sha256`, `sources/acceptance.txt`, `sources/gallery.json`, `sources/cleanup.txt` and `sources/delivery.txt`. Scripts 51–53 are specific to this run. Use the separate launcher for a new interactive session.
+
+### Technical details
+
+- The retained base-hw disk lives at `sources/local/desktop.img`. Its use is independent of the shared depot copy. QEMU uses two virtual CPUs and 16 GiB of guest RAM in a memfd. The run kept build outputs and test images on disk. No QEMU or fixture process from this ticket was left running.

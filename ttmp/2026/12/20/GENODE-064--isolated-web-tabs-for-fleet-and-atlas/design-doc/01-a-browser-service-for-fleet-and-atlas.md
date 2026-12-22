@@ -1,7 +1,7 @@
 ---
 Title: A browser service for Fleet and Atlas
 Ticket: GENODE-064
-Status: active
+Status: complete
 Topics:
     - genode
 DocType: design-doc
