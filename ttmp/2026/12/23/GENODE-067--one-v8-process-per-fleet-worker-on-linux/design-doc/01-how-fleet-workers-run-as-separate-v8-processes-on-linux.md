@@ -547,3 +547,14 @@ A test that passes proves little if it cannot fail. For each attack, the same te
 3. `host/fleet.mjs`, method `#component`. This is the function that the new processes replace.
 4. `js_services/src/app/js_service/main.cc`, struct `Engine`, and `services/include/agent.h`, function `send`. This is the guest's version of the program you are going to write.
 5. `blink/linux/app.cc`. It is the same kind of program for windows and already uses descriptor 3.
+
+## 13. What the implementation changed
+
+The plan was carried out in the commits `2ae95dc` to `1f2cdd8`. These points differ from the text above or were found on the way:
+
+- **Commands of `display`.** A window has a number, which is never used again, in addition to the name of its application. With names alone, a new window was lost while the old one was still closing.
+- **A second time limit for SQL.** SQLite does not look at the time inside of one instruction. The launcher sends one request at a time and replaces the service if there is no answer after three seconds.
+- **The memory limit of SQLite is set for each request.** An application can change it for the whole process with a `PRAGMA`.
+- **`pkey_mprotect` belongs to the allowed calls.** V8 uses it to protect generated code.
+- **Requests to a stopped worker are answered** with an error. Before, a window could wait forever.
+- **Tests.** `host/test-fleet.mjs` runs both ways, and `host/test-attacks.mjs` contains the attacks. Section 10.3 is answered in the diary, step 5.
