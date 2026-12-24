@@ -5,7 +5,7 @@
 set -euo pipefail
 here=$(dirname "$(realpath "$0")") l=$(realpath "$(dirname "$0")/../sources/local")
 name=$1 seconds=$2 display=:$((80 + RANDOM % 100)); shift 2
-tool/fleet-linux start --build "$l/build" --depot "${DEPOT:-$l/desktop/depot}" --state "${STATE:-$l/state}" \
+tool/fleet-linux start --build "${BUILD:-$l/build}" --depot "${DEPOT:-$l/desktop/depot}" --state "${STATE:-$l/state}" \
     --run "$l/run-$name" --headless $display >"$l/$name.out" 2>&1 &
 tool=$!
 trap 'kill $tool 2>/dev/null; wait $tool 2>/dev/null || true' EXIT

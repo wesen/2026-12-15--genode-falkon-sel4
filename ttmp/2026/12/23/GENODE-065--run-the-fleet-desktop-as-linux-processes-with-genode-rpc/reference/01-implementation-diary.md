@@ -451,3 +451,72 @@ $TICKET/scripts/07-desktop.sh limit 9 $TICKET/scripts/12-limit.sh tasks indexer 
 ### Technical details
 
 Results are in `sources/desktop/`.
+
+## Step 7: Which of the changes does the desktop need?
+
+While writing the report, I ran the desktop on the original layer with only `Local_parent::upgrade` added. It worked. It also passed a heavier test with 100 tasks and 100 changes, and the final picture was identical. The limit of 4,096 attachments and the missing page faults had been found by reading, and no test of the desktop had ever reached them.
+
+### Prompt Context
+
+**User prompt (verbatim):** see Step 6.
+
+**Assistant interpretation:** The report has to say what each change contributes, so this has to be measured.
+
+**Inferred user intent:** A technical analysis that can be trusted.
+
+**Commit (docs):** together with this entry.
+
+### What I did
+
+- Script 15 builds the original layer with the first fix and starts the desktop on it.
+- Script 16 fills Tasks and changes the last row. Script 17 counts attached pages by address range.
+- Script 13 can now measure another build.
+- Corrected sections 5 and 6.2 of the guide.
+
+### Why
+
+Without a control, the report would have called the whole memory layer necessary.
+
+### What worked
+
+| | Only the first fix | All changes |
+|---|---|---|
+| First frame of the shell | 2,516, 2,519, 2,509, 2,512 ms | 1,471, 1,464, 1,529, 1,532 ms |
+| Pages of Blink's allocator at the end | 1,153 | 983 |
+
+### What didn't work
+
+- The first control mixed new drivers with the old core. Hybrid programs contain the library, so they called `map_info`, and core answered with `invalid opcode 4`. The control needs a complete build.
+- Notebook did not start in the control: `missing indexer.index`. I had left out an application that it depends on.
+- The first count gave 6,003 pages for Tasks. It included V8, which also uses dataspaces of 128 KiB but attaches each as a whole.
+
+### What I learned
+
+The statement "A React application is not [below the limit]" in the guide was an assumption. The uploaded PDF still contains it.
+
+### What was tricky to build
+
+The two users of the same dataspace size can only be told apart by access rights and address. V8's ranges are executable and have exactly 32 pages in each mapping.
+
+### What warrants a second pair of eyes
+
+Whether the additional code for page faults should stay, since the desktop does not use it yet. I think so: without it, the first read of a codec table ends the window.
+
+### What should be done in the future
+
+Open a page with a large picture or a video, and find out whether the codec tables are read.
+
+### Code review instructions
+
+```bash
+$TICKET/scripts/15-control.sh tasks indexer notebook
+$TICKET/scripts/07-desktop.sh fill 5 $TICKET/scripts/16-fill.sh 100 100
+```
+
+### Technical details
+
+Results are in `sources/desktop/fill-*.txt` and `start-time-comparison.txt`.
+
+The report is in the vault go-go-parc as `Research/2026/12/23/PROJECT REPORT - GENODE-065 - Running a Genode desktop as Linux processes - A Technical Deep Dive.md`, commit 93e205a, pushed.
+
+**Clean-up:** I removed the trial builds, the run and state directories of all tests, and the first experiments from the scratch directory, together about 2 GB. `sources/local/build` (Linux layer and drivers) and `sources/local/desktop/depot` (packages from the image of GENODE-063) remain, because the desktop starts from them. The shell still drew its first frame after the clean-up. Scripts 06 and 15 rebuild what they need.

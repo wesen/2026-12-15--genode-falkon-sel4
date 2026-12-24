@@ -262,7 +262,7 @@ enable(first, end):                       # Chromium wants to use these pages
         region_map.attach(piece, offset = (page % 32) * 4 KiB, at = page * 4 KiB)
 ```
 
-A window with 40 MiB in the pool therefore has about 10,000 attachments.
+A window with 40 MiB in the pool would therefore have about 10,000 attachments. **Measured** after the implementation: Tasks with 100 rows and 100 changes has 1,000 to 1,150. Most of its memory belongs to V8, which attaches 128 KiB at once.
 
 **The codec tables.** FFmpeg has about 4 MiB of tables that a desktop window hardly ever reads. A linker script places them at a fixed address without content. `table_pages.h` attaches a managed dataspace there and registers a fault handler. A page is allocated when it is first touched.
 
@@ -278,7 +278,7 @@ Five things stand between the experiment and a desktop. They were found by readi
 
 ### 6.2 At most 4,096 attachments
 
-`Region_registry` is an array of 4,096 entries, and it is part of every region map. The pool needs one entry per page, so it fails after 16 MiB. The array is also searched from start to end for every operation. The test page was small enough to stay below the limit. A React application is not.
+`Region_registry` is an array of 4,096 entries, and it is part of every region map. The pool needs one entry per page, so it fails after 16 MiB. The array is also searched from start to end for every operation. The test page stayed below the limit. An earlier version of this guide said that a React application would not. This was wrong. All applications tested so far stay below it, see step 7 of the diary.
 
 ### 6.3 Four calls to core for each page
 

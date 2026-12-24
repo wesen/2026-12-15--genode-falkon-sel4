@@ -1,0 +1,12 @@
+new:
+run 1: first frame of the shell after 1471 ms
+run 2: first frame of the shell after 1464 ms
+only first fix:
+run 1: first frame of the shell after 2516 ms
+run 2: first frame of the shell after 2519 ms
+new:
+run 1: first frame of the shell after 1529 ms
+run 2: first frame of the shell after 1532 ms
+only first fix:
+run 1: first frame of the shell after 2509 ms
+run 2: first frame of the shell after 2512 ms

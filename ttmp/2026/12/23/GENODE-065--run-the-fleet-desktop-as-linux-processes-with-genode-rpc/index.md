@@ -47,6 +47,7 @@ The code is on the branch `genode-065-linux`, in the worktree `/home/manuel/code
 | `scripts/08-open-notes.sh`, `09-install.sh`, `11-lifecycle.sh` | Open, install, update and remove applications |
 | `scripts/10-descriptors.sh`, `12-limit.sh` | Count the open files of core and find the limit |
 | `scripts/13-start-time.sh`, `14-stop.py` | Measure the start, test the ways to stop |
+| `scripts/15-control.sh`, `16-fill.sh`, `17-attachments.py` | Compare with the original layer under the same workload |
 | `scripts/probe/` | Configurations, test page, RPC timer and the first patch |
 
 Logs are in `sources/probe`, `sources/memory` and `sources/desktop`, screenshots in `sources/screenshots`. Build trees and extracted programs are in `sources/local`, which Git ignores.
