@@ -44,6 +44,7 @@ The first version draws on the CPU. It has separate windows under the window man
 | `12-hostile.cc`, `12-hostile-test.sh` | Attack the window program with a hostile application |
 | `13-measure.sh` | Start times in five runs, drawing times in three window sizes |
 | `14-early-end-test.sh` | End the launcher when a window or the screen fails at once |
+| `15-trial-worker.cc` | Run the worker runtime in our own V8 without Blink |
 
 ![Five applications as native windows](./sources/screenshots/01-five-native-windows.png)
 
