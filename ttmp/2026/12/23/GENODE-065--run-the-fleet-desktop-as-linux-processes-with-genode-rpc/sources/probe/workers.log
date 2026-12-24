@@ -1,0 +1,30 @@
+Genode sculpt-26.10-171-gf74d0f7
+17592186044415 MiB RAM and 19000 caps assigned to init
+[init -> console] Warning: minherit: minherit not implemented
+[init -> notices] Warning: minherit: minherit not implemented
+[init -> store] Warning: minherit: minherit not implemented
+[init -> probe] Warning: minherit: minherit not implemented
+[init -> notices] standalone V8 12.2.281.28 role=notices
+[init -> console] standalone V8 12.2.281.28 role=console
+[init -> store] standalone V8 12.2.281.28 role=store
+[init -> probe] standalone V8 12.2.281.28 role=probe
+[init -> store] restore revision=0 items=0
+[init -> notices] notice revision=0 Ready to save
+[init -> probe] submit save
+[init -> store] Warning: /dev/rtc not readable, returning 0
+[init -> store] committed bytes=166
+[init -> store] save revision=1 items=1
+[init -> probe] submit save
+[init -> store] replay revision=1 items=1
+[init -> notices] notice revision=1 Saved to collection
+[init -> probe] evaluate 1
+[init -> console] evaluated seq=1
+[init -> probe] evaluate 2
+[init -> console] evaluated seq=2
+[init -> probe] evaluate 3
+[init -> console] evaluated seq=3
+[init -> probe] submit edit
+[init -> store] committed bytes=199
+[init -> store] edit revision=2 items=1
+[init -> notices] notice revision=2 Note updated
+[init -> probe] PASS save replay console isolation edit exact Unicode notification revision=2

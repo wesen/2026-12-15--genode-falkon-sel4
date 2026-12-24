@@ -1,0 +1,28 @@
+--- a/repos/base-linux/src/include/base/internal/local_parent.h	2026-12-16 10:31:21.948502897 -0500
++++ b/repos/base-linux/src/include/base/internal/local_parent.h	2026-12-23 19:56:23.208851883 -0500
+@@ -58,6 +58,7 @@
+ 		Session_result session(Client::Id, Service_name const &, Session_args const &,
+ 		                       Affinity const & = Affinity()) override;
+ 		Close_result close(Client::Id) override;
++		Upgrade_result upgrade(Client::Id, Upgrade_args const &) override;
+ 
+ 		/**
+ 		 * Constructor
+--- a/repos/base-linux/src/lib/base/runtime.cc	2026-12-16 10:31:21.949502939 -0500
++++ b/repos/base-linux/src/lib/base/runtime.cc	2026-12-23 19:56:23.208851883 -0500
+@@ -94,6 +94,15 @@
+ }
+ 
+ 
++Parent::Upgrade_result Local_parent::upgrade(Client::Id id, Upgrade_args const &args)
++{
++	/* a local RM session uses the memory of this component */
++	return _local_sessions_id_space.apply<Local_session>(id,
++		[&] (Local_session &) { return Upgrade_result::OK; },
++		[&] /* missing */ { return Expanding_parent_client::upgrade(id, args); });
++}
++
++
+ Local_parent::Local_parent(Parent_capability parent_cap,
+                            Region_map &local_rm, Allocator &alloc)
+ :
