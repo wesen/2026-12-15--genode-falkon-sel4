@@ -1,0 +1,14 @@
+    159 poll
+    100 recvmsg
+     13 madvise
+      9 write
+      9 futex
+      7 sendmsg
+      7 mmap
+      6 mprotect
+      5 prctl
+      4 munmap
+      3 getrandom
+      2 epoll_wait
+      1 restart_syscall
+      1 close
