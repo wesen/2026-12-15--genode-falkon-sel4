@@ -9,3 +9,4 @@
 - [ ] Try the canvas for the background of Atlas in the guest
 - [ ] Compare pictures of the Linux build with the guest automatically
 - [ ] Use the desktop on a real display
+- [ ] Fast changes between Atlas and Tiles can leave a wrong window size (switch.js)

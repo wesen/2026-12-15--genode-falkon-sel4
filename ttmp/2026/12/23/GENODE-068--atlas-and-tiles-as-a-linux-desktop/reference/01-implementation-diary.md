@@ -398,3 +398,63 @@ https://github.com/wesen/genode-sculpt/pull/2
 ### Technical details
 
 N/A
+
+## Step 7: Review of the pull request
+
+An automatic review found two faults. Both let the text of an application act on a trusted program. Both were real, and both are fixed.
+
+### Prompt Context
+
+**User prompt (verbatim):** "https://github.com/wesen/genode-sculpt/pull/2Address code review comments"
+
+**Assistant interpretation:** Check each finding, fix what is right, and answer in the pull request.
+
+**Inferred user intent:** Merge the pull request soon.
+
+**Commit (code):** see the pull request: "Answer a malformed database request, and keep titles within their command" and "Keep sending in the attack with two open requests"
+
+### What I did
+
+- A database request that is not JSON gets `{"error":"database"}`, also with contexts in Node.
+- `tell` in `native.mjs` sends all commands to `display` and removes control characters from the line.
+- Two tests in `test-fleet.mjs`, and `scripts/11-title-with-a-command.sh` for the complete desktop.
+
+### Why
+
+The first fault came with this branch. The base handled the same request as a failure of one application.
+
+### What worked
+
+Before: the host ended with a `SyntaxError`, and the title `Tasks\nclose 0\nclose 1` ended the desktop. After: both continue, and the window is named `Tasks·close 0·close 1`.
+
+### What didn't work
+
+- Three test suites at the same time brought the load to 20 on 8 cores, and two tests failed.
+- "two requests" had a race of its own. The first request could be answered before the second was sent.
+- "Atlas shows a window in the size it opened with" failed in 3 of 5 runs with the new code and in 1 of 5 with the old code, and in 0 of 9 on the base branch. A forced order showed that the base has the fault as well: two presses of Alt+W in a row leave Files with 633 × 497 instead of 800 × 768.
+
+### What I learned
+
+- The size was right after 6 ms or never. Waiting longer would have hidden nothing and explained nothing.
+- An unhandled rejection in the code of an application still ends the host with contexts. The base does this too. Separate processes do not.
+
+### What was tricky to build
+
+N/A
+
+### What warrants a second pair of eyes
+
+`switch.js` treats a window as settled when the list shows the size that Atlas wants. A request of Tiles that is still on its way then counts as a choice of the person.
+
+### What should be done in the future
+
+- Correct this in `switch.js`, with a test that delays the size request. The file is shared with the guest, so a guest image has to be tested too.
+- Handle rejections of applications in `dev.mjs`.
+
+### Code review instructions
+
+`node --test test-fleet.mjs` in `host`, then `scripts/11-title-with-a-command.sh CHECKOUT`.
+
+### Technical details
+
+N/A
