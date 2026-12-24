@@ -458,3 +458,59 @@ N/A
 ### Technical details
 
 N/A
+
+## Step 8: Window sizes after fast changes of the shell
+
+The fault that step 7 had found in `switch.js` is fixed in a pull request of its own. The switch now records a chosen size when Atlas asks for it, and no longer guesses from the list of windows.
+
+### Prompt Context
+
+**User prompt (verbatim):** "ok, both are merged.  push to main for the commit"
+
+**Assistant interpretation:** Push the diary commit to `main` of the ticket repository, and correct the fault with Alt+W as proposed before.
+
+**Inferred user intent:** Finish the open points of the Linux version.
+
+**Commit (code):** branch `shell-switch-size`, https://github.com/wesen/genode-sculpt/pull/3
+
+### What I did
+
+- A test in `host/test.mjs` that delays the size requests, then the change in `switch.js`.
+- `scripts/12-fast-changes.sh` presses Alt+W twice in the real desktop.
+
+### Why
+
+Atlas sends a size only when a person has resized a window. The request is therefore the reliable sign of a choice. The list also shows sizes that Tiles had asked for earlier.
+
+### What worked
+
+Two presses without a pause: 800 × 768 in 6 of 6 rounds, before in 0 of 6. All suites pass with contexts and with processes, 42 each.
+
+### What didn't work
+
+- The first version of the test counted visible windows only, and Atlas covers some. It failed with the old and with the new code.
+- `desktop_shell/ui/test.mjs` failed on a file in `dist` from another build variant. It passes on a fresh build.
+
+### What I learned
+
+N/A
+
+### What was tricky to build
+
+N/A
+
+### What warrants a second pair of eyes
+
+Atlas now also asks for sizes that the windows already have. In the guest, `atlas.cc` passes this on to `wm`.
+
+### What should be done in the future
+
+Try fast changes in a guest image.
+
+### Code review instructions
+
+`scripts/12-fast-changes.sh CHECKOUT`, about 20 seconds.
+
+### Technical details
+
+N/A
