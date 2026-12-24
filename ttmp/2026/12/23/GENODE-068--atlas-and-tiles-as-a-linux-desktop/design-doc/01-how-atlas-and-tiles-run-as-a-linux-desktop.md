@@ -489,3 +489,25 @@ An invisible X server is enough for all of them, except for the question of how 
 3. `desktop_shell/ui/tiles/main.tsx`, functions `render` and `fit`. Where scenes and requests come from.
 4. `blink/linux/display.cc`, functions `buffer`, `damage` and `events`. What has to be divided.
 5. `blink/linux/app.cc`, functions `paint` and `handle`.
+
+## 13. What the implementation changed
+
+This guide was written before the code. The design held, with these differences and results.
+
+- **The number of a window is never used again.** `display` therefore accepts a size request with an older serial. It still means the same window.
+- **A stale scene is ignored without a message.** The shell already has the newer list on its way and will answer it.
+- **The outer window has a first size of 1600 × 1000.** `--size` changes it. Atlas listens to `resize` now, because the screen of the guest never changes its size.
+- **Fonts need more system calls.** The shell uses a font that the applications do not use. fontconfig then calls `fstatfs` and `fcntl`, and it tries to write a cache, which is refused.
+- **Atlas draws its background into a canvas once.** Two gradients over the whole screen took ten times as long as the rest of a frame. Only the Linux launcher asks for the canvas so far.
+- **Skia is compiled with `-mno-mmx`.** Without it, `%` in JavaScript sometimes returned `NaN` after text had been drawn. The diary, Step 3, has the analysis.
+
+| Measured on a machine with a load of about 7 on 8 cores | Median | 9 of 10 below |
+|---|---|---|
+| Key to pixel, separate window, 1600 × 1000 | 9.0 ms | 13.0 ms |
+| Key to pixel, Tiles, one application over the whole window | 6.7 ms | 8.0 ms |
+| Key to pixel, Atlas, application with 800 × 768 | 4.8 ms | 9.1 ms |
+| Pointer to pixel, moving that window in Atlas | 8.9 ms | 11.8 ms |
+
+The rows differ in size and in the load at that moment. They show that the desktop adds no large cost, and not that it is faster.
+
+Open points: a run on a real display, the shape of the pointer, the canvas in the guest, and an automatic comparison of pictures with the guest.

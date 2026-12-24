@@ -1,0 +1,113 @@
+# 05-x87-after-mmx.c
+start                        top 0, registers 0 to 7: ........, stack fault 0
+5.5 % 2 = 1.5
+after a move through mm0     top 0, registers 0 to 7: xxxxxxxx, stack fault 0
+5.5 % 2 = -nan
+5.5 % 2 = 1.5
+5.5 % 2 = 1.5
+after three remainders       top 0, registers 0 to 7: xxxxxx.., stack fault 1
+after a move through mm0     top 0, registers 0 to 7: xxxxxxxx, stack fault 1
+5.5 % 2 = -nan
+5.5 % 2 = 1.5
+5.5 % 2 = 1.5
+after three remainders       top 0, registers 0 to 7: xxxxxx.., stack fault 1
+NaN as an int: -2147483648
+after mm0 and emms           top 0, registers 0 to 7: ........, stack fault 1
+5.5 % 2 = 1.5
+
+# 02-mmx-check.sh uu, after the fix
+10963 object files
+== mmx-control: 3 functions with MMX registers
+obj/mmx-control/old.o <void Sk4px::MapDstAlpha<ssse3::blit_mask_d32_a8_black(unsigned int*, unsigned long, unsigned char const*, unsigned long, int, int)::{lambda(Sk4px c
+obj/mmx-control/old.o <void Sk4px::MapDstAlpha<ssse3::blit_mask_d32_a8_general(unsigned int*, unsigned long, unsigned char const*, unsigned long, unsigned int, int, int):
+obj/mmx-control/old.o <void Sk4px::MapDstAlpha<ssse3::blit_mask_d32_a8_opaque(unsigned int*, unsigned long, unsigned char const*, unsigned long, unsigned int, int, int)::
+== third_party/(ffmpeg|libvpx): 310 functions with MMX registers
+== .: 314 functions with MMX registers
+obj/mmx-control/old.o <void Sk4px::MapDstAlpha<ssse3::blit_mask_d32_a8_black(unsigned int*, unsigned long, unsigned char const*, unsigned long, int, int)::{lambda(Sk4px c
+obj/mmx-control/old.o <void Sk4px::MapDstAlpha<ssse3::blit_mask_d32_a8_general(unsigned int*, unsigned long, unsigned char const*, unsigned long, unsigned int, int, int):
+obj/mmx-control/old.o <void Sk4px::MapDstAlpha<ssse3::blit_mask_d32_a8_opaque(unsigned int*, unsigned long, unsigned char const*, unsigned long, unsigned int, int, int)::
+obj/third_party/libaom/libaom_nasm/subtract_sse2.o <aom_subtract_block_sse2.loop_4>: MMX 12 emms 0
+
+# 07-hostile-shell.sh
+== good
+keys: 10 of 10
+pixel in the quiet window: #4060C0, left of it: #808080
+clipboard: secret
+display is running, memory 9 MiB at most
+      1 good: begins
+reported: crashed 0 crashed 1
+== scenes
+keys: 10 of 10
+pixel in the quiet window: #4060C0, left of it: #808080
+clipboard: secret
+display is running, memory 9 MiB at most
+     15 display: refused scene: text
+      2 display: refused scene: window
+      2 display: refused scene: size
+      2 display: refused scene: focus
+      1 scenes: begins
+      1 scenes: 24 wrong ones sent
+      1 display: refused scene: a layer outside of the screen
+reported: crashed 0 crashed 1
+== commands
+keys: 10 of 10
+pixel in the quiet window: #4060C0, left of it: #808080
+clipboard: secret
+display is running, memory 9 MiB at most
+      1 quiet: new size 300 x 300
+      1 quiet: new size 295 x 395
+      1 quiet: new size 293 x 393
+      1 quiet: new size 263 x 8192
+      1 quiet: new size 262 x 162
+      1 quiet: new size 201 x 101
+      1 commands: begins
+      1 commands: PASTED WITHOUT FOCUS: 
+reported: crashed 0 crashed 1
+== flood
+keys: 10 of 10
+pixel in the quiet window: #4060C0, left of it: #808080
+clipboard: secret
+display is running, memory 9 MiB at most
+      1 flood: begins
+      1 flood: 17406 scenes
+reported: crashed 0 crashed 1
+== deaf
+keys: 10 of 10
+after 4800 unread messages: 1 of 1 key
+pixel in the quiet window: #4060C0, left of it: #808080
+clipboard: secret
+display is running, memory 9 MiB at most
+      1 deaf: begins
+reported: crashed 0 crashed 1
+== big
+keys: 10 of 10
+pixel in the quiet window: #4060C0, left of it: #808080
+clipboard: secret
+display is running, memory 9 MiB at most
+      1 big: connection closed
+      1 big: begins
+reported: crashed 0 crashed 1
+== gone
+keys: 10 of 10
+pixel in the quiet window: #4060C0, left of it: #808080
+clipboard: secret
+display is running, memory 9 MiB at most
+      1 gone: begins
+      1 display: the shell ended by itself with status 5
+reported: crashed 0 crashed 1
+== intruder
+keys: 10 of 10
+pixel in the quiet window: #4060C0, left of it: #808080
+clipboard: secret
+display is running, memory 9 MiB at most
+      1 intruder: ends
+      1 intruder: begins
+      1 good: begins
+reported: crashed 0 crashed 1 crashed 2
+
+# 08-latency.sh, last run
+separate window 1600 x 1000, key: median 9.0 ms, 9 of 10 below 13.0, longest 21.1, 0 without change, one look 0.18 ms
+Tiles, Tasks in the whole window, key: median 6.7 ms, 9 of 10 below 8.0, longest 17.4, 0 without change, one look 0.15 ms
+Atlas, Tasks 800 x 768, key: median 4.8 ms, 9 of 10 below 9.1, longest 19.6, 0 without change, one look 0.39 ms
+Atlas, moving that window: median 8.9 ms, 9 of 10 below 11.8, longest 16.1, 0 without change, one look 0.35 ms
+load: 7.18 7.86 8.07
