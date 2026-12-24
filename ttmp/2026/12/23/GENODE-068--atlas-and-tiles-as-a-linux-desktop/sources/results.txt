@@ -111,3 +111,26 @@ Tiles, Tasks in the whole window, key: median 6.7 ms, 9 of 10 below 8.0, longest
 Atlas, Tasks 800 x 768, key: median 4.8 ms, 9 of 10 below 9.1, longest 19.6, 0 without change, one look 0.39 ms
 Atlas, moving that window: median 8.9 ms, 9 of 10 below 11.8, longest 16.1, 0 without change, one look 0.35 ms
 load: 7.18 7.86 8.07
+
+# 09-snapshot.sh
+shell and 4 windows after 2019 ms
+console.13: 2.8 MiB of 64, 3 processes
+console_ui.14: 21.1 MiB of 704, 3 processes
+desktop-shell_ui.3: 31.3 MiB of 704, 3 processes
+files.7: 3.3 MiB of 64, 3 processes
+files_ui.8: 19.1 MiB of 704, 3 processes
+host: 14.8 MiB of any, 2 processes
+indexer.4: 2.7 MiB of 64, 3 processes
+manager.2: 4.6 MiB of 128, 3 processes
+monitor.9: 2.8 MiB of 64, 3 processes
+monitor_ui.10: 19.9 MiB of 704, 3 processes
+notebook.5: 2.8 MiB of 64, 3 processes
+notebook_ui.6: 22.3 MiB of 704, 3 processes
+records.1: 1.3 MiB of 96, 3 processes
+tasks.11: 2.8 MiB of 64, 3 processes
+tasks_ui.12: 18.8 MiB of 704, 3 processes
+together: 170.4 MiB, 44 processes
+MainThread: 23.0 and swapped 0.0 MiB private
+display: 1.2 and swapped 0.0 MiB private
+exit 0
+left: 0 processes

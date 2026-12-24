@@ -278,3 +278,68 @@ The canvas prints `canvas_performance_monitor.cc(174)] Check failed` once. It be
 ### Technical details
 
 Regression round after the last change: 37 application tests with processes in strict mode, 14 attacks, 2 tests of `Fleet`, scenes, 5 hostile windows, the window test and the early-end test of GENODE-067. All passed.
+
+## Step 5: The report about the whole port, and the cleanup
+
+The report covers GENODE-065 to GENODE-068 as one system. Afterwards I removed the temporary files on both machines and ran the desktop once more.
+
+### Prompt Context
+
+**User prompt:** see Step 3, the second request
+
+**Assistant interpretation:** One article that needs no knowledge of the earlier ones and refers to them for details.
+
+**Inferred user intent:** see Step 3
+
+**Commit (vault):** add0ec7, "Add project report about the Linux port of Fleet, Atlas and Tiles". The article about the crash is c3d3000. Both are pushed.
+
+### What I did
+
+- `scripts/09-snapshot.sh`: processes and memory of the desktop with six applications.
+- `scripts/10-crash-and-x87.patch`: the changes to `app.cc` that found the crash.
+- Checked the statements of the report against the code before the commit.
+
+### Why
+
+The number of processes and their memory together had not been measured before.
+
+### What worked
+
+- 44 processes and about 170 MiB. 14 of the processes are programs in a sandbox, 28 belong to `bwrap`, and two are Node and `display`.
+- `scripts/04-use.sh` passes all seven checks after the cleanup.
+
+### What didn't work
+
+`docmgr doctor --ticket GENODE-068` did not end within 60 seconds. I stopped it and checked the two documents with `docmgr validate frontmatter`, which reported no fault.
+
+### What I learned
+
+The group of the launcher shows about 15 MiB, although Node alone has 23 MiB of private memory. The kernel charged a part of it before the group existed.
+
+### What was tricky to build
+
+N/A
+
+### What warrants a second pair of eyes
+
+The report says that no application code runs in a trusted process. This is true for `native.mjs`. `dev.mjs`, the version for development in a browser, still uses contexts in Node.
+
+### What should be done in the future
+
+See the open tasks.
+
+### Code review instructions
+
+Start with `node native.mjs --desktop --demo` in `/home/manuel/code/others/sculpt-lab/g66/repos/gems/experiments/host`.
+
+### Technical details
+
+| Place | Removed | Kept |
+|---|---|---|
+| This machine, temporary folder | 285 MiB: runs, pictures, a diagnostic `blink_app` | nothing |
+| `uu`, `~/genode-066` | 156 MiB: diagnostic source and program | 5.9 GiB: sources, object files and compiler, needed to link again |
+| `g66/build` | nothing | 1.1 GiB: the program files that `native.mjs` starts, and the prepared tree |
+
+The free space on this machine was 155 GiB before and after, because the removed files were small. Nothing has to be built again to start the desktop. The diagnostic program needs the patch and one link step. `~/genode-066` on `uu` can be removed when no further change to Blink is planned. A full build there took 12 minutes.
+
+Engine of all runs: compiled from source, Chromium 122.0.6261.171 with V8 12.2.281.28 and GCC 13.3. Node 24.18 is a package and runs only the launcher.

@@ -12,3 +12,7 @@ Atlas and Tiles run on Linux as one X11 window with Alt as Super. Commits 6c9cc5
 
 - /home/manuel/code/others/sculpt-lab/g66/repos/gems/experiments/blink/linux-patches/skia/BUILD.gn.patch — No MMX registers in Skia
 - /home/manuel/code/others/sculpt-lab/g66/repos/gems/experiments/blink/linux/desktop.h — Scenes, focus, input and list of windows
+
+## 2026-12-24
+
+Report about the whole Linux port and cleanup. Snapshot of processes and memory.
