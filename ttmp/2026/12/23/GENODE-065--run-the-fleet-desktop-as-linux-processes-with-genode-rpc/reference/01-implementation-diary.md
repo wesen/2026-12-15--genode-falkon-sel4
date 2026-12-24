@@ -520,3 +520,67 @@ Results are in `sources/desktop/fill-*.txt` and `start-time-comparison.txt`.
 The report is in the vault go-go-parc as `Research/2026/12/23/PROJECT REPORT - GENODE-065 - Running a Genode desktop as Linux processes - A Technical Deep Dive.md`, commit 93e205a, pushed.
 
 **Clean-up:** I removed the trial builds, the run and state directories of all tests, and the first experiments from the scratch directory, together about 2 GB. `sources/local/build` (Linux layer and drivers) and `sources/local/desktop/depot` (packages from the image of GENODE-063) remain, because the desktop starts from them. The shell still drew its first frame after the clean-up. Scripts 06 and 15 rebuild what they need.
+
+## Step 8: Who needs the open files of core?
+
+Step 6 left open who allocates the many small memory files. Most of them belong to core itself. Core stores the data of each session in a dataspace of its own, and on Linux every dataspace costs three descriptors.
+
+### Prompt Context
+
+**User prompt (verbatim):** "why does it need so many?"
+
+**Assistant interpretation:** Name the causes, with numbers.
+
+**Inferred user intent:** Judge whether the limit is a property of the approach or can be moved.
+
+**Commit (docs):** together with this entry.
+
+### What I did
+
+Script 18 compares the inode numbers of core's memory files with the address space of every process. It ran before and after the start of Tasks.
+
+### Why
+
+The repair depends on the cause. A memory file that never leaves core needs no socket and no descriptor that can be passed on.
+
+### What worked
+
+Starting Tasks adds 243 memory files, 42 opened program and ROM files and 392 objects, which makes 1,073 descriptors:
+
+| Cause | Descriptors |
+|---|---|
+| 107 pieces of memory of the window | 321 |
+| 40 pieces of memory of the worker | 120 |
+| 54 pieces that only core uses, nearly all 4 KiB | 162 |
+| 42 opened program and ROM files | 126 |
+| 42 shared buffers and pieces in other components | 126 |
+| 107 other objects such as sessions, threads and signals, and 4 more sockets | 218 |
+
+### What didn't work
+
+- `tail -0` ended the installation script early, so the first "with Tasks" list was a copy of the first one.
+- `FileNotFoundError` in `/proc/PID/fdinfo`: core opens and closes descriptors while the script reads them.
+
+### What I learned
+
+`src/core/main.cc` gives a `Sliced_heap` to all services of core. This allocator requests one dataspace for each object. One opened file therefore costs about eight descriptors: two for the session, three for the page with its data, and three for the file.
+
+### What was tricky to build
+
+Nothing in this step.
+
+### What warrants a second pair of eyes
+
+That the 4 KiB pieces are session data follows from the code and from the numbers. I did not trace single allocations.
+
+### What should be done in the future
+
+Give core memory for its own data without a socket and a shareable file. This would save about 600 descriptors for the empty desktop and 160 for each application with a window.
+
+### Code review instructions
+
+Run `scripts/07-desktop.sh owners 6 scripts/18-owners.py` from the checkout, with absolute paths.
+
+### Technical details
+
+The complete list is in `sources/desktop/owners.txt`.

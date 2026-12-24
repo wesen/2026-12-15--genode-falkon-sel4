@@ -1,0 +1,48 @@
+== desktop only
+memory files 650, program and ROM files 97, sockets 2488, objects served 1225
+  198 core only                    175x4K, 19x16K, 2x96K, 1x32K, 1x64K
+  124 shell                        64x128K, 20x256K, 5x32K, 4x64K, 3x16K, 3x1008K
+   57 shared by several            43x4K, 7x8K, 4x64K, 2x8100K, 1x128K
+   41 manager                      10x256K, 5x32K, 5x4K, 4x64K, 3x16K, 2x8K
+   30 records                      5x32K, 4x64K, 3x16K, 2x8K, 2x128K, 2x4K
+   29 [Genode] init                18x12K, 3x32K, 3x64K, 1x8K, 1x16K, 1x80K
+   24 wm -> report_rom             15x4K, 3x16K, 2x32K, 2x64K, 1x8K, 1x24K
+   23 report_rom                   14x4K, 3x16K, 2x32K, 2x64K, 1x8K, 1x24K
+   20 timer                        10x4K, 3x64K, 3x16K, 2x32K, 1x8K, 1x12K
+   18 gui                          7x16K, 4x4K, 3x32K, 2x64K, 1x8K, 1x116K
+   13 event_filter                 3x32K, 3x64K, 3x16K, 1x8K, 1x40K, 1x56K
+   12 wm -> wm                     4x16K, 2x64K, 2x32K, 2x4K, 1x8K, 1x84K
+   11 pointer                      3x16K, 2x32K, 2x64K, 2x40K, 1x8K, 1x12K
+   11 wm                           3x32K, 3x64K, 2x12K, 1x8K, 1x16K, 1x80K
+    9 clipboard                    3x16K, 2x32K, 2x64K, 1x8K, 1x24K
+    9 black_hole                   3x16K, 2x32K, 2x64K, 1x8K, 1x100K
+    8 fleet                        3x32K, 2x64K, 1x8K, 1x16K, 1x80K
+    5 rtc                          4x4K, 1x8K
+    4 storage                      1x8K, 1x12K, 1x32K, 1x4K
+    3 operator                     2x4K, 1x8K
+    1 screen                       1x8K
+== with Tasks
+memory files 893, program and ROM files 139, sockets 3276, objects served 1617
+  252 core only                    226x4K, 21x16K, 2x96K, 1x32K, 1x64K, 1x8K
+  124 shell                        64x128K, 20x256K, 5x32K, 4x64K, 3x16K, 3x1008K
+  107 fleet -> tasks_ui            42x128K, 22x256K, 8x32K, 6x64K, 3x16K, 3x1008K
+   71 shared by several            48x4K, 10x8K, 9x64K, 2x8100K, 1x128K, 1x7636K
+   43 manager                      10x256K, 7x4K, 5x32K, 4x64K, 3x16K, 2x8K
+   40 fleet -> tasks               11x256K, 5x32K, 4x64K, 4x4K, 3x16K, 2x8K
+   34 [Genode] init                23x12K, 3x32K, 3x64K, 1x8K, 1x16K, 1x80K
+   31 records                      5x32K, 4x64K, 3x16K, 3x4K, 2x8K, 2x128K
+   25 wm -> report_rom             16x4K, 3x16K, 2x32K, 2x64K, 1x8K, 1x24K
+   24 timer                        14x4K, 3x64K, 3x16K, 2x32K, 1x8K, 1x12K
+   23 report_rom                   14x4K, 3x16K, 2x32K, 2x64K, 1x8K, 1x24K
+   19 gui                          8x16K, 4x4K, 3x32K, 2x64K, 1x8K, 1x116K
+   14 fleet                        5x12K, 3x32K, 3x64K, 1x8K, 1x16K, 1x80K
+   14 wm -> wm                     4x32K, 4x16K, 2x64K, 2x4K, 1x8K, 1x84K
+   13 event_filter                 3x32K, 3x64K, 3x16K, 1x8K, 1x40K, 1x56K
+   12 clipboard                    3x16K, 3x4K, 2x32K, 2x64K, 1x8K, 1x24K
+   12 wm                           3x32K, 3x64K, 3x12K, 1x8K, 1x16K, 1x80K
+   11 pointer                      3x16K, 2x32K, 2x64K, 2x40K, 1x8K, 1x12K
+    9 black_hole                   3x16K, 2x32K, 2x64K, 1x8K, 1x100K
+    7 rtc                          6x4K, 1x8K
+    4 storage                      1x8K, 1x12K, 1x32K, 1x4K
+    3 operator                     2x4K, 1x8K
+    1 screen                       1x8K
