@@ -1,0 +1,13 @@
+Max open files            8192                 8192                 files     
+desktop without applications: 3243
+tasks: ready after 432 ms, now 4318, highest 4318
+indexer: ready after 439 ms, now 4647, highest 4647
+notebook: ready after 440 ms, now 5719, highest 5719
+files: ready after 452 ms, now 6787, highest 6787
+monitor: ready after 458 ms, now 7882, highest 7882
+console: NOT READY after 4801 ms, now 8191, highest 8191
+[init -> fleet -> monitor_ui] blink Studio view monitor instance=5 version=2 generation=0
+[init -> fleet -> monitor_ui] blink Studio view monitor instance=5 version=2 generation=0
+[init -> manager] Fleet console install version=3
+[init -> manager] Fleet console start epoch=6
+Kernel: 4187629:4187630 lx_socketpair failed with -24

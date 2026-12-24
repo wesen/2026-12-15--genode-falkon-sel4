@@ -7,3 +7,7 @@
 ## 2026-12-23
 
 Created the ticket, moved the first experiments into numbered scripts, wrote the guide
+
+## 2026-12-23
+
+Memory layer without attachment limit and with page faults (f98191d), start script and socket terminal (0ce5edd), descriptor limit (ef1a0b9). The desktop runs on Linux with up to five applications under a limit of 8,192 open files

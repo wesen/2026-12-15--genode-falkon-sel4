@@ -1,0 +1,17 @@
+Genode sculpt-26.10-171-gf74d0f7 <local changes>
+17592186044415 MiB RAM and 99000 caps assigned to init
+[init -> test-managed_ds] upgrade: OK
+[init -> test-managed_ds] populated before attach: OK
+[init -> invalid_null] trigger invalid access: null
+Kernel: Segmentation fault (signum=11), see Linux kernel log for details
+[init -> invalid_read_only] trigger invalid access: read_only
+[init -> invalid_no_handler] trigger invalid access: no_handler
+Kernel: Segmentation fault (signum=11), see Linux kernel log for details
+Kernel: Segmentation fault (signum=11), see Linux kernel log for details
+[init -> test-managed_ds] Error: _add_to_rmap: region conflicts with existing region
+[init -> test-managed_ds] regions: OK (20000 pages, 66601 ticks per attach)
+[init -> test-managed_ds] faults: OK (327782 ticks per fault)
+[init -> test-managed_ds] copy on write: OK
+[init -> test-managed_ds] secondary stack: OK
+[init -> test-managed_ds] concurrent faults: OK
+[init -> test-managed_ds] --- managed dataspace test succeeded ---

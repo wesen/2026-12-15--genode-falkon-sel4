@@ -1,0 +1,32 @@
+ ram_KiB anon_KiB file_KiB   maps    fds  thr  name
+    2572     4164      996    505   8191    4  ./core 
+     828      340     1308     85    724    3  [Genode] init 
+     208      336     1004     58    183    6  [Genode] init -> timer 
+      56      416     2172     56    106    5  [Genode] init -> rtc 
+     184      336     1056     49    107    5  [Genode] init -> report_rom 
+   32864      336     1324     73    202    5  [Genode] init -> gui 
+     244      336     1224     39    100    5  [Genode] init -> event_filter 
+   16208    81984    77072    529     56   21  [Genode] init -> screen 
+     172      336     1100     35     91    5  [Genode] init -> pointer 
+     144      336     1064     43    112    5  [Genode] init -> clipboard 
+     176      336     1220     28     75    5  [Genode] init -> black_hole 
+      56      720     2496     50     82    6  [Genode] init -> storage 
+      20      420     2112     48     77    6  [Genode] init -> operator 
+     240      336     1304     35    145    3  [Genode] init -> wm 
+   30752      444    72840    304    300    9  [Genode] init -> shell 
+    4728      340     6656     70    167    5  [Genode] init -> records 
+    6500      344    15684    110    237    5  [Genode] init -> manager 
+     612      336     1300     57    480    3  [Genode] init -> fleet 
+     200      336     1056     52    142    5  [Genode] init -> wm -> report_rom 
+     432      340     1240     76    249    5  [Genode] init -> wm -> wm 
+    2840      344    14056     88    190    5  [Genode] init -> fleet -> tasks 
+   18652      400    67476    246    306    9  [Genode] init -> fleet -> tasks_ui 
+    2780      344    13992     83    181    5  [Genode] init -> fleet -> indexer 
+    2904      344    14376     88    196    5  [Genode] init -> fleet -> notebook 
+   14768      400    67636    247    313    9  [Genode] init -> fleet -> notebook_ui 
+    2856      344    14120     88    200    5  [Genode] init -> fleet -> files 
+   14388      400    68296    251    320    9  [Genode] init -> fleet -> files_ui 
+    2848      344    14056     87    201    5  [Genode] init -> fleet -> monitor 
+   14492      404    70228    267    333    9  [Genode] init -> fleet -> monitor_ui 
+    1260      336     3652     37    128    3  [Genode] init -> fleet -> console 
+    2332      336     2656     34    125    3  [Genode] init -> fleet -> console_ui 

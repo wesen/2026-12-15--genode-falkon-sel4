@@ -42,6 +42,11 @@ The code is on the branch `genode-065-linux`, in the worktree `/home/manuel/code
 | `scripts/02-files.sh` | Copies files out of a Sculpt disk image without mounting it |
 | `scripts/03-probe.sh` | Runs the two first experiments: V8 workers and one Blink window |
 | `scripts/04-processes.sh` | Prints memory, mappings and open files of each running component |
+| `scripts/05-memory-test.sh`, `06-memory-mutations.sh` | Test the memory layer, and test the test with four deliberate mistakes |
+| `scripts/07-desktop.sh` | Starts the desktop on an invisible screen, takes a screenshot, lists processes |
+| `scripts/08-open-notes.sh`, `09-install.sh`, `11-lifecycle.sh` | Open, install, update and remove applications |
+| `scripts/10-descriptors.sh`, `12-limit.sh` | Count the open files of core and find the limit |
+| `scripts/13-start-time.sh`, `14-stop.py` | Measure the start, test the ways to stop |
 | `scripts/probe/` | Configurations, test page, RPC timer and the first patch |
 
-Logs are in `sources/probe`, screenshots in `sources/screenshots`. Build trees and extracted programs are in `sources/local`, which Git ignores.
+Logs are in `sources/probe`, `sources/memory` and `sources/desktop`, screenshots in `sources/screenshots`. Build trees and extracted programs are in `sources/local`, which Git ignores.
