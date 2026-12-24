@@ -1,0 +1,42 @@
+MATCH web_a 952 1023 2
+MATCH web_a 632 1023 1
+MATCH web_b 633 1023 1
+tile-pairs {'web_b_render': ('6', '12'), 'web_b_ui': ('6', '11'), 'web_a_render': ('5', '10'), 'web_a_ui': ('5', '9')}
+MATCH web_a 952 1023 2
+MATCH web_a 1918 1031 2
+MATCH web_a 960 640 2
+tile-restored {'web_a_render': ('5', '10'), 'web_a_ui': ('5', '9')}
+PASS shell, Viz and JS agree across tile changes and Atlas restore
+PASS
+[init -> runtime -> fleet -> web_a_ui] [1221/053444.259000:ERROR:libc_interceptor.cc(105)] Cannot find getaddrinfo with dlsym.
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=2
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=3
+[init -> runtime -> fleet -> web_b_ui] [1221/053449.149000:ERROR:libc_interceptor.cc(105)] Cannot find getaddrinfo with dlsym.
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=2
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=3
+[init -> runtime -> fleet -> web_a_ui] [1221/053455.157000:ERROR:libc_interceptor.cc(105)] Cannot find getaddrinfo with dlsym.
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=2
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=4
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=5
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=6
+[init -> runtime -> fleet -> web_a_ui] [1221/053508.200000:ERROR:libc_interceptor.cc(105)] Cannot find getaddrinfo with dlsym.
+[init -> runtime -> fleet -> web_a_ui] Web viewport 952x1023
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 952x1023 generation=3
+[init -> runtime -> fleet -> web_a_ui] Web viewport 632x1023
+[init -> runtime -> fleet -> web_a_ui] Web waiting for 632x1023, visible 632x679 coded 632x1023
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 632x1023 generation=4
+[init -> runtime -> fleet -> web_b_ui] [1221/053513.294000:ERROR:libc_interceptor.cc(105)] Cannot find getaddrinfo with dlsym.
+[init -> runtime -> fleet -> web_b_ui] Web viewport 633x1023
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 633x1023 generation=3
+[init -> runtime -> fleet -> web_a_ui] Web viewport 952x1023
+[init -> runtime -> fleet -> web_a_ui] Web waiting for 952x1023, visible 632x1023 coded 952x1023
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 952x1023 generation=5
+[init -> runtime -> fleet -> web_a_ui] Web viewport 1918x1031
+[init -> runtime -> fleet -> web_a_ui] Web waiting for 1918x1031, visible 959x1031 coded 1918x1031
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 1918x1031 generation=6
+[init -> runtime -> fleet -> web_a_ui] Web viewport 960x640
+[init -> runtime -> fleet -> web_a_ui] Web waiting for 960x640, visible 960x516 coded 960x640
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=7
+[init -> runtime -> fleet -> web_a_ui] [1221/053551.886000:ERROR:libc_interceptor.cc(105)] Cannot find getaddrinfo with dlsym.
+[init -> runtime -> fleet -> web_a_ui] [1221/053551.889000:ERROR:libc_interceptor.cc(105)] Cannot find getaddrinfo with dlsym.
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=0 net=-105

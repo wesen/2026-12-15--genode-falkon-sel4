@@ -17,4 +17,12 @@ try{
  await visit(one,'seed')
  await visit(two,'empty')
  await visit(one,'read')
+ // Same dimensions as the desktop control, its smallest tile and the full tile.
+ for(const [width,height,columns] of [[960,640,2],[633,497,1],[1910,1023,2]]){
+   const path='/viewport/read/'+[width,height,columns].join('/')
+   const sent=one.waitForRequest(r=>new URL(r.url()).pathname===path)
+   await one.setViewportSize({width,height})
+   await sent
+   console.log('PASS page reports',path)
+ }
 }finally{await browser.close()}

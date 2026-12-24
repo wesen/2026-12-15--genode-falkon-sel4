@@ -1,0 +1,37 @@
+Genode sculpt-26.10-171-gf74d0f7
+17592186044415 MiB RAM and 19000 caps assigned to init
+[init -> blink_window] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_get_size'
+[init -> blink_window] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_alloc'
+[init -> blink_window] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_free'
+[init -> blink_window] PAGER56 installed pages=1130 reads=0 writes=0 bytes=0 handler_ticks=0 returned=0
+[init -> blink_window] blink starting demo 464x480
+[init -> blink_window] Warning: minherit: minherit not implemented
+[init -> blink_window] Warning: /dev/rtc not readable, returning 0
+[init -> blink_window] blink Blink ICU ready
+[init -> blink_window] blink Blink native packs en-US ready
+[init -> blink_window] blink Blink resources ready
+[init -> blink_window] Warning: munmap: failed to lookup mmap region for address 0x7ffbf8e1b000
+[init -> blink_window] blink Blink controller and V8 initialized
+[init -> blink_window] blink Blink installing HTML
+[init -> blink_window] blink Blink main world bound
+[init -> blink_window] blink Blink inline HTML parsed
+[init -> blink_window] Warning: attempt to re-acquire file descriptor for /fonts/Vera.ttf (lseek)
+[init -> blink_window] Warning: attempt to re-acquire file descriptor for /fonts/Vera.ttf (lseek)
+[init -> blink_window] Warning: attempt to re-acquire file descriptor for /fonts/VeraMono.ttf (lseek)
+[init -> blink_window] Warning: attempt to re-acquire file descriptor for /fonts/VeraMono.ttf (lseek)
+[init -> blink_window] Warning: fcntl(F_DUPFD) not fully implemented
+[init -> blink_window] Warning: link: link not implemented
+[init -> blink_window] Warning: attempt to re-acquire file descriptor for /fonts/Vera.ttf (lseek)
+[init -> blink_window] Warning: attempt to re-acquire file descriptor for /fonts/Vera.ttf (lseek)
+[init -> blink_window] blink Blink first frame, paint ops 13
+[init -> blink_window] blink first frame demo
+[init -> rpc_time] RPC ns=15795
+[init -> rpc_time] alloc+map+free 64K ns=157052
+[init -> rpc_time] RPC ns=15141
+[init -> rpc_time] alloc+map+free 64K ns=161596
+[init -> rpc_time] RPC ns=14625
+[init -> rpc_time] alloc+map+free 64K ns=154812
+[init -> rpc_time] RPC ns=14572
+[init -> rpc_time] alloc+map+free 64K ns=155976
+[init -> rpc_time] RPC ns=14636
+[init -> rpc_time] alloc+map+free 64K ns=161632

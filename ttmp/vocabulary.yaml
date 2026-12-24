@@ -7,6 +7,16 @@ topics:
       description: WebSocket lifecycle & events
     - slug: genode
       description: Genode, Sculpt OS and browser integration
+    - slug: linux
+      description: Programs that run directly on Linux
+    - slug: blink
+      description: Blink renderer and its port
+    - slug: v8
+      description: V8 engine and worker processes
+    - slug: sandbox
+      description: Isolation of processes
+    - slug: x11
+      description: X11 windows and input
 docTypes:
     - slug: design-doc
       description: Structured rationale and architecture notes

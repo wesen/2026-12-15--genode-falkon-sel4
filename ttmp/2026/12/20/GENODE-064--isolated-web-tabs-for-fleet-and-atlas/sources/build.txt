@@ -1,0 +1,26 @@
+a836cb337f8bf0463159b89847fb2324b3441c8e
+Archive obj/genode_browser/browser/browser.o
+Archive obj/genode_browser/browser/toolbar.o
+Archive obj/genode_browser/window/window.o
+Archive obj/genode_browser/transport/channel_genode.o
+Archive obj/genode_browser/transport/platform_shared_memory_genode.o
+Direct obj/genode_browser/entry/entry.o
+PASS GN source selection. Compilation and guest execution need separate checks.
+PASS lifecycle, labels, stale reports, URL policy, single delivery, renderer exit, live peer
+PASS inspector navigation, deduplication, paging, filtering, live counters and focus restoration
+PASS measured geometry, search, drag, minimize, restore, resize, removal, new identity
+PASS concurrent fleet windows, minimize, replacement, arbitrary ID, stop { x: 148, y: 173, width: 800, height: 768 } { x: 972, y: 173, width: 800, height: 768 }
+PASS resize Atlas 633 497
+PASS atlas focus, draft survives refresh, URL, back, close
+PASS resize Tiles 1910 1023
+PASS tiles/ focus, draft survives refresh, URL, back, close
+Staged Fleet with Web A and Web B, 53 ROMs
+f7f5dd223c353f34ccea79f5e672558737f3dbd661e7fa25bedad837b3ad1dd7  depot/lab/bin/x86_64/web_browser/local/web_browser
+affe4852c658aebd91b8c35ad9e06f9e95f18c836acbdb8afc48112031280127  depot/lab/raw/web_tabs/local/headless_lib_data.pak
+868f85d21eba391a446e63f1571f396f7f60e593f0c1f7d3cf9916006f5b1a5a  depot/lab/raw/web_tabs/local/headless_lib_strings.pak
+web_browser NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+Checked 30 ELF files and all depot paths for Qt
+79e805efd8b9c8a1cce62cbefd8abbbde6fdd4e857511a24c53663cd89dfc4e2  depot/lab/bin/x86_64/js_service/local/js_service
+PASS
+                 U getaddrinfo
+depot/lab/bin/x86_64/web_browser/local/web_browser: OK

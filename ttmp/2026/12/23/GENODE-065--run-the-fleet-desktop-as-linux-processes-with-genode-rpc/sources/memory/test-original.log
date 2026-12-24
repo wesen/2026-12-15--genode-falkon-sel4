@@ -1,0 +1,8 @@
+Genode sculpt-26.10-171-gf74d0f7
+17592186044415 MiB RAM and 19000 caps assigned to init
+[init -> invalid_null] trigger invalid access: null
+Kernel: Segmentation fault (signum=11), see Linux kernel log for details
+[init -> invalid_no_handler] trigger invalid access: no_handler
+Kernel: Segmentation fault (signum=11), see Linux kernel log for details
+[init -> invalid_read_only] trigger invalid access: read_only
+Kernel: Segmentation fault (signum=11), see Linux kernel log for details

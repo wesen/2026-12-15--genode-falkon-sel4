@@ -1,0 +1,19 @@
+resizeprobe.log:Trial compile obj/genode_browser/window/window.o
+resizeprobe.log:Trial compile obj/genode_browser/browser/browser.o
+resizeprobe.log:Trial compile obj/genode_browser/entry/entry.o
+resizeprobe.log:PASS
+resizeui.log:PASS inspector navigation, deduplication, paging, filtering, live counters and focus restoration
+resizeui.log:PASS measured geometry, search, drag, minimize, restore, resize, removal, new identity
+resizeui.log:PASS concurrent fleet windows, minimize, replacement, arbitrary ID, stop { x: 148, y: 173, width: 800, height: 768 } { x: 972, y: 173, width: 800, height: 768 }
+resizeui.log:PASS resize Atlas 633 497
+resizeui.log:PASS atlas focus, draft survives refresh, URL, back, close
+resizeui.log:PASS resize Tiles 1910 1023
+resizeui.log:PASS tiles/ focus, draft survives refresh, URL, back, close
+resizeui.log:PASS
+hostsize.log:PASS seed
+hostsize.log:PASS empty
+hostsize.log:PASS read
+hostsize.log:PASS page reports /viewport/read/960/640/2
+hostsize.log:PASS page reports /viewport/read/633/497/1
+hostsize.log:PASS page reports /viewport/read/1910/1023/2
+hostsize.log:PASS

@@ -1,0 +1,8 @@
+tasks     800x768    frames  50  draw median   2.4 ms  90%   3.6 ms  compare and copy median  0.4 ms
+tasks     1600x1000  frames  50  draw median   3.7 ms  90%   5.2 ms  compare and copy median  1.0 ms
+tasks     3840x2160  frames  38  draw median  12.9 ms  90%  15.1 ms  compare and copy median  5.8 ms
+notebook  800x768    frames  50  draw median   2.0 ms  90%   3.2 ms  compare and copy median  0.3 ms
+notebook  1600x1000  frames  50  draw median   3.3 ms  90%   5.3 ms  compare and copy median  0.9 ms
+notebook  3840x2160  frames  34  draw median  12.3 ms  90%  16.2 ms  compare and copy median  5.9 ms
+Pss: 96.4 MiB Private_Dirty: 49.5 MiB 
+Pss: 99.6 MiB Private_Dirty: 53.1 MiB 

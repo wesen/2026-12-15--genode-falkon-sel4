@@ -1,0 +1,19 @@
+Genode sculpt-26.10-172-gf98191d
+17592186044415 MiB RAM and 99000 caps assigned to init
+[init -> test-managed_ds] upgrade: OK
+[init -> test-managed_ds] populated before attach: OK
+[init -> invalid_null] trigger invalid access: null
+Kernel: Segmentation fault (signum=11), see Linux kernel log for details
+[init -> invalid_no_handler] trigger invalid access: no_handler
+Kernel: Segmentation fault (signum=11), see Linux kernel log for details
+[init -> invalid_read_only] trigger invalid access: read_only
+Kernel: Segmentation fault (signum=11), see Linux kernel log for details
+[init -> test-managed_ds] Error: _add_to_rmap: region conflicts with existing region
+[init -> test-managed_ds] regions: OK (20000 pages, 94849 ticks per attach)
+[init -> test-managed_ds] faults: OK (520755 ticks per fault)
+[init -> test-managed_ds] copy on write: OK
+[init -> test-managed_ds] secondary stack: OK
+[init -> test-managed_ds] Error: _add_to_rmap: region conflicts with existing region
+[init -> test-managed_ds] Error: attach failed at 0x5000
+[init -> test-managed_ds] Error: Uncaught exception of type 'Test::Failed'
+[init -> test-managed_ds] Warning: abort called - thread: pager

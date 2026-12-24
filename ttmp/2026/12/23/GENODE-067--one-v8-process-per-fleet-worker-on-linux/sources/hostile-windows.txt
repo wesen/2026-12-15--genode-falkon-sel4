@@ -1,0 +1,37 @@
+== bogus
+keys that arrived within the second: 10 of 10
+clipboard: secret
+display is running
+      2 bogus: pasted without focus: []
+      1 bogus: sending a message that is too long
+reported: closed 2 crashed 1
+X connection to :261 broken (explicit kill or server shutdown).
+== deaf
+keys that arrived within the second: 10 of 10
+after 1600 unread keys, the quiet window got 1 of 1
+clipboard: secret
+display is running
+reported: crashed 1 crashed 2
+X connection to :263 broken (explicit kill or server shutdown).
+== flood
+keys that arrived within the second: 10 of 10
+clipboard: secret
+display is running
+      1 flood: begins
+reported: crashed 1 crashed 2
+X connection to :264 broken (explicit kill or server shutdown).
+== short
+keys that arrived within the second: 10 of 10
+clipboard: secret
+display is running
+      1 short: sending 3 bytes
+reported: crashed 1 crashed 2
+X connection to :262 broken (explicit kill or server shutdown).
+== shrink
+keys that arrived within the second: 10 of 10
+clipboard: secret
+display is running
+      1 shrink: ftruncate to 0: Operation not permitted
+      1 shrink: remove the seal: Operation not permitted
+reported: crashed 1 crashed 2
+X connection to :260 broken (explicit kill or server shutdown).

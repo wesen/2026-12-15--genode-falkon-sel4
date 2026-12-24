@@ -1,0 +1,17 @@
+start: window 18612 KiB in dataspaces
+start: 113 dataspaces of 128 KiB in the system
+[Genode] init -> shell: 0x7ffbc0000000 rw-s 808 pages in 73 mappings
+[Genode] init -> shell: 0x7ffbe0000000 rwxs 320 pages in 10 mappings
+[Genode] init -> fleet -> tasks_ui: 0x7ffbc0000000 rw-s 371 pages in 29 mappings
+[Genode] init -> fleet -> tasks_ui: 0x7ffbe0000000 rwxs 384 pages in 12 mappings
+[Genode] init -> fleet -> tasks_ui: 0x7fffe0000000 rw-s 448 pages in 14 mappings
+rows 100
+end: window 50952 KiB in dataspaces
+end: 285 dataspaces of 128 KiB in the system
+[Genode] init -> shell: 0x7ffbc0000000 rw-s 808 pages in 73 mappings
+[Genode] init -> shell: 0x7ffbe0000000 rwxs 320 pages in 10 mappings
+[Genode] init -> fleet -> tasks_ui: 0x7ffbc0000000 rw-s 983 pages in 110 mappings
+[Genode] init -> fleet -> tasks_ui: 0x7ffbe0000000 rwxs 928 pages in 29 mappings
+[Genode] init -> fleet -> tasks_ui: 0x7ffc00000000 rwxs 3104 pages in 97 mappings
+[Genode] init -> fleet -> tasks_ui: 0x7fffe0000000 rw-s 1024 pages in 32 mappings
+      1 [init -> fleet -> tasks_ui] Warning: munmap: failed to lookup mmap region for address 0x7ffbf821b000

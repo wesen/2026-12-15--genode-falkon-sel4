@@ -1,0 +1,16 @@
+Genode sculpt-26.10-171-gf74d0f7
+17592186044415 MiB RAM and 19000 caps assigned to init
+[init -> blink_window] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_get_size'
+[init -> blink_window] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_alloc'
+[init -> blink_window] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_free'
+[init -> blink_window] PAGER56 installed pages=1130 reads=0 writes=0 bytes=0 handler_ticks=0 returned=0
+[init -> rpc_time] RPC ns=14955
+[init -> rpc_time] alloc+map+free 64K ns=157118
+[init -> rpc_time] RPC ns=14767
+[init -> rpc_time] alloc+map+free 64K ns=155476
+[init -> rpc_time] RPC ns=14628
+[init -> rpc_time] alloc+map+free 64K ns=159432
+[init -> rpc_time] RPC ns=15053
+[init -> rpc_time] alloc+map+free 64K ns=206846
+[init -> rpc_time] RPC ns=16024
+[init -> rpc_time] alloc+map+free 64K ns=155976

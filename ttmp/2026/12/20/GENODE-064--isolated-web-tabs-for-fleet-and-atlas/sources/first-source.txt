@@ -1,0 +1,87 @@
+Archive obj/genode_browser/browser/browser.o
+Archive obj/genode_browser/browser/toolbar.o
+Archive obj/genode_browser/window/window.o
+Archive obj/genode_browser/transport/channel_genode.o
+Archive obj/genode_browser/transport/platform_shared_memory_genode.o
+Direct obj/genode_browser/entry/entry.o
+PASS GN source selection. Compilation and guest execution need separate checks.
+PASS lifecycle, labels, stale reports, URL policy, single delivery, renderer exit, live peer
+PASS inspector navigation, deduplication, paging, filtering, live counters and focus restoration
+PASS measured geometry, search, drag, minimize, restore, resize, removal, new identity
+PASS concurrent fleet windows, minimize, replacement, arbitrary ID, stop { x: 148, y: 173, width: 800, height: 768 } { x: 972, y: 173, width: 800, height: 768 }
+PASS resize Atlas 633 497
+PASS atlas focus, draft survives refresh, URL, back, close
+PASS resize Tiles 1910 1023
+PASS tiles/ focus, draft survives refresh, URL, back, close
+Staged Fleet with Web A and Web B, 53 ROMs
+web_browser NEEDED expat.lib.so ld.lib.so libc.lib.so libm.lib.so nss3.lib.so stdcxx.lib.so
+Checked 30 ELF files and all depot paths for Qt
+PASS
+First source build, before the viewport fix
+07b857b004399adabecfbd04484c6dc41449835f48af6fb26f63d05f11e59622  depot/lab/bin/x86_64/web_browser/local/web_browser
+ok shell 10.51 s
+ok Atlas 0.5 s
+web_a start seed {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_a start seed 4.5 s
+ok web_a committed frame 0.04 s
+web_a navigate read {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_a navigate read 1.0 s
+ok web_a committed frame 0.03 s
+web_b start empty {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b start empty 3.0 s
+ok web_b committed frame 0.05 s
+two-pairs {'web_b_render': ('2', '4'), 'web_b_ui': ('2', '3'), 'web_a_render': ('1', '2'), 'web_a_ui': ('1', '1')}
+web_b navigate seed {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b navigate seed 1.0 s
+ok web_b committed frame 0.06 s
+web_a restart empty {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_a restart empty 3.5 s
+ok web_a committed frame 0.05 s
+web_b reload seed {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b reload seed 1.0 s
+ok web_b committed frame 0.07 s
+web_b navigate read {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b navigate read 1.0 s
+ok web_b committed frame 0.05 s
+after-restart {'web_a_render': ('3', '6'), 'web_a_ui': ('3', '5'), 'web_b_render': ('2', '4'), 'web_b_ui': ('2', '3')}
+ok A retired 0.61 s
+web_b reload read {'allow': True, 'deny': True, 'http_cookie': True, 'idb': True, 'isolated': True, 'js_cookie': True, 'localStorage': True, 'sessionStorage': True}
+ok web_b reload read 0.5 s
+ok web_b committed frame 0.04 s
+ok Tasks 0.64 s
+ok Tasks mounted 0.5 s
+ok both retired 0.62 s
+tasks-only {'tasks_ui': ('4', '8'), 'tasks': ('4', '7')}
+PASS guest isolation, storage, reload, independent recovery and Tasks
+PASS
+MATCH web_a 952 1023 2
+RuntimeError: Timed out waiting for web_a request, frame and JS layout
+[init -> runtime -> shell] DESK request id=1 size=1910x1023
+[init -> runtime -> shell] DESK request id=1 size=560x360
+[init -> runtime -> manager] Report session label=fleet -> web_a_ui -> control
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=2
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=3
+[init -> runtime -> manager] Report session label=fleet -> web_b_ui -> control
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=2
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=3
+[init -> runtime -> manager] Report session label=fleet -> web_a_ui -> control
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=2
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=4
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=5
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=6
+[init -> runtime -> shell] DESK request id=1 size=1910x1023
+[init -> runtime -> manager] Report session label=fleet -> web_a_ui -> control
+[init -> runtime -> shell] DESK request id=1 size=952x1023
+[init -> runtime -> shell] DESK request id=6 size=952x1023
+[init -> runtime -> fleet -> web_a_ui] Web viewport 952x1023
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 952x1023 generation=3
+[init -> runtime -> manager] Report session label=fleet -> web_b_ui -> control
+[init -> runtime -> shell] DESK request id=1 size=633x1023
+[init -> runtime -> shell] DESK request id=6 size=632x1023
+[init -> runtime -> shell] DESK request id=7 size=633x1023
+[init -> runtime -> fleet -> web_a_ui] Web viewport 632x1023
+[init -> runtime -> fleet -> web_b_ui] Web viewport 633x1023
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 633x1023 generation=3
+/viewport/seed/952/1023/2
+/viewport/seed/632/1023/1
+/viewport/empty/633/1023/1

@@ -1,0 +1,3 @@
+1666 ms [manager] Fleet ready packages=0;1722 ms [manager] Fleet tasks start epoch=1;1765 ms blink Blink ICU ready;1780 ms blink Blink controller and V8 initialized;1931 ms blink Blink inline HTML parsed;1946 ms PRESENT frame=1 ;1983 ms PRESENT frame=2 ;
+1740 ms [manager] Fleet ready packages=0;1792 ms [manager] Fleet tasks start epoch=1;1834 ms blink Blink ICU ready;1850 ms blink Blink controller and V8 initialized;1999 ms blink Blink inline HTML parsed;2014 ms PRESENT frame=1 ;2052 ms PRESENT frame=2 ;
+1773 ms [manager] Fleet ready packages=0;1825 ms [manager] Fleet tasks start epoch=1;1867 ms blink Blink ICU ready;1881 ms blink Blink controller and V8 initialized;2025 ms blink Blink inline HTML parsed;2038 ms PRESENT frame=1 ;2077 ms PRESENT frame=2 ;

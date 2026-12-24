@@ -1,0 +1,9 @@
+ ram_KiB anon_KiB file_KiB   maps    fds  thr  name
+       0     3896     1480     98   1155    4  ./core 
+       0      840     1580     36    170    3  [Genode] init 
+       0      840     1104     30     83    6  [Genode] init -> timer 
+       0      840     1160     27     75    5  [Genode] init -> report_rom 
+       0      840     5500     36    105    5  [Genode] init -> nitpicker 
+    3072    57728    80144    529     54   21  [Genode] init -> fb_sdl 
+       0      840     1044     20     52    3  [Genode] init -> rpc_time 
+       0      848    78524    182    218   10  [Genode] init -> blink_window 

@@ -1,0 +1,45 @@
+== shrink
+keys that arrived within the second: 10 of 10
+clipboard: secret
+display is running
+      1 shrink: ftruncate to 0: Operation not permitted
+      1 shrink: remove the seal: Operation not permitted
+display does not end
+reported: 
+== bogus
+line 9: 227051 Killed                  "$d/display" bwrap --unshare-all --die-with-parent --clearenv --dev /dev --proc /proc --ro-bind "$d/app" /app /app < "$d/in" > "$d/out" 2> "$d/err"
+keys that arrived within the second: 10 of 10
+clipboard: secret
+display is running
+      1 bogus: connection closed
+      2 bogus: pasted without focus: []
+      1 bogus: sending a message that is too long
+display does not end
+reported: closed bogus
+== short
+line 9: 227230 Killed                  "$d/display" bwrap --unshare-all --die-with-parent --clearenv --dev /dev --proc /proc --ro-bind "$d/app" /app /app < "$d/in" > "$d/out" 2> "$d/err"
+keys that arrived within the second: 10 of 10
+clipboard: secret
+display is running
+      1 short: connection closed
+      1 short: sending 3 bytes
+display does not end
+reported: closed short
+== deaf
+line 9: 227357 Killed                  "$d/display" bwrap --unshare-all --die-with-parent --clearenv --dev /dev --proc /proc --ro-bind "$d/app" /app /app < "$d/in" > "$d/out" 2> "$d/err"
+keys that arrived within the second: 10 of 10
+after 1600 unread keys, the quiet window got 1 of 1
+clipboard: secret
+display is running
+display does not end
+reported: 
+== flood
+line 9: 227952 Killed                  "$d/display" bwrap --unshare-all --die-with-parent --clearenv --dev /dev --proc /proc --ro-bind "$d/app" /app /app < "$d/in" > "$d/out" 2> "$d/err"
+keys that arrived within the second: 0 of 10
+clipboard: secret
+display is running
+      1 flood: begins
+display does not end
+reported: 
+line 28: 228298 Killed                  "$d/display" bwrap --unshare-all --die-with-parent --clearenv --dev /dev --proc /proc --ro-bind "$d/app" /app /app < "$d/in" > "$d/out" 2> "$d/err"
+X connection to :251 broken (explicit kill or server shutdown).

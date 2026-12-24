@@ -1,0 +1,49 @@
+desktop.img: OK
+image: /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/desktop.img
+file format: raw
+virtual size: 1.01 GiB (1087373312 bytes)
+disk size: 439 MiB
+Child node '/file':
+    filename: /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/desktop.img
+    protocol type: file
+    file length: 1.01 GiB (1087373312 bytes)
+    disk size: 439 MiB
+Filesystem                            1B-blocks          Used    Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 1964615131136 1736977416192 137771171840  93% /
+Warning: The kernel is still using the old partition table.
+The new table will be used at the next reboot or after you
+run partprobe(8) or kpartx(8)
+The operation has completed successfully.
+Verified staging image after GPT label change
+1.5M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/web64/session.qcow2
+1.5M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/web65/session.qcow2
+1.5M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/web66/session.qcow2
+1.5M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/web67/session.qcow2
+440M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/first-browser.img
+440M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/second-browser.img
+440M	/home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/web66/desktop.img
+340M	build/early/volume
+1.2M	build/early/gn/out/headless_lib_data.pak
+9.5M	build/early/gn/out/headless_lib_strings.pak
+11M	build/early/gn/out/icudtl.dat
+194M	build/early/x86_64/app/web_browser/web_browser
+203M	build/split-browser/x86_64/app/web_browser/web_browser
+95M	build/hw/var/run/sculpt_image.boot_modules.o
+1.1G	build/hw/var/run/sculpt_image.img
+3.1G	build/split-browser/gn/out
+611M	build/blink/out
+437M	build/hw/var/run/sculpt_image
+7.2G	total
+desktop.img: OK
+image: /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/desktop.img
+file format: raw
+virtual size: 1.01 GiB (1087373312 bytes)
+disk size: 439 MiB
+Child node '/file':
+    filename: /home/manuel/code/wesen/2026-12-15--genode-falkon-sel4/ttmp/2026/12/20/GENODE-064--isolated-web-tabs-for-fleet-and-atlas/sources/local/desktop.img
+    protocol type: file
+    file length: 1.01 GiB (1087373312 bytes)
+    disk size: 439 MiB
+Filesystem                            1B-blocks          Used    Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 1964615131136 1729268400128 145480187904  93% /
+PASS

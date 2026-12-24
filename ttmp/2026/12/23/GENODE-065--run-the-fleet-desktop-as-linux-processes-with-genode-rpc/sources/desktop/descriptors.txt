@@ -1,0 +1,25 @@
+{"id": "tasks", "title": "Tasks", "version": 2, "epoch": 0, "state": "stopped", "window": true}
+tasks ready after 776 ms
+{"id": "indexer", "title": "Indexer", "version": 2, "epoch": 0, "state": "stopped", "window": false}
+indexer ready after 731 ms
+{"id": "notebook", "title": "Notebook", "version": 4, "epoch": 0, "state": "stopped", "window": true}
+notebook ready after 819 ms
+[{"id": "tasks", "title": "Tasks", "version": 2, "epoch": 1, "state": "ready", "window": true}, {"id": "indexer", "title": "Indexer", "version": 2, "epoch": 2, "state": "ready", "window": false}, {"id": "notebook", "title": "Notebook", "version": 4, "epoch": 3, "state": "ready", "window": true}]
+descriptors by kind:
+   4316 socket
+   1398 file
+      4 pipe
+      4 anon_inode
+memory files by size:
+    454 4096
+    161 131072
+    108 262144
+     85 16384
+     83 65536
+     80 32768
+     62 12288
+     46 8192
+     11 1032192
+      9 86016
+      8 303104
+      8 20480

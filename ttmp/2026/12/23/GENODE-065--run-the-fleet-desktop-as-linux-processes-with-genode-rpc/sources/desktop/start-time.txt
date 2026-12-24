@@ -1,0 +1,7 @@
+run 1: first frame of the shell after 1461 ms
+Max open files            8192                 8192                 files     
+run 2: first frame of the shell after 1478 ms
+Max open files            8192                 8192                 files     
+run 3: first frame of the shell after 1598 ms
+Max open files            8192                 8192                 files     
+Limit:    core may open 8192 files. The desktop stops responding when it needs more, see repos/gems/experiments/linux/README.md

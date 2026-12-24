@@ -1,0 +1,204 @@
+[init -> runtime -> manager] Web web_a start epoch=1
+[init -> runtime -> fleet -> web_a_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_a_ui] Content native endpoint pid=1
+[init -> runtime -> shell] DESK mounted fleet/web_a id=2
+[init -> runtime -> fleet -> web_a_ui] web_browser started 960x640 split renderer, temporary profile
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=null committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=1 resources=0 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=2 resources=1 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=2
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=2
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=3
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=3 resources=1 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=3
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> manager] Web web_b start epoch=2
+[init -> runtime -> fleet -> web_b_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_b_ui] Content native endpoint pid=1
+[init -> runtime -> shell] DESK mounted fleet/web_b id=3
+[init -> runtime -> fleet -> web_b_ui] web_browser started 960x640 split renderer, temporary profile
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=null committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] Web load stopped generation=1 resources=0 failures=0
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] Web load stopped generation=2 resources=1 failures=0
+[init -> runtime -> fleet -> web_b_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=2
+[init -> runtime -> fleet -> web_b_ui] Web first paint generation=2
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=3
+[init -> runtime -> fleet -> web_b_ui] Web load stopped generation=3 resources=1 failures=0
+[init -> runtime -> fleet -> web_b_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> fleet -> web_b_ui] Web first paint generation=3
+[init -> runtime -> manager] Web web_a restart epoch=3
+[init -> runtime -> fleet -> web_a_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_a_ui] Content native endpoint pid=1
+[init -> runtime -> shell] DESK mounted fleet/web_a id=4
+[init -> runtime -> fleet -> web_a_ui] web_browser started 960x640 split renderer, temporary profile
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=null committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=1 resources=0 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=2 resources=1 failures=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=2
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=2
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=4
+[init -> runtime -> fleet -> web_b_ui] Web load stopped generation=4 resources=1 failures=0
+[init -> runtime -> fleet -> web_b_ui] Web first paint generation=4
+[init -> runtime -> fleet -> web_b_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=5
+[init -> runtime -> fleet -> web_b_ui] Web load stopped generation=5 resources=1 failures=0
+[init -> runtime -> fleet -> web_b_ui] Web first paint generation=5
+[init -> runtime -> fleet -> web_b_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 960x640 generation=6
+[init -> runtime -> fleet -> web_b_ui] Web load stopped generation=6 resources=1 failures=0
+[init -> runtime -> fleet -> web_b_ui] Web first paint generation=6
+[init -> runtime -> fleet -> web_b_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> shell] DESK mounted fleet/tasks id=5
+[init -> runtime -> manager] Web web_a start epoch=5
+[init -> runtime -> fleet -> web_a_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_a_ui] Content native endpoint pid=1
+[init -> runtime -> shell] DESK mounted fleet/web_a id=6
+[init -> runtime -> fleet -> web_a_ui] web_browser started 960x640 split renderer, temporary profile
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=null committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=2 resources=0 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=3 resources=1 failures=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 952x1023 generation=3
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=3
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> manager] Web web_b start epoch=6
+[init -> runtime -> fleet -> web_b_render] Content native endpoint pid=2
+[init -> runtime -> fleet -> web_b_ui] Content native endpoint pid=1
+[init -> runtime -> shell] DESK mounted fleet/web_b id=7
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 632x1023 generation=4
+[init -> runtime -> fleet -> web_b_ui] web_browser started 960x640 split renderer, temporary profile
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=null committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] Web load stopped generation=2 resources=0 failures=0
+[init -> runtime -> fleet -> web_b_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_b_ui] web_browser navigation origin=http://10.0.2.2:35783 committed=1 net=0
+[init -> runtime -> fleet -> web_b_ui] Web load stopped generation=3 resources=1 failures=0
+[init -> runtime -> fleet -> web_b_ui] web_browser content frame 633x1023 generation=3
+[init -> runtime -> fleet -> web_b_ui] Web first paint generation=3
+[init -> runtime -> fleet -> web_b_ui] Web resource destination=0 net=-2 http=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 952x1023 generation=5
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 1918x1031 generation=6
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=7
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=202
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=8
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=8 resources=2 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=8
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=9
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=5 net=-400 http=0
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=9
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=9 resources=44 failures=1
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=5 net=-400 http=0
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=0 http=403
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=0 http=404
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=-100 http=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=9 resources=118 failures=4
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=10
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=10
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=11
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=11 resources=98 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=-100 http=0
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=0 http=403
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=0 http=404
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=11 resources=23 failures=3
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=12
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=-12 http=0
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=12
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=13
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=14
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=13 net=-12 http=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=14 resources=207 failures=17
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.amazon.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=15 resources=0 failures=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=15
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=0 net=0 http=404
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=0 http=403
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=-100 http=0
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=8 net=0 http=404
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=15 resources=19 failures=4
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=16
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=5 net=-400 http=0
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=7 net=0 http=401
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=16
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=16 resources=25 failures=2
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=16 resources=0 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web resource destination=5 net=-400 http=0
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=200
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=17
+[init -> runtime -> fleet -> web_a_ui] Web first paint generation=17
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=17 resources=21 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=17 resources=0 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=18 resources=0 failures=0
+[init -> runtime -> fleet -> web_a_ui] Web split browser pid=1 renderer pid=2 status=0
+[init -> runtime -> fleet -> web_a_ui] web_browser navigation origin=https://www.youtube.com committed=1 net=0
+[init -> runtime -> fleet -> web_a_ui] Web load stopped generation=19 resources=0 failures=0
+[init -> runtime -> fleet -> web_a_ui] web_browser content frame 960x640 generation=19
+[init -> runtime -> fleet] child "web_a_render" requests resources: cap_quota=4
+{
+  "web_a_render": {
+    "cap_limit_at_ram_peak": 1355,
+    "caps": 1345,
+    "ram": 748761088,
+    "ram_limit_at_peak": 1605307400
+  },
+  "web_a_ui": {
+    "cap_limit_at_ram_peak": 1371,
+    "caps": 370,
+    "ram": 382709760,
+    "ram_limit_at_peak": 520265494
+  },
+  "web_b_render": {
+    "cap_limit_at_ram_peak": 1419,
+    "caps": 164,
+    "ram": 96481280,
+    "ram_limit_at_peak": 1605753864
+  },
+  "web_b_ui": {
+    "cap_limit_at_ram_peak": 1386,
+    "caps": 194,
+    "ram": 132210688,
+    "ram_limit_at_peak": 525785310
+  }
+}

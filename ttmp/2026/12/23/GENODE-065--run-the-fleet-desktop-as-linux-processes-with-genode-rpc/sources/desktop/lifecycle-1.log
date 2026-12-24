@@ -1,0 +1,119 @@
+Genode sculpt-26.10-171-gf74d0f7 <local changes>
+17592186044415 MiB RAM and 99000 caps assigned to init
+[init -> shell] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_get_size'
+[init -> shell] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_alloc'
+[init -> shell] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_free'
+[init -> shell] PAGER56 installed pages=1130 reads=0 writes=0 bytes=0 handler_ticks=0 returned=0
+[init -> manager] Warning: minherit: minherit not implemented
+[init -> manager] standalone V8 12.2.281.28 role=svc_manager
+[init -> shell] Warning: minherit: minherit not implemented
+[init -> records] SQLite {"integrity":"ok","version":"3.44.2","journal":"delete","count":0}
+[init -> shell] DESK JS Blink ICU ready
+[init -> records] Report session label=manager -> call
+[init -> shell] DESK JS Blink native packs en-US ready
+[init -> manager] Studio operator connected
+[init -> shell] DESK JS Blink resources ready
+[init -> manager] Report session label=fleet -> state
+[init -> shell] Warning: munmap: failed to lookup mmap region for address 0x7ffbf8e1b000
+[init -> shell] DESK JS Blink controller and V8 initialized
+[init -> manager] Fleet ready packages=0
+[init -> shell] DESK JS Blink installing HTML
+[init -> shell] DESK JS Blink main world bound
+[init -> shell] DESK JS Tiles ready
+[init -> shell] DESK JS Blink inline HTML parsed
+[init -> shell] DESK shell ready
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Bold.otf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Bold.otf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Medium.otf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Medium.otf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Regular.otf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Regular.otf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Lato-Black.ttf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Lato-Black.ttf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Lato-Bold.ttf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Lato-Bold.ttf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Lato-Regular.ttf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Lato-Regular.ttf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Vera.ttf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Vera.ttf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/VeraMono.ttf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/VeraMono.ttf (lseek)
+[init -> shell] Warning: fcntl(F_DUPFD) not fully implemented
+[init -> shell] Warning: link: link not implemented
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Regular.otf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Regular.otf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Bold.otf (lseek)
+[init -> shell] Warning: attempt to re-acquire file descriptor for /fonts/Inter-Bold.otf (lseek)
+[init -> manager] Report session label=shell -> desktop
+[init -> manager] Report session label=shell -> desktop
+[init -> shell] DESK JS Blink state callback ran in the original main world
+[init -> shell] DESK JS Blink first frame, paint ops 27
+[init -> shell] DESK frame=1 registry=1 focus=0 layers=1
+[init -> shell] Warning: attempt to handle the same signal context twice (nested)
+[init -> shell] DESK frame=2 registry=1 focus=0 layers=1
+[init -> shell] DESK frame=3 registry=1 focus=0 layers=1
+[init -> manager] Fleet tasks install version=2
+[init -> shell] DESK frame=4 registry=1 focus=0 layers=1
+[init -> manager] Fleet tasks start epoch=1
+[init -> shell] DESK frame=5 registry=1 focus=0 layers=1
+[init -> fleet -> tasks_ui] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_get_size'
+[init -> fleet -> tasks_ui] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_alloc'
+[init -> fleet -> tasks_ui] Warning: LD: Reloc_non_plt(binary): symbol not found: 'OPENSSL_memory_free'
+[init -> fleet -> tasks_ui] Warning: LD: Reloc_non_plt(binary): symbol not found: 'sdallocx'
+[init -> fleet -> tasks] Warning: minherit: minherit not implemented
+[init -> fleet -> tasks] standalone V8 12.2.281.28 role=svc_worker
+[init -> manager] Report session label=fleet -> tasks -> control
+[init -> manager] Report session label=fleet -> tasks -> control
+[init -> fleet -> tasks_ui] PAGER56 installed pages=1130 reads=0 writes=0 bytes=0 handler_ticks=0 returned=0
+[init -> records] Report session label=fleet -> tasks -> call
+[init -> fleet -> tasks_ui] blink starting studio 800x768
+[init -> fleet -> tasks] Report session label=tasks_ui -> call
+[init -> fleet -> tasks] Fleet worker tasks epoch=1
+[init -> manager] Fleet tasks ready epoch=1
+[init -> fleet -> tasks_ui] Warning: minherit: minherit not implemented
+[init -> shell] DESK frame=6 registry=2 focus=0 layers=1
+[init -> fleet -> tasks_ui] blink Blink ICU ready
+[init -> fleet -> tasks_ui] blink Blink native packs en-US ready
+[init -> fleet -> tasks_ui] blink Blink resources ready
+[init -> shell] DESK frame=7 registry=2 focus=0 layers=1
+[init -> fleet -> tasks_ui] Warning: munmap: failed to lookup mmap region for address 0x7ffbf821b000
+[init -> fleet -> tasks_ui] blink Blink controller and V8 initialized
+[init -> fleet -> tasks_ui] blink Blink installing HTML
+[init -> fleet -> tasks_ui] blink Blink main world bound
+[init -> fleet -> tasks_ui] blink Studio ran the external source in the main world
+[init -> fleet -> tasks_ui] Warning: fcntl(F_DUPFD) not fully implemented
+[init -> fleet -> tasks_ui] Warning: link: link not implemented
+[init -> fleet -> tasks_ui] blink Blink inline HTML parsed
+[init -> fleet -> tasks] Report session label=tasks_ui -> call
+[init -> shell] DESK registered fleet -> tasks_ui -> id=1 800x768
+[init -> fleet -> tasks_ui] blink Blink first frame, paint ops 28
+[init -> fleet -> tasks_ui] PRESENT frame=1 rows=768 first=0 past=768 raster_us=1646 publish_us=1185
+[init -> fleet -> tasks_ui] PA backing_kib=2048 whole_kib=6144 chunks=16 supers=3
+[init -> fleet -> tasks_ui] blink first frame studio
+[init -> fleet -> tasks_ui] blink Blink state callback ran in the original main world
+[init -> shell] DESK request id=1 size=1910x1023
+[init -> shell] DESK mounted fleet/tasks id=1
+[init -> fleet -> tasks_ui] PRESENT frame=2 rows=1023 first=0 past=1023 raster_us=1749 publish_us=2271
+[init -> fleet -> tasks_ui] blink resized 1910x1023
+[init -> shell] DESK frame=8 registry=3 focus=1 layers=5
+[init -> shell] DESK registered fleet -> tasks_ui -> id=1 1910x1023
+[init -> fleet -> tasks_ui] blink Studio view tasks instance=1 version=2 generation=0
+[init -> shell] DESK frame=9 registry=4 focus=1 layers=5
+[init -> fleet -> tasks_ui] PRESENT frame=3 rows=106 first=7 past=184 raster_us=7308 publish_us=3831
+[init -> fleet -> tasks_ui] PRESENT frame=4 rows=1023 first=0 past=1023 raster_us=2222 publish_us=893
+[init -> fleet -> tasks_ui] PRESENT frame=5 rows=0 first=0 past=0 raster_us=1296 publish_us=3040
+[init -> shell] DESK registered fleet -> tasks_ui -> id=1 1910x1023
+[init -> fleet -> tasks_ui] Warning: attempt to handle the same signal context twice (nested)
+[init -> fleet -> tasks_ui] PRESENT frame=6 rows=22 first=44 past=74 raster_us=4438 publish_us=5286
+[init -> shell] DESK frame=10 registry=5 focus=1 layers=5
+[init -> fleet -> tasks_ui] PRESENT frame=7 rows=0 first=0 past=0 raster_us=3683 publish_us=4680
+[init -> fleet -> tasks_ui] PRESENT frame=8 rows=16 first=51 past=67 raster_us=2267 publish_us=2932
+[init -> fleet -> tasks_ui] PRESENT frame=9 rows=0 first=0 past=0 raster_us=2241 publish_us=3390
+[init -> fleet -> tasks_ui] PRESENT frame=10 rows=0 first=0 past=0 raster_us=2027 publish_us=2935
+[init -> fleet -> tasks_ui] PRESENT frame=11 rows=16 first=51 past=67 raster_us=2357 publish_us=2913
+[init -> fleet -> tasks_ui] PRESENT frame=12 rows=0 first=0 past=0 raster_us=2736 publish_us=4113
+[init -> fleet -> tasks_ui] PA backing_kib=2048 whole_kib=6144 chunks=16 supers=3
+[init -> fleet -> tasks_ui] blink Studio view tasks instance=1 version=2 generation=1
+[init -> fleet -> tasks_ui] blink Studio view tasks instance=1 version=2 generation=1
+[init -> manager] Fleet tasks rpc ok us=4835
+[init -> fleet -> tasks_ui] blink Studio view tasks instance=1 version=2 generation=2

@@ -1,0 +1,3 @@
+close: ended after 0.08 s, exit 0, processes 21 -> 0
+interrupt: ended after 0.03 s, exit 0, processes 21 -> 0
+terminate: ended after 0.03 s, exit 0, processes 21 -> 0
