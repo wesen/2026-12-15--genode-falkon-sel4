@@ -1,0 +1,21 @@
+first frames after 11033 ms, including the build of the packages
+Rss: 80.7 MiB  Pss: 33.4 MiB  Private_Dirty: 19.6 MiB  process 176128
+Rss: 74.4 MiB  Pss: 28.9 MiB  Private_Dirty: 16.1 MiB  process 176136
+Rss: 73.8 MiB  Pss: 28.4 MiB  Private_Dirty: 16.1 MiB  process 176144
+Rss: 80.0 MiB  Pss: 33.4 MiB  Private_Dirty: 19.3 MiB  process 176146
+Rss: 79.8 MiB  Pss: 32.7 MiB  Private_Dirty: 19.1 MiB  process 176147
+processor time while idle: 10 ms in 5 s
+exit 0
+processes left: 0
+PRESENT frame=9 size=316x978 rows=0 raster_us=1306 copy_us=485
+PRESENT frame=5 size=316x978 rows=978 raster_us=9776 copy_us=165
+PRESENT frame=10 size=316x978 rows=978 raster_us=5024 copy_us=240
+PRESENT frame=6 size=316x978 rows=21 raster_us=1326 copy_us=263
+PRESENT frame=7 size=316x978 rows=16 raster_us=1655 copy_us=148
+PRESENT frame=8 size=316x978 rows=0 raster_us=952 copy_us=106
+PRESENT frame=9 size=316x978 rows=15 raster_us=1831 copy_us=185
+PRESENT frame=10 size=316x978 rows=0 raster_us=1249 copy_us=229
+PRESENT frame=11 size=316x978 rows=15 raster_us=3364 copy_us=254
+PRESENT frame=12 size=316x978 rows=0 raster_us=1527 copy_us=241
+PRESENT frame=11 size=316x978 rows=0 raster_us=1146 copy_us=283
+PRESENT frame=12 size=316x978 rows=0 raster_us=710 copy_us=124
