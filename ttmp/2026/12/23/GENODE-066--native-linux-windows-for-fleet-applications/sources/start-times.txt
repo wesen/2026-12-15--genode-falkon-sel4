@@ -1,0 +1,2 @@
+1 window(s), ms until the last first frame: 2547 2256 2269 2390 2269
+5 window(s), ms until the last first frame: 2802 2660 2612 2519 2615

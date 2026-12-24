@@ -1,0 +1,7 @@
+screen :255: exit 1 (124 or 137: it had to be stopped)
+[manager] Fleet error provider retired
+  if(r?.error)throw Error(op+' '+(fields.id||fields.package?.id)+': '+r.error)
+Error: call tasks: provider retired
+screen :254: exit 13 (124 or 137: it had to be stopped)
+display: no X11 display: Connection refused
+no folder left in /tmp

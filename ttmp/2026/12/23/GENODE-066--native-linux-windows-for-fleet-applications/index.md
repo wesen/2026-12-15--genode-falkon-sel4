@@ -41,6 +41,9 @@ The first version draws on the CPU. It has separate windows under the window man
 | `10-rounds.sh` | Repeat the build while it makes progress |
 | `09-desktop-test.sh` | Use Tasks under i3 on an invisible screen and measure |
 | `11-isolation-test.sh` | Look at the sandbox from outside and crash one window |
+| `12-hostile.cc`, `12-hostile-test.sh` | Attack the window program with a hostile application |
+| `13-measure.sh` | Start times in five runs, drawing times in three window sizes |
+| `14-early-end-test.sh` | End the launcher when a window or the screen fails at once |
 
 ![Five applications as native windows](./sources/screenshots/01-five-native-windows.png)
 

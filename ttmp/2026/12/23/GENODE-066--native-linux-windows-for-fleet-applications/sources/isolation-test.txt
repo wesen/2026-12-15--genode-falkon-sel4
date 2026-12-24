@@ -1,13 +1,13 @@
-five windows after 870 ms, including the build of the packages
+five windows after 3185 ms, including the build of the packages
 windows: 5, blink_app: 5
 own net; own pid; own mnt; own user; own ipc; 
 network interfaces: lo
 files it can reach: app dev etc fonts lib lib64 proc service tmp
-open: 1 /app/icudtl.dat 1 /dev/null 2 …/isolation.log 1 0 3 anon_inode 4 socket
+open: 1 /app/icudtl.dat 1 /dev/null 2 isolation1.log 1 0 3 anon_inode 4 socket
 privileges: CapEff: 0000000000000000 NoNewPrivs: 1 Seccomp: 0
-Tasks is process 182391, the others are 182398 182406 182409 182411
+Tasks is process 271764, the others are 271771 271784 271785 271789
 Tasks has crashed
-now: 182398 182406 182409 182411 182544
+now: 271771 271784 271785 271789 271943
 new first frames: 1, windows 5
 exit 0
 left: 0
