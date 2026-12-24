@@ -16,3 +16,7 @@ Atlas and Tiles run on Linux as one X11 window with Alt as Super. Commits 6c9cc5
 ## 2026-12-24
 
 Report about the whole Linux port and cleanup. Snapshot of processes and memory.
+
+## 2026-12-24
+
+Pull request 2 in wesen/genode-sculpt. The attack tests also run in strict mode now (6169fc3).

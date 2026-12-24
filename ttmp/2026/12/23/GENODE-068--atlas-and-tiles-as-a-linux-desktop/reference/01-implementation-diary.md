@@ -343,3 +343,58 @@ Start with `node native.mjs --desktop --demo` in `/home/manuel/code/others/sculp
 The free space on this machine was 155 GiB before and after, because the removed files were small. Nothing has to be built again to start the desktop. The diagnostic program needs the patch and one link step. `~/genode-066` on `uu` can be removed when no further change to Blink is planned. A full build there took 12 minutes.
 
 Engine of all runs: compiled from source, Chromium 122.0.6261.171 with V8 12.2.281.28 and GCC 13.3. Node 24.18 is a package and runs only the launcher.
+
+## Step 6: Pull request
+
+The branch `genode-066-native` is on `wesen/genode-sculpt` as pull request 2 against `sculpt-source`. A last run of all tests before it found a test that could not run in strict mode.
+
+### Prompt Context
+
+**User prompt (verbatim):** "PR"
+
+**Assistant interpretation:** Push the code branch and open a pull request in the private fork.
+
+**Inferred user intent:** Review and merge the Linux version.
+
+**Commit (code):** 6169fc3, "Let the attack tests run in strict mode"
+
+### What I did
+
+- Ran the attacks with `FLEET_STRICT=1`, which I had not done before in this form.
+- `processes()` accepts `strict` as a parameter. Only the hostile program runs without it.
+
+### Why
+
+In strict mode, the hostile program ended at its first forbidden call (257, `openat`). It could not report the ten others. The protection had worked, and the test had not.
+
+### What worked
+
+14 attacks pass with and without strict mode, 39 application tests with processes, scenes, and `tsc`.
+
+### What didn't work
+
+`no line with "start a process" in …`, three times out of three in strict mode and never without it.
+
+### What I learned
+
+N/A
+
+### What was tricky to build
+
+N/A
+
+### What warrants a second pair of eyes
+
+The changes in `desktop_shell/ui` also reach the guest. No image was built from this branch.
+
+### What should be done in the future
+
+Build a guest image from the branch before or after the merge.
+
+### Code review instructions
+
+https://github.com/wesen/genode-sculpt/pull/2
+
+### Technical details
+
+N/A
