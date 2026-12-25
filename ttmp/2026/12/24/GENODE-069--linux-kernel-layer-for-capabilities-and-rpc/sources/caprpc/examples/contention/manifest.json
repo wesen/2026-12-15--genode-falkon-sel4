@@ -1,0 +1,56 @@
+{
+  "args": {
+    "scx": false,
+    "probe": true,
+    "device": false,
+    "out": "runs/final-probe",
+    "runs": 5,
+    "samples": 200,
+    "warmup": 20,
+    "cpu": 0,
+    "depth": 2,
+    "work_ns": 5000,
+    "seed": 618,
+    "quota_us": 1000,
+    "period_us": 10000,
+    "slice_us": 500
+  },
+  "platform": [
+    "Linux",
+    "[host omitted]",
+    "6.18.64",
+    "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "argv": [
+    "tools/bench.py",
+    "--runs",
+    "5",
+    "--depth",
+    "2",
+    "--probe",
+    "--work-ns",
+    "5000",
+    "--out",
+    "runs/final-probe"
+  ],
+  "sha256": {
+    "build/caprpc": "b39f529df7e6eafdfdc7e174ff2f8f78adedb1898d6962354f01b9b846b819ed"
+  },
+  "clock": "monotonic",
+  "time_ns": 1798132141423270054,
+  "topology/thread_siblings_list": null,
+  "cpufreq/scaling_governor": null
+}

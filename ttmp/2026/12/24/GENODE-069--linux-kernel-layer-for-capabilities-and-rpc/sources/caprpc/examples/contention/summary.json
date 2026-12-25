@@ -1,0 +1,44 @@
+[
+  {
+    "transport": "packet",
+    "policy": "fair",
+    "p50_ns": 16686,
+    "p95_ns": 55613,
+    "p99_ns": 393622,
+    "p999_ns": 2100110,
+    "max_ns": 2100110,
+    "rpc_per_s": 24499,
+    "probe_gap_ns": 8688833,
+    "candidates": 0,
+    "head": 0,
+    "depleted": 0
+  },
+  {
+    "transport": "slot",
+    "policy": "fair",
+    "p50_ns": 14722,
+    "p95_ns": 31458,
+    "p99_ns": 436867,
+    "p999_ns": 3841300,
+    "max_ns": 3841300,
+    "rpc_per_s": 27484,
+    "probe_gap_ns": 6334942,
+    "candidates": 0,
+    "head": 0,
+    "depleted": 0
+  },
+  {
+    "transport": "slot",
+    "policy": "tracked",
+    "p50_ns": 16384,
+    "p95_ns": 65188,
+    "p99_ns": 1264643,
+    "p999_ns": 5757152,
+    "max_ns": 5757152,
+    "rpc_per_s": 13348,
+    "probe_gap_ns": 7277215,
+    "candidates": 0,
+    "head": 0,
+    "depleted": 0
+  }
+]

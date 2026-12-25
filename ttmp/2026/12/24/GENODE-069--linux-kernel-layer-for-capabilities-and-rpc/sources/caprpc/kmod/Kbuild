@@ -1,0 +1,2 @@
+obj-m := caprpc.o
+ccflags-y += -I$(src)/../include
