@@ -5,18 +5,21 @@
  * endpoint  queue of calls, and the accepted calls that wait for an answer
  * object    belongs to an endpoint and has a badge, or is a regular file
  * request   one call. The caller, the queue and the accepted table each hold a reference.
+ *           While a signal handler of the caller runs, the pending table has that of the caller.
  *
- * Locks: session->lock protects the handles, endpoint->lock the queue, the state of the
- * requests and whether an object is dead. No lock is held while user memory is accessed,
- * and never two at once. */
+ * Locks: session->lock protects the handles and pending calls, endpoint->lock the queue, the
+ * state of the requests and whether an object is dead. endpoint->lock can be taken inside of
+ * session->lock. No lock is held while user memory is accessed. */
 #include <linux/compat.h>
 #include <linux/file.h>
 #include <linux/fs.h>
+#include <linux/hash.h>
 #include <linux/hashtable.h>
 #include <linux/kref.h>
 #include <linux/miscdevice.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/pid.h>
 #include <linux/sched/signal.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
@@ -35,8 +38,9 @@ struct endpoint {
     spinlock_t lock;
     struct list_head queue;
     wait_queue_head_t wait;
-    struct xarray accepted;
-    u32 next;
+    /* By token. The requests contain the links, so that a call allocates nothing here. */
+    DECLARE_HASHTABLE(accepted, 6);
+    u32 last;
     bool closed;
 };
 struct object {
@@ -49,9 +53,12 @@ struct object {
 };
 struct request {
     struct kref ref;
-    struct list_head node;
+    struct list_head node;       /* in the queue */
+    struct hlist_node accepted;  /* in the table of accepted calls */
+    u32 token;
     struct object *target;
     wait_queue_head_t wait;
+    struct pid *owner; /* the thread that may continue a pending call */
     enum state state;
     int error;
     /* the question, later the answer. Whoever has the turn may touch it without a lock */
@@ -68,20 +75,22 @@ struct entry {
 struct session {
     struct mutex lock;
     u64 number;
-    struct xarray handles, endpoints;
+    struct xarray handles, endpoints, pending;
     DECLARE_HASHTABLE(by_object, 10);
 };
 static const struct file_operations gcap_ops;
 static struct kmem_cache *requests;
 static atomic64_t sessions;
+#ifdef __wake_up_handover /* see GENODE-070 */
+static int handover = 2;
+module_param(handover, int, 0644);
+MODULE_PARM_DESC(handover, "0: only a hint, 1: wake on this processor, 2: and run next");
+#endif
 
 /* --- references --- */
 static void endpoint_free(struct kref *ref)
 {
-    struct endpoint *ep = container_of(ref, struct endpoint, ref);
-
-    xa_destroy(&ep->accepted);
-    kfree(ep);
+    kfree(container_of(ref, struct endpoint, ref));
 }
 static void object_free(struct kref *ref)
 {
@@ -113,6 +122,7 @@ static void request_free(struct kref *ref)
 
     message_clear(r);
     object_put(r->target);
+    put_pid(r->owner);
     kmem_cache_free(requests, r);
 }
 static void request_put(struct request *r)
@@ -249,56 +259,129 @@ static void message_undo(struct session *s, struct gcap_message *m)
 }
 
 /* --- calls --- */
-/* The one who wakes is about to sleep, which tells the scheduler to stay on this processor.
- * Servers wait interruptibly and callers killably. TASK_NORMAL reaches both. */
-static void wake(wait_queue_head_t *queue)
+/* sleeps: the caller of this function sleeps immediately afterwards. Only then the woken task
+ * may take over this processor. Otherwise it would wait for it although another one is idle.
+ * Servers wait exclusively, so this wakes one of them. */
+static void wake(wait_queue_head_t *queue, bool sleeps)
 {
-    __wake_up_sync_key(queue, TASK_NORMAL, NULL);
+#ifdef __wake_up_handover
+    int how = READ_ONCE(handover);
+
+    if (how && !sleeps)
+        __wake_up(queue, TASK_NORMAL, 1, NULL);
+    else if (how == 2)
+        __wake_up_handover(queue, TASK_NORMAL);
+    else if (how == 1)
+        __wake_up_on_current_cpu(queue, TASK_NORMAL, NULL);
+    else
+#endif
+        __wake_up_sync_key(queue, TASK_NORMAL, NULL);
 }
-/* Ends a request that is no longer in a queue or table, and gives back that reference. */
-static void finish(struct endpoint *ep, struct request *r, int error)
+/* Ends a request that is no longer in a queue or table, and gives back that reference.
+ * waits: this server waits for the next request afterwards. */
+static void finish(struct endpoint *ep, struct request *r, int error, bool waits)
 {
     spin_lock(&ep->lock);
     if (r->state != ABANDONED) {
         r->error = error;
         smp_store_release(&r->state, DONE); /* the caller reads the message after this */
-        wake(&r->wait);
+        wake(&r->wait, waits && list_empty(&ep->queue));
     }
     spin_unlock(&ep->lock);
     request_put(r);
 }
-static long do_call(struct session *s, struct gcap_call __user *arg)
+/* Gives up a call whose answer nobody will collect, and the reference of the caller. */
+static void abandon(struct request *r)
 {
-    struct gcap_call c;
-    struct endpoint *ep;
+    struct endpoint *ep = r->target->ep;
+    bool queued;
+
+    spin_lock(&ep->lock);
+    queued = r->state == QUEUED;
+    if (queued)
+        list_del(&r->node);
+    r->state = ABANDONED;
+    spin_unlock(&ep->lock);
+    if (queued)
+        request_put(r);
+    request_put(r);
+}
+/* A signal handler has to run. Keeps the call until this thread continues it. */
+static long keep(struct session *s, struct request *r, u32 __user *pending)
+{
+    struct request *other;
+    unsigned long i;
+    u32 number;
+    long err = -EINTR;
+
+    if (fatal_signal_pending(current))
+        goto give_up;
+    if (!r->owner)
+        r->owner = get_pid(task_pid(current));
+    mutex_lock(&s->lock);
+    xa_for_each(&s->pending, i, other) {
+        bool ended;
+
+        rcu_read_lock();
+        ended = !pid_task(other->owner, PIDTYPE_PID);
+        rcu_read_unlock();
+        if (ended) { /* by its signal handler. It never comes back */
+            xa_erase(&s->pending, i);
+            abandon(other);
+        }
+    }
+    err = xa_alloc(&s->pending, &number, r, xa_limit_31b, GFP_KERNEL_ACCOUNT);
+    mutex_unlock(&s->lock);
+    if (err)
+        goto give_up;
+    if (!put_user(number, pending))
+        return -EINTR;
+    xa_erase(&s->pending, number); /* only this thread takes it out while it lives */
+    err = -EFAULT;
+give_up:
+    abandon(r);
+    return err;
+}
+static struct request *kept(struct session *s, u32 number)
+{
     struct request *r;
+
+    mutex_lock(&s->lock);
+    r = xa_load(&s->pending, number);
+    if (r && r->owner == task_pid(current))
+        xa_erase(&s->pending, number);
+    else
+        r = NULL;
+    mutex_unlock(&s->lock);
+    return r ? r : ERR_PTR(-ESRCH);
+}
+static struct request *submit(struct session *s, const struct gcap_call *c)
+{
+    struct request *r = kmem_cache_alloc(requests, GFP_KERNEL_ACCOUNT);
+    struct endpoint *ep;
     bool queued = false;
     long err;
 
-    if (copy_from_user(&c, arg, sizeof(c)))
-        return -EFAULT;
-    if (c.reserved)
-        return -EINVAL;
-    r = kmem_cache_alloc(requests, GFP_KERNEL_ACCOUNT);
     if (!r)
-        return -ENOMEM;
+        return ERR_PTR(-ENOMEM);
     kref_init(&r->ref);
     init_waitqueue_head(&r->wait);
     r->data = r->small;
     r->size = r->caps = 0;
+    r->owner = NULL;
     r->state = QUEUED;
     r->error = 0;
-    r->target = lookup(s, c.handle);
+    r->target = lookup(s, c->handle);
     err = -EBADF;
     if (!r->target)
-        goto out;
+        goto fail;
     ep = r->target->ep;
     err = -EINVAL;
     if (!ep)
-        goto out;
-    err = message_from_user(s, r, &c.out);
+        goto fail;
+    err = message_from_user(s, r, &c->out);
     if (err)
-        goto out;
+        goto fail;
 
     spin_lock(&ep->lock);
     if (!ep->closed && !r->target->dead) {
@@ -309,47 +392,82 @@ static long do_call(struct session *s, struct gcap_call __user *arg)
     spin_unlock(&ep->lock);
     err = -ESTALE;
     if (!queued)
-        goto out;
-    wake(&ep->wait);
+        goto fail;
+    wake(&ep->wait, true);
+    return r;
+fail:
+    request_put(r);
+    return ERR_PTR(err);
+}
+static long do_call(struct session *s, struct gcap_call __user *arg)
+{
+    struct gcap_call c;
+    struct request *r;
+    long err;
 
-    /* Only a deadly signal ends the wait. Handlers of other signals run after the call.
-     * Genode has calls that stay open for minutes. They are not load on the system. */
-    if (wait_event_state(r->wait, smp_load_acquire(&r->state) == DONE, TASK_KILLABLE | TASK_NOLOAD)) {
-        bool mine = false;
-
-        spin_lock(&ep->lock);
-        if (r->state == QUEUED) {
-            list_del(&r->node);
-            mine = true;
-        }
-        r->state = ABANDONED;
-        spin_unlock(&ep->lock);
-        if (mine)
-            request_put(r);
-        err = -EINTR;
-        goto out;
-    }
+    if (copy_from_user(&c, arg, sizeof(c)))
+        return -EFAULT;
+    r = c.pending ? kept(s, c.pending) : submit(s, &c);
+    if (IS_ERR(r))
+        return PTR_ERR(r);
+    if (wait_event_interruptible(r->wait, smp_load_acquire(&r->state) == DONE))
+        return keep(s, r, &arg->pending);
     err = r->error;
+    if (c.pending && put_user(0, &arg->pending))
+        err = -EFAULT;
     if (!err)
         err = message_to_user(s, r, &c.in);
     if (!err && copy_to_user(&arg->in, &c.in, sizeof(c.in))) {
         message_undo(s, &c.in);
         err = -EFAULT;
     }
-out:
     request_put(r);
     return err;
 }
-static long answer(struct session *s, struct endpoint *ep, u32 token, const struct gcap_message *m)
+/* Returns a token that no other open call has. 0 means none. The caller must not touch r
+ * afterwards, because another thread can guess the token and answer. */
+static u32 accept(struct endpoint *ep, struct request *r)
 {
-    struct request *r = xa_erase(&ep->accepted, token); /* only one answer can get it */
+    struct request *other;
+    u32 token;
+
+    spin_lock(&ep->lock);
+again:
+    if (!++ep->last)
+        ep->last = 1;
+    hash_for_each_possible(ep->accepted, other, accepted, ep->last)
+        if (other->token == ep->last)
+            goto again;
+    r->token = token = ep->last;
+    hash_add(ep->accepted, &r->accepted, token);
+    spin_unlock(&ep->lock);
+    return token;
+}
+/* Only one answer can get it. */
+static struct request *take_accepted(struct endpoint *ep, u32 token)
+{
+    struct request *r;
+
+    spin_lock(&ep->lock);
+    hash_for_each_possible(ep->accepted, r, accepted, token)
+        if (r->token == token) {
+            hash_del(&r->accepted);
+            spin_unlock(&ep->lock);
+            return r;
+        }
+    spin_unlock(&ep->lock);
+    return NULL;
+}
+static long answer(struct session *s, struct endpoint *ep, u32 token, const struct gcap_message *m, bool waits)
+{
+    struct request *r = take_accepted(ep, token);
     int err;
 
     if (!r)
         return -ESRCH;
     message_clear(r);
     err = message_from_user(s, r, m);
-    finish(ep, r, err ? -EIO : 0);
+    finish(ep, r, err ? -EIO : 0, waits && !err);
     return err;
 }
 static struct request *next_request(struct endpoint *ep)
@@ -378,7 +496,7 @@ static long do_serve(struct session *s, struct gcap_serve __user *arg)
     if (!ep)
         return -EBADF;
     if (v.answer_to) {
-        err = answer(s, ep, v.answer_to, &v.out);
+        err = answer(s, ep, v.answer_to, &v.out, v.wait);
         if (err)
             return err;
         /* so that nobody answers twice after an interrupted wait */
@@ -396,27 +514,22 @@ static long do_serve(struct session *s, struct gcap_serve __user *arg)
         v.badge = r->target->badge;
         err = message_to_user(s, r, &v.in);
         if (err == -EFAULT) {
-            finish(ep, r, -EIO);
+            finish(ep, r, -EIO, false);
             return err;
         }
         if (err) { /* does not fit: a fault of this caller only */
-            finish(ep, r, err);
+            finish(ep, r, err, false);
             v.in.size = capacity;
             continue;
         }
-        err = xa_alloc_cyclic(&ep->accepted, &v.from, r, xa_limit_31b, &ep->next, GFP_KERNEL_ACCOUNT);
-        if (err < 0) {
-            message_undo(s, &v.in);
-            finish(ep, r, err);
-            return err;
-        }
+        v.from = accept(ep, r);
         v.answer_to = 0;
         if (!copy_to_user(arg, &v, sizeof(v)))
             return 0;
         message_undo(s, &v.in);
-        r = xa_erase(&ep->accepted, v.from);
+        r = take_accepted(ep, v.from);
         if (r)
-            finish(ep, r, -EIO);
+            finish(ep, r, -EIO, false);
         return -EFAULT;
     }
 }
@@ -440,7 +553,7 @@ static void refuse(struct endpoint *ep, struct object *only)
     spin_unlock(&ep->lock);
     list_for_each_entry_safe(r, next, &ended, node) {
         list_del(&r->node);
-        finish(ep, r, -ESTALE);
+        finish(ep, r, -ESTALE, false);
     }
 }
 
@@ -467,7 +580,7 @@ static long do_endpoint(struct session *s, u32 __user *arg)
     spin_lock_init(&ep->lock);
     INIT_LIST_HEAD(&ep->queue);
     init_waitqueue_head(&ep->wait);
-    xa_init_flags(&ep->accepted, XA_FLAGS_ALLOC1 | XA_FLAGS_ACCOUNT);
+    hash_init(ep->accepted);
     err = xa_alloc(&s->endpoints, &number, ep, XA_LIMIT(1, MAX_ENDPOINTS), GFP_KERNEL_ACCOUNT);
     if (err) {
         kref_put(&ep->ref, endpoint_free);
@@ -612,6 +725,7 @@ static int gcap_open(struct inode *inode, struct file *file)
     s->number = atomic64_inc_return(&sessions);
     xa_init_flags(&s->handles, XA_FLAGS_ALLOC1 | XA_FLAGS_ACCOUNT);
     xa_init_flags(&s->endpoints, XA_FLAGS_ALLOC1 | XA_FLAGS_ACCOUNT);
+    xa_init_flags(&s->pending, XA_FLAGS_ALLOC1 | XA_FLAGS_ACCOUNT);
     hash_init(s->by_object);
     file->private_data = s;
     return nonseekable_open(inode, file);
@@ -623,13 +737,19 @@ static int gcap_release(struct inode *inode, struct file *file)
     struct endpoint *ep;
     struct request *r;
     struct entry *e;
-    unsigned long i, k;
+    struct hlist_node *next;
+    unsigned long i;
+    int bucket;
 
+    xa_for_each(&s->pending, i, r) {
+        xa_erase(&s->pending, i);
+        abandon(r);
+    }
     xa_for_each(&s->endpoints, i, ep) {
         refuse(ep, NULL);
-        xa_for_each(&ep->accepted, k, r) {
-            xa_erase(&ep->accepted, k);
-            finish(ep, r, -EPIPE);
+        hash_for_each_safe(ep->accepted, bucket, next, r, accepted) {
+            hash_del(&r->accepted);
+            finish(ep, r, -EPIPE, false);
         }
     }
     xa_for_each(&s->handles, i, e) {
@@ -639,6 +759,7 @@ static int gcap_release(struct inode *inode, struct file *file)
     }
     xa_for_each(&s->endpoints, i, ep)
         kref_put(&ep->ref, endpoint_free);
+    xa_destroy(&s->pending);
     xa_destroy(&s->endpoints);
     xa_destroy(&s->handles);
     kvfree(s);

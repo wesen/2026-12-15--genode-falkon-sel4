@@ -19,8 +19,10 @@ struct gcap_message {
     __u32 size, caps;
     __u32 cap[GCAP_MAX_CAPS];
 };
+/* EINTR: a signal has arrived and pending is set. Repeat the same operation to go on waiting
+ * for the same call. Only the thread that made it can do this. 0 makes a new call. */
 struct gcap_call {
-    __u32 handle, reserved;
+    __u32 handle, pending;
     struct gcap_message out, in;
 };
 /* Answer the open call answer_to, unless it is 0. Then wait for the next one, if wait is set.

@@ -19,6 +19,7 @@
 #include <sys/reboot.h>
 #include <sys/socket.h>
 #include <sys/syscall.h>
+#include <sys/time.h>
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
@@ -59,10 +60,12 @@ static struct gcap_message sending(struct text *t)
 }
 static struct gcap_message receiving(struct text *t) { return (struct gcap_message){.data = (uintptr_t)t->data, .size = sizeof t->data}; }
 static void received(struct text *t, struct gcap_message *m) { t->size = m->size, t->caps = m->caps, memcpy(t->cap, m->cap, sizeof t->cap); }
+static __thread unsigned interruptions;
 static int call(int s, uint32_t h, struct text *out, struct text *in)
 {
     struct gcap_call c = {.handle = h, .out = sending(out), .in = receiving(in)};
-    int e = op(s, GCAP_CALL, &c);
+    int e;
+    while ((e = op(s, GCAP_CALL, &c)) == EINTR) interruptions++;
     if (!e) received(in, &c.in);
     return e;
 }
@@ -205,12 +208,12 @@ static void later(void)
     }
     MUST(!answer(core, ep, token, out));
     unsigned good = 0, idle = 0;
-    for (int i = 0; i < WAITING; i++) { /* I: sleeps without counting as load. D would count */
+    for (int i = 0; i < WAITING; i++) { /* S: sleeps without counting as load. D would count */
         char name[32], line[256] = "", *state;
         snprintf(name, sizeof name, "/proc/%d/stat", p[i]);
         FILE *f = fopen(name, "r");
         MUST(f && fgets(line, sizeof line, f) && (state = strrchr(line, ')')));
-        idle += state[2] == 'I';
+        idle += state[2] == 'S';
         fclose(f);
     }
     CHECK(idle == WAITING, "%u of %d waiting callers do not count as load", idle, WAITING);
@@ -382,8 +385,135 @@ static void nonsense(void)
     close(core), close(user), close(null.session), free(out), free(in);
 }
 
-/* 7. Everything at once on the same two sessions */
+/* 7. Signals. Genode ends a thread by a signal whose handler leaves. The same thread may also
+ * just handle a signal and go on waiting. */
+static void leave(int n) { (void)n; syscall(SYS_exit, 0); }
+static void nothing(int n) { (void)n; }
+static int sig_user, sig_foreign;
+static uint32_t sig_handle;
+static atomic_int sig_tid, sig_pending;
+static void *ended(void *arg)
+{
+    struct text *t = text();
+    atomic_store(&sig_tid, (int)syscall(SYS_gettid));
+    call(sig_user, sig_handle, word(t, 1), t); /* nobody answers */
+    return arg;
+}
+static void *foreign(void *arg)
+{
+    struct text *t = text();
+    while (!atomic_load(&sig_pending)) usleep(100);
+    struct gcap_call c = {.handle = sig_handle, .pending = (uint32_t)atomic_load(&sig_pending), .in = receiving(t)};
+    sig_foreign = op(sig_user, GCAP_CALL, &c);
+    atomic_store(&sig_pending, 0);
+    free(t);
+    return arg;
+}
+static void *continued(void *arg)
+{
+    struct text *t = text(), *u = text();
+    struct gcap_call c = {.handle = sig_handle, .out = sending(word(t, 20)), .in = receiving(u)};
+    atomic_store(&sig_tid, (int)syscall(SYS_gettid));
+    MUST(op(sig_user, GCAP_CALL, &c) == EINTR && c.pending);
+    atomic_store(&sig_pending, (int)c.pending);
+    while (atomic_load(&sig_pending)) usleep(100);
+    int e;
+    while ((e = op(sig_user, GCAP_CALL, &c)) == EINTR);
+    *(int *)arg = !e && value(u) == 21 && !c.pending;
+    free(t), free(u);
+    return NULL;
+}
+static int waits(int tid)
+{
+    char name[64], line[256] = "", *state;
+    snprintf(name, sizeof name, "/proc/self/task/%d/stat", tid);
+    FILE *f = fopen(name, "r");
+    if (!f) return 0;
+    state = fgets(line, sizeof line, f) ? strrchr(line, ')') : NULL;
+    fclose(f);
+    return state && (state[2] == 'S' || state[2] == 'D' || state[2] == 'I');
+}
+static void signals(void)
+{
+    pid_t p = fork(); /* the old module does not let such a process end properly */
+    if (!p) {
+        enum { THREADS = 100 };
+        int core = session(), good = 0, gone = 0;
+        uint32_t ep = endpoint(core), token = 0;
+        uint64_t badge;
+        struct text *out = text(), *in = text();
+        pthread_t t, u;
+        sig_user = session();
+        sig_handle = grant(core, sig_user, object(core, ep, 1));
+        sigaction(SIGUSR1, &(struct sigaction){.sa_handler = leave}, NULL);
+        sigaction(SIGUSR2, &(struct sigaction){.sa_handler = nothing}, NULL);
+        for (int i = 0; i < THREADS; i++) {
+            int tid;
+            atomic_store(&sig_tid, 0);
+            pthread_create(&t, NULL, ended, NULL);
+            while (!(tid = atomic_load(&sig_tid)) || !waits(tid)) usleep(50);
+            token = 0;
+            if (i % 2) MUST(!serve(core, ep, &token, &badge, out, in)); /* every other call is accepted */
+            uint64_t end = now() + 1000000000;
+            while (!syscall(SYS_tgkill, getpid(), tid, SIGUSR1) && now() < end) usleep(5);
+            gone += now() < end;
+            if (now() >= end) break;
+            if (token) good += !answer(core, ep, token, word(out, 1));
+        }
+        CHECK(gone == THREADS, "%d of %d threads that wait in a call can be ended by a signal", gone, THREADS);
+        CHECK(good == THREADS / 2, "their calls can still be answered");
+        if (gone == THREADS) {
+            int right = 0;
+            atomic_store(&sig_tid, 0);
+            pthread_create(&t, NULL, continued, &right);
+            pthread_create(&u, NULL, foreign, NULL);
+            token = 0;
+            do MUST(!serve(core, ep, &token, &badge, out, in)); /* also requests of ended threads */
+            while (value(in) != 20);
+            while (!atomic_load(&sig_pending) && !waits(atomic_load(&sig_tid))) usleep(50);
+            pthread_kill(t, SIGUSR2);
+            pthread_join(u, NULL);
+            CHECK(sig_foreign == ESRCH, "another thread cannot continue a call");
+            MUST(!answer(core, ep, token, word(out, 21)));
+            pthread_join(t, NULL);
+            CHECK(right, "the thread itself can, and gets the answer");
+        }
+        fflush(stdout);
+        kill(getpid(), SIGKILL);
+    }
+    waitpid(p, NULL, 0);
+
+    /* one signal every 150 us, while calls take about 300 us */
+    enum { CALLS = 1500 };
+    int core = session(), user = session();
+    uint32_t ep = endpoint(core), h = grant(core, user, object(core, ep, 1));
+    struct text *out = text(), *in = text();
+    pid_t server = fork();
+    if (!server) {
+        uint32_t token = 0, next = 0;
+        uint64_t badge;
+        close(user);
+        for (;;) {
+            MUST(!serve(core, ep, &token, &badge, out, in));
+            MUST(value(in) == next); /* each request once and in order */
+            for (uint64_t end = now() + 250000; now() < end;);
+            word(out, next++ * 2);
+        }
+    }
+    sigaction(SIGALRM, &(struct sigaction){.sa_handler = nothing}, NULL);
+    setitimer(ITIMER_REAL, &(struct itimerval){{0, 150}, {0, 150}}, NULL);
+    unsigned right = 0;
+    interruptions = 0;
+    for (uint32_t i = 0; i < CALLS; i++) right += !call(user, h, word(out, i), in) && value(in) == i * 2;
+    setitimer(ITIMER_REAL, &(struct itimerval){0}, NULL);
+    CHECK(right == CALLS && interruptions > CALLS / 4, "%u of %d calls arrive once in spite of %u interruptions", right, CALLS, interruptions);
+    kill(server, SIGKILL), waitpid(server, NULL, 0);
+    close(core), close(user), free(out), free(in);
+}
+
+/* 8. Everything at once on the same two sessions */
 static atomic_int stop;
+static pthread_t racers[18];
 static int race_core, race_user;
 static uint32_t race_ep;
 static _Atomic uint32_t own[32], held[32];
@@ -408,7 +538,12 @@ static void *racer(void *arg)
             op(race_core, GCAP_REVOKE, &h), op(race_core, GCAP_DROP, &d);
             break;
         }
-        case 1: { struct gcap_drop d = {.handle = u, .count = 1 + n % 3}; op(race_user, GCAP_DROP, &d); break; }
+        case 1: { /* and disturb somebody who may be waiting */
+            struct gcap_drop d = {.handle = u, .count = 1 + n % 3};
+            op(race_user, GCAP_DROP, &d);
+            if (racers[n % 18]) pthread_kill(racers[n % 18], SIGUSR2);
+            break;
+        }
         case 2: case 3:
             word(out, n), out->size = 4 + n % 900, out->caps = 2, out->cap[0] = u, out->cap[1] = held[(i + 1) % 32];
             call(race_user, u, out, in);
@@ -426,11 +561,11 @@ static void *racer(void *arg)
 static void race(void)
 {
     enum { THREADS = 18 };
-    pthread_t t[THREADS];
+    sigaction(SIGUSR2, &(struct sigaction){.sa_handler = nothing}, NULL);
     race_core = session(), race_user = session(), race_ep = endpoint(race_core);
     pid_t p = fork(); /* in a process of its own: the threads that still wait end with it */
     if (!p) {
-        for (uintptr_t i = 0; i < THREADS; i++) pthread_create(&t[i], NULL, racer, (void *)i);
+        for (uintptr_t i = 0; i < THREADS; i++) pthread_create(&racers[i], NULL, racer, (void *)i);
         sleep(4);
         _exit(0); /* in the middle of everything */
     }
@@ -461,12 +596,14 @@ int main(void)
     bad = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
     seen = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
     int module = open("/kmod/gcap.ko", O_RDONLY | O_CLOEXEC);
-    int e = syscall(SYS_finit_module, module, "", 0) ? errno : 0;
-    CHECK(!e, "the module loads");
+    char options[32] = "", *how = getenv("HANDOVER"); /* from the command line of the kernel */
+    if (how) snprintf(options, sizeof options, "handover=%s", how);
+    int e = syscall(SYS_finit_module, module, options, 0) ? errno : 0;
+    CHECK(!e, "the module loads%s%s", how ? " with " : "", options);
     if (!e) {
         needs(), later(), memory(), nonsense();
         crowd(1, 1), crowd(6, 1), crowd(6, 3);
-        deaths(), race(), leaks();
+        deaths(), signals(), race(), leaks();
         CHECK(!syscall(SYS_delete_module, "gcap", O_NONBLOCK), "the module unloads, so nothing refers to it any more");
     }
     printf("GCAP_%s\n", *bad ? "FAIL" : "PASS");
