@@ -342,3 +342,15 @@ Guide, section "Results", table "How much of this is caused by the virtual machi
 ### Technical details
 
 The package `linux-image-6.5.0-41-generic` was downloaded and unpacked in `~/genode-070/ubuntu` on `uu`. It was not installed. This kernel came from a package. All others in this ticket were compiled from source.
+
+## Step 6: Report and cleanup
+
+The report for the vault is written and pushed. It also corrects three statements of the report on GENODE-069. The intermediate files on both computers are removed.
+
+- **Report:** go-go-parc, commit 34adb04, `Research/2026/12/24/PROJECT REPORT - GENODE-070 - …`. The older report has a note that points to it.
+- **reMarkable:** the revised guide is next to the first version, as `GENODE-070 Handing the processor over - with results`.
+- **Removed on `uu`:** `~/genode-070` completely, 8.5 GB (sources, objects, guests, the lent QEMU, the unpacked Ubuntu kernel). Nothing was installed by this ticket except for the packages that the user installed: flex, bison, libelf-dev, libssl-dev, bc, dwarves.
+- **Removed on the laptop:** the kernels with the experimental patch, the lent QEMU, all `run-*` directories of GENODE-069 and GENODE-070. `sources/local` of this ticket shrank from 3.7 to 2.6 GB.
+- **Kept in `sources/local`:** the patched source (1.7 GB) and both kernels with the small patch. The next step, the Genode backend for `gcap`, needs them. After that they can go.
+- **To rebuild:** `scripts/01-kernel.sh uu`, 5.5 minutes, with `EXPERIMENT=1` for the second patch. `scripts/07-lend-qemu.sh uu` for measurements there. `scripts/10-kernels-on-host.sh` also needs the unpacked package `linux-image-6.5.0-41-generic` in `~/genode-070/ubuntu/x`, and the program of `09-costs-as-guest.c` with `costs` and `switch` as `costs9.cpio.gz`.
+- **Checked afterwards:** the tests pass on the patched plain and debug kernel and on the plain kernel of GENODE-069, without a complaint. No guest is running.
