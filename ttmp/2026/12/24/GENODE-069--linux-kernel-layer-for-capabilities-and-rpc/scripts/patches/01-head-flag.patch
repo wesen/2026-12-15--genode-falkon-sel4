@@ -1,0 +1,34 @@
+diff -ru a/bpf/caprpc.bpf.c b/bpf/caprpc.bpf.c
+--- a/bpf/caprpc.bpf.c	2026-12-24 19:03:16.585861205 -0500
++++ b/bpf/caprpc.bpf.c	2026-12-24 19:03:40.445723198 -0500
+@@ -31,7 +31,15 @@
+ };
+ #define SCX_OPS_SWITCH_PARTIAL (1ULL << 3)
+ #define SCX_ENQ_WAKEUP (1ULL << 0)
+-#define SCX_ENQ_HEAD (1ULL << 4)
++/* This was 1 << 4, which means something else in 6.18.71, so that the kernel never put a task
++ * first. libbpf now writes the value of the running kernel into the program. */
++#ifdef CAPRPC_SIM
++#define SCX_ENQ_HEAD (1ULL << 16)
++#else
++enum scx_enq_flags___kernel { SCX_ENQ_HEAD = 1ULL << 16, SCX_ENQ_WIDE___kernel = 1ULL << 40 };
++#define SCX_ENQ_HEAD \
++    __builtin_preserve_enum_value(*(enum scx_enq_flags___kernel *)SCX_ENQ_HEAD, 1 /* its value */)
++#endif
+ #define SCX_DSQ_LOCAL ((1ULL << 63) | 2ULL)
+ 
+ #ifdef CAPRPC_SIM
+diff -ru a/qemu/verify.py b/qemu/verify.py
+--- a/qemu/verify.py	2026-12-24 19:03:16.586861199 -0500
++++ b/qemu/verify.py	2026-12-24 19:03:16.731860360 -0500
+@@ -40,6 +40,10 @@
+             not cases["trace"]["trace_errors"], "physical switch trace")
+     require(not cases["fifo"]["head"], "FIFO preferred a task")
+     require(cases["head"]["head"] > 0, "no head placement")
++    for name in ("head", "donate"):
++        r = cases[name]
++        require(r["class_adjacent"] * 2 > r["class_opportunities"],
++                name + ": the preferred peer did not run next")
+     require(cases["shadow"]["head"] and cases["shadow"]["depleted"], "shadow not observed")
+     require(cases["donate"]["capped"] and cases["donate"]["head"], "no capped dispatch")
+     require(all(p["charged_ns"] for p in cases["donate"]["roles"] if p["role"] <= 2),

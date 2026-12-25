@@ -1,0 +1,9 @@
+STRESS nonsense done
+STRESS crowd callers=1 right=263551 refused_as_busy=0 wrong=0 other_errors=0
+STRESS crowd callers=2 right=260583 refused_as_busy=5653821 wrong=0 other_errors=0
+STRESS crowd callers=6 right=45347 refused_as_busy=10749936 wrong=0 other_errors=0
+STRESS signals done
+STRESS dying longest_wait=1317 us
+STRESS race done
+STRESS_PASS
+[    8.844395] reboot: Power down
