@@ -1,35 +1,50 @@
 # Genode and the Chromium desktop
 
-## Development desktop
+This repository records how we run JavaScript applications with V8, Blink and SQLite as separate programs: first on
+[Sculpt OS](https://genode.org) with the small kernels base-hw and seL4, then on Linux. Each application has a V8 worker and a Blink window, each in
+a protection domain of its own, and the window managers Atlas and Tiles arrange the windows.
 
-The primary development target is Sculpt on base-hw. From the prepared lab, run `~/code/others/sculpt-lab/try-web` for Chromium, Folio and the standalone V8 services. Press F12 to switch between the component graph and desktop. The launcher uses QEMU/KVM, two virtual CPUs, 8 GiB of RAM, memfd and disposable writes. Closing the VM discards guest changes.
+Here are the tickets: design guides, diaries, measurements and scripts. The code is in the private repository
+[wesen/genode-sculpt](https://github.com/wesen/genode-sculpt), branch `sculpt-source`, under `repos/gems/experiments`.
 
-Run `~/code/others/sculpt-lab/try-atlas` for the [Atlas HTML window manager](ttmp/2026/12/18/GENODE-019--html-window-manager-for-independent-genode-applications/design-doc/02-atlas-in-sculpt-window-management-with-blink-and-independent-genode-views.md). Press F12, click Atlas, type `ske` and press Enter to draw in Sketch. Drag its striped corner to resize. The menu restores running applications. Restart the disposable guest to bring back a closed client.
+## Where to start
 
-Choose [Components](ttmp/2026/12/18/GENODE-020--live-sculpt-components-in-atlas/index.md) in Atlas to follow service dependencies and inspect live RAM and capability counts. Type a name and press Enter. Escape returns to the desktop.
-
-| Invocation | Target |
+| You want to | Read |
 |---|---|
-| `try-web` | base-hw desktop |
-| `try-atlas` | base-hw with Blink window management |
-| `try-web --sel4` | seL4 reference |
-| `try-web --fast` | seL4 experimental utilization clock and raised cap limit |
-| `try-web --trace` | seL4 allocation tracing |
+| **run V8 and Blink on a kernel of your own** | **[Running V8 and Blink on a kernel of your own](ttmp/2026/12/25/GENODE-071--porting-v8-and-blink-to-another-kernel/design-doc/01-running-v8-and-blink-on-a-kernel-of-your-own.md)** (GENODE-071): what both ask of a system, two small programs to begin with, the order of work, known traps |
+| see the desktop on Linux | `blink/linux/README.md` and `host/README.md` in the code repository, then [how Atlas and Tiles run on Linux](ttmp/2026/12/23/GENODE-068--atlas-and-tiles-as-a-linux-desktop/design-doc/01-how-atlas-and-tiles-run-as-a-linux-desktop.md) (GENODE-068) and [how the workers run](ttmp/2026/12/23/GENODE-067--one-v8-process-per-fleet-worker-on-linux/design-doc/01-how-fleet-workers-run-as-separate-v8-processes-on-linux.md) (GENODE-067) |
+| build the desktop image for Sculpt | `workspace/studio/fleet/README.md` in the code repository, then [the low-memory Blink desktop](ttmp/2026/12/20/GENODE-063--integrate-the-low-memory-blink-desktop/design-doc/01-building-the-low-memory-blink-desktop-in-genode.md) (GENODE-063) |
+| write an application | [Building a task board on the Studio JavaScript SDK](ttmp/2026/12/18/GENODE-026--javascript-service-sdk-and-application-packaging/design-doc/02-building-a-task-board-on-the-studio-javascript-sdk.md) (GENODE-026) |
+| understand the storage | [A private SQLite database for Genode components](ttmp/2026/12/18/GENODE-022--sqlite-as-a-genode-service/design-doc/02-a-private-sqlite-database-for-genode-components.md) (GENODE-022) |
+| remove the C library from Blink | [How to run Blink on Genode primitives without libc](ttmp/2026/12/20/GENODE-062--removing-libc-from-blink-on-genode/design-doc/01-how-to-run-blink-on-genode-primitives-without-libc.md) (GENODE-062), a design |
+| know how the kernel does its part | the vault report [How Genode runs a browser on base-hw](https://github.com/go-go-golems/go-go-parc/tree/main/Research/2026/12/23) |
 
-An optional final CPU count overrides the two-CPU default. See the [desktop build and smoke test](ttmp/2026/12/18/GENODE-014--optimizing-the-chromium-desktop-from-rom-delivery-to-presentation/scripts/01-reproduction.md) and [performance investigation](ttmp/2026/12/18/GENODE-015--isolating-desktop-costs-from-memory-initialization-to-framebuffer-updates/index.md).
+## Running it
 
-## Desktop roadmap
+On the prepared machine, the desktop starts as a Linux window, without a virtual machine:
 
-The next four tickets have design guides and open implementation tasks. Start with the clean build. The window manager can test view placement with existing apps while the JavaScript application model develops.
+```sh
+cd ~/code/others/sculpt-lab/g66/repos/gems/experiments/host
+node native.mjs --desktop --demo
+```
 
-| Ticket | Design guide |
-|---|---|
-| [GENODE-016](ttmp/2026/12/18/GENODE-016--reproducible-genode-and-chromium-builds/index.md) | [Rebuilding the desktop from pinned sources](ttmp/2026/12/18/GENODE-016--reproducible-genode-and-chromium-builds/design-doc/01-rebuilding-the-desktop-from-pinned-sources.md) |
-| [GENODE-017](ttmp/2026/12/18/GENODE-017--desktop-startup-and-interactive-performance/index.md) | [Tracing launch latency from file reads to visible frames](ttmp/2026/12/18/GENODE-017--desktop-startup-and-interactive-performance/design-doc/01-tracing-launch-latency-from-file-reads-to-visible-frames.md) |
-| [GENODE-018](ttmp/2026/12/18/GENODE-018--javascript-applications-and-native-service-apis/index.md) | [Running a headless V8 service with optional Chromium views](ttmp/2026/12/18/GENODE-018--javascript-applications-and-native-service-apis/design-doc/01-running-a-headless-v8-service-with-optional-chromium-views.md) |
-| [GENODE-019](ttmp/2026/12/18/GENODE-019--html-window-manager-for-independent-genode-applications/index.md) | [Mounting live application views inside a Chromium desktop](ttmp/2026/12/18/GENODE-019--html-window-manager-for-independent-genode-applications/design-doc/01-mounting-live-application-views-inside-a-chromium-desktop.md) |
+`node dev.mjs` in the same directory shows it in Chrome. For Sculpt in QEMU there are two older launchers, `~/code/others/sculpt-lab/try-web` for
+Chromium and Folio and `~/code/others/sculpt-lab/try-atlas` for the first version of Atlas. Both discard their changes at the end.
 
-The HTML desktop takes GENODE-019. Public browser compatibility, including the Amazon workload, remains a separate follow-up.
+## Building it
+
+Build the engine on `uu.local`, which has 32 processors. The full Linux build of Blink has 18,835 steps, and the first round took 12 minutes there. Its objects are
+kept, so a change to our own code takes half a minute. The [porting guide](ttmp/2026/12/25/GENODE-071--porting-v8-and-blink-to-another-kernel/design-doc/01-running-v8-and-blink-on-a-kernel-of-your-own.md#10-building-on-uulocal) has the commands. The
+Genode build uses the same machine through [distcc](ttmp/2026/12/18/GENODE-016--reproducible-genode-and-chromium-builds/reference/02-building-chromium-with-distcc-on-uu-local.md).
+
+**A build from an empty directory has never been completed as a whole.** [GENODE-016](ttmp/2026/12/18/GENODE-016--reproducible-genode-and-chromium-builds/index.md) is open. The build needs a
+prepared depot, the Genode toolchain in `build/utils` and a Python environment in `build/venv`, and these are only on our machines.
+
+The engine is Chromium 122 without the security fixes that came later. Use it for documents of your own.
+
+# How the work began
+
+The sections below are from 16 to 18 December 2026. They describe the first steps with a packaged browser and are kept as a record.
 
 ## Original Falkon work
 

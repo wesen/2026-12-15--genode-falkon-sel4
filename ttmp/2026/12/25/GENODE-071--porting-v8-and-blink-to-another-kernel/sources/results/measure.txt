@@ -1,0 +1,89 @@
+## v8-minimal
+Warning: disabling flag --expose_wasm due to conflicting flags
+30000,60000,90000
+ready 2.9 ms, script 407.0 ms
+0.47 s elapsed, 0.39 s user, 0.08 s system, 90776 KiB resident
+Warning: disabling flag --expose_wasm due to conflicting flags
+30000,60000,90000
+ready 4.0 ms, script 401.4 ms
+0.48 s elapsed, 0.39 s user, 0.08 s system, 90720 KiB resident
+Warning: disabling flag --expose_wasm due to conflicting flags
+30000,60000,90000
+ready 4.0 ms, script 405.4 ms
+0.50 s elapsed, 0.41 s user, 0.06 s system, 90724 KiB resident
+## v8-static
+Warning: disabling flag --expose_wasm due to conflicting flags
+30000,60000,90000
+ready 2.9 ms, script 362.8 ms
+0.43 s elapsed, 0.36 s user, 0.06 s system, 90468 KiB resident
+Warning: disabling flag --expose_wasm due to conflicting flags
+30000,60000,90000
+ready 4.1 ms, script 359.7 ms
+0.43 s elapsed, 0.36 s user, 0.05 s system, 90340 KiB resident
+Warning: disabling flag --expose_wasm due to conflicting flags
+30000,60000,90000
+ready 4.1 ms, script 415.9 ms
+0.49 s elapsed, 0.40 s user, 0.08 s system, 90460 KiB resident
+## blink-minimal
+start 68 ms, first picture 4 ms
+0.50 s elapsed, 0.07 s user, 0.02 s system, 64640 KiB resident
+start 70 ms, first picture 4 ms
+0.51 s elapsed, 0.07 s user, 0.02 s system, 64768 KiB resident
+start 76 ms, first picture 4 ms
+0.51 s elapsed, 0.07 s user, 0.02 s system, 65024 KiB resident
+## blink-jitless
+Warning: disabling flag --expose_wasm due to conflicting flags
+start 63 ms, first picture 3 ms
+0.50 s elapsed, 0.07 s user, 0.02 s system, 64768 KiB resident
+Warning: disabling flag --expose_wasm due to conflicting flags
+start 66 ms, first picture 4 ms
+0.50 s elapsed, 0.06 s user, 0.03 s system, 64512 KiB resident
+Warning: disabling flag --expose_wasm due to conflicting flags
+start 68 ms, first picture 4 ms
+0.51 s elapsed, 0.07 s user, 0.02 s system, 64512 KiB resident
+## blink-static
+Warning: disabling flag --expose_wasm due to conflicting flags
+start 80 ms, first picture 4 ms
+0.52 s elapsed, 0.07 s user, 0.02 s system, 66304 KiB resident
+Warning: disabling flag --expose_wasm due to conflicting flags
+start 94 ms, first picture 4 ms
+0.53 s elapsed, 0.07 s user, 0.02 s system, 66176 KiB resident
+Warning: disabling flag --expose_wasm due to conflicting flags
+start 103 ms, first picture 4 ms
+0.54 s elapsed, 0.08 s user, 0.02 s system, 66176 KiB resident
+## v8-minimal
+   text	   data	    bss	    dec	    hex	filename
+23984194	 499784	 149208	24633186	177df62	v8-minimal
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x0f2880 0x0f2880 R   0x1000
+  LOAD           0x0f3000 0x00000000000f3000 0x00000000000f3000 0x12481b9 0x12481b9 R E 0x1000
+  LOAD           0x133c000 0x000000000133c000 0x000000000133c000 0x3a52fd 0x3a52fd R   0x1000
+  LOAD           0x16e13d8 0x00000000016e23d8 0x00000000016e23d8 0x07a060 0x09f250 RW  0x1000
+  TLS            0x16e13d8 0x00000000016e23d8 0x00000000016e23d8 0x000000 0x0000b0 R   0x8
+247 imported functions
+## v8-static
+   text	   data	    bss	    dec	    hex	filename
+23917142	 522004	 172496	24611642	1778b3a	v8-static
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x16cfc35 0x16cfc35 R E 0x1000
+  LOAD           0x16d0000 0x0000000001ad0000 0x0000000001ad0000 0x07fe44 0x0aa0d8 RW  0x1000
+  TLS            0x16d0000 0x0000000001ad0000 0x0000000001ad0000 0x000070 0x000168 R   0x8
+0 imported functions
+## blink-minimal
+   text	   data	    bss	    dec	    hex	filename
+117721446	3259320	5425944	126406710	788d036	blink-minimal
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x65e258 0x65e258 R   0x1000
+  LOAD           0x65f000 0x000000000065f000 0x000000000065f000 0x5849665 0x5849665 R E 0x1000
+  LOAD           0x5ea9000 0x0000000005ea9000 0x0000000005ea9000 0x119dab5 0x119dab5 R   0x1000
+  LOAD           0x7046bc0 0x0000000007047bc0 0x0000000007047bc0 0x31bbd8 0x848d68 RW  0x1000
+  TLS            0x7046bc0 0x0000000007047bc0 0x0000000007047bc0 0x000080 0x000270 R   0x40
+435 imported functions
+## blink-static
+   text	   data	    bss	    dec	    hex	filename
+110678914	3287268	5451628	119417810	71e2bd2	blink-static
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x698da9a 0x698da9a R E 0x1000
+  LOAD           0x698dac0 0x0000000006d8eac0 0x0000000006d8eac0 0x3237bc 0x857270 RW  0x1000
+  TLS            0x698dac0 0x0000000006d8eac0 0x0000000006d8eac0 0x0000f0 0x00032c R   0x40
+0 imported functions

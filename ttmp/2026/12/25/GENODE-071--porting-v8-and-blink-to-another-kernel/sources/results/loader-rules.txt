@@ -1,0 +1,7 @@
+416f6612af39fb2d9a4e8699306e7f24  blink-jitless.ppm
+416f6612af39fb2d9a4e8699306e7f24  blink-minimal.ppm
+416f6612af39fb2d9a4e8699306e7f24  blink-static.ppm
+ecc5e7d964da156dabb079108cd86e8f  page.ppm
+v8-static: accepted. 23.3 MiB; pages that can be shared 22.8 MiB, copied for each program 0.7 MiB; thread-local 360 bytes
+blink-static: accepted. 108.7 MiB; pages that can be shared 105.6 MiB, copied for each program 8.3 MiB; thread-local 812 bytes
+v8-minimal: type 3: position-independent, and nobody relocates it; it names an interpreter: not static; segment at 0x0. 23.4 MiB; pages that can be shared 22.9 MiB, copied for each program 0.6 MiB; thread-local 176 bytes

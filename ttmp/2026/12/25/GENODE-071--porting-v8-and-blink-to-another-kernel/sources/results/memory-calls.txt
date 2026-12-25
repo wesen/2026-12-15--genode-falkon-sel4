@@ -1,0 +1,59 @@
+## v8-static
+   39  brk                                                            
+  222  mmap: reserve                                                  211 x 508 KiB, 2 x 436 KiB, 2 x 524 KiB, 1 x 516 KiB, 1 x 656 KiB
+    1  mprotect: READ+WRITE -> READ                                   1 x 108 KiB
+  222  mprotect: reserved -> READ+WRITE                               211 x 256 KiB, 2 x 184 KiB, 2 x 272 KiB, 1 x 264 KiB, 1 x 404 KiB
+    1  mprotect: unknown -> READ                                      1 x 4 KiB
+  244  munmap: a part of an area                                      209 x 252 KiB, 2 x 144 KiB, 2 x 108 KiB, 2 x 180 KiB, 2 x 72 KiB
+largest reservations: 3.2 MiB, 2.2 MiB, 1.6 MiB, 1.1 MiB, 856 KiB, 656 KiB
+highest amount of accessible memory from mmap: 61.4 MiB
+EXECUTABLE memory requested: no
+## blink-minimal
+   16  brk                                                            
+    3  clone3                                                         
+   14  madvise: MADV_DONTNEED                                         9 x 16 KiB, 2 x 40 KiB, 2 x 48 KiB, 1 x 56 KiB
+    7  mmap: file                                                     4 x 64 KiB, 2 x 48 KiB, 1 x 10.2 MiB
+    1  mmap: file at a fixed address inside an area, EXECUTABLE       1 x 1.8 MiB
+    1  mmap: memory                                                   1 x 1.5 MiB
+   36  mmap: reserve                                                  10 x 128 KiB, 9 x 256 KiB, 6 x 508 KiB, 3 x 8.0 MiB, 3 x 128.0 MiB
+    1  mmap: reserve with a wish for the address                      1 x 512.0 MiB
+    1  mprotect: READ+WRITE -> READ                                   1 x 108 KiB
+   82  mprotect: reserved -> READ+WRITE                               38 x 16 KiB, 10 x 120 KiB, 9 x 256 KiB, 7 x 40 KiB, 4 x 48 KiB
+    1  mprotect: unknown -> READ                                      1 x 4 KiB
+   21  munmap: a part of an area                                      5 x 252 KiB, 2 x 2.0 MiB, 2 x 62.0 MiB, 2 x 4 KiB, 1 x 5.9 GiB
+   13  munmap: a whole area                                           6 x 256 KiB, 2 x 128 KiB, 2 x 68 KiB, 2 x 52 KiB, 1 x 32.0 GiB
+largest reservations: 64.0 GiB, 32.0 GiB, 512.0 MiB, 128.0 MiB, 128.0 MiB, 128.0 MiB
+highest amount of accessible memory from mmap: 42.4 MiB
+EXECUTABLE memory requested: yes
+## blink-jitless
+   14  brk                                                            
+    3  clone3                                                         
+   14  madvise: MADV_DONTNEED                                         9 x 16 KiB, 2 x 40 KiB, 2 x 48 KiB, 1 x 56 KiB
+    7  mmap: file                                                     4 x 64 KiB, 2 x 48 KiB, 1 x 10.2 MiB
+    1  mmap: memory                                                   1 x 1.5 MiB
+   31  mmap: reserve                                                  10 x 128 KiB, 9 x 256 KiB, 3 x 8.0 MiB, 2 x 128.0 MiB, 2 x 252 KiB
+    1  mmap: reserve with a wish for the address                      1 x 64.0 MiB
+    1  mprotect: READ+WRITE -> READ                                   1 x 108 KiB
+   82  mprotect: reserved -> READ+WRITE                               38 x 16 KiB, 10 x 120 KiB, 9 x 256 KiB, 7 x 40 KiB, 4 x 48 KiB
+    1  mprotect: unknown -> READ                                      1 x 4 KiB
+   14  munmap: a part of an area                                      2 x 56 KiB, 1 x 2.0 MiB, 1 x 62.0 MiB, 1 x 30.9 GiB, 1 x 1.1 GiB
+    9  munmap: a whole area                                           2 x 128 KiB, 2 x 256 KiB, 2 x 68 KiB, 2 x 52 KiB, 1 x 32.0 GiB
+largest reservations: 64.0 GiB, 32.0 GiB, 128.0 MiB, 128.0 MiB, 64.0 MiB, 10.2 MiB
+highest amount of accessible memory from mmap: 40.6 MiB
+EXECUTABLE memory requested: no
+## blink-static
+   14  brk                                                            
+    3  clone3                                                         
+   14  madvise: MADV_DONTNEED                                         9 x 16 KiB, 2 x 40 KiB, 2 x 48 KiB, 1 x 56 KiB
+    7  mmap: file                                                     4 x 64 KiB, 2 x 48 KiB, 1 x 10.2 MiB
+    1  mmap: memory                                                   1 x 1.5 MiB
+   30  mmap: reserve                                                  10 x 128 KiB, 9 x 256 KiB, 3 x 8.0 MiB, 2 x 128.0 MiB, 2 x 252 KiB
+    1  mmap: reserve with a wish for the address                      1 x 64.0 MiB
+    1  mprotect: READ+WRITE -> READ                                   1 x 108 KiB
+   82  mprotect: reserved -> READ+WRITE                               38 x 16 KiB, 10 x 120 KiB, 9 x 256 KiB, 7 x 40 KiB, 4 x 48 KiB
+    1  mprotect: unknown -> READ                                      1 x 4 KiB
+   12  munmap: a part of an area                                      1 x 10.0 MiB, 1 x 54.0 MiB, 1 x 64.0 MiB, 1 x 4.2 GiB, 1 x 27.8 GiB
+    8  munmap: a whole area                                           2 x 128 KiB, 2 x 68 KiB, 2 x 52 KiB, 1 x 32.0 GiB, 1 x 256 KiB
+largest reservations: 64.0 GiB, 32.0 GiB, 128.0 MiB, 128.0 MiB, 64.0 MiB, 10.2 MiB
+highest amount of accessible memory from mmap: 40.6 MiB
+EXECUTABLE memory requested: no

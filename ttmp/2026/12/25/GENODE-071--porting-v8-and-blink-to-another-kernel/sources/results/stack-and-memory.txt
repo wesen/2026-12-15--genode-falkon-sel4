@@ -1,0 +1,22 @@
+V8, usual script, stack 256 KiB
+1,4,9
+  -> exit 0
+V8, endless recursion, stack 8 MiB
+Maximum call stack size exceeded, depth 12608
+  -> exit 0
+V8, endless recursion, stack 256 KiB
+scripts/06-stack-and-memory.sh: line 7: 2433633 Segmentation fault      (core dumped) ./v8-static "$desktop/icudtl.dat" "$2" "${3:---jitless}" 2> /dev/null
+     2433634 Done                    | head -1
+  -> exit 139
+V8, endless recursion, 256 KiB, --stack-size=160
+Maximum call stack size exceeded, depth 2061
+  -> exit 0
+Blink, page.html, stack 128 KiB -> exit 0
+Blink, page.html, stack 256 KiB -> exit 0
+Blink, page.html, stack 512 KiB -> exit 0
+Blink, page.html, stack 1024 KiB -> exit 0
+V8 with the script 1+1:
+2
+ready 2.5 ms, script 0.1 ms
+  22372 KiB resident, 0.02 s user
+  private and written: 11828 KiB
