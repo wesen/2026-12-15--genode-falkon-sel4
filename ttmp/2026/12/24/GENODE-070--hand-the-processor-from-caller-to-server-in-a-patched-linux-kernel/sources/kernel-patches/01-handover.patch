@@ -1,0 +1,88 @@
+diff -ruN a/include/linux/wait.h b/include/linux/wait.h
+--- a/include/linux/wait.h	2026-12-24 20:41:29.056882168 -0500
++++ b/include/linux/wait.h	2026-12-24 20:41:29.168881340 -0500
+@@ -211,6 +211,8 @@
+ 
+ int __wake_up(struct wait_queue_head *wq_head, unsigned int mode, int nr, void *key);
+ void __wake_up_on_current_cpu(struct wait_queue_head *wq_head, unsigned int mode, void *key);
++void __wake_up_handover(struct wait_queue_head *wq_head, unsigned int mode);
++#define __wake_up_handover __wake_up_handover /* modules can ask whether it exists */
+ void __wake_up_locked_key(struct wait_queue_head *wq_head, unsigned int mode, void *key);
+ void __wake_up_sync_key(struct wait_queue_head *wq_head, unsigned int mode, void *key);
+ void __wake_up_locked_sync_key(struct wait_queue_head *wq_head, unsigned int mode, void *key);
+diff -ruN a/kernel/sched/core.c b/kernel/sched/core.c
+--- a/kernel/sched/core.c	2026-12-24 20:41:29.054882183 -0500
++++ b/kernel/sched/core.c	2026-12-24 20:41:29.167881347 -0500
+@@ -7299,7 +7299,7 @@
+ int default_wake_function(wait_queue_entry_t *curr, unsigned mode, int wake_flags,
+ 			  void *key)
+ {
+-	WARN_ON_ONCE(wake_flags & ~(WF_SYNC|WF_CURRENT_CPU));
++	WARN_ON_ONCE(wake_flags & ~(WF_SYNC|WF_CURRENT_CPU|WF_HANDOVER));
+ 	return try_to_wake_up(curr->private, mode, wake_flags);
+ }
+ EXPORT_SYMBOL(default_wake_function);
+diff -ruN a/kernel/sched/fair.c b/kernel/sched/fair.c
+--- a/kernel/sched/fair.c	2026-12-24 20:41:29.053882190 -0500
++++ b/kernel/sched/fair.c	2026-12-24 20:41:29.166881355 -0500
+@@ -8994,6 +8994,18 @@
+ 		return;
+ 
+ 	/*
++	 * The waker sleeps as the next thing it does. Preempting it now would
++	 * only cost another switch. Let the next pick prefer @p instead.
++	 * pick_eevdf() follows this as long as @p is eligible, so that nobody
++	 * exceeds its share of the CPU by being called often.
++	 */
++	if (wake_flags & WF_HANDOVER) {
++		if (!pse->sched_delayed)
++			set_next_buddy(pse);
++		return;
++	}
++
++	/*
+ 	 * We can come here with TIF_NEED_RESCHED already set from new task
+ 	 * wake up path.
+ 	 *
+diff -ruN a/kernel/sched/sched.h b/kernel/sched/sched.h
+--- a/kernel/sched/sched.h	2026-12-24 20:41:29.052882197 -0500
++++ b/kernel/sched/sched.h	2026-12-24 20:41:29.165881362 -0500
+@@ -2388,6 +2388,7 @@
+ #define WF_MIGRATED		0x20 /* Internal use, task got migrated */
+ #define WF_CURRENT_CPU		0x40 /* Prefer to move the wakee to the current CPU. */
+ #define WF_RQ_SELECTED		0x80 /* ->select_task_rq() was called */
++#define WF_HANDOVER		0x100 /* Waker sleeps at once, run the wakee in its place */
+ 
+ static_assert(WF_EXEC == SD_BALANCE_EXEC);
+ static_assert(WF_FORK == SD_BALANCE_FORK);
+diff -ruN a/kernel/sched/wait.c b/kernel/sched/wait.c
+--- a/kernel/sched/wait.c	2026-12-24 20:41:29.055882175 -0500
++++ b/kernel/sched/wait.c	2026-12-24 20:41:29.167881347 -0500
+@@ -152,6 +152,27 @@
+ {
+ 	__wake_up_common_lock(wq_head, mode, 1, WF_CURRENT_CPU, key);
+ }
++EXPORT_SYMBOL_GPL(__wake_up_on_current_cpu);
++
++/**
++ * __wake_up_handover - wake up one task and hand it this CPU
++ * @wq_head: the waitqueue
++ * @mode: which threads
++ *
++ * For a caller that wakes up its server, or a server that wakes up its caller,
++ * and that sleeps immediately afterwards. The woken task moves to this CPU, if
++ * it may run here, and is preferred when the current task schedules. This
++ * changes who runs next and not how much CPU time anybody gets.
++ *
++ * The caller must really sleep. Otherwise the woken task waits for a CPU
++ * although another one may be idle.
++ */
++void __wake_up_handover(struct wait_queue_head *wq_head, unsigned int mode)
++{
++	__wake_up_common_lock(wq_head, mode, 1,
++			      WF_SYNC | WF_CURRENT_CPU | WF_HANDOVER, NULL);
++}
++EXPORT_SYMBOL_GPL(__wake_up_handover);
+ 
+ /*
+  * Same as __wake_up but called with the spinlock in wait_queue_head_t held.
