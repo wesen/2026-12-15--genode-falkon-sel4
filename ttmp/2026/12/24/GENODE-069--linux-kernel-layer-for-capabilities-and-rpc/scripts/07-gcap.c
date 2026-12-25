@@ -477,6 +477,12 @@ static void signals(void)
             MUST(!answer(core, ep, token, word(out, 21)));
             pthread_join(t, NULL);
             CHECK(right, "the thread itself can, and gets the answer");
+            /* Nothing interrupts a call after this one, so only the end of the session frees it. */
+            int tid;
+            atomic_store(&sig_tid, 0);
+            pthread_create(&t, NULL, ended, NULL);
+            while (!(tid = atomic_load(&sig_tid)) || !waits(tid)) usleep(50);
+            while (!syscall(SYS_tgkill, getpid(), tid, SIGUSR1)) usleep(5);
         }
         fflush(stdout);
         kill(getpid(), SIGKILL);

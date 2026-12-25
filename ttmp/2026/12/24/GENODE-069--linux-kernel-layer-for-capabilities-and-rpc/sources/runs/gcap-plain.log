@@ -1,7 +1,7 @@
 GCAP yes  the module loads
 GCAP yes  10000 capabilities need 0 more open files
-GCAP      creating and passing one takes 171.2 us and 240 bytes of kernel memory
-GCAP yes  the owner learns which object is called: 10000 of 10000, 167.5 us each
+GCAP      creating and passing one takes 13.1 us and 126 bytes of kernel memory
+GCAP yes  the owner learns which object is called: 10000 of 10000, 11.3 us each
 GCAP yes  the same capability has the same handle again
 GCAP yes  the owner recognizes its own object when it comes back
 GCAP yes  a guessed handle is refused
@@ -17,16 +17,17 @@ GCAP yes  after that it cannot be opened any more
 GCAP yes  arguments without sense are refused
 GCAP yes  messages of 0 to 8192 bytes arrive complete
 GCAP yes  an answer that does not fit is an error of this call only
-GCAP yes  1 callers, 1 servers: 5364 right and 0 wrong answers in 1 s
-GCAP yes  6 callers, 1 servers: 63117 right and 0 wrong answers in 1 s
-GCAP yes  6 callers, 3 servers: 108095 right and 0 wrong answers in 1 s
-GCAP yes  600 of 600 calls end properly when the server dies or withdraws, after at most 6.2 ms
+GCAP yes  1 callers, 1 servers: 74481 right and 0 wrong answers in 1 s
+GCAP yes  6 callers, 1 servers: 238217 right and 0 wrong answers in 1 s
+GCAP yes  6 callers, 3 servers: 243811 right and 0 wrong answers in 1 s
+GCAP yes  600 of 600 calls end properly when the server dies or withdraws, after at most 6.4 ms
 GCAP yes  200 of 200 dead callers leave the server in order
 GCAP yes  100 of 100 threads that wait in a call can be ended by a signal
 GCAP yes  their calls can still be answered
-GCAP NO   line 471: !serve(core, ep, &token, &badge, out, in) && value(in) == 20, errno 3
-GCAP yes  1500 of 1500 calls arrive once in spite of 3061 interruptions
+GCAP yes  another thread cannot continue a call
+GCAP yes  the thread itself can, and gets the answer
+GCAP yes  1500 of 1500 calls arrive once in spite of 2518 interruptions
 GCAP      4 s of everything at once are over
 GCAP yes  the module unloads, so nothing refers to it any more
-GCAP_FAIL
-[   13.177806] reboot: Power down
+GCAP_PASS
+[    8.591238] reboot: Power down

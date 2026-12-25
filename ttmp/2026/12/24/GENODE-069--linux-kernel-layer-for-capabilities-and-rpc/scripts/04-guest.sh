@@ -17,7 +17,7 @@ rm -rf "${run:?}"; mkdir -p "$run" "$(dirname "$log")"
 cp -r "$ticket/sources/caprpc" "$run/caprpc"
 cd "$run/caprpc"
 for number in ${PATCHES:-}; do patch -s -p1 < "$(ls "$ticket/scripts/patches/$number"-*.patch)"; done
-cp -r "$ticket/sources/gcap" "$run/gcap"
+cp -r "${GCAP:-$ticket/sources/gcap}" "$run/gcap" # GCAP=directory tests another version
 [ -z "${FAULT:-}" ] || python3 -I "$ticket/scripts/09-plant-fault.py" "$FAULT" "$run/gcap/gcap.c"
 # Only for pahole. Elsewhere this path would hide the libbpf of the system from the archive.
 pahole=$ticket/sources/local/pahole/usr
@@ -34,9 +34,17 @@ else
     (cd "$run/root" && find . | cpio -o -H newc --quiet | gzip -1) > "$run/guest.cpio.gz"
 fi
 level=4; [ "$kind" = plain ] || level=7
-timeout -k 5s "${LIMIT:-100s}" qemu-system-x86_64 -accel kvm -cpu host -m 2048M -smp 4 -nodefaults -no-reboot \
-    -nic none -display none -serial stdio -monitor none -kernel "$kernel/arch/x86/boot/bzImage" \
-    -initrd "$run/guest.cpio.gz" -append "console=ttyS0 rdinit=/init panic=1 oops=panic loglevel=$level" \
+image=$kernel/arch/x86/boot/bzImage root=$run/guest.cpio.gz
+qemu=(timeout -k 5s "${LIMIT:-100s}" qemu-system-x86_64)
+options="console=ttyS0 rdinit=/init panic=1 oops=panic loglevel=$level"
+if [ -n "${ON:-}" ]; then # a computer prepared by 07-lend-qemu.sh of GENODE-070
+    there=genode-070/guest-${NAME:-$what-$kind}
+    rsync -a "$image" "$root" "$ON:$there/"
+    image=$there/bzImage root=$there/guest.cpio.gz options="'$options'"
+    qemu=(ssh "$ON" timeout -k 5s "${LIMIT:-100s}" taskset -c "${CPUS:-4-7}" genode-070/qemu/run)
+fi
+"${qemu[@]}" -accel kvm -cpu host -m 2048M -smp 4 -nodefaults -no-reboot \
+    -nic none -display none -serial stdio -monitor none -kernel "$image" -initrd "$root" -append "$options" \
     < /dev/null > "$log" 2>&1 || echo "qemu ended with $?"
 sed -i 's/\r$//' "$log"
 [ "$what" != suite ] || python3 qemu/verify.py "$log" || true

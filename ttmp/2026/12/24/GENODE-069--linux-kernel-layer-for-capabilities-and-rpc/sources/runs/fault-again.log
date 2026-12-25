@@ -1,7 +1,7 @@
 GCAP yes  the module loads
 GCAP yes  10000 capabilities need 0 more open files
-GCAP      creating and passing one takes 15.7 us and 377 bytes of kernel memory
-GCAP yes  the owner learns which object is called: 10000 of 10000, 19.3 us each
+GCAP      creating and passing one takes 14.3 us and 165 bytes of kernel memory
+GCAP yes  the owner learns which object is called: 10000 of 10000, 12.8 us each
 GCAP yes  the same capability has the same handle again
 GCAP yes  the owner recognizes its own object when it comes back
 GCAP yes  a guessed handle is refused
@@ -17,64 +17,12 @@ GCAP yes  after that it cannot be opened any more
 GCAP yes  arguments without sense are refused
 GCAP yes  messages of 0 to 8192 bytes arrive complete
 GCAP yes  an answer that does not fit is an error of this call only
-GCAP yes  1 callers, 1 servers: 50904 right and 0 wrong answers in 1 s
-GCAP yes  6 callers, 1 servers: 105408 right and 0 wrong answers in 1 s
-GCAP yes  6 callers, 3 servers: 158251 right and 0 wrong answers in 1 s
-GCAP yes  600 of 600 calls end properly when the server dies or withdraws, after at most 2.1 ms
+GCAP yes  1 callers, 1 servers: 65813 right and 0 wrong answers in 1 s
+GCAP yes  6 callers, 1 servers: 204334 right and 0 wrong answers in 1 s
+GCAP yes  6 callers, 3 servers: 201771 right and 0 wrong answers in 1 s
+GCAP yes  600 of 600 calls end properly when the server dies or withdraws, after at most 4.1 ms
 GCAP yes  200 of 200 dead callers leave the server in order
 GCAP yes  100 of 100 threads that wait in a call can be ended by a signal
-GCAP yes  their calls[    4.323703] BUG: kernel NULL pointer dereference, address: 0000000000000015
-[    4.324660] #PF: supervisor read access in kernel mode
-[    4.325376] #PF: error_code(0x0000) - not-present page
- can[  s t i l4l. 3b2e6 0a8n4] PGD 3881067 P4D 3881067 PUD 3882067 PMD 0 
-[    4.326995] Oops: Oops: 0000 [#1] SMP NOPTI
-sw[e r ed
-  4.327577] CPU: 1 UID: 0 PID: 1045 Comm: init Tainted: G           O        6.18.71 #1 PREEMPT(voluntary) 
-[    4.328930] Tainted: [O]=OOT_MODULE
-[    4.329358] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[    4.330734] RIP: 0010:abandon+0x2/0xd0 [gcap]
-[    4.331270] Code: cc cc c6 43 44 01 e9 e5 fe ff ff e8 18 fc 35 d7 0f 1f 84 00 00 00 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 55 53 <48> 8b 47 18 48 89 fb 48 8b 68 10 48 83 c5 04 48 89 ef e8 37 c1 36
-[    4.333347] RSP: 0018:ffffab2442133e20 EFLAGS: 00010246
-[    4.333957] RAX: ffff9bee02884800 RBX: 0000000000000001 RCX: 0000000000000000
-[    4.334736] RDX: fffffffffffffffd RSI: ffff9bee016f7d98 RDI: fffffffffffffffd
-[    4.335609] RBP: ffff9bee01f08048 R08: ffffab2442133e70 R09: 0000000000000000
-[    4.336441] R10: ffffab2442133ed8 R11: 0000000000000000 R12: ffff9bee01f08000
-[    4.337331] R13: 00007f402bfbf1e0 R14: 0000000000000000 R15: ffffab2442133e70
-[    4.338232] FS:  00007f402bfbf6c0(0000) GS:ffff9beee540f000(0000) knlGS:0000000000000000
-[    4.339369] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[    4.340130] CR2: 0000000000000015 CR3: 0000000003880002 CR4: 0000000000770ef0
-[    4.341056] PKRU: 55555554
-[    4.341421] Call Trace:
-[    4.341778]  <TASK>
-[    4.342086]  do_call+0x2d2/0x6d0 [gcap]
-[    4.342605]  ? ioctl_has_perm.constprop.0.isra.0+0xe8/0x160
-[    4.343339]  __x64_sys_ioctl+0x91/0xe0
-[    4.343833]  do_syscall_64+0xa4/0x300
-[    4.344174]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[    4.344628] RIP: 0033:0x436a6d
-[    4.344976] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
-[    4.347305] RSP: 002b:00007f402bfbf180 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-[    4.348344] RAX: ffffffffffffffda RBX: 00007f4068007380 RCX: 0000000000436a6d
-[    4.349291] RDX: 00007f402bfbf1e0 RSI: 00000000c048c803 RDI: 0000000000000005
-[    4.350205] RBP: 00007f402bfbf1d0 R08: 00007f4068000090 R09: 0000000000000000
-[    4.351149] R10: 0000000000000001 R11: 0000000000000246 R12: 00007f402bfbf6c0
-[    4.352115] R13: ffffffffffffffbc R14: 0000000000000003 R15: 00007ffd77bde490
-[    4.353009]  </TASK>
-[    4.353340] Modules linked in: gcap(O)
-[    4.353845] CR2: 0000000000000015
-[    4.354279] ---[ end trace 0000000000000000 ]---
-[    4.354895] RIP: 0010:abandon+0x2/0xd0 [gcap]
-[    4.355489] Code: cc cc c6 43 44 01 e9 e5 fe ff ff e8 18 fc 35 d7 0f 1f 84 00 00 00 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 55 53 <48> 8b 47 18 48 89 fb 48 8b 68 10 48 83 c5 04 48 89 ef e8 37 c1 36
-[    4.357849] RSP: 0018:ffffab2442133e20 EFLAGS: 00010246
-[    4.358533] RAX: ffff9bee02884800 RBX: 0000000000000001 RCX: 0000000000000000
-[    4.359452] RDX: fffffffffffffffd RSI: ffff9bee016f7d98 RDI: fffffffffffffffd
-[    4.360393] RBP: ffff9bee01f08048 R08: ffffab2442133e70 R09: 0000000000000000
-[    4.361212] R10: ffffab2442133ed8 R11: 0000000000000000 R12: ffff9bee01f08000
-[    4.362037] R13: 00007f402bfbf1e0 R14: 0000000000000000 R15: ffffab2442133e70
-[    4.363110] FS:  00007f402bfbf6c0(0000) GS:ffff9beee540f000(0000) knlGS:0000000000000000
-[    4.364163] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[    4.364927] CR2: 0000000000000015 CR3: 0000000003880002 CR4: 0000000000770ef0
-[    4.365859] PKRU: 55555554
-[    4.366247] Kernel panic - not syncing: Fatal exception
-[    4.367634] Kernel Offset: 0x15800000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
-[    4.369036] Rebooting in 1 seconds..
+GCAP yes  their calls can still be answered
+GCAP yes  another thread cannot continue a call
+qemu-system-x86_64: terminating on signal 15 from pid 448639 (timeout)

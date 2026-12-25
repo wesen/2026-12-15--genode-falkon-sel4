@@ -27,6 +27,7 @@
 #include <sys/mount.h>
 #include <sys/prctl.h>
 #include <sys/reboot.h>
+#include <sys/resource.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
@@ -338,15 +339,19 @@ static int measure(struct mechanism const *m, int server_cpu, char const *where,
         pin(0);
         DO(read(ready[0], &c, 1));
         if (m->begin) m->begin(0);
+        struct rusage before, after;
         for (uint32_t i = 0; i < (uint32_t)(warm + count); i++) {
+            if (i == (uint32_t)warm) getrusage(RUSAGE_SELF, &before);
             uint64_t start = now();
             uint32_t x = m->call(i);
             uint64_t end = now();
             if (x != i + 1) { fprintf(stderr, "%s: wrong answer\n", m->name); _exit(1); }
             if (i >= (uint32_t)warm) ns[i - warm] = end - start;
         }
+        getrusage(RUSAGE_SELF, &after);
         qsort(ns, count, sizeof ns[0], smaller);
-        printf("COST %-12s %-9s p50 %6.2f us   p99 %6.2f us\n", m->name, where, ns[count / 2] / 1e3, ns[count / 100 * 99] / 1e3);
+        printf("COST %-12s %-9s p50 %6.2f us   p99 %6.2f us   the caller sleeps %.2f and is preempted %.2f times\n", m->name, where, ns[count / 2] / 1e3, ns[count / 100 * 99] / 1e3,
+               (double)(after.ru_nvcsw - before.ru_nvcsw) / count, (double)(after.ru_nivcsw - before.ru_nivcsw) / count);
         fflush(stdout);
         kill(server, SIGKILL);
         waitpid(server, &status, 0);

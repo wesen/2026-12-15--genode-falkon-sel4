@@ -1,0 +1,39 @@
+GCAP yes  the module loads
+GCAP yes  10000 capabilities need 0 more open files
+GCAP      creating and passing one takes 10.7 us and 140 bytes of kernel memory
+GCAP yes  the owner learns which object is called: 10000 of 10000, 11.3 us each
+GCAP yes  the same capability has the same handle again
+GCAP yes  the owner recognizes its own object when it comes back
+GCAP yes  a guessed handle is refused
+GCAP yes  a capability can be passed on: object 7 arrives under handle 2
+GCAP yes  50 of 50 waiting callers do not count as load
+GCAP yes  a thread serves others while 50 calls are open, and answers them in any order
+GCAP yes  nobody can answer twice
+GCAP yes  2000 pieces of memory need 0 open files
+GCAP yes  each one can be opened and holds its content
+GCAP yes  only the owner can take memory back
+GCAP yes  a session or a device cannot become a capability
+GCAP yes  after that it cannot be opened any more
+GCAP yes  arguments without sense are refused
+GCAP yes  messages of 0 to 8192 bytes arrive complete
+GCAP yes  an answer that does not fit is an error of this call only
+GCAP yes  1 callers, 1 servers: 57149 right and 0 wrong answers in 1 s
+GCAP yes  6 callers, 1 servers: 183366 right and 0 wrong answers in 1 s
+GCAP yes  6 callers, 3 servers: 252466 right and 0 wrong answers in 1 s
+GCAP yes  600 of 600 calls end properly when the server dies or withdraws, after at most 0.9 ms
+GCAP yes  200 of 200 dead callers leave the server in order
+GCAP yes  100 of 100 threads that wait in a call can be ended by a signal
+GCAP yes  their calls can still be answered
+GCAP yes  another thread cannot continue a call
+GCAP yes  the thread itself can, and gets the answer
+GCAP yes  1500 of 1500 calls arrive once in spite of 2636 interruptions
+GCAP      4 s of everything at once are over
+[    8.625434] =============================================================================
+[    8.626272] BUG gcap_request (Tainted: G           O       ): Objects remaining on __kmem_cache_shutdown()
+[    8.627517] -----------------------------------------------------------------------------
+[    8.627517] 
+[    8.628402] Object 0x00000000b49839cd @offset=1968
+[    8.628829] Slab 0x0000000058c6318f objects=24 used=1 fp=0x000000000bb0ca15 flags=0x100000000000240(workingset|head|node=0|zone=1)
+GCAP yes  the module unloads, so nothing refers to it any more
+GCAP_PASS
+[    8.636774] reboot: Power down

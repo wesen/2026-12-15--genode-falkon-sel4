@@ -18,8 +18,10 @@ faults = {
     'again': ('r = c.pending ? kept(s, c.pending) : submit(s, &c);', 'r = c.pending ? kept(s, c.pending) : NULL;\n    if (IS_ERR(r))\n        return PTR_ERR(r);\n    if (r)\n        abandon(r);\n    r = submit(s, &c);'),
     # calls of threads that have ended are forgotten in the table when it is destroyed
     'pending': ('        xa_erase(&s->pending, i);\n        abandon(r);', '        xa_erase(&s->pending, i);'),
-    # the first version: callers are never woken
-    'wake': ('__wake_up_sync_key(queue, TASK_NORMAL, NULL)', '__wake_up_sync_key(queue, TASK_INTERRUPTIBLE, NULL)'),
+    # the server gives its processor away although more requests wait. Slower at most, not wrong
+    'greedy': ('waits && list_empty(&ep->queue)', 'waits'),
+    # callers wait in another state than the one that is woken
+    'wake': ('__wake_up_sync_key(queue, TASK_NORMAL, NULL)', '__wake_up_sync_key(queue, TASK_KILLABLE, NULL)'),
 }
 old, new = faults[sys.argv[1]]
 text = open(sys.argv[2]).read()

@@ -81,10 +81,10 @@ struct session {
 static const struct file_operations gcap_ops;
 static struct kmem_cache *requests;
 static atomic64_t sessions;
-#ifdef __wake_up_handover /* see GENODE-070 */
-static int handover = 2;
+#ifdef __wake_up_on_current_cpu /* the patched kernel of GENODE-070 exports it */
+static int handover = 1;
 module_param(handover, int, 0644);
-MODULE_PARM_DESC(handover, "0: only a hint, 1: wake on this processor, 2: and run next");
+MODULE_PARM_DESC(handover, "0: only a hint, 1: wake on this processor, 2: and run next (experiment)");
 #endif
 
 /* --- references --- */
@@ -264,14 +264,16 @@ static void message_undo(struct session *s, struct gcap_message *m)
  * Servers wait exclusively, so this wakes one of them. */
 static void wake(wait_queue_head_t *queue, bool sleeps)
 {
-#ifdef __wake_up_handover
+#ifdef __wake_up_on_current_cpu
     int how = READ_ONCE(handover);
 
     if (how && !sleeps)
         __wake_up(queue, TASK_NORMAL, 1, NULL);
+#ifdef __wake_up_handover
     else if (how == 2)
         __wake_up_handover(queue, TASK_NORMAL);
-    else if (how == 1)
+#endif
+    else if (how)
         __wake_up_on_current_cpu(queue, TASK_NORMAL, NULL);
     else
 #endif
