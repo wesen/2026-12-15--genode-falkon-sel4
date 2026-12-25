@@ -312,8 +312,9 @@ static long do_call(struct session *s, struct gcap_call __user *arg)
         goto out;
     wake(&ep->wait);
 
-    /* Only a deadly signal ends the wait. Handlers of other signals run after the call. */
-    if (wait_event_killable(r->wait, smp_load_acquire(&r->state) == DONE)) {
+    /* Only a deadly signal ends the wait. Handlers of other signals run after the call.
+     * Genode has calls that stay open for minutes. They are not load on the system. */
+    if (wait_event_state(r->wait, smp_load_acquire(&r->state) == DONE, TASK_KILLABLE | TASK_NOLOAD)) {
         bool mine = false;
 
         spin_lock(&ep->lock);

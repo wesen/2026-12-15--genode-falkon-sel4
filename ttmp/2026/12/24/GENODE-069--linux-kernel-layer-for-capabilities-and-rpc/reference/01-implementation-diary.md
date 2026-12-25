@@ -313,3 +313,68 @@ Use KCSAN, which looks for unprotected access to shared data. It needs a third k
 ### Technical details
 
 Building the debug kernel took 12.5 minutes. A run of the tests on it takes about 40 seconds.
+
+## Step 5: Corrections before the report
+
+While I collected the code for the report, I read the module and my own numbers again. Two statements of Step 4 did not hold, and the module had a side effect on the load average. All three are corrected.
+
+### Prompt Context
+
+**User prompt (verbatim):** see Step 1
+
+**Assistant interpretation:** The report must not rest on a single measurement or an explanation without evidence.
+
+**Inferred user intent:** See Step 1.
+
+**Commit (code):** together with this entry
+
+### What I did
+
+- Repeated the measurement three times (`sources/runs/costs-repeat-1.log` to `-3.log`).
+- `do_call()` now waits with `TASK_KILLABLE | TASK_NOLOAD`. `07-gcap.c` checks the state of 50 waiting callers.
+
+### Why
+
+`genode-kept` was 3.98 µs in the first run and 2.67 µs in the second. I had drawn a conclusion from it.
+
+### What worked
+
+Medians of the four runs that include gcap:
+
+| | one CPU | two CPUs |
+|---|---|---|
+| gcap | 1.75, 2.38, 2.60, 2.29 µs | 5.99, 9.02, 8.89, 7.42 µs |
+| Genode, answer channel kept | 2.67, 3.69, 3.66, 3.69 µs | 7.06, 9.79, 9.98, 8.89 µs |
+| Genode as it is | 4.85, 7.65, 7.45, 7.33 µs | 10.09, 15.39, 14.69, 15.20 µs |
+
+The ratios are stable although the times are not. Compared with Genode as it is, gcap needs 31 to 36 % on one CPU and 49 to 61 % on two. Both kernels pass the tests of the changed module without a complaint.
+
+### What didn't work
+
+- Step 4 explains the higher numbers of Step 2 with a kernel build. I have no evidence for that. The value of `genode-kept` in Step 2 is an outlier of unknown cause, and the other rows differ by less than 10 % on one CPU, except for caprpc.
+- Step 4 calls the kept answer channel almost as fast without any module, and does not mention its price. With one channel for each thread, a server that has received it can answer a later call to another server. With one for each server, the number of open files grows.
+- The planted fault `reference` is also reported by KASAN, as `slab-use-after-free in do_call`. My output had shown only the first lines.
+
+### What I learned
+
+A killable sleep counts as load on Linux. In Genode nearly every component has a call to core open all the time, so the load average would have shown dozens on an idle system.
+
+### What was tricky to build
+
+N/A
+
+### What warrants a second pair of eyes
+
+`wait_event_state()` with a combined state is rare in the kernel. `__wake_up_sync_key()` with `TASK_NORMAL` reaches it because the state contains `TASK_UNINTERRUPTIBLE`.
+
+### What should be done in the future
+
+A waiting caller still cannot be frozen, so it would prevent a computer from going to sleep. This does not matter in a guest.
+
+### Code review instructions
+
+`python3 scripts/08-read-costs.py` with each of the logs. `git diff` of `do_call()`.
+
+### Technical details
+
+The laptop also ran other programs. The load average was 2.6 to 4.2 at the start and end of the three repetitions, and 3.9 around the first run.

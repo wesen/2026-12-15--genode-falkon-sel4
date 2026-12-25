@@ -121,20 +121,23 @@ The choice between sockets and gcap is made when Genode is built. Sockets remain
 ## 7. What to expect
 
 - **Open files in core.** All sockets for capabilities disappear, and memory files as well, because the table holds them. The calculation leaves some dozens instead of 5,719. Step 3 has to confirm it.
-- **Time of a call.** GENODE-065 measured 15 µs for a real Genode call on the laptop. In the guest, the system calls of such a call take 4.9 to 10.1 µs, and with gcap 1.8 to 6.0 µs. So about 3 to 4 µs can be saved. Most of that would also be possible without a module, by keeping the socket for the answer.
+- **Time of a call.** GENODE-065 measured 15 µs for a real Genode call on the laptop. In the guest, the system calls of such a call take 4.9 to 10.1 µs, and with gcap 1.8 to 6.0 µs. So about 3 to 4 µs can be saved, and more on a busy machine.
+- **Keeping the socket for the answer** instead would save a large part of this without a module. But with one such channel for each thread, a server that once received it could answer a later call to somebody else. With one channel for each server, core needs even more open files.
 - **The Linux desktop without Genode** (GENODE-066 to 068) gains little. A window's question to its worker takes 380 to 470 µs there, and each step through the kernel only a few of them. A pair of sockets for each window is also no problem for the number of open files.
 
 ## 8. Measurements
 
-Median of three rounds with 30,000 calls each in the guest, 4 bytes, two processes:
+Two processes, 4 bytes, 30,000 calls in each of three rounds. The first number is the median of the run with the least other activity on the laptop. In brackets is the highest median of four runs.
 
 | | one CPU | two CPUs | CPU kept busy by a third process |
 |---|---|---|---|
-| gcap | 1.75 µs | 5.99 µs | 1.74 µs |
-| one kept pair of sockets | 2.14 µs | 6.53 µs | 2.23 µs |
-| Genode, answer channel kept | 2.67 µs | 7.06 µs | 3.03 µs |
-| Binder | 3.23 µs | 8.23 µs | 3.50 µs |
-| Genode as it is | 4.85 µs | 10.09 µs | 5.26 µs |
+| gcap | 1.8 µs (2.6) | 6.0 µs (9.0) | 1.7 µs (2.7) |
+| one kept pair of sockets | 2.1 µs (3.5) | 6.5 µs (11.2) | 2.2 µs (3.5) |
+| Genode, answer channel kept | 2.7 µs (3.7) | 7.1 µs (10.0) | 3.0 µs (4.0) |
+| Binder | 3.2 µs (4.9) | 8.2 µs (13.9) | 3.5 µs (6.9) |
+| Genode as it is | 4.9 µs (7.7) | 10.1 µs (15.4) | 5.3 µs (7.6) |
+
+In each run, gcap took about a third of Genode's time on one CPU, and 49 to 61 % on two.
 
 ## 9. Risks
 

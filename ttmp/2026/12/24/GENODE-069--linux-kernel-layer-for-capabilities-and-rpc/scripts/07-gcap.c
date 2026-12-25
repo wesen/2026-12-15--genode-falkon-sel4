@@ -204,7 +204,16 @@ static void later(void)
         else asked = count == WAITING, word(out, count);
     }
     MUST(!answer(core, ep, token, out));
-    unsigned good = 0;
+    unsigned good = 0, idle = 0;
+    for (int i = 0; i < WAITING; i++) { /* I: sleeps without counting as load. D would count */
+        char name[32], line[256] = "", *state;
+        snprintf(name, sizeof name, "/proc/%d/stat", p[i]);
+        FILE *f = fopen(name, "r");
+        MUST(f && fgets(line, sizeof line, f) && (state = strrchr(line, ')')));
+        idle += state[2] == 'I';
+        fclose(f);
+    }
+    CHECK(idle == WAITING, "%u of %d waiting callers do not count as load", idle, WAITING);
     while (count--) good += !answer(core, ep, open[count], word(out, what[count] * 3));
     CHECK(good == WAITING, "a thread serves others while %d calls are open, and answers them in any order", WAITING);
     CHECK(answer(core, ep, open[0], out) == ESRCH, "nobody can answer twice");
