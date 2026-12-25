@@ -1,0 +1,19 @@
+COST slot         one-cpu   p50   5.59 us   p99  11.18 us   the caller sleeps 0.81 and is preempted 0.19 times
+COST slot         two-cpus  p50   7.72 us   p99  19.56 us   the caller sleeps 0.95 and is preempted 0.00 times
+COST slot         busy-cpu  p50   5.91 us   p99  15.45 us   the caller sleeps 0.60 and is preempted 0.41 times
+COST socket       one-cpu   p50   6.08 us   p99  13.52 us   the caller sleeps 0.77 and is preempted 0.24 times
+COST socket       two-cpus  p50   9.71 us   p99  25.59 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST socket       busy-cpu  p50   9.68 us   p99  32.32 us   the caller sleeps 0.83 and is preempted 0.18 times
+COST slot         one-cpu   p50   5.02 us   p99  10.00 us   the caller sleeps 0.84 and is preempted 0.16 times
+COST slot         two-cpus  p50   7.82 us   p99  20.84 us   the caller sleeps 0.98 and is preempted 0.00 times
+COST slot         busy-cpu  p50   5.08 us   p99  10.70 us   the caller sleeps 0.47 and is preempted 0.53 times
+COST socket       one-cpu   p50   6.12 us   p99  12.94 us   the caller sleeps 0.77 and is preempted 0.23 times
+COST socket       two-cpus  p50   8.84 us   p99  22.50 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST socket       busy-cpu  p50   5.65 us   p99  15.65 us   the caller sleeps 0.75 and is preempted 0.25 times
+COST slot         one-cpu   p50   4.86 us   p99   9.49 us   the caller sleeps 0.82 and is preempted 0.18 times
+COST slot         two-cpus  p50   5.16 us   p99   9.72 us   the caller sleeps 0.97 and is preempted 0.00 times
+COST slot         busy-cpu  p50   3.86 us   p99   8.15 us   the caller sleeps 0.82 and is preempted 0.18 times
+COST socket       one-cpu   p50   6.11 us   p99  12.21 us   the caller sleeps 0.79 and is preempted 0.21 times
+COST socket       two-cpus  p50   9.32 us   p99  19.44 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST socket       busy-cpu  p50   5.68 us   p99  14.38 us   the caller sleeps 0.64 and is preempted 0.36 times
+COSTS_PASS

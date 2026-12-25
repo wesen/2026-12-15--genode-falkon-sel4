@@ -392,3 +392,62 @@ The report is in the Obsidian vault, and the intermediate files of this ticket a
 **Kept in `sources/local`:** the Linux source with its archive (1.9 GB), both kernels with what is needed to build a module (0.9 GB), pahole. Step 1 of the plan needs them. After GENODE-069 they can go. Rebuilding both kernels takes about 25 minutes.
 
 **Checked afterwards:** `04-guest.sh gcap plain` and `gcap debug` build the module and pass, without a complaint of the kernel. No guest and no tmux session of this ticket is running.
+
+## Step 7: Corrections from GENODE-070
+
+The work on the handover changed the module and showed two mistakes in what this ticket had concluded.
+
+### Prompt Context
+
+**User prompt (verbatim):** "can we do it by modifying the kernel so we can speed up the handover even more?" (the complete prompts are in the diary of GENODE-070)
+
+**Assistant interpretation:** Improve the handover. The module stays in this ticket.
+
+**Inferred user intent:** Fast calls for Genode on Linux.
+
+**Commit (code):** e085926, d2be0ea
+
+### What I did
+
+- Any signal can now interrupt a call. The field `pending` of `struct gcap_call` allows the same thread to continue it.
+- Accepted calls are kept in a hash table. The `xarray` allocated a node for each call.
+- `scripts/02-costs.c` also counts how often the caller sleeps, and `scripts/04-guest.sh` can run on another computer (`ON=`).
+
+### Why
+
+Genode ends a thread by sending it a signal until it is gone. A thread that waited in a call could not be ended.
+
+### What worked
+
+N/A, see GENODE-070.
+
+### What didn't work
+
+Two statements from the steps above are wrong:
+
+- "Callers wait killable" was described as sufficient. It makes `Thread::_deinit_native_thread()` wait forever.
+- The high cost of two processors was described as something that no design of the messages can avoid. This was true for the benchmark only, because it tied the processes to processors. In addition, a large part of this cost comes from the virtual machine.
+
+### What I learned
+
+The numbers for two processors in this ticket are valid inside of a virtual machine only.
+
+### What was tricky to build
+
+N/A
+
+### What warrants a second pair of eyes
+
+N/A
+
+### What should be done in the future
+
+N/A
+
+### Code review instructions
+
+See GENODE-070, Steps 1 and 2.
+
+### Technical details
+
+N/A

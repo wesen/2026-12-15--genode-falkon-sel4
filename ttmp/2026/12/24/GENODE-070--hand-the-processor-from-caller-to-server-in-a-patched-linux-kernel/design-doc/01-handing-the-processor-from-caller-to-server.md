@@ -9,9 +9,19 @@ Topics:
 DocType: design-doc
 Intent: long-term
 Owners: []
-RelatedFiles: []
+RelatedFiles:
+    - Path: repo://ttmp/2026/12/24/GENODE-069--linux-kernel-layer-for-capabilities-and-rpc/sources/gcap/gcap.c
+      Note: The module that uses it
+    - Path: repo://ttmp/2026/12/24/GENODE-070--hand-the-processor-from-caller-to-server-in-a-patched-linux-kernel/scripts/02-handover.c
+      Note: Measurement of speed and fairness
+    - Path: repo://ttmp/2026/12/24/GENODE-070--hand-the-processor-from-caller-to-server-in-a-patched-linux-kernel/scripts/03-guest.sh
+      Note: Starts the virtual machine
+    - Path: repo://ttmp/2026/12/24/GENODE-070--hand-the-processor-from-caller-to-server-in-a-patched-linux-kernel/sources/kernel-patches/01-wake-on-this-processor.patch
+      Note: The change to Linux
+    - Path: repo://ttmp/2026/12/24/GENODE-070--hand-the-processor-from-caller-to-server-in-a-patched-linux-kernel/sources/kernel-patches/experiment/02-prefer-the-woken-task.patch
+      Note: Dropped second part
 ExternalSources: []
-Summary: Guide for newcomers. How a call between two processes passes through the Linux scheduler, a patch of 36 lines that hands the processor over directly, its use in gcap, tests and limits.
+Summary: Guide for newcomers. How a call between two processes passes through the Linux scheduler, a patch that keeps caller and server on one processor, an experiment that did not work, its use in gcap, tests, results and limits.
 LastUpdated: 2026-12-24T20:40:48.72261519-05:00
 WhatFor: ""
 WhenToUse: ""
@@ -37,12 +47,12 @@ At any moment only one of the two has something to do. The caller sleeps while t
 
 Linux does not know this. It sees one task that wakes up another, and a moment later one that goes to sleep. It may start the server on a different processor, or let an unrelated program run first. Both are reasonable for independent programs. For a call they cost time:
 
-| 4 bytes to another process and 4 bytes back, through our module | Time |
+| 4 bytes to another process and 4 bytes back, through our module, in a virtual machine | Time |
 |---|---|
 | Both on one processor | 1.8 µs |
 | On two processors | 6.0 µs |
 
-This ticket teaches the kernel the missing fact. A small patch adds one function, `__wake_up_handover()`. It means: *wake this task, and let it run here in my place, because I am going to sleep now*. Our kernel module `gcap` calls it for each request and each answer.
+This ticket teaches the kernel the missing fact: *wake this task, and let it run here in my place, because I am going to sleep now*. The design had two parts. The first one makes the woken task run on the processor of the waker. The second one also makes it the next task there. Our kernel module `gcap` uses them for each request and each answer. Both were built and measured. **The first part was kept, and the second one was not**, because it made calls slower.
 
 After reading this guide you should be able to explain
 
@@ -51,7 +61,12 @@ After reading this guide you should be able to explain
 - what the patch changes, and why it cannot be used to get more processor time than others,
 - how to build, test and measure it.
 
-> **Status.** The measurements in sections 1 and 4 come from GENODE-069. The patch and the changes to `gcap` are proposals in this document. The section "Results" at the end is filled in after the implementation.
+> **Status: implemented and measured.** The outcome in four sentences:
+>
+> - A patch that exports one existing function of Linux is sufficient. A call whose two processes may run anywhere takes 2.4 µs instead of 6.0 µs in our virtual machine.
+> - Most of this gain is caused by the virtual machine, which makes it expensive to wake another processor. On real hardware it depends on the computer, and it has not been measured there with this kernel.
+> - With six programs that call one server without pause, 8 to 14 % fewer calls are completed. This misses one of our own criteria.
+> - Sections 5 to 8 explain the design as it was planned, and mark what was dropped. The section "Results" contains the numbers.
 
 ## 2. Where this belongs
 
@@ -196,9 +211,9 @@ CPU 0   Tasks: request, wake up Store |  idle  .  .  .  .  .  .  .  .  | Tasks c
 CPU 2   idle (sleeping deeply)       interrupt, wake up | Store | interrupt
 ```
 
-Each call now contains two interrupts to a sleeping processor. In our measurement, 1.8 µs became 6.0 µs.
+Each call now contains two interrupts to a sleeping processor. In our measurement, 1.8 µs became 6.0 µs. That was in a virtual machine, where the host takes part in each such interrupt. "Results" compares this with real hardware.
 
-`wake_up_sync()`, which `gcap` uses today, tells the scheduler that the waker is about to sleep. The scheduler takes this as a hint for the comparison of two processors (`wake_affine()`), and then still looks for an idle one.
+`wake_up_sync()`, which `gcap` used before this ticket, tells the scheduler that the waker is about to sleep. The scheduler takes this as a hint for the comparison of two processors (`wake_affine()`), and then still looks for an idle one.
 
 ### 4.2 The other task
 
@@ -207,6 +222,8 @@ Suppose that a third program calculates on CPU 0. After Tasks has gone to sleep,
 The typical call is not affected, and the slowest calls are. For a desktop these matter, since the delay of a key press is the sum of several calls.
 
 ## 5. The design
+
+> The function in this section is the **experiment**. It contains both parts. What `gcap` uses by default is only its first part, the existing function `__wake_up_on_current_cpu()`. The first row of the following table applies to it, and the other two do not.
 
 The kernel gets one new function:
 
@@ -226,7 +243,14 @@ The function makes a demand in return: **the waker must sleep immediately afterw
 
 ### 5.1 The patch
 
-The patch is `sources/kernel-patches/01-handover.patch`, 36 lines in five files.
+There are two patches in `sources/kernel-patches/`:
+
+| Patch | Lines | Content | Use |
+|---|---|---|---|
+| `01-wake-on-this-processor.patch` | 2 | exports `__wake_up_on_current_cpu()`, and a marker by which `gcap` recognizes the kernel | default |
+| `experiment/02-prefer-the-woken-task.patch` | 38 | `WF_HANDOVER` and `__wake_up_handover()` | only with `EXPERIMENT=1` |
+
+The rest of this section describes the second one.
 
 **A new flag.** `try_to_wake_up()` passes a set of flags through all decisions. We add one (`kernel/sched/sched.h:2391`):
 
@@ -250,7 +274,7 @@ if (wake_flags & WF_HANDOVER) {
 
 `set_next_buddy()` sets the field `next` on all levels of the hierarchy of control groups. The next call of `pick_eevdf()` finds it.
 
-**The function itself** combines the three flags and is exported, so that a module may call it (`kernel/sched/wait.c:170`). `EXPORT_SYMBOL_GPL` restricts this to modules under the GPL, which `gcap` is.
+**The function itself** combines the three flags and is exported, so that a module may call it (`kernel/sched/wait.c`). `EXPORT_SYMBOL_GPL` restricts this to modules under the GPL, which `gcap` is.
 
 ### 5.2 Why nobody gets more than their share
 
@@ -306,8 +330,8 @@ The parameter `/sys/module/gcap/parameters/handover` selects the behaviour while
 | Value | Wake-up |
 |---|---|
 | 0 | `__wake_up_sync_key()`, as before this ticket |
-| 1 | `__wake_up_on_current_cpu()`: choice of the processor only |
-| 2 | `__wake_up_handover()`: processor and next task. This is the default |
+| 1 | `__wake_up_on_current_cpu()`: choice of the processor only. **This is the default** |
+| 2 | `__wake_up_handover()`: processor and next task. Only with the experimental patch |
 
 `gcap` can still be compiled for a kernel without the patch. It then always behaves as with value 0.
 
@@ -353,9 +377,9 @@ Three cases need care:
 
 **A scheduler of our own through `sched_ext`.** Linux can load a scheduler as a verified program at run time. CapRPC, one of our sources, contains one that prefers the called process. It needs no patch. But it takes over the scheduling of all tasks it is responsible for, and would have to solve everything that the fair class already does: several processors, idle processors, control groups, priorities. The scheduler of CapRPC works on one processor. In addition, the module would have to report each call to it. *Decision: no. Two existing mechanisms of the fair class are sufficient.*
 
-**Export `__wake_up_on_current_cpu()` only.** This would be a patch of one line. It solves section 4.1 and not 4.2. *Decision: it remains as variant 1, so that we can measure what the rest contributes.*
+**Export `__wake_up_on_current_cpu()` only.** This would be a patch of one line. It solves section 4.1 and not 4.2. *Decision before the measurement: it remains as variant 1, so that we can see what the rest contributes. Decision after it: this is the solution. The rest cost 10 % and contributed nothing.*
 
-**Switch directly, without the run queue.** The module could put the caller to sleep and start the server in one step. The run queue would be skipped completely. This is what small kernels such as seL4 do. In Linux, one step would have to replace about ten functions that also keep statistics, control groups and tracing correct. *Decision: not now. First we measure how much of the 1.8 µs is caused by the run queue. If it is a large part, this will be the next ticket.*
+**Switch directly, without the run queue.** The module could put the caller to sleep and start the server in one step. The run queue would be skipped completely. This is what small kernels such as seL4 do. In Linux, one step would have to replace about ten functions that also keep statistics, control groups and tracing correct. *Decision: no. The profile attributes 30 % of a call to the run queue, so this is the most that could be saved, at the price of a deep change to the scheduler.*
 
 **Let the server use the time of the caller.** Then a server could not be delayed because it has used up its share, and a server that works for many could not be blamed for it. Linux has a beginning of this for locks, called proxy execution (`find_proxy_task()`, `core.c:6670`). In 6.18 it gives up when the tasks are on different processors, and it cannot be combined with `sched_ext`. *Decision: not now. It is the right idea for the remaining slow calls, and it changes much more.*
 
@@ -370,18 +394,19 @@ Three cases need care:
 | One busy server and many callers | Callers pile up on one processor | Ordinary wake-up if the queue is not empty, measurement with six callers |
 | A server is pulled from processor to processor | It loses the contents of its caches | Measurement with several callers. Work of realistic length shows whether it matters |
 | The woken task is still marked as delayed | The scheduler warns about it | Check of `sched_delayed`, debug kernel |
-| The patch does not fit a new kernel | It has to be adapted | 36 lines, one version is pinned |
+| The patch does not fit a new kernel | It has to be adapted | 2 lines, one version is pinned |
+| The protection IBPB is active for every switch between processes | Each switch costs 1.7 µs more, and two processors are faster | Compare `scripts/08-switch.c`: processes must not be much slower than threads |
 
-One more fact about the numbers: in a virtual machine, an interrupt to another processor is more expensive than on real hardware, because the host is involved. The gain in the two-processor case will therefore look larger here than it would be on the laptop. The ticket measures the mechanisms that need no module on the laptop too, to estimate the difference.
+One more fact about the numbers: in a virtual machine, an interrupt to another processor is more expensive than on real hardware, because the host is involved. The gain therefore looks larger here than on a real computer. "Results" separates the two effects.
 
 ## 8. Tests and measurements
 
 **Correctness.** `GENODE-069…/scripts/07-gcap.c` is extended:
 
 - a thread that waits in a call is ended with a signal, as Genode does it. This must fail with the old module.
-- a call is interrupted 1,000 times and continued. The server must see each request exactly once.
+- 1,500 calls are made while a signal arrives every 150 µs. The server must see each request exactly once.
 - a foreign thread tries to continue a call and is refused.
-- threads that end while waiting leave nothing behind (kmemleak).
+- threads that end while waiting leave nothing behind (kmemleak), also when the session ends directly afterwards.
 
 All tests run with all three values of `handover`, on the plain and on the debug kernel. The debug kernel checks memory (KASAN) and locks (lockdep).
 
@@ -393,7 +418,8 @@ All tests run with all three values of `handover`, on the plain and on the debug
 | The same with a calculating program on each processor | What happens to the slowest calls, and does the share of the calculating programs change? |
 | Six callers, one server | Is anything lost with a busy server? |
 | Server that works for 50 µs | Does it matter in practice? |
-| `sched_yield()` between two processes | What are two system calls and two switches worth, the lower limit? |
+| `sched_yield()` between two processes | What do two system calls and two switches cost? |
+| Four and eight pairs that share processors | Is the called server really the next task? |
 
 Median, 99 %, 99.9 % and the slowest call are reported. The variants alternate within one boot, so that changes on the host affect all of them.
 
@@ -409,40 +435,47 @@ If a criterion is missed, this is a result and is reported as such.
 
 ## 9. Implementation, step by step
 
-1. **Kernel.** Write the patch. `scripts/01-kernel.sh plain` and `debug` create a copy of the source of GENODE-069 with hard links, apply the patch and build. This takes about 12 minutes for each.
+1. **Kernel.** Write the patch. `scripts/01-kernel.sh` copies the source of GENODE-069 with hard links, applies the patch, and builds the plain and the debug kernel. `scripts/01-kernel.sh uu` does this on another computer in 5 minutes and fetches the result. `EXPERIMENT=1` adds the second patch.
 2. **Repair.** Write the test with the ended thread and see it fail. Then change `do_call()` in `gcap.c` as described in section 5.4.
 3. **Handover.** Replace `wake()` in `gcap.c` by a function that knows whether the waker sleeps. Adapt `do_call()`, `finish()` and `do_serve()` according to section 5.3.
 4. **Tests** on both kernels with all variants, including planted faults: a missing check for the queue, and a request that is not released.
 5. **Measure**, compare with section 8, and fill in the results.
-6. **Decide** about the direct switch, based on the lower limit.
+6. **Decide** about the direct switch, based on a profile (`scripts/05-profile.c`).
 
 ### Your first hour
 
 ```sh
 cd ttmp/2026/12/24/GENODE-070--…
-scripts/01-kernel.sh plain                  # once
+scripts/01-kernel.sh                        # once, or with the name of a faster computer
 scripts/03-guest.sh gcap plain              # tests of the module, some seconds
 scripts/03-guest.sh handover plain          # measurements, about a minute
-less sources/runs/handover-plain.log
+scripts/04-read-handover.py sources/runs/handover-plain.log
+```
+
+If other programs are running on your computer, the times vary by a factor of two. A quiet computer with a usable `/dev/kvm` can run the virtual machine instead. Nothing has to be installed there:
+
+```sh
+scripts/07-lend-qemu.sh uu                  # once, copies QEMU to ~/genode-070 there
+ON=uu scripts/03-guest.sh handover plain
 ```
 
 Then read in this order:
 
 1. `GENODE-069…/sources/gcap/gcap.h` completely.
 2. In `gcap.c`: `do_call()`, `next_request()`, `do_serve()`, `finish()`.
-3. The patch, with `check_preempt_wakeup_fair()` and `pick_eevdf()` next to it.
+3. Both patches, with `check_preempt_wakeup_fair()` and `pick_eevdf()` next to them.
 4. `needs()` in `07-gcap.c`, as an example of how the interface is used.
 
 Two exercises to check your understanding:
 
-- Remove `return` from the new block in `check_preempt_wakeup_fair()`. Which additional switch can now happen, and between which two tasks?
+- Remove `return` from the new block in `check_preempt_wakeup_fair()` (second patch). Which additional switch can now happen, and between which two tasks?
 - A server answers one request and finds another one in its queue. Draw the timeline for two processors, once with the ordinary wake-up and once with a handover.
 
 ### If something does not work
 
 | Symptom | Usual reason |
 |---|---|
-| `modpost: "__wake_up_handover" undefined` | The module was compiled against the patched headers and an unpatched kernel |
+| `modpost: "__wake_up_on_current_cpu" undefined` | The module was compiled against the patched headers and an unpatched kernel |
 | All variants have the same times | The parameter was not changed, or the processes are tied to processors |
 | The guest ends without a message | `sources/runs/*.log` contains the output of the kernel. Look for the first `BUG` |
 | Times vary by a factor of two | Something else is running on the laptop. Compare the variants of one boot only |
@@ -453,13 +486,13 @@ Two exercises to check your understanding:
 
 | Function | Place | Meaning here |
 |---|---|---|
-| `__wake_up_handover(q, mode)` | `kernel/sched/wait.c:170` | **new.** Wake one task and prefer it here. The caller sleeps at once |
-| `__wake_up_on_current_cpu(q, mode, key)` | `kernel/sched/wait.c` | exists, now exported. Choice of the processor only |
-| `__wake_up_sync_key(q, mode, key)` | `kernel/sched/wait.c:208` | exists. A hint without a guarantee |
+| `__wake_up_on_current_cpu(q, mode, key)` | `kernel/sched/wait.c:151` | exists, **now exported**. The woken task runs on this processor |
+| `__wake_up_handover(q, mode)` | second patch | experiment. It is also the next task here |
+| `__wake_up_sync_key(q, mode, key)` | `kernel/sched/wait.c:188` | exists. A hint without a guarantee |
 | `wait_event_interruptible(q, condition)` | `include/linux/wait.h` | Sleep until the condition is true or a signal arrives |
 | `try_to_wake_up(p, state, flags)` | `kernel/sched/core.c:4165` | Processor, run queue, interruption |
 | `select_task_rq_fair(p, cpu, flags)` | `kernel/sched/fair.c:8739` | Choice of the processor. Obeys `WF_CURRENT_CPU` |
-| `check_preempt_wakeup_fair(rq, p, flags)` | `kernel/sched/fair.c:8976` | Place of the new block |
+| `check_preempt_wakeup_fair(rq, p, flags)` | `kernel/sched/fair.c:8976` | Place of the new block in the second patch |
 | `set_next_buddy(se)` | `kernel/sched/fair.c:8897` | Prefer this task at the next choice |
 | `pick_eevdf(cfs_rq, protect)` | `kernel/sched/fair.c:1025` | Choice of the next task |
 | `entity_eligible(cfs_rq, se)` | `kernel/sched/fair.c:818` | Has this task received at most its share? |
@@ -469,17 +502,22 @@ Two exercises to check your understanding:
 | Operation | Change |
 |---|---|
 | `GCAP_CALL` | The field `reserved` becomes `pending`. `EINTR`: a signal arrived, repeat the same call to continue it. `ESRCH`: `pending` is unknown or belongs to another thread |
-| `GCAP_SERVE` | None in the interface. It hands over if it answers, waits, and the queue is empty |
+| `GCAP_SERVE` | None in the interface. It wakes the caller on this processor if it answers, waits, and the queue is empty |
 | parameter `handover` | 0, 1 or 2, see section 5.3 |
 
 ### Files
 
 | File | Content |
 |---|---|
-| `sources/kernel-patches/01-handover.patch` | The change to Linux |
+| `sources/kernel-patches/` | The change to Linux, and the experiment |
 | `scripts/01-kernel.sh` | Builds the patched kernels |
-| `scripts/02-handover.c` | Measurement of speed and fairness |
+| `scripts/02-handover.c`, `04-read-handover.py` | Measurement of speed and fairness, and its summary |
 | `scripts/03-guest.sh` | Starts a virtual machine with this kernel |
+| `scripts/05-profile.c`, `06-read-profile.py` | In which functions the time of a call is spent |
+| `scripts/07-lend-qemu.sh` | Prepares another computer for `ON=` |
+| `scripts/08-switch.c` | Cost of a switch between threads and between processes |
+| `scripts/09-costs-as-guest.c`, `10-kernels-on-host.sh` | The same measurement with the kernel of a distribution |
+| `sources/runs/` | The output of each run that is mentioned here |
 | `reference/01-implementation-diary.md` | What was done, what failed, and why |
 | `GENODE-069…/sources/gcap/` | The module. It stays there, and is developed further there |
 | `GENODE-069…/scripts/07-gcap.c` | Its tests |
@@ -504,4 +542,89 @@ Two exercises to check your understanding:
 
 ## Results
 
-*To be filled in after the implementation.*
+All numbers of this section were measured on `uu`, an AMD Ryzen 9 3950X without other load, unless the laptop is mentioned. The virtual machine had four processors that share one cache. Each value is the median of four rounds. The variants alternate within one boot. The rounds usually differ by 1 to 2 %.
+
+### What the patch achieves in the virtual machine
+
+`one-cpu` ties both processes to one processor. In all other situations, Linux may choose. The columns are the median, the time that 99 % of the calls do not exceed, and the calls per second of all callers together. Runs: `handover-uu-1`, with `handover-uu-2` and `handover-uu-experiment` as repetitions.
+
+| Situation | Before: median, 99 %, calls/s | With the patch: median, 99 %, calls/s |
+|---|---|---|
+| `one-cpu` | 2.40 µs, 2.62 µs, 403,000 | 2.41 µs, 2.65 µs, 401,000 |
+| `free`: one caller, one server | **6.03 µs**, 6.54 µs, 164,000 | **2.37 µs**, 2.60 µs, 408,000 |
+| `busy`: the same, and each processor calculates | 2.54 µs, 6.00 µs, 193,000 | 2.49 µs, 2.85 µs, 264,000 |
+| `work`: the server works for 50 µs | 56.1 µs, 62.3 µs, 17,800 | 52.5 µs, 54.2 µs, 19,000 |
+| `pairs`: four callers with a server each | 2.44 µs, 2.66 µs, 1,590,000 | 2.44 µs, 2.67 µs, 1,588,000 |
+| `chains8`: eight pairs, each server works for 5 µs | 16.2 µs, **23.7 µs**, 496,000 | 16.0 µs, **33.5 µs**, 505,000 |
+| `six`: six callers, one server that does nothing | 8.3 µs, 20.9 µs, **677,000** | 9.7 µs, 17.4 µs, **625,000** |
+| `sixwork`: six callers, the server works | 70.3 µs, 76.9 µs, 85,000 | 70.3 µs, 77.0 µs, 85,000 |
+
+A single call now takes the same time as with both processes tied to one processor. This was the purpose. The gain is large when processors are idle, because these are the ones that Linux would otherwise wake.
+
+The price is visible in the last lines. Six callers and their server can use several processors at the same time: one program prepares its next request while another one is served. Keeping them together takes some of that away. The three runs lost 7.6, 13.8 and 9.6 %. This only happens with a server that does almost nothing. With 10 µs of work for each call, there is no difference.
+
+### Compared with the criteria of section 8
+
+| Criterion | Result |
+|---|---|
+| 1. A free call takes at most 1.3 times the time on one processor | **Met.** 0.98 times |
+| 2. With load, no value is worse than before | **Missed** for `chains8`: the slowest 1 % take 33 to 47 µs instead of 24 to 32 µs. Met in the situations with calculating programs |
+| 3. The share of calculating programs changes by less than 5 percentage points | **Met.** At most 1.5 points in these three runs |
+| 4. Six callers lose less than 5 % | **Missed.** 8 to 14 % |
+| 5. The debug kernel does not complain | **Met** |
+
+### Why the second part was dropped
+
+The second patch makes the woken task the preferred next one. It does what it should: with four pairs on one processor, the called server was next in 67 % of the cases instead of 19 %. The calls became slower nevertheless:
+
+| Situation | On this processor | And preferred as next |
+|---|---|---|
+| `one-cpu` | 2.41 µs | 2.67 µs |
+| `free` | 2.41 µs | 2.66 µs |
+| `pairs` | 2.46 µs | 2.70 µs |
+| `chains`: four pairs on one processor, median | 10.9 µs | 15.0 µs |
+| `chains`, calls per second | 321,000 | 329,000 |
+
+Two things can be learned from this.
+
+- With one pair, there is nobody else who could be next. The preference cannot help, and it costs 10 %. We have not examined which instructions cause this.
+- With several pairs, the order cannot improve the average. Four callers always have four open calls. If the system completes 325,000 calls per second, a call takes 4 / 325,000 s = 12 µs on average, whatever the order is. A preference only decides who waits. This relation is known as Little's law, and it would have predicted the result before a line was written.
+
+The check whether the queue is empty (section 5.3) is necessary. Without it, six callers complete 456,000 calls per second instead of 698,000 (`handover-uu-greedy`).
+
+### How much of this is caused by the virtual machine
+
+`gcap` cannot be measured on real hardware without loading it there. Two programs that call each other through shared memory (`slot`) or a kept socket need no module. They were measured with both processes on one and on two processors:
+
+| Processor | Kernel | Runs | `slot`, one / two | `socket`, one / two |
+|---|---|---|---|---|
+| Ryzen 3950X | Ubuntu 6.5 | on hardware | 7.0 / **5.5** µs | 10.4 / **9.7** µs |
+| Ryzen 3950X | Ubuntu 6.5 | as a guest | 6.4 / 14.8 µs | 9.0 / 17.8 µs |
+| Ryzen 3950X | ours, 6.18 | as a guest, same protections | 4.1 / 7.6 µs | 5.8 / 9.2 µs |
+| Laptop, with other load | Ubuntu 6.8 | on hardware | **5.0** / 7.7 µs | **6.1** / 9.3 µs |
+
+The first two lines differ only in the virtual machine. It hardly changes the time on one processor, and it makes two processors 1.8 to 2.7 times slower. Therefore:
+
+- **Times on one processor can be transferred to real hardware. Times on two processors cannot.**
+- On the laptop, keeping both on one processor would save about a third. On the Ryzen with its present kernel, it would cost time.
+- What our kernel achieves on real hardware is not known. Somebody would have to boot it there.
+
+The protections against flaws of processors have a large influence. With two threads for each core, as on the real processor, a call through `gcap` takes 4.3 instead of 2.4 µs (`flaws-threads`). If the kernel clears the branch prediction at each switch between processes (IBPB), it takes 7.4 µs, and two processors are faster with 6.0 µs (`flaws-srso`). On `uu` and on the laptop, Linux does this only for processes that request it.
+
+### Where the time goes
+
+A profile of the module before this ticket showed that 43 % of a call was spent on something that nobody had suspected. The table of accepted calls was an `xarray`. With one open call at a time, it allocated a node for each call and released it afterwards. The requests are now linked into a small hash table and nothing is allocated:
+
+| On one processor | Median | 99 % |
+|---|---|---|
+| Before (`costs-uu-old`) | 2.67 µs | 4.2 to 4.4 µs |
+| After (`costs-uu-new`) | 2.42 µs | 2.6 to 3.1 µs |
+
+This gain does not depend on the virtual machine. The profile exaggerates it, because each sample costs time itself. The remaining time is divided like this (laptop, `profile-plain`): run queue 30 %, switch between processes 28 %, module 13 %, wait queues and locks 11 %, system calls 10 %, rest 8 %. Two system calls and two switches through `sched_yield()` take 1.65 µs, so 0.8 µs of the 2.4 µs are left for everything that makes it a call.
+
+### What follows
+
+1. The small patch stays, with `handover=1` as the default. Without the patch, `gcap` works as before.
+2. A direct switch without the run queue could save at most 30 %. This does not justify a deep change to the scheduler.
+3. The next measurement worth making is this kernel on a real computer. It decides whether the patch is worth maintaining outside of virtual machines. Since `handover` can be changed while the system runs, one boot is sufficient.
+4. For the desktop, the Genode backend for `gcap` (step 1 of the plan in GENODE-069) is more important than another microsecond.
