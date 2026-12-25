@@ -1,0 +1,2114 @@
+[    0.000000] Linux version 6.18.71 (manuel@f) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Thu Dec 24 19:16:47 EST 2026
+[    0.000000] Command line: console=ttyS0 rdinit=/init panic=1 oops=panic loglevel=7
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007ffdffff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007ffe0000-0x000000007fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000003] kvm-clock: using sched offset of 712133564 cycles
+[    0.000009] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000031] tsc: Detected 2803.200 MHz processor
+[    0.002709] last_pfn = 0x7ffe0 max_arch_pfn = 0x400000000
+[    0.002766] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.002776] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.016606] found SMP MP-table at [mem 0x000f5480-0x000f548f]
+[    0.016651] Using GB pages for direct mapping
+[    0.018191] RAMDISK: [mem 0x7ff08000-0x7ffdffff]
+[    0.018212] ACPI: Early table checksum verification disabled
+[    0.018220] ACPI: RSDP 0x00000000000F5290 000014 (v00 BOCHS )
+[    0.018236] ACPI: RSDT 0x000000007FFE1D3A 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.018258] ACPI: FACP 0x000000007FFE1BD6 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.018286] ACPI: DSDT 0x000000007FFE0040 001B96 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.018303] ACPI: FACS 0x000000007FFE0000 000040
+[    0.018316] ACPI: APIC 0x000000007FFE1C4A 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.018332] ACPI: HPET 0x000000007FFE1CDA 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.018348] ACPI: WAET 0x000000007FFE1D12 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.018362] ACPI: Reserving FACP table memory at [mem 0x7ffe1bd6-0x7ffe1c49]
+[    0.018370] ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe1bd5]
+[    0.018377] ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+[    0.018383] ACPI: Reserving APIC table memory at [mem 0x7ffe1c4a-0x7ffe1cd9]
+[    0.018389] ACPI: Reserving HPET table memory at [mem 0x7ffe1cda-0x7ffe1d11]
+[    0.018395] ACPI: Reserving WAET table memory at [mem 0x7ffe1d12-0x7ffe1d39]
+[    0.019055] No NUMA configuration found
+[    0.019059] Faking a node at [mem 0x0000000000000000-0x000000007ffdffff]
+[    0.019073] NODE_DATA(0) allocated [mem 0x7ff04640-0x7ff07fff]
+[    0.019122] Zone ranges:
+[    0.019124]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.019131]   DMA32    [mem 0x0000000001000000-0x000000007ffdffff]
+[    0.019138]   Normal   empty
+[    0.019142] Movable zone start for each node
+[    0.019145] Early memory node ranges
+[    0.019147]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.019153]   node   0: [mem 0x0000000000100000-0x000000007ffdffff]
+[    0.019159] Initmem setup node 0 [mem 0x0000000000001000-0x000000007ffdffff]
+[    0.077986] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.078394] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.276743] On node 0, zone DMA32: 32 pages in unavailable ranges
+[    1.320675] KernelAddressSanitizer initialized (generic)
+[    1.321056] ACPI: PM-Timer IO Port: 0x608
+[    1.321090] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    1.321162] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    1.321175] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    1.321183] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    1.321189] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    1.321195] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    1.321201] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    1.321218] ACPI: Using ACPI (MADT) for SMP configuration information
+[    1.321223] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    1.321235] TSC deadline timer available
+[    1.321245] CPU topo: Max. logical packages:   1
+[    1.321248] CPU topo: Max. logical dies:       1
+[    1.321251] CPU topo: Max. dies per package:   1
+[    1.321260] CPU topo: Max. threads per core:   1
+[    1.321264] CPU topo: Num. cores per package:     4
+[    1.321267] CPU topo: Num. threads per package:   4
+[    1.321270] CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+[    1.321319] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    1.321351] kvm-guest: KVM setup pv remote TLB flush
+[    1.321359] kvm-guest: setup PV sched yield
+[    1.321438] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    1.321449] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    1.321458] [mem 0x80000000-0xfeffbfff] available for PCI devices
+[    1.321463] Booting paravirtualized kernel on KVM
+[    1.321469] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    1.340097] setup_percpu: NR_CPUS:64 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+[    1.344813] percpu: Embedded 68 pages/cpu s240656 r8192 d29680 u524288
+[    1.344999] Kernel command line: console=ttyS0 rdinit=/init panic=1 oops=panic loglevel=7
+[    1.345204] random: crng init done
+[    1.345207] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+[    1.348631] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    1.349700] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    1.350456] Fallback order for Node 0: 0 
+[    1.350469] Built 1 zonelists, mobility grouping on.  Total pages: 524158
+[    1.350474] Policy zone: DMA32
+[    1.350481] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    1.350487] stackdepot: allocating hash table via alloc_large_system_hash
+[    1.350500] stackdepot hash table entries: 1048576 (order: 12, 16777216 bytes, linear)
+[    1.378089] stackdepot: allocating space for 8192 stack pools via memblock
+[    1.422913] **********************************************************
+[    1.422925] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    1.422929] **                                                      **
+[    1.422932] ** This system shows unhashed kernel memory addresses   **
+[    1.422935] ** via the console, logs, and other interfaces. This    **
+[    1.422937] ** might reduce the security of your system.            **
+[    1.422940] **                                                      **
+[    1.422943] ** If you see this message and you are not debugging    **
+[    1.422946] ** the kernel, report this immediately to your system   **
+[    1.422948] ** administrator!                                       **
+[    1.422951] **                                                      **
+[    1.422954] ** Use hash_pointers=always to force this mode off      **
+[    1.422956] **                                                      **
+[    1.422959] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    1.422962] **********************************************************
+[    1.424076] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    1.428581] Dynamic Preempt: voluntary
+[    1.432929] Running RCU self tests
+[    1.432934] Running RCU synchronous self tests
+[    1.432938] rcu: Preemptible hierarchical RCU implementation.
+[    1.432941] rcu: 	RCU event tracing is enabled.
+[    1.432943] rcu: 	RCU lockdep checking is enabled.
+[    1.432946] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=4.
+[    1.432952] 	Trampoline variant of Tasks RCU enabled.
+[    1.432954] 	Tracing variant of Tasks RCU enabled.
+[    1.432957] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    1.432962] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    1.433583] Running RCU synchronous self tests
+[    1.433610] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    1.433637] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    1.525764] NR_IRQS: 4352, nr_irqs: 456, preallocated irqs: 16
+[    1.527601] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    1.527618] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    1.529368] Console: colour *CGA 80x25
+[    1.529510] printk: legacy console [ttyS0] enabled
+[    1.656950] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    1.658435] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    1.659242] ... MAX_LOCK_DEPTH:          48
+[    1.660057] ... MAX_LOCKDEP_KEYS:        8192
+[    1.660916] ... CLASSHASH_SIZE:          4096
+[    1.661726] ... MAX_LOCKDEP_ENTRIES:     32768
+[    1.662725] ... MAX_LOCKDEP_CHAINS:      65536
+[    1.663571] ... CHAINHASH_SIZE:          32768
+[    1.664402]  memory used by lock dependency info: 6429 kB
+[    1.665421]  memory used for stack traces: 4224 kB
+[    1.666325]  per task-struct memory footprint: 1920 bytes
+[    1.667966] ACPI: Core revision 20250807
+[    1.671903] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    1.674013] APIC: Switch to symmetric I/O mode setup
+[    1.675470] x2apic enabled
+[    1.677106] APIC: Switched APIC routing to: physical x2apic
+[    1.678175] kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
+[    1.679522] kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
+[    1.681235] kvm-guest: setup PV IPIs
+[    1.687432] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    1.688757] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x28680fa287f, max_idle_ns: 440795281151 ns
+[    1.690927] Calibrating delay loop (skipped) preset value.. 5606.40 BogoMIPS (lpj=2803200)
+[    1.692147] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    1.694126] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    1.694853] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    1.694993] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    1.695903] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    1.697904] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    1.698908] ITS: Mitigation: Aligned branch/return thunks
+[    1.699907] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    1.700907] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    1.701923] Spectre V2 : Enabling IBPB for BPF
+[    1.702910] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    1.703909] active return thunk: its_return_thunk
+[    1.704807] Spectre V2 : Spectre BHI mitigation: SW BHB clearing on syscall and VM exit
+[    1.704896] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    1.704906] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    1.705902] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    1.706791] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    1.706901] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    1.707901] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    1.708901] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    1.709904] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    1.710902] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    1.711905] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    1.712903] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    1.713903] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[    1.714906] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+[    1.720586] CPA detected W^X violation: 8000000000000123 -> 0000000000000123 range: 0xffffffffa0000000 - 0xffffffffa0000fff PFN 7400
+[    1.790936] Freeing SMP alternatives memory: 36K
+[    1.791609] pid_max: default: 32768 minimum: 301
+[    1.793482] LSM: initializing lsm=capability,selinux
+[    1.794283] SELinux:  Initializing.
+[    1.797861] VFS: Disk quotas dquot_6.6.0
+[    1.798014] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.800037] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    1.800953] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    1.813332] Running RCU synchronous self tests
+[    1.813907] Running RCU synchronous self tests
+[    1.816100] smpboot: CPU0: 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (family: 0x6, model: 0x8c, stepping: 0x1)
+[    1.823497] Performance Events: Icelake events, full-width counters, Intel PMU driver.
+[    1.823923] ... version:                   2
+[    1.824458] ... bit width:                 48
+[    1.824904] ... generic counters:          8
+[    1.825452] ... generic bitmap:            00000000000000ff
+[    1.825903] ... fixed-purpose counters:    3
+[    1.826439] ... fixed-purpose bitmap:      0000000000000007
+[    1.826903] ... value mask:                0000ffffffffffff
+[    1.827656] ... max period:                00007fffffffffff
+[    1.827904] ... global_ctrl mask:          00000007000000ff
+[    1.829438] signal: max sigframe size: 3632
+[    1.830685] rcu: Hierarchical SRCU implementation.
+[    1.830913] rcu: 	Max phase no-delay instances is 400.
+[    1.834341] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    1.861839] smp: Bringing up secondary CPUs ...
+[    1.867452] smpboot: x86: Booting SMP configuration:
+[    1.867940] .... node  #0, CPUs:      #1 #2 #3
+[    1.881135] smp: Brought up 1 node, 4 CPUs
+[    1.882522] smpboot: Total of 4 processors activated (22425.60 BogoMIPS)
+[    1.890906] Memory: 1665108K/2096632K available (39437K kernel code, 7412K rwdata, 13624K rodata, 7228K init, 15792K bss, 420956K reserved, 0K cma-reserved)
+[    1.899148] devtmpfs: initialized
+[    1.936298] Running RCU synchronous self tests
+[    1.936968] Running RCU synchronous self tests
+[    1.939302] Running RCU Tasks wait API self tests
+[    1.940938] Running RCU Tasks Trace wait API self tests
+[    1.955126] posixtimers hash table entries: 2048 (order: 6, 147456 bytes, linear)
+[    1.956242] futex hash table entries: 1024 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    1.961908] PM: RTC time: 00:21:36, date: 2026-12-25
+[    1.973932] Callback from call_rcu_tasks_trace() invoked.
+[    1.973818] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.984833] audit: initializing netlink subsys (disabled)
+[    1.987164] audit: type=2000 audit(1798158096.648:1): state=initialized audit_enabled=0 res=1
+[    1.994617] thermal_sys: Registered thermal governor 'step_wise'
+[    1.996112] cpuidle: using governor menu
+[    2.004820] PCI: Using configuration type 1 for base access
+[    2.007332] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    2.017088] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    2.017907] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    2.033836] ACPI: Added _OSI(Module Device)
+[    2.033913] ACPI: Added _OSI(Processor Device)
+[    2.034786] ACPI: Added _OSI(Processor Aggregator Device)
+[    2.302967] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    2.359979] Callback from call_rcu_tasks() invoked.
+[    2.365828] ACPI: Interpreter enabled
+[    2.367108] ACPI: PM: (supports S0 S3 S4 S5)
+[    2.367708] ACPI: Using IOAPIC for interrupt routing
+[    2.368710] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    2.368906] PCI: Using E820 reservations for host bridge windows
+[    2.378744] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    2.881305] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    2.882016] acpi PNP0A03:00: _OSC: OS supports [ASPM ClockPM Segments MSI HPX-Type3]
+[    2.882865] acpi PNP0A03:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    2.885074] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    2.890737] PCI host bridge to bus 0000:00
+[    2.891428] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    2.891936] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    2.892750] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    2.893945] pci_bus 0000:00: root bus resource [mem 0x80000000-0xfebfffff window]
+[    2.894836] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    2.895958] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    2.897012] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    2.908142] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    2.916404] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    2.917563] pci 0000:00:01.1: BAR 4 [io  0xc000-0xc00f]
+[    2.918945] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    2.919738] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    2.919906] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    2.920714] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    2.929615] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    2.931765] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    2.932928] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    2.975604] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    2.986361] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    3.002470] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    3.017430] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    3.025716] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    3.065653] iommu: Default domain type: Translated
+[    3.066906] iommu: DMA domain TLB invalidation policy: lazy mode
+[    3.073920] SCSI subsystem initialized
+[    3.081052] pps_core: LinuxPPS API ver. 1 registered
+[    3.081658] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    3.083212] PTP clock support registered
+[    3.097307] NetLabel: Initializing
+[    3.097769] NetLabel:  domain hash size = 128
+[    3.097981] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    3.099959] NetLabel:  unlabeled traffic allowed by default
+[    3.103320] PCI: Using ACPI for IRQ routing
+[    3.105193] vgaarb: loaded
+[    3.106984] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    3.107618] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    3.112901] clocksource: Switched to clocksource kvm-clock
+[    3.151444] pnp: PnP ACPI init
+[    3.204738] pnp: PnP ACPI: found 4 devices
+[    3.360326] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    3.363615] NET: Registered PF_INET protocol family
+[    3.365834] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    3.440480] tcp_listen_portaddr_hash hash table entries: 1024 (order: 5, 73728 bytes, linear)
+[    3.441716] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    3.443173] TCP bind hash table entries: 16384 (order: 10, 2359296 bytes, linear)
+[    3.448821] TCP: Hash tables configured (established 16384 bind 16384)
+[    3.450549] UDP hash table entries: 1024 (order: 6, 262144 bytes, linear)
+[    3.451723] UDP-Lite hash table entries: 1024 (order: 6, 262144 bytes, linear)
+[    3.454838] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    3.455932] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    3.456655] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    3.457354] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    3.458124] pci_bus 0000:00: resource 7 [mem 0x80000000-0xfebfffff window]
+[    3.459009] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    3.462044] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    3.462710] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    3.463455] PCI: CLS 0 bytes, default 64
+[    3.464679] RAPL PMU: API unit is 2^-32 Joules, 0 fixed counters, 10737418240 ms ovfl timer
+[    3.466466] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x28680fa287f, max_idle_ns: 440795281151 ns
+[    3.468003] Unpacking initramfs...
+[    3.520372] Freeing initrd memory: 864K
+[    3.585721] Initialise system trusted keyrings
+[    3.587739] workingset: timestamp_bits=56 max_order=19 bucket_order=0
+[    3.607802] 9p: Installing v9fs 9p2000 file system support
+[    3.661162] Key type asymmetric registered
+[    3.662108] Asymmetric key parser 'x509' registered
+[    3.664711] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    3.666864] io scheduler mq-deadline registered
+[    3.667552] io scheduler kyber registered
+[    3.673702] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    3.678006] ACPI: button: Power Button [PWRF]
+[    3.698083] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    3.707362] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    3.748981] Non-volatile memory driver v1.3
+[    3.749609] Linux agpgart interface v0.103
+[    3.996976] loop: module loaded
+[    4.032395] scsi host0: ata_piix
+[    4.040734] scsi host1: ata_piix
+[    4.044398] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc000 irq 14 lpm-pol 0
+[    4.045356] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc008 irq 15 lpm-pol 0
+[    4.072102] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    4.078192] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    4.079476] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    4.095654] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    4.095921] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    4.110298] rtc_cmos PNP0B00:00: registered as rtc0
+[    4.113701] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    4.124306] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    4.126392] intel_pstate: CPU model not supported
+[    4.128750] hid: raw HID events driver (C) Jiri Kosina
+[    4.156938] Initializing XFRM netlink socket
+[    4.159675] NET: Registered PF_INET6 protocol family
+[    4.177504] Segment Routing with IPv6
+[    4.178732] In-situ OAM (IOAM) with IPv6
+[    4.179733] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    4.188436] NET: Registered PF_PACKET protocol family
+[    4.189130] 9pnet: Installing 9P2000 support
+[    4.190187] Key type dns_resolver registered
+[    4.202999] IPI shorthand broadcast: enabled
+[    4.385110] sched_clock: Marking stable (4232005587, 152279592)->(4439659255, -55374076)
+[    4.395828] registered taskstats version 1
+[    4.402549] Loading compiled-in X.509 certificates
+[    4.578135] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+[    4.807183] Demotion targets for Node 0: null
+[    4.808752] kmemleak: Kernel memory leak detector initialized (mem pool available: 14819)
+[    4.808769] kmemleak: Automatic memory scanning thread started
+[    4.813478] PM:   Magic number: 6:735:355
+[    4.814268] input event1: hash matches
+[    4.815164] netconsole: network logging started
+[    4.875116] Freeing unused kernel image (initmem) memory: 7228K
+[    4.876107] Write protecting the kernel read-only data: 55296k
+[    4.880886] Freeing unused kernel image (text/rodata gap) memory: 1520K
+[    4.883023] Freeing unused kernel image (rodata/data gap) memory: 712K
+[    5.005248] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    5.006305] Run /init as init process
+[    5.025482] gcap: loading out-of-tree module taints kernel.
+GCAP yes  the module loads
+[    5.048928] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[    5.051364] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[    5.052979] preempt_count: 1, expected: 0
+[    5.053557] RCU nest depth: 0, expected: 0
+[    5.054155] 1 lock held by init/73:
+[    5.055041]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[    5.056527] CPU: 0 UID: 0 PID: 73 Comm: init Tainted: G           O        6.18.71 #1 PREEMPT(voluntary) 
+[    5.056548] Tainted: [O]=OOT_MODULE
+[    5.056552] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    5.056561] Call Trace:
+[    5.056567]  <TASK>
+[    5.056573]  dump_stack_lvl+0xb7/0xd0
+[    5.056594]  __might_resched+0x32b/0x530
+[    5.056614]  ? find_held_lock+0x2b/0x80
+[    5.056631]  ? __pfx___might_resched+0x10/0x10
+[    5.056649]  ? lock_release+0xc5/0x290
+[    5.056678]  ? next_request+0x57/0x250 [gcap]
+[    5.056695]  __kmalloc_cache_noprof+0x49d/0x680
+[    5.056727]  ? next_request+0x57/0x250 [gcap]
+[    5.056744]  next_request+0x57/0x250 [gcap]
+[    5.056766]  do_serve+0x152/0x970 [gcap]
+[    5.056793]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[    5.056810]  ? find_held_lock+0x2b/0x80
+[    5.056846]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[    5.056860]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[    5.056881]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[    5.056903]  gcap_ioctl+0x805/0xf80 [gcap]
+[    5.056923]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    5.056954]  ? selinux_file_ioctl+0x123/0x260
+[    5.056967]  ? selinux_file_ioctl+0xa3/0x260
+[    5.056985]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    5.057006]  __x64_sys_ioctl+0x15e/0x1d0
+[    5.057025]  do_syscall_64+0xbd/0x3f0
+[    5.057046]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    5.057060] RIP: 0033:0x43079d
+[    5.057071] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[    5.057083] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[    5.057095] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[    5.057104] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[    5.057111] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[    5.057118] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[    5.057125] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[    5.057153]  </TASK>
+[    5.088544] ------------[ cut here ]------------
+[    5.089129] do not call blocking ops when !TASK_RUNNING; state=1 set at [<ffffffff815103cd>] prepare_to_wait_event+0x8d/0x770
+[    5.090357] WARNING: CPU: 0 PID: 73 at kernel/sched/core.c:8879 __might_sleep+0xae/0xd0
+[    5.091310] Modules linked in: gcap(O)
+[    5.091794] CPU: 0 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[    5.093158] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    5.093698] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    5.095106] RIP: 0010:__might_sleep+0xae/0xd0
+[    5.095637] Code: c4 08 89 ee 48 89 df 31 d2 5b 5d 41 5c e9 2a fa ff ff c6 05 cc 77 8c 03 01 90 48 c7 c7 80 0a 87 83 48 89 d1 e8 c3 3f f4 ff 90 <0f> 0b 90 90 eb ce e8 a7 aa 82 00 eb 89 89 74 24 04 e8 cc aa 82 00
+[    5.099482] RSP: 0018:ffff88800cc9fb88 EFLAGS: 00010282
+[    5.100320] RAX: 0000000000000000 RBX: ffffffff83f7bec3 RCX: ffffffff8139590a
+[    5.103041] RDX: ffff88800cb60040 RSI: ffffffff81395c17 RDI: 0000000000000001
+[    5.104046] RBP: 0000000000000141 R08: 0000000000000000 R09: fffffbfff08db850
+[    5.104896] R10: 0000000000000003 R11: 0000000000000000 R12: ffff88800cb60040
+[    5.105613] R13: 0000000000000cc0 R14: 0000000000000008 R15: ffffffffa00082f7
+[    5.106590] FS:  000000003b6533c0(0000) GS:ffff8880e75b1000(0000) knlGS:0000000000000000
+[    5.107623] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[    5.108353] CR2: 0000000000430760 CR3: 000000000cc43003 CR4: 0000000000770ef0
+[    5.109374] PKRU: 55555554
+[    5.109794] Call Trace:
+[    5.110051]  <TASK>
+[    5.110300]  __kmalloc_cache_noprof+0x49d/0x680
+[    5.110846]  ? trace_irq_enable.constprop.0+0xbe/0x100
+[    5.111684]  ? next_request+0x57/0x250 [gcap]
+[    5.112415]  next_request+0x57/0x250 [gcap]
+[    5.112922]  do_serve+0x875/0x970 [gcap]
+[    5.113528]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[    5.114190]  ? find_held_lock+0x2b/0x80
+[    5.114737]  ? __pfx_autoremove_wake_function+0x10/0x10
+[    5.115393]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[    5.116020]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[    5.116838]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[    5.118093]  gcap_ioctl+0x805/0xf80 [gcap]
+[    5.118941]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    5.119541]  ? selinux_file_ioctl+0x123/0x260
+[    5.120266]  ? selinux_file_ioctl+0xa3/0x260
+[    5.120885]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    5.121534]  __x64_sys_ioctl+0x15e/0x1d0
+[    5.122150]  do_syscall_64+0xbd/0x3f0
+[    5.122813]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    5.123346] RIP: 0033:0x43079d
+[    5.123644] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[    5.125577] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[    5.126741] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[    5.127880] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[    5.128858] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[    5.129649] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[    5.130599] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[    5.131498]  </TASK>
+[    5.131738] irq event stamp: 699
+[    5.132041] hardirqs last  enabled at (707): [<ffffffff81560816>] __up_console_sem+0x66/0x70
+[    5.133310] hardirqs last disabled at (716): [<ffffffff815607fb>] __up_console_sem+0x4b/0x70
+[    5.134633] softirqs last  enabled at (106): [<ffffffff813b1266>] handle_softirqs+0x526/0x770
+[    5.135936] softirqs last disabled at (93): [<ffffffff813b15de>] __irq_exit_rcu+0xbe/0xf0
+[    5.137235] ---[ end trace 0000000000000000 ]---
+[    6.048308] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[    6.049705] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[    6.051275] preempt_count: 1, expected: 0
+[    6.051930] RCU nest depth: 0, expected: 0
+[    6.053876] 1 lock held by init/73:
+[    6.054428]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[    6.055852] CPU: 2 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[    6.055874] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    6.055880] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    6.055889] Call Trace:
+[    6.055895]  <TASK>
+[    6.055901]  dump_stack_lvl+0xb7/0xd0
+[    6.055924]  __might_resched+0x32b/0x530
+[    6.055946]  ? find_held_lock+0x2b/0x80
+[    6.055967]  ? __pfx___might_resched+0x10/0x10
+[    6.055987]  ? lock_release+0xc5/0x290
+[    6.056008]  ? __alloc_object+0x2a/0x290
+[    6.056023]  kmem_cache_alloc_noprof+0x483/0x660
+[    6.056057]  ? __alloc_object+0x2a/0x290
+[    6.056070]  __alloc_object+0x2a/0x290
+[    6.056087]  __create_object+0x1d/0xb0
+[    6.056108]  __kmalloc_cache_noprof+0x4d3/0x680
+[    6.056142]  ? next_request+0x57/0x250 [gcap]
+[    6.056162]  next_request+0x57/0x250 [gcap]
+[    6.056187]  do_serve+0x152/0x970 [gcap]
+[    6.056217]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[    6.056234]  ? __pfx___xa_alloc+0x10/0x10
+[    6.056263]  ? lock_acquire+0x14d/0x2e0
+[    6.056276]  ? __might_fault+0xb0/0x130
+[    6.056308]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[    6.056455]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[    6.056479]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[    6.056506]  gcap_ioctl+0x805/0xf80 [gcap]
+[    6.056529]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    6.056611]  ? selinux_file_ioctl+0x123/0x260
+[    6.056627]  ? selinux_file_ioctl+0xa3/0x260
+[    6.056642]  ? xfd_validate_state+0x20/0x150
+[    6.056667]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    6.056699]  __x64_sys_ioctl+0x15e/0x1d0
+[    6.056721]  do_syscall_64+0xbd/0x3f0
+[    6.056744]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    6.056759] RIP: 0033:0x43079d
+[    6.056771] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[    6.056785] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[    6.056799] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[    6.056809] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[    6.056818] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[    6.056826] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[    6.056835] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[    6.056868]  </TASK>
+[    7.048310] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[    7.049720] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[    7.051649] preempt_count: 1, expected: 0
+[    7.052296] RCU nest depth: 0, expected: 0
+[    7.052939] 1 lock held by init/73:
+[    7.053552]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[    7.055032] CPU: 1 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[    7.055055] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    7.055060] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    7.055069] Call Trace:
+[    7.055075]  <TASK>
+[    7.055082]  dump_stack_lvl+0xb7/0xd0
+[    7.055104]  __might_resched+0x32b/0x530
+[    7.055125]  ? find_held_lock+0x2b/0x80
+[    7.055145]  ? __pfx___might_resched+0x10/0x10
+[    7.055166]  ? lock_release+0xc5/0x290
+[    7.055187]  ? next_request+0x57/0x250 [gcap]
+[    7.055205]  __kmalloc_cache_noprof+0x49d/0x680
+[    7.055227]  ? find_held_lock+0x2b/0x80
+[    7.055253]  ? next_request+0x57/0x250 [gcap]
+[    7.055272]  next_request+0x57/0x250 [gcap]
+[    7.055300]  do_serve+0x84d/0x970 [gcap]
+[    7.055330]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[    7.055347]  ? __pfx___xa_alloc+0x10/0x10
+[    7.055370]  ? __pfx_autoremove_wake_function+0x10/0x10
+[    7.055388]  ? lock_acquire+0x14d/0x2e0
+[    7.055401]  ? __might_fault+0xb0/0x130
+[    7.055430]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[    7.055444]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[    7.055467]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[    7.055493]  gcap_ioctl+0x805/0xf80 [gcap]
+[    7.055517]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    7.055552]  ? selinux_file_ioctl+0x123/0x260
+[    7.055568]  ? selinux_file_ioctl+0xa3/0x260
+[    7.055588]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    7.055612]  __x64_sys_ioctl+0x15e/0x1d0
+[    7.055632]  do_syscall_64+0xbd/0x3f0
+[    7.055665]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    7.055708] RIP: 0033:0x43079d
+[    7.055721] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[    7.055734] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[    7.055748] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[    7.055757] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[    7.055765] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[    7.055773] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[    7.055781] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[    7.055822]  </TASK>
+[    8.048631] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[    8.051038] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[    8.052816] preempt_count: 1, expected: 0
+[    8.054215] RCU nest depth: 0, expected: 0
+[    8.054910] 1 lock held by init/73:
+[    8.055489]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[    8.056949] CPU: 3 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[    8.056973] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    8.056978] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    8.056987] Call Trace:
+[    8.056993]  <TASK>
+[    8.057001]  dump_stack_lvl+0xb7/0xd0
+[    8.057022]  __might_resched+0x32b/0x530
+[    8.057044]  ? find_held_lock+0x2b/0x80
+[    8.057153]  ? __pfx___might_resched+0x10/0x10
+[    8.057179]  ? lock_release+0xc5/0x290
+[    8.057202]  ? next_request+0x57/0x250 [gcap]
+[    8.057221]  __kmalloc_cache_noprof+0x49d/0x680
+[    8.057245]  ? find_held_lock+0x2b/0x80
+[    8.057273]  ? next_request+0x57/0x250 [gcap]
+[    8.057298]  next_request+0x57/0x250 [gcap]
+[    8.057325]  do_serve+0x84d/0x970 [gcap]
+[    8.057358]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[    8.057377]  ? __pfx___xa_alloc+0x10/0x10
+[    8.057401]  ? __pfx_autoremove_wake_function+0x10/0x10
+[    8.057420]  ? lock_acquire+0x14d/0x2e0
+[    8.057434]  ? __might_fault+0xb0/0x130
+[    8.057465]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[    8.057518]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[    8.057542]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[    8.057570]  gcap_ioctl+0x805/0xf80 [gcap]
+[    8.057596]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    8.057633]  ? selinux_file_ioctl+0x123/0x260
+[    8.057650]  ? selinux_file_ioctl+0xa3/0x260
+[    8.057666]  ? xfd_validate_state+0x20/0x150
+[    8.057699]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    8.057724]  __x64_sys_ioctl+0x15e/0x1d0
+[    8.057747]  do_syscall_64+0xbd/0x3f0
+[    8.057771]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    8.057960] RIP: 0033:0x43079d
+[    8.057973] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[    8.057986] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[    8.058000] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[    8.058009] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[    8.058018] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[    8.058027] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[    8.058035] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[    8.058071]  </TASK>
+[    9.048330] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[    9.049132] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[    9.049823] preempt_count: 1, expected: 0
+[    9.050181] RCU nest depth: 0, expected: 0
+[    9.050613] 1 lock held by init/73:
+[    9.051002]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[    9.052857] CPU: 3 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[    9.052873] Tainted: [W]=WARN, [O]=OOT_MODULE
+[    9.052876] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    9.052883] Call Trace:
+[    9.052887]  <TASK>
+[    9.052890]  dump_stack_lvl+0xb7/0xd0
+[    9.052910]  __might_resched+0x32b/0x530
+[    9.052929]  ? find_held_lock+0x2b/0x80
+[    9.052945]  ? __pfx___might_resched+0x10/0x10
+[    9.052961]  ? lock_release+0xc5/0x290
+[    9.052977]  ? next_request+0x57/0x250 [gcap]
+[    9.052991]  __kmalloc_cache_noprof+0x49d/0x680
+[    9.053010]  ? find_held_lock+0x2b/0x80
+[    9.053031]  ? next_request+0x57/0x250 [gcap]
+[    9.053047]  next_request+0x57/0x250 [gcap]
+[    9.053068]  do_serve+0x84d/0x970 [gcap]
+[    9.053092]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[    9.053107]  ? __pfx___xa_alloc+0x10/0x10
+[    9.053128]  ? __pfx_autoremove_wake_function+0x10/0x10
+[    9.053143]  ? lock_acquire+0x14d/0x2e0
+[    9.053153]  ? __might_fault+0xb0/0x130
+[    9.053177]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[    9.053190]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[    9.053212]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[    9.053234]  gcap_ioctl+0x805/0xf80 [gcap]
+[    9.053255]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    9.053290]  ? selinux_file_ioctl+0x123/0x260
+[    9.053304]  ? selinux_file_ioctl+0xa3/0x260
+[    9.053316]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[    9.053332]  __x64_sys_ioctl+0x15e/0x1d0
+[    9.053344]  do_syscall_64+0xbd/0x3f0
+[    9.053359]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    9.053372] RIP: 0033:0x43079d
+[    9.053381] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[    9.053390] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[    9.053400] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[    9.053406] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[    9.053411] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[    9.053417] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[    9.053422] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[    9.053446]  </TASK>
+[   10.049043] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   10.050394] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   10.051527] preempt_count: 1, expected: 0
+[   10.052154] RCU nest depth: 0, expected: 0
+[   10.052791] 1 lock held by init/73:
+[   10.053347]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   10.054674] CPU: 3 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   10.054696] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   10.054707] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   10.054717] Call Trace:
+[   10.054723]  <TASK>
+[   10.054730]  dump_stack_lvl+0xb7/0xd0
+[   10.054751]  __might_resched+0x32b/0x530
+[   10.054772]  ? find_held_lock+0x2b/0x80
+[   10.054791]  ? __pfx___might_resched+0x10/0x10
+[   10.054810]  ? lock_release+0xc5/0x290
+[   10.054831]  ? next_request+0x57/0x250 [gcap]
+[   10.054848]  __kmalloc_cache_noprof+0x49d/0x680
+[   10.054881]  ? next_request+0x57/0x250 [gcap]
+[   10.054899]  next_request+0x57/0x250 [gcap]
+[   10.054924]  do_serve+0x152/0x970 [gcap]
+[   10.054954]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   10.054970]  ? __pfx___xa_alloc+0x10/0x10
+[   10.054998]  ? lock_acquire+0x14d/0x2e0
+[   10.055010]  ? __might_fault+0xb0/0x130
+[   10.055040]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   10.055054]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   10.055077]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   10.055102]  gcap_ioctl+0x805/0xf80 [gcap]
+[   10.055123]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   10.055158]  ? selinux_file_ioctl+0x123/0x260
+[   10.055172]  ? selinux_file_ioctl+0xa3/0x260
+[   10.055185]  ? xfd_validate_state+0x20/0x150
+[   10.055208]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   10.055231]  __x64_sys_ioctl+0x15e/0x1d0
+[   10.055252]  do_syscall_64+0xbd/0x3f0
+[   10.055274]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   10.055291] RIP: 0033:0x43079d
+[   10.055303] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   10.055316] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   10.055329] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   10.055337] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   10.055346] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   10.055355] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   10.055363] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   10.055397]  </TASK>
+[   11.060048] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   11.063593] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   11.066158] preempt_count: 1, expected: 0
+[   11.071761] RCU nest depth: 0, expected: 0
+[   11.072443] 1 lock held by init/73:
+[   11.074141]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   11.077857] CPU: 2 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   11.077881] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   11.077885] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   11.077893] Call Trace:
+[   11.077901]  <TASK>
+[   11.077907]  dump_stack_lvl+0xb7/0xd0
+[   11.077927]  __might_resched+0x32b/0x530
+[   11.077947]  ? find_held_lock+0x2b/0x80
+[   11.077963]  ? __pfx___might_resched+0x10/0x10
+[   11.077980]  ? lock_release+0xc5/0x290
+[   11.077997]  ? next_request+0x57/0x250 [gcap]
+[   11.078013]  __kmalloc_cache_noprof+0x49d/0x680
+[   11.078042]  ? next_request+0x57/0x250 [gcap]
+[   11.078058]  next_request+0x57/0x250 [gcap]
+[   11.078079]  do_serve+0x152/0x970 [gcap]
+[   11.078102]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   11.078116]  ? __pfx___xa_alloc+0x10/0x10
+[   11.078140]  ? lock_acquire+0x14d/0x2e0
+[   11.078150]  ? __might_fault+0xb0/0x130
+[   11.078174]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   11.078186]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   11.078205]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   11.078226]  gcap_ioctl+0x805/0xf80 [gcap]
+[   11.078245]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   11.078273]  ? selinux_file_ioctl+0x123/0x260
+[   11.079787]  ? selinux_file_ioctl+0xa3/0x260
+[   11.079805]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   11.079825]  __x64_sys_ioctl+0x15e/0x1d0
+[   11.079843]  do_syscall_64+0xbd/0x3f0
+[   11.079898]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   11.079912] RIP: 0033:0x43079d
+[   11.079922] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   11.079934] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   11.079946] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   11.079954] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   11.079961] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   11.079968] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   11.079975] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   11.080004]  </TASK>
+[   12.059502] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   12.062800] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   12.063847] preempt_count: 1, expected: 0
+[   12.064371] RCU nest depth: 0, expected: 0
+[   12.067447] 1 lock held by init/73:
+[   12.068011]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   12.073025] CPU: 2 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   12.073048] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   12.073054] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   12.073063] Call Trace:
+[   12.073098]  <TASK>
+[   12.073106]  dump_stack_lvl+0xb7/0xd0
+[   12.073130]  __might_resched+0x32b/0x530
+[   12.073153]  ? find_held_lock+0x2b/0x80
+[   12.073173]  ? __pfx___might_resched+0x10/0x10
+[   12.073192]  ? lock_release+0xc5/0x290
+[   12.073214]  ? next_request+0x57/0x250 [gcap]
+[   12.073232]  __kmalloc_cache_noprof+0x49d/0x680
+[   12.073266]  ? next_request+0x57/0x250 [gcap]
+[   12.073288]  next_request+0x57/0x250 [gcap]
+[   12.073314]  do_serve+0x152/0x970 [gcap]
+[   12.073344]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   12.073360]  ? __pfx___xa_alloc+0x10/0x10
+[   12.073389]  ? lock_acquire+0x14d/0x2e0
+[   12.073401]  ? __might_fault+0xb0/0x130
+[   12.073430]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   12.073445]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   12.073468]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   12.073493]  gcap_ioctl+0x805/0xf80 [gcap]
+[   12.073516]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   12.073551]  ? selinux_file_ioctl+0x123/0x260
+[   12.073566]  ? selinux_file_ioctl+0xa3/0x260
+[   12.073586]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   12.073609]  __x64_sys_ioctl+0x15e/0x1d0
+[   12.073630]  do_syscall_64+0xbd/0x3f0
+[   12.073652]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   12.073668] RIP: 0033:0x43079d
+[   12.073680] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   12.073693] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   12.073706] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   12.073722] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   12.073730] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   12.073739] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   12.073747] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   12.073781]  </TASK>
+[   13.061293] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   13.062715] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   13.068774] preempt_count: 1, expected: 0
+[   13.069507] RCU nest depth: 0, expected: 0
+[   13.070178] 1 lock held by init/73:
+[   13.070798]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   13.073047] CPU: 0 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   13.073070] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   13.073076] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   13.073085] Call Trace:
+[   13.073094]  <TASK>
+[   13.073101]  dump_stack_lvl+0xb7/0xd0
+[   13.073125]  __might_resched+0x32b/0x530
+[   13.073149]  ? find_held_lock+0x2b/0x80
+[   13.073169]  ? __pfx___might_resched+0x10/0x10
+[   13.073190]  ? lock_release+0xc5/0x290
+[   13.073219]  ? next_request+0x57/0x250 [gcap]
+[   13.073237]  __kmalloc_cache_noprof+0x49d/0x680
+[   13.073273]  ? next_request+0x57/0x250 [gcap]
+[   13.074387]  next_request+0x57/0x250 [gcap]
+[   13.074414]  do_serve+0x152/0x970 [gcap]
+[   13.074445]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   13.074462]  ? __pfx___xa_alloc+0x10/0x10
+[   13.074492]  ? lock_acquire+0x14d/0x2e0
+[   13.074505]  ? __might_fault+0xb0/0x130
+[   13.074535]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   13.074551]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   13.074575]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   13.074602]  gcap_ioctl+0x805/0xf80 [gcap]
+[   13.074626]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   13.074663]  ? selinux_file_ioctl+0x123/0x260
+[   13.074679]  ? selinux_file_ioctl+0xa3/0x260
+[   13.074700]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   13.074731]  __x64_sys_ioctl+0x15e/0x1d0
+[   13.074753]  do_syscall_64+0xbd/0x3f0
+[   13.074776]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   13.074792] RIP: 0033:0x43079d
+[   13.074805] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   13.074819] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   13.074833] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   13.074843] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   13.074852] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   13.074861] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   13.074868] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   13.074904]  </TASK>
+[   14.060812] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   14.062146] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   14.063234] preempt_count: 1, expected: 0
+[   14.069421] RCU nest depth: 0, expected: 0
+[   14.070056] 1 lock held by init/73:
+[   14.070662]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   14.072140] CPU: 3 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   14.072161] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   14.072166] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   14.072175] Call Trace:
+[   14.072182]  <TASK>
+[   14.072188]  dump_stack_lvl+0xb7/0xd0
+[   14.072207]  __might_resched+0x32b/0x530
+[   14.072229]  ? find_held_lock+0x2b/0x80
+[   14.072311]  ? __pfx___might_resched+0x10/0x10
+[   14.072331]  ? lock_release+0xc5/0x290
+[   14.072351]  ? next_request+0x57/0x250 [gcap]
+[   14.072377]  __kmalloc_cache_noprof+0x49d/0x680
+[   14.072410]  ? next_request+0x57/0x250 [gcap]
+[   14.072427]  next_request+0x57/0x250 [gcap]
+[   14.072451]  do_serve+0x152/0x970 [gcap]
+[   14.072479]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   14.072495]  ? __pfx___xa_alloc+0x10/0x10
+[   14.072520]  ? lock_acquire+0x14d/0x2e0
+[   14.072531]  ? __might_fault+0xb0/0x130
+[   14.072556]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   14.072568]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   14.072587]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   14.072610]  gcap_ioctl+0x805/0xf80 [gcap]
+[   14.072631]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   14.072664]  ? selinux_file_ioctl+0x123/0x260
+[   14.072678]  ? selinux_file_ioctl+0xa3/0x260
+[   14.072697]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   14.072720]  __x64_sys_ioctl+0x15e/0x1d0
+[   14.072747]  do_syscall_64+0xbd/0x3f0
+[   14.072770]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   14.072783] RIP: 0033:0x43079d
+[   14.072794] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   14.072807] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   14.072820] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   14.072829] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   14.072837] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   14.072844] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   14.072852] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   14.072883]  </TASK>
+[   15.061057] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   15.061905] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   15.062482] preempt_count: 1, expected: 0
+[   15.062794] RCU nest depth: 0, expected: 0
+[   15.063102] 1 lock held by init/73:
+[   15.064124]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   15.064847] CPU: 2 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   15.064861] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   15.064863] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   15.064869] Call Trace:
+[   15.064874]  <TASK>
+[   15.064878]  dump_stack_lvl+0xb7/0xd0
+[   15.064892]  __might_resched+0x32b/0x530
+[   15.064909]  ? find_held_lock+0x2b/0x80
+[   15.064923]  ? __pfx___might_resched+0x10/0x10
+[   15.064934]  ? lock_release+0xc5/0x290
+[   15.064945]  ? next_request+0x57/0x250 [gcap]
+[   15.064954]  __kmalloc_cache_noprof+0x49d/0x680
+[   15.064968]  ? find_held_lock+0x2b/0x80
+[   15.064981]  ? next_request+0x57/0x250 [gcap]
+[   15.064991]  next_request+0x57/0x250 [gcap]
+[   15.065004]  do_serve+0x84d/0x970 [gcap]
+[   15.065019]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   15.065028]  ? __pfx___xa_alloc+0x10/0x10
+[   15.065041]  ? __pfx_autoremove_wake_function+0x10/0x10
+[   15.065050]  ? lock_acquire+0x14d/0x2e0
+[   15.065057]  ? __might_fault+0xb0/0x130
+[   15.065072]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   15.065080]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   15.065093]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   15.065106]  gcap_ioctl+0x805/0xf80 [gcap]
+[   15.065118]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   15.065135]  ? selinux_file_ioctl+0x123/0x260
+[   15.065144]  ? selinux_file_ioctl+0xa3/0x260
+[   15.065152]  ? xfd_validate_state+0x20/0x150
+[   15.065165]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   15.065177]  __x64_sys_ioctl+0x15e/0x1d0
+[   15.065188]  do_syscall_64+0xbd/0x3f0
+[   15.065199]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   15.065208] RIP: 0033:0x43079d
+[   15.065214] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   15.065222] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   15.065230] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   15.065235] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   15.065239] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   15.065244] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   15.065248] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   15.065263]  </TASK>
+[   16.061930] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   16.063176] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   16.063794] preempt_count: 1, expected: 0
+[   16.064108] RCU nest depth: 0, expected: 0
+[   16.064437] 1 lock held by init/73:
+[   16.064716]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   16.065410] CPU: 3 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   16.065423] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   16.065426] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   16.065432] Call Trace:
+[   16.065435]  <TASK>
+[   16.065439]  dump_stack_lvl+0xb7/0xd0
+[   16.065452]  __might_resched+0x32b/0x530
+[   16.065466]  ? find_held_lock+0x2b/0x80
+[   16.065477]  ? __pfx___might_resched+0x10/0x10
+[   16.065490]  ? lock_release+0xc5/0x290
+[   16.065500]  ? next_request+0x57/0x250 [gcap]
+[   16.065510]  __kmalloc_cache_noprof+0x49d/0x680
+[   16.065529]  ? next_request+0x57/0x250 [gcap]
+[   16.065540]  next_request+0x57/0x250 [gcap]
+[   16.065553]  do_serve+0x152/0x970 [gcap]
+[   16.065568]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   16.065578]  ? __pfx___xa_alloc+0x10/0x10
+[   16.065594]  ? lock_acquire+0x14d/0x2e0
+[   16.065601]  ? __might_fault+0xb0/0x130
+[   16.065616]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   16.065624]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   16.065638]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   16.065652]  gcap_ioctl+0x805/0xf80 [gcap]
+[   16.065664]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   16.065682]  ? selinux_file_ioctl+0x123/0x260
+[   16.065690]  ? selinux_file_ioctl+0xa3/0x260
+[   16.065701]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   16.065714]  __x64_sys_ioctl+0x15e/0x1d0
+[   16.065725]  do_syscall_64+0xbd/0x3f0
+[   16.065742]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   16.065750] RIP: 0033:0x43079d
+[   16.065757] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   16.065765] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   16.065773] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   16.065778] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   16.065782] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   16.065787] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   16.065792] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   16.065807]  </TASK>
+GCAP yes  10000 capabilities need 0 more open files
+GCAP      creating and passing one takes 1132.6 us and 4675 bytes of kernel memory
+[   17.061343] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   17.062155] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   17.062981] preempt_count: 1, expected: 0
+[   17.063335] RCU nest depth: 0, expected: 0
+[   17.063694] 1 lock held by init/73:
+[   17.064000]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   17.066006] CPU: 3 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   17.066021] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   17.066024] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   17.066030] Call Trace:
+[   17.066033]  <TASK>
+[   17.066037]  dump_stack_lvl+0xb7/0xd0
+[   17.066052]  __might_resched+0x32b/0x530
+[   17.066066]  ? find_held_lock+0x2b/0x80
+[   17.066078]  ? __pfx___might_resched+0x10/0x10
+[   17.066091]  ? lock_release+0xc5/0x290
+[   17.066102]  ? next_request+0x57/0x250 [gcap]
+[   17.066112]  __kmalloc_cache_noprof+0x49d/0x680
+[   17.066132]  ? next_request+0x57/0x250 [gcap]
+[   17.066143]  next_request+0x57/0x250 [gcap]
+[   17.066157]  do_serve+0x152/0x970 [gcap]
+[   17.066173]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   17.066184]  ? __lock_acquire+0x999/0x1810
+[   17.066202]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   17.066211]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   17.066225]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   17.066239]  gcap_ioctl+0x805/0xf80 [gcap]
+[   17.066252]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   17.066270]  ? selinux_file_ioctl+0x123/0x260
+[   17.066281]  ? selinux_file_ioctl+0xa3/0x260
+[   17.066293]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   17.066306]  __x64_sys_ioctl+0x15e/0x1d0
+[   17.066317]  do_syscall_64+0xbd/0x3f0
+[   17.066331]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   17.066339] RIP: 0033:0x43079d
+[   17.066347] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   17.066355] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   17.066364] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   17.066369] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   17.066374] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   17.066379] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   17.066384] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   17.066400]  </TASK>
+[   18.061553] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   18.064109] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   18.065021] preempt_count: 1, expected: 0
+[   18.065559] RCU nest depth: 0, expected: 0
+[   18.066160] 1 lock held by init/73:
+[   18.066647]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   18.067520] CPU: 2 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   18.067535] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   18.067539] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   18.067545] Call Trace:
+[   18.067549]  <TASK>
+[   18.067554]  dump_stack_lvl+0xb7/0xd0
+[   18.067569]  __might_resched+0x32b/0x530
+[   18.067584]  ? find_held_lock+0x2b/0x80
+[   18.067596]  ? __pfx___might_resched+0x10/0x10
+[   18.067609]  ? lock_release+0xc5/0x290
+[   18.067620]  ? next_request+0x57/0x250 [gcap]
+[   18.067632]  __kmalloc_cache_noprof+0x49d/0x680
+[   18.067659]  ? next_request+0x57/0x250 [gcap]
+[   18.067674]  next_request+0x57/0x250 [gcap]
+[   18.067689]  do_serve+0x152/0x970 [gcap]
+[   18.067705]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   18.067716]  ? __lock_acquire+0x999/0x1810
+[   18.067737]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   18.067757]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   18.067775]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   18.067795]  gcap_ioctl+0x805/0xf80 [gcap]
+[   18.067809]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   18.067834]  ? selinux_file_ioctl+0x123/0x260
+[   18.067845]  ? selinux_file_ioctl+0xa3/0x260
+[   18.067862]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   18.067881]  __x64_sys_ioctl+0x15e/0x1d0
+[   18.067896]  do_syscall_64+0xbd/0x3f0
+[   18.067911]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   18.067920] RIP: 0033:0x43079d
+[   18.067928] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   18.067937] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   18.067945] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   18.067951] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   18.067956] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   18.067961] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   18.067966] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   18.067982]  </TASK>
+[   19.061380] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   19.062089] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   19.063731] preempt_count: 1, expected: 0
+[   19.064048] RCU nest depth: 0, expected: 0
+[   19.064474] 1 lock held by init/73:
+[   19.064749]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   19.065550] CPU: 0 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   19.065564] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   19.065567] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   19.065573] Call Trace:
+[   19.065576]  <TASK>
+[   19.065579]  dump_stack_lvl+0xb7/0xd0
+[   19.065594]  __might_resched+0x32b/0x530
+[   19.065608]  ? find_held_lock+0x2b/0x80
+[   19.065619]  ? __pfx___might_resched+0x10/0x10
+[   19.065631]  ? lock_release+0xc5/0x290
+[   19.065641]  ? next_request+0x57/0x250 [gcap]
+[   19.065651]  __kmalloc_cache_noprof+0x49d/0x680
+[   19.065670]  ? next_request+0x57/0x250 [gcap]
+[   19.065680]  next_request+0x57/0x250 [gcap]
+[   19.065693]  do_serve+0x152/0x970 [gcap]
+[   19.065707]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   19.065718]  ? __lock_acquire+0x999/0x1810
+[   19.065734]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   19.065743]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   19.065765]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   19.065780]  gcap_ioctl+0x805/0xf80 [gcap]
+[   19.065792]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   19.065809]  ? selinux_file_ioctl+0x123/0x260
+[   19.065818]  ? selinux_file_ioctl+0xa3/0x260
+[   19.065826]  ? xfd_validate_state+0x20/0x150
+[   19.065839]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   19.065851]  __x64_sys_ioctl+0x15e/0x1d0
+[   19.065862]  do_syscall_64+0xbd/0x3f0
+[   19.065875]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   19.065883] RIP: 0033:0x43079d
+[   19.065890] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   19.065898] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   19.065906] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   19.065911] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   19.065915] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   19.065920] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   19.065924] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   19.065939]  </TASK>
+[   20.061373] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   20.062136] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   20.064065] preempt_count: 1, expected: 0
+[   20.064551] RCU nest depth: 0, expected: 0
+[   20.064887] 1 lock held by init/73:
+[   20.065170]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   20.065898] CPU: 2 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   20.065912] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   20.065915] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   20.065921] Call Trace:
+[   20.065925]  <TASK>
+[   20.065929]  dump_stack_lvl+0xb7/0xd0
+[   20.065944]  __might_resched+0x32b/0x530
+[   20.065958]  ? find_held_lock+0x2b/0x80
+[   20.065970]  ? __pfx___might_resched+0x10/0x10
+[   20.065982]  ? lock_release+0xc5/0x290
+[   20.065992]  ? next_request+0x57/0x250 [gcap]
+[   20.066003]  __kmalloc_cache_noprof+0x49d/0x680
+[   20.066022]  ? next_request+0x57/0x250 [gcap]
+[   20.066033]  next_request+0x57/0x250 [gcap]
+[   20.066047]  do_serve+0x152/0x970 [gcap]
+[   20.066062]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   20.066072]  ? __lock_acquire+0x999/0x1810
+[   20.066090]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   20.066098]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   20.066112]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   20.066126]  gcap_ioctl+0x805/0xf80 [gcap]
+[   20.066138]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   20.066156]  ? selinux_file_ioctl+0x123/0x260
+[   20.066165]  ? selinux_file_ioctl+0xa3/0x260
+[   20.066173]  ? xfd_validate_state+0x20/0x150
+[   20.066188]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   20.066200]  __x64_sys_ioctl+0x15e/0x1d0
+[   20.066211]  do_syscall_64+0xbd/0x3f0
+[   20.066225]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   20.066233] RIP: 0033:0x43079d
+[   20.066240] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   20.066248] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   20.066256] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   20.066261] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   20.066266] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   20.066270] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   20.066275] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   20.066305]  </TASK>
+[   21.062441] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   21.063795] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   21.064895] preempt_count: 1, expected: 0
+[   21.065518] RCU nest depth: 0, expected: 0
+[   21.066145] 1 lock held by init/73:
+[   21.066689]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   21.067953] CPU: 3 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   21.067974] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   21.067979] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   21.067988] Call Trace:
+[   21.067994]  <TASK>
+[   21.068001]  dump_stack_lvl+0xb7/0xd0
+[   21.068023]  __might_resched+0x32b/0x530
+[   21.068043]  ? find_held_lock+0x2b/0x80
+[   21.068060]  ? __pfx___might_resched+0x10/0x10
+[   21.068079]  ? lock_release+0xc5/0x290
+[   21.068097]  ? __alloc_object+0x2a/0x290
+[   21.068109]  kmem_cache_alloc_noprof+0x483/0x660
+[   21.068140]  ? __alloc_object+0x2a/0x290
+[   21.068151]  __alloc_object+0x2a/0x290
+[   21.068166]  __create_object+0x1d/0xb0
+[   21.068184]  __kmalloc_cache_noprof+0x4d3/0x680
+[   21.068203]  ? trace_irq_enable.constprop.0+0x30/0x100
+[   21.068230]  ? next_request+0x57/0x250 [gcap]
+[   21.068247]  next_request+0x57/0x250 [gcap]
+[   21.068270]  do_serve+0x875/0x970 [gcap]
+[   21.068299]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   21.068316]  ? __lock_acquire+0x999/0x1810
+[   21.068329]  ? __pfx_autoremove_wake_function+0x10/0x10
+[   21.068363]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   21.068380]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   21.068400]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   21.068424]  gcap_ioctl+0x805/0xf80 [gcap]
+[   21.068444]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   21.068474]  ? selinux_file_ioctl+0x123/0x260
+[   21.068487]  ? selinux_file_ioctl+0xa3/0x260
+[   21.068504]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   21.068524]  __x64_sys_ioctl+0x15e/0x1d0
+[   21.068544]  do_syscall_64+0xbd/0x3f0
+[   21.068567]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   21.068580] RIP: 0033:0x43079d
+[   21.068591] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   21.068604] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   21.068616] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   21.068625] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   21.068632] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   21.068640] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   21.068647] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   21.068676]  </TASK>
+[   22.062474] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   22.063153] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   22.063818] preempt_count: 1, expected: 0
+[   22.064114] RCU nest depth: 0, expected: 0
+[   22.064538] 1 lock held by init/73:
+[   22.064808]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   22.065575] CPU: 2 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   22.065588] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   22.065591] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   22.065597] Call Trace:
+[   22.065600]  <TASK>
+[   22.065603]  dump_stack_lvl+0xb7/0xd0
+[   22.065617]  __might_resched+0x32b/0x530
+[   22.065631]  ? find_held_lock+0x2b/0x80
+[   22.065642]  ? __pfx___might_resched+0x10/0x10
+[   22.065654]  ? lock_release+0xc5/0x290
+[   22.065663]  ? next_request+0x57/0x250 [gcap]
+[   22.065673]  __kmalloc_cache_noprof+0x49d/0x680
+[   22.065687]  ? trace_irq_enable.constprop.0+0xbe/0x100
+[   22.065703]  ? next_request+0x57/0x250 [gcap]
+[   22.065713]  next_request+0x57/0x250 [gcap]
+[   22.065725]  do_serve+0x875/0x970 [gcap]
+[   22.065739]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   22.065749]  ? __lock_acquire+0x999/0x1810
+[   22.065757]  ? __pfx_autoremove_wake_function+0x10/0x10
+[   22.065779]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   22.065787]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   22.065801]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   22.065814]  gcap_ioctl+0x805/0xf80 [gcap]
+[   22.065825]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   22.065842]  ? selinux_file_ioctl+0x123/0x260
+[   22.065850]  ? selinux_file_ioctl+0xa3/0x260
+[   22.065858]  ? xfd_validate_state+0x20/0x150
+[   22.065871]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   22.065883]  __x64_sys_ioctl+0x15e/0x1d0
+[   22.065893]  do_syscall_64+0xbd/0x3f0
+[   22.065905]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   22.065913] RIP: 0033:0x43079d
+[   22.065920] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   22.065927] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   22.065935] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   22.065940] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   22.065944] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   22.065949] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   22.065953] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   22.065967]  </TASK>
+[   23.063515] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   23.064336] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   23.065046] preempt_count: 1, expected: 0
+[   23.066297] RCU nest depth: 0, expected: 0
+[   23.066676] 1 lock held by init/73:
+[   23.067050]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   23.068089] CPU: 3 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   23.068104] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   23.068107] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   23.068114] Call Trace:
+[   23.068118]  <TASK>
+[   23.068122]  dump_stack_lvl+0xb7/0xd0
+[   23.068136]  __might_resched+0x32b/0x530
+[   23.068157]  ? find_held_lock+0x2b/0x80
+[   23.068174]  ? __pfx___might_resched+0x10/0x10
+[   23.068191]  ? lock_release+0xc5/0x290
+[   23.068207]  ? next_request+0x57/0x250 [gcap]
+[   23.068222]  __kmalloc_cache_noprof+0x49d/0x680
+[   23.068244]  ? next_request+0x57/0x250 [gcap]
+[   23.068256]  next_request+0x57/0x250 [gcap]
+[   23.068271]  do_serve+0x152/0x970 [gcap]
+[   23.068290]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   23.068305]  ? __lock_acquire+0x999/0x1810
+[   23.068336]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   23.068347]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   23.068361]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   23.068376]  gcap_ioctl+0x805/0xf80 [gcap]
+[   23.068394]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   23.068423]  ? selinux_file_ioctl+0x123/0x260
+[   23.068436]  ? selinux_file_ioctl+0xa3/0x260
+[   23.068455]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   23.068470]  __x64_sys_ioctl+0x15e/0x1d0
+[   23.068485]  do_syscall_64+0xbd/0x3f0
+[   23.068506]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   23.068519] RIP: 0033:0x43079d
+[   23.068530] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   23.068541] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   23.068554] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   23.068563] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   23.068570] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   23.068577] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   23.068584] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   23.068615]  </TASK>
+[   24.064302] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   24.065673] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 73, name: init
+[   24.066795] preempt_count: 1, expected: 0
+[   24.067568] RCU nest depth: 0, expected: 0
+[   24.068172] 1 lock held by init/73:
+[   24.068704]  #0: ffff88800cbaca20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   24.069902] CPU: 1 UID: 0 PID: 73 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   24.069924] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   24.069929] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   24.069937] Call Trace:
+[   24.069943]  <TASK>
+[   24.069949]  dump_stack_lvl+0xb7/0xd0
+[   24.069969]  __might_resched+0x32b/0x530
+[   24.069989]  ? find_held_lock+0x2b/0x80
+[   24.070004]  ? __pfx___might_resched+0x10/0x10
+[   24.070021]  ? lock_release+0xc5/0x290
+[   24.070038]  ? next_request+0x57/0x250 [gcap]
+[   24.070053]  __kmalloc_cache_noprof+0x49d/0x680
+[   24.070083]  ? next_request+0x57/0x250 [gcap]
+[   24.070098]  next_request+0x57/0x250 [gcap]
+[   24.070121]  do_serve+0x152/0x970 [gcap]
+[   24.070195]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   24.070212]  ? __lock_acquire+0x999/0x1810
+[   24.070244]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   24.070257]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   24.070281]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   24.070303]  gcap_ioctl+0x805/0xf80 [gcap]
+[   24.070323]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   24.070354]  ? selinux_file_ioctl+0x123/0x260
+[   24.070366]  ? selinux_file_ioctl+0xa3/0x260
+[   24.070378]  ? xfd_validate_state+0x20/0x150
+[   24.070399]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   24.070420]  __x64_sys_ioctl+0x15e/0x1d0
+[   24.070437]  do_syscall_64+0xbd/0x3f0
+[   24.070458]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   24.070472] RIP: 0033:0x43079d
+[   24.070483] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   24.070494] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   24.070506] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   24.070514] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   24.070521] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   24.070528] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   24.070535] R13: 0000000000000001 R14: 000000003b657950 R15: 00007ffe43338df0
+[   24.070564]  </TASK>
+GCAP yes  the owner learns which object is called: 10000 of 10000, 782.6 us each
+GCAP yes  the same capability has the same handle again
+GCAP yes  the owner recognizes its own object when it comes back
+GCAP yes  a guessed handle is refused
+GCAP yes  a capability can be passed on: object 7 arrives under handle 2
+[   24.219205] init (74) used greatest stack depth: 29048 bytes left
+[   24.222636] init (73) used greatest stack depth: 27608 bytes left
+[   25.285134] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   25.286461] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 1, name: init
+[   25.287616] preempt_count: 1, expected: 0
+[   25.288239] RCU nest depth: 0, expected: 0
+[   25.288838] 1 lock held by init/1:
+[   25.289335]  #0: ffff88800cbac420 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   25.290493] CPU: 0 UID: 0 PID: 1 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   25.290514] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   25.290519] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   25.290528] Call Trace:
+[   25.290535]  <TASK>
+[   25.290542]  dump_stack_lvl+0xb7/0xd0
+[   25.290562]  __might_resched+0x32b/0x530
+[   25.290580]  ? find_held_lock+0x2b/0x80
+[   25.290597]  ? __pfx___might_resched+0x10/0x10
+[   25.290613]  ? lock_release+0xc5/0x290
+[   25.290630]  ? next_request+0x57/0x250 [gcap]
+[   25.290644]  __kmalloc_cache_noprof+0x49d/0x680
+[   25.290675]  ? next_request+0x57/0x250 [gcap]
+[   25.290692]  next_request+0x57/0x250 [gcap]
+[   25.290713]  do_serve+0x152/0x970 [gcap]
+[   25.290742]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   25.290761]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[   25.290812]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   25.290827]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   25.290850]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   25.290875]  gcap_ioctl+0x805/0xf80 [gcap]
+[   25.290899]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   25.290933]  ? selinux_file_ioctl+0x123/0x260
+[   25.290948]  ? selinux_file_ioctl+0xa3/0x260
+[   25.290969]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   25.290991]  __x64_sys_ioctl+0x15e/0x1d0
+[   25.291012]  do_syscall_64+0xbd/0x3f0
+[   25.291036]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   25.291051] RIP: 0033:0x43079d
+[   25.291063] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   25.291075] RSP: 002b:00007ffe43338990 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   25.291088] RAX: ffffffffffffffda RBX: 00007ffe43338a90 RCX: 000000000043079d
+[   25.291097] RDX: 00007ffe433389f0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   25.291105] RBP: 00007ffe433389e0 R08: 000000003b655948 R09: 000000003b657950
+[   25.291113] R10: 000000003b653690 R11: 0000000000000246 R12: 00007ffe43338a98
+[   25.291121] R13: 0000000000000004 R14: 0000000000000001 R15: 0000000000000000
+[   25.291151]  </TASK>
+GCAP yes  a thread serves others while 50 calls are open, and answers them in any order
+GCAP yes  nobody can answer twice
+[   25.392236] init (90) used greatest stack depth: 27592 bytes left
+GCAP yes  2000 pieces of memory need 0 open files
+GCAP yes  each one can be opened and holds its content
+GCAP yes  only the owner can take memory back
+GCAP yes  a session or a device cannot become a capability
+GCAP yes  after that it cannot be opened any more
+GCAP yes  arguments without sense are refused
+[   26.830928] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   26.831681] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 126, name: init
+[   26.832310] preempt_count: 1, expected: 0
+[   26.832651] RCU nest depth: 0, expected: 0
+[   26.832995] 1 lock held by init/126:
+[   26.833313]  #0: ffff88800c20ab20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   26.834030] CPU: 1 UID: 0 PID: 126 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   26.834043] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   26.834046] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   26.834052] Call Trace:
+[   26.834057]  <TASK>
+[   26.834061]  dump_stack_lvl+0xb7/0xd0
+[   26.834075]  __might_resched+0x32b/0x530
+[   26.834089]  ? find_held_lock+0x2b/0x80
+[   26.834101]  ? __pfx___might_resched+0x10/0x10
+[   26.834114]  ? lock_release+0xc5/0x290
+[   26.834125]  ? next_request+0x57/0x250 [gcap]
+[   26.834135]  __kmalloc_cache_noprof+0x49d/0x680
+[   26.834155]  ? next_request+0x57/0x250 [gcap]
+[   26.834166]  next_request+0x57/0x250 [gcap]
+[   26.834180]  do_serve+0x152/0x970 [gcap]
+[   26.834196]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   26.834207]  ? find_held_lock+0x2b/0x80
+[   26.834228]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   26.834237]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   26.834251]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   26.834265]  gcap_ioctl+0x805/0xf80 [gcap]
+[   26.834283]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   26.834314]  ? selinux_file_ioctl+0x123/0x260
+[   26.834324]  ? selinux_file_ioctl+0xa3/0x260
+[   26.834335]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   26.834348]  __x64_sys_ioctl+0x15e/0x1d0
+[   26.834360]  do_syscall_64+0xbd/0x3f0
+[   26.834374]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   26.834383] RIP: 0033:0x43079d
+[   26.834390] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   26.834398] RSP: 002b:00007ffe433389c0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   26.834406] RAX: ffffffffffffffda RBX: 00007ffe43338aec RCX: 000000000043079d
+[   26.834412] RDX: 00007ffe43338a20 RSI: 00000000c058c804 RDI: 0000000000000004
+[   26.834417] RBP: 00007ffe43338a10 R08: 000000003b655948 R09: 000000003b657950
+[   26.834421] R10: 000000003b657950 R11: 0000000000000246 R12: 00007ffe43338af0
+[   26.834426] R13: 000000003b657950 R14: 0000000000000001 R15: 0000000000000001
+[   26.834443]  </TASK>
+GCAP yes  messages of 0 to 8192 bytes arrive complete
+GCAP yes  an answer that does not fit is an error of this call only
+[   27.839763] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   27.840821] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 127, name: init
+[   27.841660] preempt_count: 1, expected: 0
+[   27.842080] RCU nest depth: 0, expected: 0
+[   27.842700] 1 lock held by init/127:
+[   27.844798]  #0: ffff88800c20b420 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   27.846389] CPU: 2 UID: 0 PID: 127 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   27.846412] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   27.846418] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   27.846427] Call Trace:
+[   27.846433]  <TASK>
+[   27.846440]  dump_stack_lvl+0xb7/0xd0
+[   27.846462]  __might_resched+0x32b/0x530
+[   27.846484]  ? find_held_lock+0x2b/0x80
+[   27.846503]  ? __pfx___might_resched+0x10/0x10
+[   27.846522]  ? lock_release+0xc5/0x290
+[   27.846542]  ? next_request+0x57/0x250 [gcap]
+[   27.846559]  __kmalloc_cache_noprof+0x49d/0x680
+[   27.846581]  ? find_held_lock+0x2b/0x80
+[   27.846607]  ? next_request+0x57/0x250 [gcap]
+[   27.846625]  next_request+0x57/0x250 [gcap]
+[   27.846650]  do_serve+0x84d/0x970 [gcap]
+[   27.846678]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   27.846696]  ? __lock_acquire+0x999/0x1810
+[   27.846710]  ? __pfx_autoremove_wake_function+0x10/0x10
+[   27.846744]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   27.846761]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   27.846787]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   27.846825]  gcap_ioctl+0x805/0xf80 [gcap]
+[   27.846851]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   27.846890]  ? selinux_file_ioctl+0x123/0x260
+[   27.846906]  ? selinux_file_ioctl+0xa3/0x260
+[   27.846921]  ? xfd_validate_state+0x20/0x150
+[   27.846947]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   27.846972]  __x64_sys_ioctl+0x15e/0x1d0
+[   27.846994]  do_syscall_64+0xbd/0x3f0
+[   27.847021]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   27.847038] RIP: 0033:0x43079d
+[   27.847051] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   27.847065] RSP: 002b:00007ffe43338b60 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   27.847080] RAX: ffffffffffffffda RBX: 00007ffe43338c8c RCX: 000000000043079d
+[   27.847090] RDX: 00007ffe43338bc0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   27.847099] RBP: 00007ffe43338bb0 R08: 000000003b655948 R09: 000000003b657950
+[   27.847108] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338c90
+[   27.847117] R13: 000000003b657950 R14: 0000000000000001 R15: 0000000000000004
+[   27.847153]  </TASK>
+GCAP yes  1 callers, 1 servers: 1057 right and 0 wrong answers in 1 s
+[   28.844432] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   28.846495] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 129, name: init
+[   28.851449] preempt_count: 1, expected: 0
+[   28.852167] RCU nest depth: 0, expected: 0
+[   28.852983] 1 lock held by init/129:
+[   28.853666]  #0: ffff88800c20b720 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   28.855398] CPU: 1 UID: 0 PID: 129 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   28.855422] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   28.855428] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   28.855438] Call Trace:
+[   28.855445]  <TASK>
+[   28.855453]  dump_stack_lvl+0xb7/0xd0
+[   28.855477]  __might_resched+0x32b/0x530
+[   28.855499]  ? find_held_lock+0x2b/0x80
+[   28.855520]  ? __pfx___might_resched+0x10/0x10
+[   28.855541]  ? lock_release+0xc5/0x290
+[   28.855562]  ? next_request+0x57/0x250 [gcap]
+[   28.855580]  __kmalloc_cache_noprof+0x49d/0x680
+[   28.855615]  ? next_request+0x57/0x250 [gcap]
+[   28.855634]  next_request+0x57/0x250 [gcap]
+[   28.855660]  do_serve+0x152/0x970 [gcap]
+[   28.855691]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   28.855709]  ? __lock_acquire+0x999/0x1810
+[   28.855744]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   28.855759]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   28.855791]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   28.855826]  gcap_ioctl+0x805/0xf80 [gcap]
+[   28.855849]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   28.855883]  ? selinux_file_ioctl+0x123/0x260
+[   28.855898]  ? selinux_file_ioctl+0xa3/0x260
+[   28.855913]  ? xfd_validate_state+0x20/0x150
+[   28.855936]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   28.855960]  __x64_sys_ioctl+0x15e/0x1d0
+[   28.855981]  do_syscall_64+0xbd/0x3f0
+[   28.856005]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   28.856021] RIP: 0033:0x43079d
+[   28.856034] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   28.856048] RSP: 002b:00007ffe43338b60 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   28.856061] RAX: ffffffffffffffda RBX: 00007ffe43338c8c RCX: 000000000043079d
+[   28.856069] RDX: 00007ffe43338bc0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   28.856077] RBP: 00007ffe43338bb0 R08: 000000003b655948 R09: 000000003b657950
+[   28.856086] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338c90
+[   28.856094] R13: 000000003b657950 R14: 0000000000000001 R15: 0000000000000004
+[   28.856127]  </TASK>
+GCAP yes  6 callers, 1 servers: 1323 right and 0 wrong answers in 1 s
+[   29.844330] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   29.845659] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 137, name: init
+[   29.846853] preempt_count: 1, expected: 0
+[   29.847467] RCU nest depth: 0, expected: 0
+[   29.848109] 1 lock held by init/137:
+[   29.848633]  #0: ffff88800c20ba20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   29.849982] CPU: 2 UID: 0 PID: 137 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   29.850004] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   29.850010] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   29.850018] Call Trace:
+[   29.850025]  <TASK>
+[   29.850032]  dump_stack_lvl+0xb7/0xd0
+[   29.850053]  __might_resched+0x32b/0x530
+[   29.850075]  ? find_held_lock+0x2b/0x80
+[   29.850094]  ? __pfx___might_resched+0x10/0x10
+[   29.850114]  ? lock_release+0xc5/0x290
+[   29.850134]  ? __alloc_object+0x2a/0x290
+[   29.850148]  kmem_cache_alloc_noprof+0x483/0x660
+[   29.850181]  ? __alloc_object+0x2a/0x290
+[   29.850194]  __alloc_object+0x2a/0x290
+[   29.850210]  __create_object+0x1d/0xb0
+[   29.850231]  __kmalloc_cache_noprof+0x4d3/0x680
+[   29.850261]  ? next_request+0x57/0x250 [gcap]
+[   29.850282]  next_request+0x57/0x250 [gcap]
+[   29.850303]  do_serve+0x152/0x970 [gcap]
+[   29.850329]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   29.850346]  ? __lock_acquire+0x999/0x1810
+[   29.850378]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   29.850391]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   29.850410]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   29.850431]  gcap_ioctl+0x805/0xf80 [gcap]
+[   29.850451]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   29.850480]  ? selinux_file_ioctl+0x123/0x260
+[   29.850493]  ? selinux_file_ioctl+0xa3/0x260
+[   29.850505]  ? xfd_validate_state+0x20/0x150
+[   29.850526]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   29.850545]  __x64_sys_ioctl+0x15e/0x1d0
+[   29.850563]  do_syscall_64+0xbd/0x3f0
+[   29.850584]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   29.850597] RIP: 0033:0x43079d
+[   29.850608] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   29.850620] RSP: 002b:00007ffe43338b60 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   29.850632] RAX: ffffffffffffffda RBX: 00007ffe43338c8c RCX: 000000000043079d
+[   29.850641] RDX: 00007ffe43338bc0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   29.850651] RBP: 00007ffe43338bb0 R08: 000000003b655948 R09: 000000003b657950
+[   29.850658] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338c90
+[   29.850666] R13: 000000003b657950 R14: 0000000000000001 R15: 0000000000000004
+[   29.850699]  </TASK>
+GCAP yes  6 callers, 3 servers: 3906 right and 0 wrong answers in 1 s
+[   30.865398] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   30.867926] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 236, name: init
+[   30.868947] preempt_count: 1, expected: 0
+[   30.870090] RCU nest depth: 0, expected: 0
+[   30.870718] 1 lock held by init/236:
+[   30.871242]  #0: ffff88800d4dd320 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   30.872435] CPU: 2 UID: 0 PID: 236 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   30.872458] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   30.872462] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   30.872471] Call Trace:
+[   30.872479]  <TASK>
+[   30.872486]  dump_stack_lvl+0xb7/0xd0
+[   30.872507]  __might_resched+0x32b/0x530
+[   30.872523]  ? find_held_lock+0x2b/0x80
+[   30.872538]  ? __pfx___might_resched+0x10/0x10
+[   30.872556]  ? lock_release+0xc5/0x290
+[   30.872574]  ? next_request+0x57/0x250 [gcap]
+[   30.872587]  __kmalloc_cache_noprof+0x49d/0x680
+[   30.872609]  ? next_request+0x57/0x250 [gcap]
+[   30.872621]  next_request+0x57/0x250 [gcap]
+[   30.872636]  do_serve+0x152/0x970 [gcap]
+[   30.872663]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   30.872682]  ? find_held_lock+0x2b/0x80
+[   30.872719]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   30.872729]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   30.872744]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   30.872760]  gcap_ioctl+0x805/0xf80 [gcap]
+[   30.872775]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   30.872795]  ? selinux_file_ioctl+0x123/0x260
+[   30.872808]  ? selinux_file_ioctl+0xa3/0x260
+[   30.872824]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   30.872988]  __x64_sys_ioctl+0x15e/0x1d0
+[   30.873008]  do_syscall_64+0xbd/0x3f0
+[   30.873029]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   30.873043] RIP: 0033:0x43079d
+[   30.873054] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   30.873066] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   30.873078] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   30.873087] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   30.873094] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   30.873099] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   30.873104] R13: 0000000000000001 R14: 0000000000000005 R15: 000000000000005b
+[   30.873129]  </TASK>
+[   31.868982] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   31.870099] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 349, name: init
+[   31.870761] preempt_count: 1, expected: 0
+[   31.871124] RCU nest depth: 0, expected: 0
+[   31.871503] 1 lock held by init/349:
+[   31.871813]  #0: ffff88800a4e1320 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   31.872578] CPU: 2 UID: 0 PID: 349 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   31.872593] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   31.872596] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   31.872603] Call Trace:
+[   31.872606]  <TASK>
+[   31.872610]  dump_stack_lvl+0xb7/0xd0
+[   31.872625]  __might_resched+0x32b/0x530
+[   31.872639]  ? find_held_lock+0x2b/0x80
+[   31.872652]  ? __pfx___might_resched+0x10/0x10
+[   31.872665]  ? lock_release+0xc5/0x290
+[   31.872676]  ? next_request+0x57/0x250 [gcap]
+[   31.872687]  __kmalloc_cache_noprof+0x49d/0x680
+[   31.872708]  ? next_request+0x57/0x250 [gcap]
+[   31.872720]  next_request+0x57/0x250 [gcap]
+[   31.872734]  do_serve+0x152/0x970 [gcap]
+[   31.872751]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   31.872762]  ? find_held_lock+0x2b/0x80
+[   31.872784]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   31.872793]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   31.872808]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   31.872823]  gcap_ioctl+0x805/0xf80 [gcap]
+[   31.872846]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   31.872865]  ? selinux_file_ioctl+0x123/0x260
+[   31.872875]  ? selinux_file_ioctl+0xa3/0x260
+[   31.872887]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   31.872900]  __x64_sys_ioctl+0x15e/0x1d0
+[   31.872912]  do_syscall_64+0xbd/0x3f0
+[   31.872926]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   31.872935] RIP: 0033:0x43079d
+[   31.872942] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   31.872950] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   31.872959] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   31.872964] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   31.872969] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   31.872974] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   31.872979] R13: 0000000000000001 R14: 0000000000000005 R15: 00000000000000cc
+[   31.872996]  </TASK>
+[   32.875853] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   32.876621] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 477, name: init
+[   32.877300] preempt_count: 1, expected: 0
+[   32.877688] RCU nest depth: 0, expected: 0
+[   32.878118] 1 lock held by init/477:
+[   32.878586]  #0: ffff88800a929020 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   32.879364] CPU: 2 UID: 0 PID: 477 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   32.879379] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   32.879383] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   32.879389] Call Trace:
+[   32.879393]  <TASK>
+[   32.879397]  dump_stack_lvl+0xb7/0xd0
+[   32.879412]  __might_resched+0x32b/0x530
+[   32.879441]  ? find_held_lock+0x2b/0x80
+[   32.879461]  ? __pfx___might_resched+0x10/0x10
+[   32.879476]  ? lock_release+0xc5/0x290
+[   32.879488]  ? next_request+0x57/0x250 [gcap]
+[   32.879499]  __kmalloc_cache_noprof+0x49d/0x680
+[   32.879519]  ? next_request+0x57/0x250 [gcap]
+[   32.879531]  next_request+0x57/0x250 [gcap]
+[   32.879545]  do_serve+0x152/0x970 [gcap]
+[   32.879561]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   32.879572]  ? find_held_lock+0x2b/0x80
+[   32.879593]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   32.879602]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   32.879616]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   32.879631]  gcap_ioctl+0x805/0xf80 [gcap]
+[   32.879644]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   32.879662]  ? selinux_file_ioctl+0x123/0x260
+[   32.879671]  ? selinux_file_ioctl+0xa3/0x260
+[   32.879683]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   32.879695]  __x64_sys_ioctl+0x15e/0x1d0
+[   32.879707]  do_syscall_64+0xbd/0x3f0
+[   32.879721]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   32.879730] RIP: 0033:0x43079d
+[   32.879737] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   32.879746] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   32.879754] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   32.879760] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   32.879765] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   32.879769] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   32.879774] R13: 0000000000000001 R14: 0000000000000005 R15: 000000000000014c
+[   32.879790]  </TASK>
+[   33.880600] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   33.881852] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 600, name: init
+[   33.882861] preempt_count: 1, expected: 0
+[   33.883418] RCU nest depth: 0, expected: 0
+[   33.884060] 1 lock held by init/600:
+[   33.884568]  #0: ffff88800a86c420 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   33.885742] CPU: 0 UID: 0 PID: 600 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   33.885760] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   33.885764] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   33.885771] Call Trace:
+[   33.885777]  <TASK>
+[   33.885782]  dump_stack_lvl+0xb7/0xd0
+[   33.885800]  __might_resched+0x32b/0x530
+[   33.885819]  ? find_held_lock+0x2b/0x80
+[   33.885837]  ? __pfx___might_resched+0x10/0x10
+[   33.885865]  ? lock_release+0xc5/0x290
+[   33.885885]  ? next_request+0x57/0x250 [gcap]
+[   33.885901]  __kmalloc_cache_noprof+0x49d/0x680
+[   33.885933]  ? next_request+0x57/0x250 [gcap]
+[   33.885950]  next_request+0x57/0x250 [gcap]
+[   33.885973]  do_serve+0x152/0x970 [gcap]
+[   33.886001]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   33.886018]  ? find_held_lock+0x2b/0x80
+[   33.886062]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   33.886076]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   33.886093]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   33.886114]  gcap_ioctl+0x805/0xf80 [gcap]
+[   33.886135]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   33.886162]  ? selinux_file_ioctl+0x123/0x260
+[   33.886173]  ? selinux_file_ioctl+0xa3/0x260
+[   33.886189]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   33.886208]  __x64_sys_ioctl+0x15e/0x1d0
+[   33.886227]  do_syscall_64+0xbd/0x3f0
+[   33.886247]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   33.886262] RIP: 0033:0x43079d
+[   33.886274] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   33.886288] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   33.886298] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   33.886305] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   33.886312] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   33.886318] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   33.886325] R13: 0000000000000001 R14: 0000000000000005 R15: 00000000000001c7
+[   33.886357]  </TASK>
+[   34.884227] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   34.887049] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 689, name: init
+[   34.888425] preempt_count: 1, expected: 0
+[   34.889064] RCU nest depth: 0, expected: 0
+[   34.889790] 1 lock held by init/689:
+[   34.890506]  #0: ffff88800ef15020 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   34.895208] CPU: 3 UID: 0 PID: 689 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   34.895234] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   34.895251] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   34.895261] Call Trace:
+[   34.895268]  <TASK>
+[   34.895274]  dump_stack_lvl+0xb7/0xd0
+[   34.895380]  __might_resched+0x32b/0x530
+[   34.895400]  ? find_held_lock+0x2b/0x80
+[   34.895420]  ? __pfx___might_resched+0x10/0x10
+[   34.895442]  ? lock_release+0xc5/0x290
+[   34.895465]  ? next_request+0x57/0x250 [gcap]
+[   34.895484]  __kmalloc_cache_noprof+0x49d/0x680
+[   34.895524]  ? next_request+0x57/0x250 [gcap]
+[   34.895540]  next_request+0x57/0x250 [gcap]
+[   34.895561]  do_serve+0x152/0x970 [gcap]
+[   34.895664]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   34.895684]  ? find_held_lock+0x2b/0x80
+[   34.895719]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   34.895734]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   34.895761]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   34.895787]  gcap_ioctl+0x805/0xf80 [gcap]
+[   34.895812]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   34.895848]  ? selinux_file_ioctl+0x123/0x260
+[   34.895871]  ? selinux_file_ioctl+0xa3/0x260
+[   34.895889]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   34.895908]  __x64_sys_ioctl+0x15e/0x1d0
+[   34.895927]  do_syscall_64+0xbd/0x3f0
+[   34.895950]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   34.895966] RIP: 0033:0x43079d
+[   34.895979] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   34.895992] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   34.896006] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   34.896015] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   34.896023] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   34.896032] R10: 000000003b6533c0 R11: 0000000000000246 R12: 00007ffe43338df0
+[   34.896040] R13: 0000000000000001 R14: 0000000000000005 R15: 0000000000000220
+[   34.896067]  </TASK>
+GCAP yes  600 of 600 calls end properly when the server dies or withdraws, after at most 52.4 ms
+[   35.883314] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   35.886238] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 1, name: init
+[   35.887395] preempt_count: 1, expected: 0
+[   35.888694] RCU nest depth: 0, expected: 0
+[   35.889320] 1 lock held by init/1:
+[   35.889750]  #0: ffff88800d783a20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   35.894584] CPU: 0 UID: 0 PID: 1 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   35.894608] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   35.894613] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   35.894622] Call Trace:
+[   35.894627]  <TASK>
+[   35.894633]  dump_stack_lvl+0xb7/0xd0
+[   35.894653]  __might_resched+0x32b/0x530
+[   35.894672]  ? find_held_lock+0x2b/0x80
+[   35.894690]  ? __pfx___might_resched+0x10/0x10
+[   35.894710]  ? lock_release+0xc5/0x290
+[   35.894731]  ? next_request+0x57/0x250 [gcap]
+[   35.894749]  __kmalloc_cache_noprof+0x49d/0x680
+[   35.894773]  ? trace_irq_enable.constprop.0+0xbe/0x100
+[   35.894803]  ? next_request+0x57/0x250 [gcap]
+[   35.894823]  next_request+0x57/0x250 [gcap]
+[   35.894844]  do_serve+0x875/0x970 [gcap]
+[   35.898873]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   35.898903]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[   35.898923]  ? __pfx_autoremove_wake_function+0x10/0x10
+[   35.898958]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   35.898974]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   35.898998]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   35.899023]  gcap_ioctl+0x805/0xf80 [gcap]
+[   35.899047]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   35.899082]  ? selinux_file_ioctl+0x123/0x260
+[   35.899097]  ? selinux_file_ioctl+0xa3/0x260
+[   35.899117]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   35.899141]  __x64_sys_ioctl+0x15e/0x1d0
+[   35.899161]  do_syscall_64+0xbd/0x3f0
+[   35.899185]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   35.899201] RIP: 0033:0x43079d
+[   35.899406] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   35.899419] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   35.899434] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   35.899443] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   35.899452] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   35.899459] R10: 000000003b653690 R11: 0000000000000246 R12: 00007ffe43338df0
+[   35.899467] R13: 0000000000000024 R14: 0000000000000004 R15: 0000000000000001
+[   35.899501]  </TASK>
+[   36.883614] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   36.885042] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 1, name: init
+[   36.886233] preempt_count: 1, expected: 0
+[   36.886911] RCU nest depth: 0, expected: 0
+[   36.888354] 1 lock held by init/1:
+[   36.888991]  #0: ffff88800d783a20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   36.890568] CPU: 1 UID: 0 PID: 1 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   36.890591] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   36.890596] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   36.890606] Call Trace:
+[   36.890613]  <TASK>
+[   36.890620]  dump_stack_lvl+0xb7/0xd0
+[   36.890643]  __might_resched+0x32b/0x530
+[   36.890665]  ? find_held_lock+0x2b/0x80
+[   36.890685]  ? __pfx___might_resched+0x10/0x10
+[   36.890705]  ? lock_release+0xc5/0x290
+[   36.890726]  ? next_request+0x57/0x250 [gcap]
+[   36.890744]  __kmalloc_cache_noprof+0x49d/0x680
+[   36.890779]  ? next_request+0x57/0x250 [gcap]
+[   36.890798]  next_request+0x57/0x250 [gcap]
+[   36.890823]  do_serve+0x152/0x970 [gcap]
+[   36.890853]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   36.890878]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[   36.890920]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   36.890934]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   36.890958]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   36.890984]  gcap_ioctl+0x805/0xf80 [gcap]
+[   36.891007]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   36.891042]  ? selinux_file_ioctl+0x123/0x260
+[   36.891057]  ? selinux_file_ioctl+0xa3/0x260
+[   36.891076]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   36.891099]  __x64_sys_ioctl+0x15e/0x1d0
+[   36.891120]  do_syscall_64+0xbd/0x3f0
+[   36.891143]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   36.891157] RIP: 0033:0x43079d
+[   36.891169] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   36.891181] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   36.891195] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   36.891204] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   36.891212] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   36.891221] R10: 000000003b653690 R11: 0000000000000246 R12: 00007ffe43338df0
+[   36.891229] R13: 0000000000000070 R14: 0000000000000004 R15: 0000000000000001
+[   36.891262]  </TASK>
+[   37.889084] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   37.898246] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 1, name: init
+[   37.899593] preempt_count: 1, expected: 0
+[   37.900309] RCU nest depth: 0, expected: 0
+[   37.902607] 1 lock held by init/1:
+[   37.903146]  #0: ffff88800d783a20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   37.904404] CPU: 1 UID: 0 PID: 1 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   37.904424] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   37.904428] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   37.904437] Call Trace:
+[   37.904443]  <TASK>
+[   37.904449]  dump_stack_lvl+0xb7/0xd0
+[   37.904468]  __might_resched+0x32b/0x530
+[   37.904487]  ? find_held_lock+0x2b/0x80
+[   37.904503]  ? __pfx___might_resched+0x10/0x10
+[   37.904520]  ? lock_release+0xc5/0x290
+[   37.904536]  ? next_request+0x57/0x250 [gcap]
+[   37.904550]  __kmalloc_cache_noprof+0x49d/0x680
+[   37.904580]  ? next_request+0x57/0x250 [gcap]
+[   37.904595]  next_request+0x57/0x250 [gcap]
+[   37.904616]  do_serve+0x152/0x970 [gcap]
+[   37.904639]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   37.904654]  ? __pfx_do_raw_spin_lock+0x10/0x10
+[   37.904686]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   37.904698]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   37.904717]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   37.904738]  gcap_ioctl+0x805/0xf80 [gcap]
+[   37.904757]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   37.904785]  ? selinux_file_ioctl+0x123/0x260
+[   37.904797]  ? selinux_file_ioctl+0xa3/0x260
+[   37.904813]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   37.904831]  __x64_sys_ioctl+0x15e/0x1d0
+[   37.904848]  do_syscall_64+0xbd/0x3f0
+[   37.904867]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   37.904888] RIP: 0033:0x43079d
+[   37.904898] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   37.904910] RSP: 002b:00007ffe43338c80 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   37.904921] RAX: ffffffffffffffda RBX: 00007ffe43338de4 RCX: 000000000043079d
+[   37.904928] RDX: 00007ffe43338ce0 RSI: 00000000c058c804 RDI: 0000000000000004
+[   37.904935] RBP: 00007ffe43338cd0 R08: 000000003b655948 R09: 000000003b657950
+[   37.904942] R10: 000000003b653690 R11: 0000000000000246 R12: 00007ffe43338df0
+[   37.904949] R13: 00000000000000c2 R14: 0000000000000004 R15: 0000000000000001
+[   37.904975]  </TASK>
+GCAP yes  200 of 200 dead callers leave the server in order
+[   38.888564] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   38.889913] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 950, name: init
+[   38.890981] preempt_count: 1, expected: 0
+[   38.892339] RCU nest depth: 0, expected: 0
+[   38.894722] 1 lock held by init/950:
+[   38.895305]  #0: ffff88800d783d20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   38.896620] CPU: 3 UID: 0 PID: 950 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   38.896640] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   38.896645] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   38.896653] Call Trace:
+[   38.896658]  <TASK>
+[   38.896663]  dump_stack_lvl+0xb7/0xd0
+[   38.896683]  __might_resched+0x32b/0x530
+[   38.896702]  ? find_held_lock+0x2b/0x80
+[   38.896719]  ? __pfx___might_resched+0x10/0x10
+[   38.896736]  ? lock_release+0xc5/0x290
+[   38.896753]  ? next_request+0x57/0x250 [gcap]
+[   38.896768]  __kmalloc_cache_noprof+0x49d/0x680
+[   38.896788]  ? find_held_lock+0x2b/0x80
+[   38.896810]  ? next_request+0x57/0x250 [gcap]
+[   38.896826]  next_request+0x57/0x250 [gcap]
+[   38.896848]  do_serve+0x84d/0x970 [gcap]
+[   38.896873]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   38.896896]  ? __lock_acquire+0x999/0x1810
+[   38.896909]  ? __pfx_autoremove_wake_function+0x10/0x10
+[   38.896938]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   38.896951]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   38.896972]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   38.896993]  gcap_ioctl+0x805/0xf80 [gcap]
+[   38.897013]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   38.897030]  ? lock_release+0xc5/0x290
+[   38.897051]  ? selinux_file_ioctl+0x123/0x260
+[   38.897064]  ? selinux_file_ioctl+0xa3/0x260
+[   38.897080]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   38.897100]  __x64_sys_ioctl+0x15e/0x1d0
+[   38.897118]  do_syscall_64+0xbd/0x3f0
+[   38.897138]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   38.897150] RIP: 0033:0x43079d
+[   38.897161] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   38.897173] RSP: 002b:00007f00ba0b80c0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   38.897185] RAX: ffffffffffffffda RBX: 00007f00ba0b81c8 RCX: 000000000043079d
+[   38.897193] RDX: 00007f00ba0b8120 RSI: 00000000c058c804 RDI: 0000000000000004
+[   38.897200] RBP: 00007f00ba0b8110 R08: 00007f00a0000b88 R09: 00007f00a0002b90
+[   38.897207] R10: 000000005712edc8 R11: 0000000000000246 R12: 00007f00ba0b81d0
+[   38.897214] R13: 00007f00a0002b90 R14: 000000000050d3a0 R15: 0000000057131e01
+[   38.897243]  </TASK>
+[   39.890492] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   39.892323] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 963, name: init
+[   39.893444] preempt_count: 1, expected: 0
+[   39.894032] RCU nest depth: 0, expected: 0
+[   39.894650] 1 lock held by init/963:
+[   39.895173]  #0: ffff88800d783d20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   39.896000] CPU: 3 UID: 0 PID: 963 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   39.896016] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   39.896019] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   39.896026] Call Trace:
+[   39.896032]  <TASK>
+[   39.896037]  dump_stack_lvl+0xb7/0xd0
+[   39.896053]  __might_resched+0x32b/0x530
+[   39.896070]  ? find_held_lock+0x2b/0x80
+[   39.896083]  ? __pfx___might_resched+0x10/0x10
+[   39.896098]  ? lock_release+0xc5/0x290
+[   39.896109]  ? next_request+0x57/0x250 [gcap]
+[   39.896121]  __kmalloc_cache_noprof+0x49d/0x680
+[   39.896137]  ? find_held_lock+0x2b/0x80
+[   39.896153]  ? next_request+0x57/0x250 [gcap]
+[   39.896165]  next_request+0x57/0x250 [gcap]
+[   39.896180]  do_serve+0x84d/0x970 [gcap]
+[   39.896197]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   39.896209]  ? __lock_acquire+0x999/0x1810
+[   39.896218]  ? __pfx_autoremove_wake_function+0x10/0x10
+[   39.896238]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   39.896248]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   39.896264]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   39.896283]  gcap_ioctl+0x805/0xf80 [gcap]
+[   39.896297]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   39.896309]  ? lock_release+0xc5/0x290
+[   39.896324]  ? selinux_file_ioctl+0x123/0x260
+[   39.896334]  ? selinux_file_ioctl+0xa3/0x260
+[   39.896346]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   39.896360]  __x64_sys_ioctl+0x15e/0x1d0
+[   39.896373]  do_syscall_64+0xbd/0x3f0
+[   39.896389]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   39.896399] RIP: 0033:0x43079d
+[   39.896408] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   39.896417] RSP: 002b:00007f007effd0c0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   39.896426] RAX: ffffffffffffffda RBX: 00007f007effd1c8 RCX: 000000000043079d
+[   39.896432] RDX: 00007f007effd120 RSI: 00000000c058c804 RDI: 0000000000000004
+[   39.896438] RBP: 00007f007effd110 R08: 00007f0060000b88 R09: 00007f0060002b90
+[   39.896443] R10: 000000003c0c217f R11: 0000000000000246 R12: 00007f007effd1d0
+[   39.896448] R13: 00007f0060002b90 R14: 000000000050d3a0 R15: 000000003c0c51b8
+[   39.896466]  </TASK>
+[   40.890601] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   40.891528] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 951, name: init
+[   40.892203] preempt_count: 1, expected: 0
+[   40.892558] RCU nest depth: 0, expected: 0
+[   40.892924] 1 lock held by init/951:
+[   40.893235]  #0: ffff88800d783d20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   40.894056] CPU: 2 UID: 0 PID: 951 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   40.894072] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   40.894075] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   40.894082] Call Trace:
+[   40.894087]  <TASK>
+[   40.894091]  dump_stack_lvl+0xb7/0xd0
+[   40.894111]  __might_resched+0x32b/0x530
+[   40.894131]  ? find_held_lock+0x2b/0x80
+[   40.894144]  ? __pfx___might_resched+0x10/0x10
+[   40.894160]  ? lock_release+0xc5/0x290
+[   40.894177]  ? next_request+0x57/0x250 [gcap]
+[   40.894192]  __kmalloc_cache_noprof+0x49d/0x680
+[   40.894218]  ? next_request+0x57/0x250 [gcap]
+[   40.894230]  next_request+0x57/0x250 [gcap]
+[   40.894245]  do_serve+0x152/0x970 [gcap]
+[   40.894261]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   40.894275]  ? __lock_acquire+0x999/0x1810
+[   40.894299]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   40.894308]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   40.894324]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   40.894339]  gcap_ioctl+0x805/0xf80 [gcap]
+[   40.894352]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   40.894364]  ? lock_release+0xc5/0x290
+[   40.894378]  ? selinux_file_ioctl+0x123/0x260
+[   40.894387]  ? selinux_file_ioctl+0xa3/0x260
+[   40.894399]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   40.894413]  __x64_sys_ioctl+0x15e/0x1d0
+[   40.894425]  do_syscall_64+0xbd/0x3f0
+[   40.894440]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   40.894449] RIP: 0033:0x43079d
+[   40.894457] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   40.894466] RSP: 002b:00007f00b98b70c0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   40.894474] RAX: ffffffffffffffda RBX: 00007f00b98b71c8 RCX: 000000000043079d
+[   40.894482] RDX: 00007f00b98b7120 RSI: 00000000c058c804 RDI: 0000000000000004
+[   40.894487] RBP: 00007f00b98b7110 R08: 00007f0094000b88 R09: 00007f0094002b90
+[   40.894492] R10: 0000000032958c61 R11: 0000000000000246 R12: 00007f00b98b71d0
+[   40.894497] R13: 00007f0094002b90 R14: 000000000050d3a0 R15: 000000003295bc9a
+[   40.894514]  </TASK>
+[   41.906409] BUG: sleeping function called from invalid context at include/linux/sched/mm.h:321
+[   41.907295] in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 957, name: init
+[   41.908074] preempt_count: 1, expected: 0
+[   41.908736] RCU nest depth: 0, expected: 0
+[   41.909257] 1 lock held by init/957:
+[   41.909606]  #0: ffff88800d783d20 (&ep->lock){+.+.}-{3:3}, at: next_request+0x1e/0x250 [gcap]
+[   41.910484] CPU: 2 UID: 0 PID: 957 Comm: init Tainted: G        W  O        6.18.71 #1 PREEMPT(voluntary) 
+[   41.910498] Tainted: [W]=WARN, [O]=OOT_MODULE
+[   41.910502] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   41.910508] Call Trace:
+[   41.910512]  <TASK>
+[   41.910516]  dump_stack_lvl+0xb7/0xd0
+[   41.910534]  __might_resched+0x32b/0x530
+[   41.910554]  ? find_held_lock+0x2b/0x80
+[   41.910566]  ? __pfx___might_resched+0x10/0x10
+[   41.910579]  ? lock_release+0xc5/0x290
+[   41.910590]  ? next_request+0x57/0x250 [gcap]
+[   41.910601]  __kmalloc_cache_noprof+0x49d/0x680
+[   41.910616]  ? find_held_lock+0x2b/0x80
+[   41.910631]  ? next_request+0x57/0x250 [gcap]
+[   41.910641]  next_request+0x57/0x250 [gcap]
+[   41.910656]  do_serve+0x84d/0x970 [gcap]
+[   41.910671]  ? __pfx_do_serve+0x10/0x10 [gcap]
+[   41.910682]  ? __lock_acquire+0x999/0x1810
+[   41.910691]  ? __pfx_autoremove_wake_function+0x10/0x10
+[   41.910709]  ? __pfx_do_vfs_ioctl+0x10/0x10
+[   41.910718]  ? ioctl_has_perm.constprop.0.isra.0+0x34d/0x4f0
+[   41.910733]  ? __pfx_ioctl_has_perm.constprop.0.isra.0+0x10/0x10
+[   41.910747]  gcap_ioctl+0x805/0xf80 [gcap]
+[   41.910760]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   41.910772]  ? lock_release+0xc5/0x290
+[   41.910785]  ? selinux_file_ioctl+0x123/0x260
+[   41.910794]  ? selinux_file_ioctl+0xa3/0x260
+[   41.910805]  ? __pfx_gcap_ioctl+0x10/0x10 [gcap]
+[   41.910818]  __x64_sys_ioctl+0x15e/0x1d0
+[   41.910829]  do_syscall_64+0xbd/0x3f0
+[   41.910843]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   41.910852] RIP: 0033:0x43079d
+[   41.910859] Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+[   41.910868] RSP: 002b:00007f00a67fc0c0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[   41.910876] RAX: ffffffffffffffda RBX: 00007f00a67fc1c8 RCX: 000000000043079d
+[   41.910882] RDX: 00007f00a67fc120 RSI: 00000000c058c804 RDI: 0000000000000004
+[   41.910887] RBP: 00007f00a67fc110 R08: 00007f0084000b88 R09: 00007f0084002b90
+[   41.910891] R10: 00000000e0b5643a R11: 0000000000000246 R12: 00007f00a67fc1d0
+[   41.910903] R13: 00007f0084002b90 R14: 000000000050d3a0 R15: 00000000e0b59473
+[   41.910919]  </TASK>
+[   42.116852] init (955) used greatest stack depth: 26216 bytes left
+[   42.117760] init (947) used greatest stack depth: 26120 bytes left
+GCAP      4 s of everything at once are over
+GCAP yes  no memory is lost
+GCAP yes  the module unloads, so nothing refers to it any more
+GCAP_PASS
+[   55.405916] ACPI: PM: Preparing to enter system sleep state S5
+[   55.407064] reboot: Power down

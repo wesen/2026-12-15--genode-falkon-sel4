@@ -13,7 +13,7 @@ RelatedFiles: []
 ExternalSources:
     - sources/linux-rpc-guide.md
     - sources/caprpc.tar.gz
-Summary: ""
+Summary: Kernel module gcap for capabilities and calls between Linux processes, as a possible basis for Genode on Linux.
 LastUpdated: 2026-12-24T18:48:31.691074653-05:00
 WhatFor: ""
 WhenToUse: ""
@@ -23,36 +23,13 @@ WhenToUse: ""
 
 ## Overview
 
-<!-- Provide a brief overview of the ticket, its goals, and current status -->
+A kernel layer for capabilities and calls between processes, so that Genode on Linux no longer needs open files for each capability. `gcap` is a prototype of such a module. It passes its tests in a QEMU guest. Genode does not use it yet.
 
-## Key Links
-
-- **Related Files**: See frontmatter RelatedFiles field
-- **External Sources**: See frontmatter ExternalSources field
+- [Design and plan](design-doc/01-capabilities-and-calls-between-linux-processes.md)
+- [Diary](reference/01-implementation-diary.md)
+- [The module](sources/gcap/gcap.c) and [its interface](sources/gcap/gcap.h)
+- Imported: [guide](sources/linux-rpc-guide.md), [CapRPC](sources/caprpc/README.md)
 
 ## Status
 
-Current status: **active**
-
-## Topics
-
-- linux
-- genode
-- sandbox
-
-## Tasks
-
-See [tasks.md](./tasks.md) for the current task list.
-
-## Changelog
-
-See [changelog.md](./changelog.md) for recent changes and decisions.
-
-## Structure
-
-- design/ - Architecture and design documents
-- reference/ - Prompt packs, API contracts, context summaries
-- playbooks/ - Command sequences and test procedures
-- scripts/ - Temporary code and tooling
-- various/ - Working notes and research
-- archive/ - Deprecated or reference-only artifacts
+Current status: **active**. Next is step 1 of the plan, two Genode components that use gcap.

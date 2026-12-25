@@ -5,18 +5,20 @@
 #   04-guest.sh stress plain|debug    tries to break the module
 #   04-guest.sh binder plain|debug    can Binder do what Genode needs
 #   04-guest.sh gcap   plain|debug    the same questions to our own module, and many more
+# FAULT=name plants a fault in gcap, see 09-plant-fault.py. NAME=name names the log.
 # PATCHES="01 02" applies these files of scripts/patches to a copy of sources/caprpc.
 set -euo pipefail
 what=${1:?suite, costs, stress, binder or gcap} kind=${2:?plain or debug}
 ticket=$(realpath "$(dirname "$0")/..")
 kernel=$ticket/sources/local/kernel-$kind
-run=$ticket/sources/local/run-$what-$kind
+run=$ticket/sources/local/run-${NAME:-$what-$kind}
 log=$ticket/sources/runs/${NAME:-$what-$kind}.log
 rm -rf "${run:?}"; mkdir -p "$run" "$(dirname "$log")"
 cp -r "$ticket/sources/caprpc" "$run/caprpc"
 cd "$run/caprpc"
 for number in ${PATCHES:-}; do patch -s -p1 < "$(ls "$ticket/scripts/patches/$number"-*.patch)"; done
 cp -r "$ticket/sources/gcap" "$run/gcap"
+[ -z "${FAULT:-}" ] || python3 -I "$ticket/scripts/09-plant-fault.py" "$FAULT" "$run/gcap/gcap.c"
 # Only for pahole. Elsewhere this path would hide the libbpf of the system from the archive.
 pahole=$ticket/sources/local/pahole/usr
 kernel_make() { PATH=$pahole/bin:$PATH LD_LIBRARY_PATH=$pahole/lib/x86_64-linux-gnu make -s "$@" > "$run/module.log" 2>&1 || { cat "$run/module.log"; exit 1; }; }
@@ -38,4 +40,11 @@ timeout -k 5s "${LIMIT:-100s}" qemu-system-x86_64 -accel kvm -cpu host -m 2048M 
     < /dev/null > "$log" 2>&1 || echo "qemu ended with $?"
 sed -i 's/\r$//' "$log"
 [ "$what" != suite ] || python3 qemu/verify.py "$log" || true
-grep -E "^(COST|STRESS|BINDER|GCAP)|_PASS|_FAIL|not true|BUG:|WARNING:|KASAN|Oops|panic" "$log" || true
+grep -E "^(COST|STRESS|BINDER|GCAP)|_PASS|_FAIL|not true" "$log" || true
+# The programs cannot see what the kernel complains about.
+complaints='BUG:|BUG [a-z_]+ |KASAN: |WARNING: |unreferenced object|Oops|Kernel panic|INFO: (task|rcu)|turning off the locking'
+if grep -qE "$complaints" "$log"; then
+    echo "KERNEL complains:"; grep -E "$complaints" "$log" | cut -c1-160 | sort -u -k3 | head -5
+    exit 1
+fi
+echo "KERNEL has no complaints"
