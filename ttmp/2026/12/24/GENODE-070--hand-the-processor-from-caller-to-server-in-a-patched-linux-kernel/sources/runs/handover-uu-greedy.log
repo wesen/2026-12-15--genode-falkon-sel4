@@ -1,0 +1,48 @@
+FLAW retbleed: Mitigation: untrained return thunk; SMT disabled
+FLAW spec_rstack_overflow: Mitigation: SMT disabled
+FLAW spectre_v2: Mitigation: Retpolines; IBPB: conditional; STIBP: disabled; RSB filling; PBRSB-eIBRS: Not affected; BHI: Not affected
+FLAW spectre_v1: Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+FLAW meltdown: Not affected
+FLAW mds: Not affected
+HANDOVER one-cpu  mode 0  p50     2.41  p99     2.64  p999     8.76  max       16 us    400177 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 1  p50     2.41  p99     2.65  p999     8.72  max       30 us    400240 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 0  p50     6.01  p99     7.64  p999    16.14  max       86 us    163807 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 1  p50     2.39  p99     2.63  p999     8.83  max       19 us    403567 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER chains8  mode 0  p50    16.13  p99    23.71  p999    29.48  max       46 us    495643 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER chains8  mode 1  p50    14.47  p99    48.30  p999    56.56  max      112 us    506157 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER six      mode 0  p50     7.96  p99    19.92  p999    27.35  max       71 us    698210 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER six      mode 1  p50    12.82  p99    22.59  p999    35.41  max       83 us    448700 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER sixwork  mode 0  p50    70.25  p99    77.11  p999    81.21  max       88 us     84963 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER sixwork  mode 1  p50    75.74  p99   119.91  p999   131.62  max      233 us     78970 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 1  p50     2.44  p99     2.66  p999     8.69  max       15 us    396403 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 0  p50     2.42  p99     2.65  p999     8.68  max       23 us    400257 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 1  p50     2.41  p99     2.65  p999     8.75  max       16 us    400937 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 0  p50     6.01  p99     7.78  p999    15.23  max       21 us    165840 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER chains8  mode 1  p50    16.06  p99    23.36  p999    28.09  max       50 us    499563 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER chains8  mode 0  p50    16.10  p99    30.92  p999    39.65  max       54 us    489293 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER six      mode 1  p50    12.76  p99    20.66  p999    32.08  max      117 us    457107 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER six      mode 0  p50     7.90  p99    20.18  p999    27.78  max       61 us    699977 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER sixwork  mode 1  p50    75.68  p99   119.71  p999   131.72  max      177 us     79157 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER sixwork  mode 0  p50    70.20  p99    77.70  p999    82.00  max       86 us     85000 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 0  p50     2.40  p99     3.03  p999     8.78  max       22 us    400733 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 1  p50     2.40  p99     3.01  p999     8.77  max       22 us    400650 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 0  p50     5.91  p99     6.51  p999    14.70  max       24 us    168223 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 1  p50     2.41  p99     2.67  p999     8.89  max       36 us    400323 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER chains8  mode 0  p50    16.13  p99    23.74  p999    30.18  max       46 us    496723 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER chains8  mode 1  p50    16.00  p99    33.53  p999    40.28  max       62 us    504563 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER six      mode 0  p50     8.32  p99    19.48  p999    26.97  max       57 us    683663 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER six      mode 1  p50    12.78  p99    20.87  p999    31.58  max       77 us    456223 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER sixwork  mode 0  p50    70.18  p99    78.77  p999    83.50  max       92 us     85073 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER sixwork  mode 1  p50    75.91  p99   120.44  p999   131.16  max      177 us     79067 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 1  p50     2.42  p99     2.67  p999     8.72  max       19 us    398873 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 0  p50     2.39  p99     3.05  p999     8.65  max       22 us    402543 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 1  p50     2.41  p99     3.07  p999     9.53  max       33 us    400027 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 0  p50     5.99  p99     7.06  p999    15.24  max       43 us    164473 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER chains8  mode 1  p50    14.49  p99    48.19  p999    56.29  max       79 us    507127 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER chains8  mode 0  p50    16.13  p99    36.96  p999    45.46  max       62 us    470223 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER six      mode 1  p50    12.76  p99    20.90  p999    31.84  max      127 us    455957 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER six      mode 0  p50     7.98  p99    19.82  p999    27.27  max       63 us    698037 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER sixwork  mode 1  p50    75.70  p99   119.67  p999   132.11  max      209 us     79180 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER sixwork  mode 0  p50    70.26  p99    76.55  p999    80.47  max      107 us     85007 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER_PASS
+[   13.402640] reboot: Power down

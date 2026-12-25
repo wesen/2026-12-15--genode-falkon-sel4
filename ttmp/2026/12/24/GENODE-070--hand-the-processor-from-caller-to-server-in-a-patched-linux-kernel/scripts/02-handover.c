@@ -33,6 +33,8 @@ static struct {
     _Atomic uint32_t count[MAX_CALLERS];
     _Atomic uint64_t hog_ns[MAX_HOGS];
     _Atomic uint32_t ball;
+    _Atomic uint32_t runner;               /* which pair ran last. Useful on one processor only */
+    _Atomic uint32_t served[MAX_CALLERS], next[MAX_CALLERS];
     uint32_t ns[MAX_CALLERS][SAMPLES];
 } *shared;
 
@@ -63,7 +65,7 @@ static pid_t child(void)
 }
 static void end(pid_t p) { kill(p, SIGKILL), waitpid(p, NULL, 0); }
 
-static void serve(int s, uint32_t ep, unsigned work_ns)
+static void serve(unsigned who, int s, uint32_t ep, unsigned work_ns)
 {
     uint32_t in = 0, out = 0;
     for (struct gcap_serve v = {.endpoint = ep};;) {
@@ -71,6 +73,8 @@ static void serve(int s, uint32_t ep, unsigned work_ns)
         v.out = (struct gcap_message){.data = (uintptr_t)&out, .size = 4};
         v.in = (struct gcap_message){.data = (uintptr_t)&in, .size = 4};
         DO(ioctl(s, GCAP_SERVE, &v));
+        if (atomic_exchange(&shared->runner, who) == who) shared->next[who]++;
+        shared->served[who]++;
         if (work_ns) for (uint64_t t = now() + work_ns; now() < t;);
         out = in + 1;
     }
@@ -84,6 +88,7 @@ static void calls(unsigned who, int s, uint32_t handle)
         uint32_t x = i;
         uint64_t before = now();
         if (s >= 0) {
+            atomic_store(&shared->runner, who);
             struct gcap_call c = {.handle = handle, .out = {.data = (uintptr_t)&x, .size = 4}, .in = {.data = (uintptr_t)&x, .size = 4}};
             DO(ioctl(s, GCAP_CALL, &c));
         } else { /* two processes that give the processor to each other: the lower limit */
@@ -143,7 +148,7 @@ static int measure(struct situation const *a, int mode)
         else DO(core[i] = open("/dev/gcap", O_RDWR | O_CLOEXEC)), DO(ioctl(core[i], GCAP_ENDPOINT, &ep));
         if (!(server[i] = child())) {
             if (a->cpu >= 0) pin(a->cpu);
-            if (!a->yield) serve(core[i], ep, a->work_ns);
+            if (!a->yield) serve(i, core[i], ep, a->work_ns);
             for (;;) { while (!atomic_load(&shared->ball)) sched_yield(); atomic_store(&shared->ball, 0); }
         }
         for (unsigned k = i * a->callers; k < (i + 1) * a->callers; k++) {
@@ -172,6 +177,8 @@ static int measure(struct situation const *a, int mode)
     for (unsigned i = 0; i < a->hogs; i++) end(hog[i]);
     for (unsigned i = 0; i < a->pairs; i++) if (core[i] >= 0) close(core[i]);
     uint32_t n = 0;
+    double served = 0, next = 0;
+    for (unsigned i = 0; i < a->pairs; i++) served += shared->served[i], next += shared->next[i];
     for (unsigned k = 0; k < callers; k++) {
         if (user[k] >= 0) close(user[k]);
         uint32_t c = atomic_load(&shared->count[k]);
@@ -181,9 +188,10 @@ static int measure(struct situation const *a, int mode)
     if (failed || !n) return printf("HANDOVER %s %d failed\n", a->name, mode), 1;
     qsort(shared->ns[0], n, sizeof(uint32_t), smaller);
     uint32_t const *v = shared->ns[0];
-    printf("HANDOVER %-8s mode %d  p50 %8.2f  p99 %8.2f  p999 %8.2f  max %8.0f us  %8.0f calls/s  hogs %5.1f %%\n", a->name, mode,
+    printf("HANDOVER %-8s mode %d  p50 %8.2f  p99 %8.2f  p999 %8.2f  max %8.0f us  %8.0f calls/s  hogs %5.1f %%  next %5.1f %%\n", a->name, mode,
            v[n / 2] / 1e3, v[n - 1 - n / 100] / 1e3, v[n - 1 - n / 1000] / 1e3, v[n - 1] / 1e3, n / (TIME_NS / 1e9),
-           a->hogs ? 100.0 * (double)(after - before) / (double)wall / (a->cpu >= 0 ? 1 : (double)sysconf(_SC_NPROCESSORS_ONLN)) : 0);
+           a->hogs ? 100.0 * (double)(after - before) / (double)wall / (a->cpu >= 0 ? 1 : (double)sysconf(_SC_NPROCESSORS_ONLN)) : 0,
+           a->cpu >= 0 && a->pairs > 1 && served > 0 ? 100 * next / served : 0);
     return 0;
 }
 
@@ -197,14 +205,23 @@ int main(void)
     mount("devtmpfs", "/dev", "devtmpfs", 0, NULL);
     shared = mmap(NULL, sizeof *shared, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS | MAP_POPULATE, -1, 0);
     DO(syscall(SYS_finit_module, DO(open("/kmod/gcap.ko", O_RDONLY | O_CLOEXEC)), "", 0));
+    static char const *const flaws[] = {"retbleed", "spec_rstack_overflow", "spectre_v2", "spectre_v1", "meltdown", "mds"};
+    for (unsigned i = 0; i < sizeof flaws / sizeof flaws[0]; i++) {
+        char path[96], text[256] = "";
+        snprintf(path, sizeof path, "/sys/devices/system/cpu/vulnerabilities/%s", flaws[i]);
+        FILE *f = fopen(path, "r");
+        if (f && fgets(text, sizeof text, f)) printf("FLAW %s: %s", flaws[i], text);
+        if (f) fclose(f);
+    }
+    int modes = getenv("MODES") ? atoi(getenv("MODES")) : 3; /* 2 without the experiment */
     char const *only = getenv("ONLY"); /* from the command line of the kernel: a,b,c */
     for (int round = 0; round < ROUNDS; round++)
         for (unsigned i = 0; i < sizeof all / sizeof all[0]; i++) {
             char name[32];
             snprintf(name, sizeof name, ",%s,", all[i].name);
             if (only && !strstr(only, name)) continue;
-            for (int k = 0; k < (all[i].yield ? 1 : 3); k++)
-                failed |= measure(&all[i], (round + k) % 3); /* not always in the same order */
+            for (int k = 0; k < (all[i].yield ? 1 : modes); k++)
+                failed |= measure(&all[i], (round + k) % modes); /* not always in the same order */
         }
     printf("HANDOVER_%s\n", failed ? "FAIL" : "PASS");
     sync();

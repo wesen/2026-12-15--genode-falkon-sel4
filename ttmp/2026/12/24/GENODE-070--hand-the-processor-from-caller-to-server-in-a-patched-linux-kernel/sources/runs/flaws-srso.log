@@ -1,0 +1,28 @@
+FLAW retbleed: Mitigation: untrained return thunk; SMT disabled
+FLAW spec_rstack_overflow: Mitigation: SMT disabled
+FLAW spectre_v2: Mitigation: Retpolines; IBPB: always-on; STIBP: disabled; RSB filling; PBRSB-eIBRS: Not affected; BHI: Not affected
+FLAW spectre_v1: Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+FLAW meltdown: Not affected
+FLAW mds: Not affected
+HANDOVER limit    mode 0  p50     5.09  p99     5.18  p999    15.98  max       21 us    192057 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 0  p50     7.36  p99     8.55  p999    18.69  max       25 us    132223 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 1  p50     7.35  p99     8.16  p999    18.57  max       23 us    132357 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 0  p50     6.03  p99     6.45  p999    14.89  max       26 us    165207 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 1  p50     7.36  p99    13.10  p999    21.08  max       37 us    131847 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER limit    mode 1  p50     5.10  p99     5.20  p999    16.03  max       20 us    191850 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 1  p50     7.36  p99     8.18  p999    18.54  max       21 us    132227 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 0  p50     7.37  p99     8.40  p999    18.59  max       25 us    132033 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 1  p50     7.35  p99    13.09  p999    21.12  max       43 us    131840 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 0  p50     5.95  p99     6.90  p999    14.70  max       21 us    167103 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER limit    mode 0  p50     5.09  p99     5.39  p999    15.99  max       24 us    192090 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 0  p50     7.37  p99     8.14  p999    18.53  max       24 us    132020 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 1  p50     7.35  p99     8.30  p999    18.40  max       23 us    132287 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 0  p50     6.00  p99     6.37  p999    15.71  max       37 us    165140 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 1  p50     7.35  p99    13.15  p999    21.48  max       49 us    131757 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER limit    mode 1  p50     5.09  p99     5.17  p999    15.97  max       20 us    192230 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 1  p50     7.34  p99     8.11  p999    18.55  max       35 us    132430 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER one-cpu  mode 0  p50     7.37  p99     8.11  p999    18.65  max       27 us    131973 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 1  p50     7.35  p99    12.93  p999    21.37  max       48 us    131810 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER free     mode 0  p50     6.03  p99     6.69  p999    16.56  max       25 us    164170 calls/s  hogs   0.0 %  next   0.0 %
+HANDOVER_PASS
+[    6.750451] reboot: Power down

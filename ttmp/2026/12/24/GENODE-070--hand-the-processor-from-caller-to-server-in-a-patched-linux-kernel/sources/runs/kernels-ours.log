@@ -1,0 +1,42 @@
+KERNEL 6.18.71
+SWITCH threads  1087 ns  processes  1315 ns  alone   366 ns
+SWITCH threads  1086 ns  processes  1322 ns  alone   365 ns
+SWITCH threads  1091 ns  processes  1319 ns  alone   367 ns
+COST slot         one-cpu   p50   4.13 us   p99   4.80 us   the caller sleeps 0.55 and is preempted 0.45 times
+COST slot         two-cpus  p50   7.58 us   p99   8.37 us   the caller sleeps 0.83 and is preempted 0.00 times
+COST slot         busy-cpu  p50   4.28 us   p99   5.56 us   the caller sleeps 0.45 and is preempted 0.55 times
+COST socket       one-cpu   p50   5.77 us   p99   6.44 us   the caller sleeps 0.44 and is preempted 0.56 times
+COST socket       two-cpus  p50   9.22 us   p99  13.57 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST socket       busy-cpu  p50   5.91 us   p99   7.21 us   the caller sleeps 0.56 and is preempted 0.44 times
+COST genode       one-cpu   p50  13.94 us   p99  24.92 us   the caller sleeps 0.03 and is preempted 0.97 times
+COST genode       two-cpus  p50  17.00 us   p99  29.91 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST genode       busy-cpu  p50  14.94 us   p99  31.98 us   the caller sleeps 0.83 and is preempted 0.17 times
+COST genode-kept  one-cpu   p50   7.18 us   p99   7.99 us   the caller sleeps 0.74 and is preempted 0.26 times
+COST genode-kept  two-cpus  p50  10.23 us   p99  16.97 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST genode-kept  busy-cpu  p50   7.37 us   p99  12.08 us   the caller sleeps 0.61 and is preempted 0.39 times
+COST slot         one-cpu   p50   4.15 us   p99   4.81 us   the caller sleeps 0.55 and is preempted 0.45 times
+COST slot         two-cpus  p50   7.58 us   p99   8.17 us   the caller sleeps 0.75 and is preempted 0.00 times
+COST slot         busy-cpu  p50   4.26 us   p99   5.63 us   the caller sleeps 0.46 and is preempted 0.54 times
+COST socket       one-cpu   p50   5.79 us   p99   6.43 us   the caller sleeps 0.44 and is preempted 0.56 times
+COST socket       two-cpus  p50   9.23 us   p99  13.50 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST socket       busy-cpu  p50   5.91 us   p99   7.22 us   the caller sleeps 0.59 and is preempted 0.41 times
+COST genode       one-cpu   p50  13.97 us   p99  24.43 us   the caller sleeps 0.03 and is preempted 0.97 times
+COST genode       two-cpus  p50  17.00 us   p99  29.98 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST genode       busy-cpu  p50  14.92 us   p99  52.05 us   the caller sleeps 0.77 and is preempted 0.23 times
+COST genode-kept  one-cpu   p50   7.14 us   p99   7.86 us   the caller sleeps 0.74 and is preempted 0.26 times
+COST genode-kept  two-cpus  p50  10.22 us   p99  16.87 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST genode-kept  busy-cpu  p50   7.38 us   p99  13.38 us   the caller sleeps 0.71 and is preempted 0.28 times
+COST slot         one-cpu   p50   4.13 us   p99   4.80 us   the caller sleeps 0.55 and is preempted 0.45 times
+COST slot         two-cpus  p50   7.60 us   p99   8.29 us   the caller sleeps 0.82 and is preempted 0.00 times
+COST slot         busy-cpu  p50   4.26 us   p99   5.61 us   the caller sleeps 0.52 and is preempted 0.48 times
+COST socket       one-cpu   p50   5.76 us   p99   6.40 us   the caller sleeps 0.44 and is preempted 0.56 times
+COST socket       two-cpus  p50   9.22 us   p99  14.20 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST socket       busy-cpu  p50   5.92 us   p99   7.14 us   the caller sleeps 0.57 and is preempted 0.43 times
+COST genode       one-cpu   p50  13.95 us   p99  24.66 us   the caller sleeps 0.03 and is preempted 0.97 times
+COST genode       two-cpus  p50  17.06 us   p99  29.12 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST genode       busy-cpu  p50  14.90 us   p99  55.87 us   the caller sleeps 0.63 and is preempted 0.37 times
+COST genode-kept  one-cpu   p50   7.15 us   p99   7.95 us   the caller sleeps 0.74 and is preempted 0.26 times
+COST genode-kept  two-cpus  p50  10.27 us   p99  16.88 us   the caller sleeps 1.00 and is preempted 0.00 times
+COST genode-kept  busy-cpu  p50   7.37 us   p99  12.20 us   the caller sleeps 0.60 and is preempted 0.40 times
+COSTS_PASS
+[    9.951773] reboot: Power down

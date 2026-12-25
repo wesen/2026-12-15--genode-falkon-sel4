@@ -1,0 +1,8 @@
+== uu hardware
+SWITCH threads  1346 ns  processes  1531 ns  alone   497 ns
+SWITCH threads  1343 ns  processes  1525 ns  alone   499 ns
+SWITCH threads  1344 ns  processes  1522 ns  alone   498 ns
+== laptop hardware
+SWITCH threads  2709 ns  processes  3251 ns  alone  1136 ns
+SWITCH threads  2817 ns  processes  2886 ns  alone  1080 ns
+SWITCH threads  2370 ns  processes  2696 ns  alone   952 ns
