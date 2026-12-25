@@ -378,3 +378,17 @@ A waiting caller still cannot be frozen, so it would prevent a computer from goi
 ### Technical details
 
 The laptop also ran other programs. The load average was 2.6 to 4.2 at the start and end of the three repetitions, and 3.9 around the first run.
+
+## Step 6: Report and cleanup
+
+The report is in the Obsidian vault, and the intermediate files of this ticket are removed. The user asked during this step to "remember to write vault reports at important milstones".
+
+**Report:** `Research/2026/12/24/PROJECT REPORT - GENODE-069 - Capabilities and calls in a Linux kernel module - A Technical Deep Dive.md` in go-go-parc, commit e9a985f, pushed.
+
+**Corrected while writing:** The comment in `scripts/patches/01-head-flag.patch` is right that bit 4 means something else in 6.18.71. It is `ENQUEUE_MIGRATING`. The stricter `verify.py` was applied to the log of the unchanged scheduler and rejects it: `Guest check failed: head: the preferred peer did not run next`.
+
+**Removed:** object files and intermediate links of both kernels, all `run-*` directories, copies for patches. `sources/local` shrank from 8.7 to 2.8 GB. Free space on the disk rose from 141 to 146 GB.
+
+**Kept in `sources/local`:** the Linux source with its archive (1.9 GB), both kernels with what is needed to build a module (0.9 GB), pahole. Step 1 of the plan needs them. After GENODE-069 they can go. Rebuilding both kernels takes about 25 minutes.
+
+**Checked afterwards:** `04-guest.sh gcap plain` and `gcap debug` build the module and pass, without a complaint of the kernel. No guest and no tmux session of this ticket is running.
