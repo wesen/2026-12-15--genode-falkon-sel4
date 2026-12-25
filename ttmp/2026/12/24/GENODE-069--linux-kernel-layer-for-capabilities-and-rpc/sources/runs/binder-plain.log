@@ -1,0 +1,10 @@
+BINDER yes   10000 capabilities need 8 open files in the holder and 7 in the owner
+BINDER       creating and passing one takes 96.0 us and 253 bytes of kernel memory
+BINDER yes   the owner learns from the kernel which object is called: 10000 of 10000, 74.7 us each
+BINDER yes   the same capability has the same handle again
+BINDER yes   the owner recognizes its own object when it comes back
+BINDER yes   a guessed handle is refused
+BINDER yes   a capability can be passed on: object 7 arrives under handle 1
+BINDER NO    a thread gets the next call while an earlier one is still unanswered
+BINDER_FAIL
+[    3.632235] reboot: Power down

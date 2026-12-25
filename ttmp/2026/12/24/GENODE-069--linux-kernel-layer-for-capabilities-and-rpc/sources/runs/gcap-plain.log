@@ -1,0 +1,27 @@
+GCAP yes  the module loads
+GCAP yes  10000 capabilities need 0 more open files
+GCAP      creating and passing one takes 130.9 us and 193 bytes of kernel memory
+GCAP yes  the owner learns which object is called: 10000 of 10000, 97.7 us each
+GCAP yes  the same capability has the same handle again
+GCAP yes  the owner recognizes its own object when it comes back
+GCAP yes  a guessed handle is refused
+GCAP yes  a capability can be passed on: object 7 arrives under handle 2
+GCAP yes  a thread serves others while 50 calls are open, and answers them in any order
+GCAP yes  nobody can answer twice
+GCAP yes  2000 pieces of memory need 0 open files
+GCAP yes  each one can be opened and holds its content
+GCAP yes  only the owner can take memory back
+GCAP yes  a session or a device cannot become a capability
+GCAP yes  after that it cannot be opened any more
+GCAP yes  arguments without sense are refused
+GCAP yes  messages of 0 to 8192 bytes arrive complete
+GCAP yes  an answer that does not fit is an error of this call only
+GCAP yes  1 callers, 1 servers: 7284 right and 0 wrong answers in 1 s
+GCAP yes  6 callers, 1 servers: 115697 right and 0 wrong answers in 1 s
+GCAP yes  6 callers, 3 servers: 161900 right and 0 wrong answers in 1 s
+GCAP yes  600 of 600 calls end properly when the server dies or withdraws, after at most 4.6 ms
+GCAP yes  200 of 200 dead callers leave the server in order
+GCAP      4 s of everything at once are over
+GCAP yes  the module unloads, so nothing refers to it any more
+GCAP_PASS
+[   10.563853] reboot: Power down

@@ -1,13 +1,14 @@
 /* What does one call and its answer cost between two processes?
  *
  *   costs socket slot genode genode-kept      without privileges, on any Linux
- *   as /init in a guest                       also /dev/caprpc and Binder
+ *   as /init in a guest                       also /dev/caprpc, /dev/gcap and Binder
  *
  * genode does what repos/base-linux/src/lib/base/ipc.cc does for each call: a new pair of
  * sockets for the answer, one end of it sent along, epoll in the server.
  * genode-kept sends the socket for the answer once and keeps it. */
 #define _GNU_SOURCE
 #include "caprpc_uapi.h"
+#include "gcap.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/android/binder.h>
@@ -177,6 +178,39 @@ static void device_serve(void)
     DO(ioctl(fd[1], CAP_REPLY, &r));
 }
 
+/* --- /dev/gcap. As with Binder, one system call answers and waits. --- */
+static uint32_t gcap_ep, gcap_handle, gcap_token, gcap_word;
+static void gcap_prepare(void)
+{
+    for (int i = 0; i < 2; i++) DO(fd[i] = open("/dev/gcap", O_RDWR | O_CLOEXEC));
+    struct gcap_object o = {.badge = 91};
+    struct gcap_grant g = {.session = fd[0]};
+    DO(ioctl(fd[1], GCAP_ENDPOINT, &gcap_ep));
+    o.endpoint = gcap_ep;
+    DO(ioctl(fd[1], GCAP_OBJECT, &o));
+    g.handle = o.handle;
+    DO(ioctl(fd[1], GCAP_GRANT, &g));
+    gcap_handle = g.there;
+    gcap_token = 0;
+}
+static uint32_t gcap_do_call(uint32_t x)
+{
+    struct gcap_call c = {.handle = gcap_handle, .out = {.data = (uintptr_t)&x, .size = 4}, .in = {.data = (uintptr_t)&x, .size = 4}};
+    DO(ioctl(fd[0], GCAP_CALL, &c));
+    return x;
+}
+static void gcap_exchange(int wait)
+{
+    uint32_t in = 0;
+    struct gcap_serve v = {.endpoint = gcap_ep, .wait = wait, .answer_to = gcap_token,
+        .out = {.data = (uintptr_t)&gcap_word, .size = 4}, .in = {.data = (uintptr_t)&in, .size = 4}};
+    DO(ioctl(fd[1], GCAP_SERVE, &v));
+    if (wait && v.badge != 91) _exit(1);
+    gcap_token = v.from, gcap_word = in + 1;
+}
+static void gcap_answer_and_wait(void) { gcap_exchange(1); }
+static void gcap_finish(void) { gcap_exchange(0); }
+
 /* --- Binder. The answer and the wait for the next call are one system call. --- */
 #define BINDER "/dev/binderfs/binder"
 static int binder;
@@ -256,6 +290,7 @@ static struct mechanism {
     {"genode", genode_prepare, genode_begin, genode_call, genode_serve, 0},
     {"genode-kept", genode_prepare, genode_begin, kept_call, kept_serve, 0},
     {"caprpc", device_prepare, 0, device_call, device_serve, 0},
+    {"gcap", gcap_prepare, 0, gcap_do_call, gcap_answer_and_wait, gcap_finish},
     {"binder", 0, binder_begin, binder_call, binder_serve, binder_finish},
 };
 
@@ -328,8 +363,8 @@ static void guest(void)
     mount("proc", "/proc", "proc", 0, NULL);
     mount("sysfs", "/sys", "sysfs", 0, NULL);
     mount("devtmpfs", "/dev", "devtmpfs", 0, NULL);
-    int module = DO(open("/kmod/caprpc.ko", O_RDONLY | O_CLOEXEC));
-    DO(syscall(SYS_finit_module, module, "", 0));
+    DO(syscall(SYS_finit_module, DO(open("/kmod/caprpc.ko", O_RDONLY | O_CLOEXEC)), "", 0));
+    DO(syscall(SYS_finit_module, DO(open("/kmod/gcap.ko", O_RDONLY | O_CLOEXEC)), "", 0));
     mkdir("/dev/binderfs", 0755);
     DO(mount("binder", "/dev/binderfs", "binder", 0, NULL));
     int control = DO(open("/dev/binderfs/binder-control", O_RDONLY | O_CLOEXEC));
